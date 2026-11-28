@@ -841,6 +841,12 @@ def _verified_owner_rung_refresh_due(card, source, slate_day, version=3, *, now_
 
 def _original_photo_caption_only(image_pick) -> bool:
     """Preserve the SAME Telegram photo: results update its caption only."""
+    # Master-background cards: result goes into the card image itself
+    # (fail-closed render; on failure the edit is retried, text untouched).
+    if (os.getenv("PH_MASTER_CARDS", "1") != "0"
+            and os.getenv("PH_MASTER_SETTLE_IMAGE", "1") != "0"
+            and isinstance(image_pick, dict)):
+        return False
     # The old overlay/screenshot compositor must NEVER modify Telegram
     # media. Only NEW photos explicitly tagged after a pixel-verified
     # layered source render can receive a result inside the SAME photo.
@@ -949,7 +955,7 @@ def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=No
                         return False
                     print(f"Telegram photo upload payload: {len(media_payload[1])} bytes ({media_payload[2]})",flush=True)
                 r=requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/editMessageMedia",
-                    data={"chat_id":target,"message_id":int(message_id),"media":json.dumps({"type":"photo","media":"attach://card","caption":""})},
+                    data={"chat_id":target,"message_id":int(message_id),"media":json.dumps({"type":"photo","media":"attach://card","caption":"@prophunter"})},
                     files={"card":media_payload},timeout=max(TIMEOUT,30))
             else:
                 r = requests.post(
