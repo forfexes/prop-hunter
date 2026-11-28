@@ -310,8 +310,8 @@ def render_ladder(title, subtitle, teams, rows, footer="", settlement="OFFEN"):
 
 def render_list(kind, title, subtitle, teams, rows, footer="", settlement="OFFEN"):
     """Builder / lottery: one row per verified leg with its real portrait."""
-    if not 2 <= len(rows) <= 6:
-        raise ValueError("Master list card supports 2-6 legs")
+    if not 2 <= len(rows) <= 10:
+        raise ValueError("Master list card supports 2-10 legs")
     im = _canvas()
     _head(im, "PRO TIP — BUILDER" if kind == "builder" else "PRO TIP — LOTTERY")
     top = 290
@@ -326,15 +326,20 @@ def render_list(kind, title, subtitle, teams, rows, footer="", settlement="OFFEN
     for i, r in enumerate(rows):
         y = top + i * rh
         _panel(im, (40, y, 1040, y + rh - 12), CYAN, 20)
-        _cutout(im, r.get("photo"), (50, y + 6, 50 + rh - 24, y + rh - 18))
+        compact = rh < 92
         dd = ImageDraw.Draw(im)
-        x = 50 + rh
-        _text(dd, (x, y + (rh - 12) // 2 - 22), str(_need(r, "name")), 540, 34, WHITE, "lm")
-        _text(dd, (x, y + (rh - 12) // 2 + 20), str(_need(r, "label")), 540, 30, GOLD, "lm")
-        _text(dd, (1015, y + (rh - 12) // 2 - 14), _odds(r.get("odds")), 220, 40, GOLD, "rm")
+        mid = y + (rh - 12) // 2
+        if not compact:
+            _cutout(im, r.get("photo"), (50, y + 6, 50 + rh - 24, y + rh - 18))
+            dd = ImageDraw.Draw(im)
+        x = 50 + (rh if not compact else 20)
+        fs_n, fs_l, off = (34, 30, 22) if not compact else (26, 21, 14)
+        _text(dd, (x, mid - off), str(_need(r, "name")), 540, fs_n, WHITE, "lm")
+        _text(dd, (x, mid + off - (2 if compact else 0)), str(_need(r, "label")), 540, fs_l, GOLD, "lm")
+        _text(dd, (1015, mid - (10 if compact else 14)), _odds(r.get("odds")), 220, 32 if compact else 40, GOLD, "rm")
         w = _windows(r.get("form"))
         if w:
-            _text(dd, (1015, y + (rh - 12) // 2 + 24), "  ".join(f"{a} {b}" for a, b in w), 300, 20, GREEN, "rm")
+            _text(dd, (1015, mid + (16 if compact else 24)), "  ".join(f"{a} {b}" for a, b in w), 300, 16 if compact else 20, GREEN, "rm")
     if total:
         real = total.group(1).lower() == "quote"
         _panel(im, (40, 1200, 1040, 1280), GOLD, 20)
