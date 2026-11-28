@@ -1,11 +1,51 @@
 {
-  "generated_at": "2026-11-28T18:22:50.908472+00:00",
-  "unresolved": 33,
+  "generated_at": "2026-11-28T23:28:03.881040+00:00",
+  "unresolved": 39,
   "counts": {
-    "awaiting_game_completion": 13,
+    "awaiting_game_completion": 19,
     "no_unique_official_game": 20
   },
   "picks": [
+    {
+      "pick_id": "63af21be837e4bff55cbe828de8c6061",
+      "source": "prop_hunter_picks",
+      "date": "2026-11-28",
+      "league": "NBA",
+      "player": "Kenrich Williams",
+      "market": "Rebounds Ladder",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "2cc73c244bd974bf13f42c7600a15d4c",
+      "source": "prop_hunter_picks",
+      "date": "2026-11-28",
+      "league": "NHL",
+      "player": "Alex DeBrincat",
+      "market": "points Under 1",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "20c398c2f737a25275b77652d064c749",
+      "source": "prop_hunter_picks",
+      "date": "2026-11-28",
+      "league": "NHL",
+      "player": "Emmitt Finnie",
+      "market": "points Under 1",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "af781256db098cee699141e018bc9b2f",
+      "source": "prop_hunter_picks",
+      "date": "2026-11-28",
+      "league": "NHL",
+      "player": "Viktor Arvidsson",
+      "market": "points Under 1",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
     {
       "pick_id": "3e33558a8b43dc326708af103312596a",
       "source": "prop_hunter_picks",
@@ -505,13 +545,33 @@
           "2026-11-18"
         ]
       }
+    },
+    {
+      "pick_id": "11ba27286c9cafbbe1d93bbea58cab97",
+      "source": "history_leg",
+      "date": "2026-11-28",
+      "league": "NBA",
+      "player": "Kenrich Williams",
+      "market": "Rebounds Under 6.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "43b48cdb0b1121896e0021a9347ccabd",
+      "source": "history_leg",
+      "date": "2026-11-28",
+      "league": "NBA",
+      "player": "Kenrich Williams",
+      "market": "Rebounds Under 4.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
     }
   ],
   "history_pending_counts": {
-    "kombis": 2,
-    "picks": 24
+    "kombis": 3,
+    "picks": 27
   },
-  "history_pending_total": 26,
+  "history_pending_total": 30,
   "history_pending": [
     {
       "group": "kombis",
@@ -693,6 +753,34 @@
       "date": "2026-11-28",
       "player": "Cole Caufield",
       "market": "points Under 1",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-11-28",
+      "player": "Viktor Arvidsson",
+      "market": "points Under 1",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-11-28",
+      "player": "Emmitt Finnie",
+      "market": "points Under 1",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-11-28",
+      "player": "Alex DeBrincat",
+      "market": "points Under 1",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2026-11-28",
+      "player": "Kenrich Williams",
+      "market": "Rebounds Ladder",
       "id": null
     }
   ]
