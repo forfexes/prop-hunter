@@ -61,9 +61,10 @@ with patch.object(cards,'settled_image',return_value=closed), \
     assert results._edit_message(123,'🏁 Auswertung: 0✅ 1❌ · -0.05u',image_pick=data)
 assert sent[0][0].endswith('/editMessageMedia')
 assert sent[0][1]['data']['message_id']==123
-assert json.loads(sent[0][1]['data']['media'])['caption']==''
+assert json.loads(sent[0][1]['data']['media'])['caption']=='@prophunter'
 assert sent[0][1]['files']['card'][1].startswith(b'\xff\xd8')
 assert sent[0][1]['files']['card'][2]=='image/jpeg'
+os.environ["PH_MASTER_SETTLE_IMAGE"]="0"  # remaining blocks pin the legacy photo-immutability policy
 
 sent.clear()
 responses=[
@@ -147,7 +148,7 @@ print("TELEGRAM 400 ALREADY-IDENTICAL IS NOT COUNTED AS A REPLACED PHOTO")
 # Strict all-sport premium settlement: historical NHL/NFL/WNBA/MLB photos
 # cannot be repainted from unapproved sample-filled templates.
 legacy_photo={'sport':'NHL','type':'single','player':'TEST NHL','features':{}}
-with patch.dict(os.environ,{"PH_OWNER_APPROVED_ALL_SPORTS":"1"}), \
+with patch.dict(os.environ,{"PH_OWNER_APPROVED_ALL_SPORTS":"1","PH_MASTER_SETTLE_IMAGE":"0"}), \
      patch.object(cards,'settled_image',
                   side_effect=AssertionError('unapproved legacy card repainted')), \
      patch.object(results.requests,'post',side_effect=post) as caption_send, \
@@ -175,7 +176,7 @@ unpriced_nba_photo = {
                    {'odds':1.9,'game':'C vs D'}],
 }
 with patch.dict(os.environ, {'PH_OWNER_APPROVED_ALL_SPORTS':'1',
-                              'PH_BLOCK_OVERPAINTED_MASTERS':'0'}), \
+                              'PH_BLOCK_OVERPAINTED_MASTERS':'0','PH_MASTER_SETTLE_IMAGE':'0'}), \
      patch.object(cards,'settled_image',
                   side_effect=AssertionError('unpriced NBA ticket repainted')), \
      patch.object(results.requests,'post',side_effect=post), \
@@ -191,7 +192,7 @@ print('HISTORICAL ALL-SPORT PHOTO IMMUTABILITY AND SAME-ID CAPTION VERIFIED')
 
 # Older Results workflows set PH_NBA_OWNER_ORIGINALS but did not yet carry
 # PH_OWNER_APPROVED_ALL_SPORTS: strict photo immutability must still default ON.
-with patch.dict(os.environ, {"PH_NBA_OWNER_ORIGINALS":"1"}, clear=True):
+with patch.dict(os.environ, {"PH_NBA_OWNER_ORIGINALS":"1","PH_MASTER_SETTLE_IMAGE":"0"}, clear=True):
     assert results._strict_owner_approval()
     assert results._original_photo_caption_only({'sport':'NHL'})
     # Bare NBA metadata is NOT enough to approve replacing a live photo:
