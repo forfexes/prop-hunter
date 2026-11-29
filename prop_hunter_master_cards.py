@@ -42,8 +42,57 @@ def _master_bytes():
         return im.convert("RGBA").tobytes()
 
 
+_CTX = {"sport": "nba"}
+SPORTS = ("nba", "nfl", "nhl")
+
+
+@lru_cache(maxsize=4)
+def _sport_bytes(sport):
+    """Deterministic per-sport master: NBA arena top + code-drawn playing surface."""
+    if sport == "nba":
+        return _master_bytes()
+    from PIL import ImageChops
+    im = Image.frombytes("RGBA", (W, H), _master_bytes())
+    # Replace the baked NBA mark with mirrored arena lights (no flat patch).
+    strip = im.crop((171, 0, 172, 170)).resize((170, 170), Image.Resampling.BILINEAR)
+    strip = strip.filter(ImageFilter.GaussianBlur(8))
+    soft = Image.new("L", (170, 170), 0)
+    ImageDraw.Draw(soft).rectangle((0, 0, 150, 170), fill=255)
+    im.paste(strip, (0, 0), soft.filter(ImageFilter.GaussianBlur(14)))
+    floor_y = 1090
+    surf = Image.new("RGBA", (W, H - floor_y))
+    d = ImageDraw.Draw(surf)
+    sh = H - floor_y
+    if sport == "nfl":
+        for y in range(sh):
+            t = y / sh
+            d.line([(0, y), (W, y)], fill=(int(8 + 14 * t), int(48 + 40 * t), int(26 + 18 * t), 255))
+        for k in range(-8, 9):  # perspective yard lines
+            top = W / 2 + k * 70
+            bot = W / 2 + k * 190
+            d.line([(top, 0), (bot, sh)], fill=(210, 235, 215, 28), width=2)
+        for yy in (40, 110, 215):
+            d.line([(0, yy), (W, yy)], fill=(225, 245, 230, 34), width=2)
+    else:
+        for y in range(sh):
+            t = y / sh
+            d.line([(0, y), (W, y)], fill=(int(14 + 22 * t), int(34 + 40 * t), int(62 + 50 * t), 255))
+        d.line([(0, 70), (W, 70)], fill=(40, 110, 230, 70), width=5)
+        d.ellipse((W / 2 - 230, 120, W / 2 + 230, 330), outline=(230, 60, 70, 70), width=4)
+        d.line([(0, 250), (W, 250)], fill=(230, 60, 70, 50), width=3)
+    mask = Image.linear_gradient("L").resize((W, 160))
+    fade = Image.new("L", (W, H - floor_y), 255)
+    fade.paste(mask, (0, 0))
+    im.paste(surf, (0, floor_y), fade)
+    # League mark, code-drawn (deterministic part of the master).
+    d = ImageDraw.Draw(im, "RGBA")
+    d.rounded_rectangle((22, 22, 150, 110), 16, fill=(8, 20, 44, 235), outline=GOLD + (255,), width=4)
+    d.text((86, 66), sport.upper(), font=_font(46, False), fill=WHITE, anchor="mm")
+    return im.tobytes()
+
+
 def _canvas():
-    return Image.frombytes("RGBA", (W, H), _master_bytes())
+    return Image.frombytes("RGBA", (W, H), _sport_bytes(_CTX["sport"]))
 
 
 def _text(d, xy, text, max_w, size, fill=WHITE, anchor="mm", min_size=14, oblique=True):
@@ -114,7 +163,9 @@ def _cutout(im, source, box, align="bottom"):
     img = _rgba(source, "player photo")
     a = img.getchannel("A")
     if a.getextrema()[0] >= 250:
-        raise ValueError("Player photo must be a real transparent cutout")
+        if _CTX["sport"] == "nba":
+            raise ValueError("Player photo must be a real transparent cutout")
+        return _framed(im, img, box)
     bb = a.point(lambda v: 255 if v >= 24 else 0).getbbox()
     if bb is None:
         raise ValueError("Player photo is empty")
@@ -127,6 +178,26 @@ def _cutout(im, source, box, align="bottom"):
     x = x0 + (x1 - x0 - img.width) // 2
     y = y1 - img.height
     im.alpha_composite(img, (x, y))
+
+
+def _framed(im, img, box):
+    """Opaque real headshot in a glowing rounded frame (NFL/NHL official portraits)."""
+    x0, y0, x1, y1 = box
+    bw, bh = x1 - x0, y1 - y0
+    f = max(bw / img.width, bh / img.height)
+    if f > 3:
+        raise ValueError("Player photo resolution too small")
+    r = img.resize((max(1, round(img.width * f)), max(1, round(img.height * f))), Image.Resampling.LANCZOS)
+    left = (r.width - bw) // 2
+    r = r.crop((left, 0, left + bw, bh))
+    mask = Image.new("L", (bw, bh), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, bw - 1, bh - 1), 36, fill=255)
+    glow = Image.new("RGBA", (bw + 60, bh + 60), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).rounded_rectangle((20, 20, bw + 40, bh + 40), 44, outline=CYAN + (200,), width=10)
+    glow = glow.filter(ImageFilter.GaussianBlur(10))
+    im.alpha_composite(glow, (x0 - 30, y0 - 30))
+    im.paste(r.convert("RGB"), (x0, y0), mask)
+    ImageDraw.Draw(im).rounded_rectangle((x0, y0, x1 - 1, y1 - 1), 36, outline=GOLD, width=4)
 
 
 def _odds(value):
@@ -313,7 +384,7 @@ def render_list(kind, title, subtitle, teams, rows, footer="", settlement="OFFEN
     if not 2 <= len(rows) <= 10:
         raise ValueError("Master list card supports 2-10 legs")
     im = _canvas()
-    _head(im, "PRO TIP — BUILDER" if kind == "builder" else "PRO TIP — LOTTERY")
+    _head(im, "PRO TIP — " + {"builder": "BUILDER", "kombi": "KOMBI", "cross": "CROSS"}.get(kind, "LOTTERY"))
     top = 290
     if len(teams) == 2:
         _teams(im, teams, 400, 150)
@@ -326,7 +397,7 @@ def render_list(kind, title, subtitle, teams, rows, footer="", settlement="OFFEN
     for i, r in enumerate(rows):
         y = top + i * rh
         _panel(im, (40, y, 1040, y + rh - 12), CYAN, 20)
-        compact = rh < 92
+        compact = rh < 92 or _CTX["sport"] != "nba"
         dd = ImageDraw.Draw(im)
         mid = y + (rh - 12) // 2
         if not compact:
@@ -367,9 +438,22 @@ def is_master_card(png):
                 return False, "master_telegram_margin_missing_or_modified"
     except (OSError, ValueError, SyntaxError):
         return None
-    master = _canvas().convert("RGB")
     from PIL import ImageChops
-    for box in ((0, 0, 170, 170), (0, 1404, W, H)):
-        if ImageChops.difference(body.crop(box), master.crop(box)).getbbox() is not None:
-            return False, "master_arena_or_nba_mark_altered"
-    return True, "master_background_verified"
+    for sport in SPORTS:
+        master = Image.frombytes("RGBA", (W, H), _sport_bytes(sport)).convert("RGB")
+        if all(ImageChops.difference(body.crop(b), master.crop(b)).getbbox() is None
+               for b in ((0, 0, 170, 170), (0, 1404, W, H))):
+            return True, "master_background_verified"
+    return False, "master_arena_or_league_mark_altered"
+
+
+def render_for_sport(sport, fn, *args, **kw):
+    """Run a render_* function on the given sport's master background."""
+    if sport not in SPORTS:
+        raise ValueError("No master background for sport " + str(sport))
+    old = _CTX["sport"]
+    _CTX["sport"] = sport
+    try:
+        return fn(*args, **kw)
+    finally:
+        _CTX["sport"] = old

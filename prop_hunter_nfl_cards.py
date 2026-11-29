@@ -70,7 +70,7 @@ def _fixture_portrait(player, teams, cards):
     return portrait
 
 
-def render_nfl_pick(pick, details, cards, *, formula_quote=None):
+def _legacy_render_nfl_pick(pick, details, cards, *, formula_quote=None):
     kind = str(pick.type).lower()
     features = pick.features or {}
     title = {
@@ -199,3 +199,57 @@ def render_nfl_pick(pick, details, cards, *, formula_quote=None):
     output = BytesIO()
     image.convert("RGB").save(output, format="PNG")
     return output.getvalue()
+
+
+def render_nfl_pick(pick, details, cards, *, formula_quote=None):
+    """Validate with the strict legacy path, then draw on the shared master design."""
+    legacy = _legacy_render_nfl_pick(pick, details, cards, formula_quote=formula_quote)
+    import prop_hunter_master_sports as S
+    if not S.enabled():
+        return legacy
+    kind = str(pick.type).lower()
+    features = pick.features or {}
+    scope = getattr(pick, "combo_scope", None) or features.get("combo_scope")
+    mk = ("single" if kind in {"single", "longshot"} else "ladder" if kind == "ladder"
+          else "lottery" if kind in {"big", "super", "lottery"}
+          else "cross" if kind == "cross" or scope == "cross_game" else "builder")
+    art = artwork()
+    when = (getattr(pick, "commence_time", None) or features.get("commence_time"))
+    subtitle = S.subtitle_from(when)
+    result = getattr(pick, "settlement_summary", None) or cards._result_text(vars(pick)) or "OFFEN"
+    player = str(getattr(pick, "player", "") or "").strip()
+
+    def team_pair(game):
+        a, b = fixture(game)
+        return [(TEAMS[a], art[a]), (TEAMS[b], art[b])]
+
+    def model(obj):
+        v = cards._display_model_evidence(obj)
+        out = {}
+        if v.get("edge"):
+            out["edge"] = str(v["edge"]).rstrip("%")
+        if v.get("confidence"):
+            out["confidence"] = str(v["confidence"])
+        return out
+
+    if mk in ("single", "ladder"):
+        teams = fixture(pick.game)
+        if os.getenv("PH_OWNER_APPROVED_ALL_SPORTS") == "1":
+            portrait = _fixture_portrait(player, teams, cards)
+        else:
+            portrait = cards.player_photo(player, ("football", "nfl"))
+        if portrait is None:
+            raise ValueError("NFL real player photo required")
+        market = str(getattr(pick, "market", "") or (details[0].get("market") if details else "")).replace("_", " ")
+        if mk == "single":
+            rows = [dict(name=player, label=f"{getattr(pick, 'direction', '')} {getattr(pick, 'point', '')}".strip().upper(),
+                         odds=pick.odds, photo=portrait, form=cards._form_text(features), model=model(pick))]
+        else:
+            rows = [dict(name=player, label=cards._label(d), odds=d["odds"], photo=portrait,
+                         form=cards._ladder_exact_form(d), result=cards._result_text(d)) for d in details]
+        return S.render("nfl", mk, subtitle, team_pair(pick.game), rows, "", result, title=market)
+    rows = [dict(name=str(d.get("player") or ""), label=cards._label(d), odds=d["odds"],
+                 form=cards._form_text(d.get("features") or {})) for d in details]
+    teams = team_pair(pick.game) if mk == "builder" else []
+    footer = f"Berechnet {formula_quote:.2f}" if formula_quote is not None else f"Quote {float(pick.odds):.2f}"
+    return S.render("nfl", mk, subtitle, teams, rows, footer, result)
