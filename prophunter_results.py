@@ -1073,7 +1073,7 @@ def _replace_recent_text_with_photo(card: dict, visual: dict, text: str) -> bool
         return False
     try:
         sent=requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendPhoto",
-            data={"chat_id":chat},files={"photo":("card-v3.png",png,"image/png")},
+            data={"chat_id":chat,"caption":"@prophunter"},files={"photo":("card-v3.png",png,"image/png")},
             timeout=max(TIMEOUT,30))
         if sent.status_code!=200:
             print(f"Photo upgrade send rejected HTTP {sent.status_code}")
