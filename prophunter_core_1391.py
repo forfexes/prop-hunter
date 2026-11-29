@@ -3669,9 +3669,9 @@ def send_telegram(text,dry_run=False,picks=None):
                     _LAST_TELEGRAM_CARDS=sent
                     return None
                 if png:
-                    # Bildkarte ohne doppelte Caption; message_id bleibt fuer Settlement gespeichert.
+                    # Bildkarte: nur "@prophunter" als Caption (Owner-Regel); message_id bleibt fuer Settlement gespeichert.
                     r=requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendPhoto",
-                        data={"chat_id":TG_CHAT},files={"photo":("card.png",png,"image/png")},timeout=max(TIMEOUT,30))
+                        data={"chat_id":TG_CHAT,"caption":"@prophunter"},files={"photo":("card.png",png,"image/png")},timeout=max(TIMEOUT,30))
                     if r.status_code not in (200,429):
                         if payload.get("premium_required"):
                             log.error("NBA_OWNER_ORIGINAL_TRANSPORT_FAIL http=%d kind=%s; NEVER send text fallback",
