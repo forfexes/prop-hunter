@@ -1,14 +1,15 @@
 {
-  "updated_at": "2026-11-28T23:28:50.861152+00:00",
+  "updated_at": "2026-11-29T11:20:04.101066+00:00",
   "markets": [
     {
       "market_base": "points",
       "sample": "points",
-      "observations": 2637,
+      "observations": 2416,
       "sports": {
-        "NHL": 279,
-        "NBA": 2357,
-        "EUROLEAGUE": 1
+        "NHL": 432,
+        "NBA": 1929,
+        "EUROLEAGUE": 52,
+        "NCAAB": 3
       },
       "status": "known",
       "auto_enable": true
@@ -16,34 +17,11 @@
     {
       "market_base": "rebounds",
       "sample": "rebounds",
-      "observations": 1410,
+      "observations": 1384,
       "sports": {
-        "NBA": 1391,
-        "EUROLEAGUE": 13,
-        "NCAAB": 6
-      },
-      "status": "known",
-      "auto_enable": true
-    },
-    {
-      "market_base": "assists",
-      "sample": "assists",
-      "observations": 1272,
-      "sports": {
-        "NBA": 988,
-        "NHL": 276,
-        "EUROLEAGUE": 2,
-        "NCAAB": 6
-      },
-      "status": "known",
-      "auto_enable": true
-    },
-    {
-      "market_base": "pra",
-      "sample": "pra",
-      "observations": 1206,
-      "sports": {
-        "NBA": 1206
+        "NBA": 1332,
+        "EUROLEAGUE": 51,
+        "NCAAB": 1
       },
       "status": "known",
       "auto_enable": true
@@ -51,10 +29,10 @@
     {
       "market_base": "receiving yards",
       "sample": "receiving_yards",
-      "observations": 1037,
+      "observations": 1371,
       "sports": {
-        "NCAAF": 176,
-        "NFL": 861
+        "NFL": 1194,
+        "NCAAF": 177
       },
       "status": "known",
       "auto_enable": true
@@ -62,60 +40,71 @@
     {
       "market_base": "shots on goal",
       "sample": "shots_on_goal",
-      "observations": 901,
+      "observations": 1120,
       "sports": {
-        "NHL": 901
+        "NHL": 1120
       },
       "status": "shadow",
       "auto_enable": false
     },
     {
-      "market_base": "pr",
-      "sample": "pr",
-      "observations": 769,
+      "market_base": "assists",
+      "sample": "assists",
+      "observations": 1052,
       "sports": {
-        "NBA": 769
-      },
-      "status": "shadow",
-      "auto_enable": false
-    },
-    {
-      "market_base": "threes",
-      "sample": "threes",
-      "observations": 679,
-      "sports": {
-        "NBA": 677,
-        "EUROLEAGUE": 2
+        "NHL": 219,
+        "NBA": 796,
+        "EUROLEAGUE": 37
       },
       "status": "known",
       "auto_enable": true
     },
     {
-      "market_base": "pa",
-      "sample": "pa",
-      "observations": 678,
+      "market_base": "pra",
+      "sample": "pra",
+      "observations": 844,
       "sports": {
-        "NBA": 678
+        "NBA": 844
       },
-      "status": "shadow",
-      "auto_enable": false
-    },
-    {
-      "market_base": "ra",
-      "sample": "ra",
-      "observations": 659,
-      "sports": {
-        "NBA": 659
-      },
-      "status": "shadow",
-      "auto_enable": false
+      "status": "known",
+      "auto_enable": true
     },
     {
       "market_base": "goals",
       "sample": "goals",
-      "observations": 633,
+      "observations": 692,
       "sports": {
-        "NHL": 633
+        "NHL": 692
+      },
+      "status": "shadow",
+      "auto_enable": false
+    },
+    {
+      "market_base": "receptions",
+      "sample": "receptions",
+      "observations": 688,
+      "sports": {
+        "NFL": 688
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
+      "market_base": "pr",
+      "sample": "pr",
+      "observations": 642,
+      "sports": {
+        "NBA": 642
+      },
+      "status": "shadow",
+      "auto_enable": false
+    },
+    {
+      "market_base": "pa",
+      "sample": "pa",
+      "observations": 630,
+      "sports": {
+        "NBA": 630
       },
       "status": "shadow",
       "auto_enable": false
@@ -123,31 +112,31 @@
     {
       "market_base": "rushing yards",
       "sample": "rushing_yards",
-      "observations": 533,
+      "observations": 595,
       "sports": {
-        "NFL": 418,
-        "NCAAF": 115
+        "NFL": 482,
+        "NCAAF": 113
       },
       "status": "known",
       "auto_enable": true
     },
     {
-      "market_base": "receptions",
-      "sample": "receptions",
-      "observations": 464,
+      "market_base": "ra",
+      "sample": "ra",
+      "observations": 548,
       "sports": {
-        "NFL": 464
+        "NBA": 548
       },
-      "status": "known",
-      "auto_enable": true
+      "status": "shadow",
+      "auto_enable": false
     },
     {
-      "market_base": "blocks",
-      "sample": "blocks",
-      "observations": 363,
+      "market_base": "threes",
+      "sample": "threes",
+      "observations": 473,
       "sports": {
-        "NBA": 357,
-        "NCAAB": 6
+        "NBA": 425,
+        "EUROLEAGUE": 48
       },
       "status": "known",
       "auto_enable": true
@@ -155,53 +144,10 @@
     {
       "market_base": "passing yards",
       "sample": "passing_yards",
-      "observations": 314,
+      "observations": 418,
       "sports": {
-        "NFL": 246,
-        "NCAAF": 68
-      },
-      "status": "known",
-      "auto_enable": true
-    },
-    {
-      "market_base": "steals",
-      "sample": "steals",
-      "observations": 236,
-      "sports": {
-        "NBA": 230,
-        "NCAAB": 6
-      },
-      "status": "known",
-      "auto_enable": true
-    },
-    {
-      "market_base": "anytime td",
-      "sample": "anytime_td",
-      "observations": 176,
-      "sports": {
-        "NCAAF": 37,
-        "NFL": 139
-      },
-      "status": "known",
-      "auto_enable": true
-    },
-    {
-      "market_base": "td",
-      "sample": "2_plus_td",
-      "observations": 149,
-      "sports": {
-        "NCAAF": 37,
-        "NFL": 112
-      },
-      "status": "shadow",
-      "auto_enable": false
-    },
-    {
-      "market_base": "rushing attempts",
-      "sample": "rushing_attempts",
-      "observations": 126,
-      "sports": {
-        "NFL": 126
+        "NFL": 344,
+        "NCAAF": 74
       },
       "status": "known",
       "auto_enable": true
@@ -209,20 +155,20 @@
     {
       "market_base": "alternate spread",
       "sample": "alternate_spread",
-      "observations": 125,
+      "observations": 350,
       "sports": {
-        "NFL": 66,
-        "NBA": 59
+        "NFL": 202,
+        "NBA": 148
       },
       "status": "shadow",
       "auto_enable": false
     },
     {
-      "market_base": "passing attempts",
-      "sample": "passing_attempts",
-      "observations": 96,
+      "market_base": "blocks",
+      "sample": "blocks",
+      "observations": 343,
       "sports": {
-        "NFL": 96
+        "NBA": 343
       },
       "status": "known",
       "auto_enable": true
@@ -230,19 +176,92 @@
     {
       "market_base": "to score including overtime",
       "sample": "to_score_including_overtime",
-      "observations": 94,
+      "observations": 223,
       "sports": {
-        "NHL": 94
+        "NHL": 223
       },
       "status": "shadow",
       "auto_enable": false
     },
     {
+      "market_base": "steals",
+      "sample": "steals",
+      "observations": 205,
+      "sports": {
+        "NBA": 205
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
+      "market_base": "anytime td",
+      "sample": "anytime_td",
+      "observations": 194,
+      "sports": {
+        "NFL": 144,
+        "NCAAF": 50
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
+      "market_base": "td",
+      "sample": "2_plus_td",
+      "observations": 135,
+      "sports": {
+        "NFL": 100,
+        "NCAAF": 35
+      },
+      "status": "shadow",
+      "auto_enable": false
+    },
+    {
+      "market_base": "passing attempts",
+      "sample": "passing_attempts",
+      "observations": 122,
+      "sports": {
+        "NFL": 122
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
+      "market_base": "rushing attempts",
+      "sample": "rushing_attempts",
+      "observations": 114,
+      "sports": {
+        "NFL": 114
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
       "market_base": "passing completions",
       "sample": "passing_completions",
-      "observations": 72,
+      "observations": 69,
       "sports": {
-        "NFL": 72
+        "NFL": 69
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
+      "market_base": "st td scorer inc ot",
+      "sample": "1st_td_scorer_inc_ot",
+      "observations": 43,
+      "sports": {
+        "NCAAF": 40,
+        "NFL": 3
+      },
+      "status": "shadow",
+      "auto_enable": false
+    },
+    {
+      "market_base": "touchdown passes by the player including overtime",
+      "sample": "1_touchdown_passes_by_the_player_including_overtime",
+      "observations": 42,
+      "sports": {
+        "NFL": 42
       },
       "status": "known",
       "auto_enable": true
@@ -250,20 +269,9 @@
     {
       "market_base": "double double",
       "sample": "double_double",
-      "observations": 65,
+      "observations": 40,
       "sports": {
-        "NBA": 65
-      },
-      "status": "shadow",
-      "auto_enable": false
-    },
-    {
-      "market_base": "st td scorer inc ot",
-      "sample": "1st_td_scorer_inc_ot",
-      "observations": 49,
-      "sports": {
-        "NCAAF": 28,
-        "NFL": 21
+        "NBA": 40
       },
       "status": "shadow",
       "auto_enable": false
@@ -271,40 +279,40 @@
     {
       "market_base": "passing touchdowns",
       "sample": "passing_touchdowns",
-      "observations": 47,
+      "observations": 37,
       "sports": {
-        "NFL": 18,
-        "NCAAF": 29
+        "NCAAF": 7,
+        "NFL": 30
       },
       "status": "known",
       "auto_enable": true
     },
     {
-      "market_base": "touchdown passes by the player including overtime",
-      "sample": "4_touchdown_passes_by_the_player_including_overtime",
-      "observations": 33,
+      "market_base": "player to make an interception including overtime",
+      "sample": "player_to_make_an_interception_including_overtime",
+      "observations": 17,
       "sports": {
-        "NFL": 33
+        "NFL": 17
       },
-      "status": "known",
-      "auto_enable": true
+      "status": "shadow",
+      "auto_enable": false
     },
     {
       "market_base": "total touchdown passes thrown by the player including overtime",
       "sample": "total_touchdown_passes_thrown_by_the_player_including_overtime",
-      "observations": 26,
+      "observations": 17,
       "sports": {
-        "NFL": 26
+        "NFL": 17
       },
       "status": "known",
       "auto_enable": true
     },
     {
-      "market_base": "field goals made",
-      "sample": "field_goals_made",
-      "observations": 18,
+      "market_base": "player to record a sack",
+      "sample": "player_to_record_a_sack",
+      "observations": 17,
       "sports": {
-        "NFL": 18
+        "NFL": 17
       },
       "status": "shadow",
       "auto_enable": false
@@ -312,16 +320,16 @@
     {
       "market_base": "interceptions",
       "sample": "interceptions",
-      "observations": 14,
+      "observations": 16,
       "sports": {
-        "NFL": 14
+        "NFL": 16
       },
       "status": "shadow",
       "auto_enable": false
     },
     {
-      "market_base": "total interceptions thrown by the player including overtime",
-      "sample": "total_interceptions_thrown_by_the_player_including_overtime",
+      "market_base": "interceptions thrown by the player including overtime",
+      "sample": "1_interceptions_thrown_by_the_player_including_overtime",
       "observations": 14,
       "sports": {
         "NFL": 14
@@ -332,16 +340,46 @@
     {
       "market_base": "kicking points",
       "sample": "kicking_points",
-      "observations": 11,
+      "observations": 14,
       "sports": {
-        "NFL": 11
+        "NFL": 14
       },
       "status": "known",
       "auto_enable": true
     },
     {
-      "market_base": "interceptions thrown by the player including overtime",
-      "sample": "2_interceptions_thrown_by_the_player_including_overtime",
+      "market_base": "player to have at least sacks including overtime",
+      "sample": "player_to_have_at_least_0_5_sacks_including_overtime",
+      "observations": 12,
+      "sports": {
+        "NFL": 12
+      },
+      "status": "shadow",
+      "auto_enable": false
+    },
+    {
+      "market_base": "chi bears drive player to catch a pass",
+      "sample": "chi_bears_drive_5_player_to_catch_a_pass",
+      "observations": 12,
+      "sports": {
+        "NFL": 12
+      },
+      "status": "shadow",
+      "auto_enable": false
+    },
+    {
+      "market_base": "field goals made",
+      "sample": "field_goals_made",
+      "observations": 11,
+      "sports": {
+        "NFL": 11
+      },
+      "status": "shadow",
+      "auto_enable": false
+    },
+    {
+      "market_base": "total interceptions thrown by the player including overtime",
+      "sample": "total_interceptions_thrown_by_the_player_including_overtime",
       "observations": 10,
       "sports": {
         "NFL": 10
@@ -350,151 +388,21 @@
       "auto_enable": false
     },
     {
-      "market_base": "player to record a sack",
-      "sample": "player_to_record_a_sack",
-      "observations": 9,
+      "market_base": "tackles",
+      "sample": "tackles",
+      "observations": 10,
       "sports": {
-        "NFL": 9
+        "NFL": 10
       },
       "status": "shadow",
       "auto_enable": false
-    },
-    {
-      "market_base": "total touchdowns including overtime",
-      "sample": "total_touchdowns_including_overtime",
-      "observations": 9,
-      "sports": {
-        "NFL": 9
-      },
-      "status": "known",
-      "auto_enable": true
-    },
-    {
-      "market_base": "triple double",
-      "sample": "triple_double",
-      "observations": 7,
-      "sports": {
-        "NBA": 7
-      },
-      "status": "shadow",
-      "auto_enable": false
-    },
-    {
-      "market_base": "total yards of shortest touchdown void if touchdown including overtime",
-      "sample": "total_yards_of_shortest_touchdown_void_if_touchdown_including_overtime",
-      "observations": 7,
-      "sports": {
-        "NFL": 7
-      },
-      "status": "known",
-      "auto_enable": true
-    },
-    {
-      "market_base": "total touchdowns by detroit lions including overtime",
-      "sample": "total_touchdowns_by_detroit_lions_including_overtime",
-      "observations": 7,
-      "sports": {
-        "NFL": 7
-      },
-      "status": "known",
-      "auto_enable": true
-    },
-    {
-      "market_base": "player s next field goal made to be a pointer after score",
-      "sample": "player_s_next_field_goal_made_to_be_a_3_pointer_after_score_52_62",
-      "observations": 6,
-      "sports": {
-        "NBA": 6
-      },
-      "status": "known",
-      "auto_enable": true
     },
     {
       "market_base": "point spread",
       "sample": "point_spread",
-      "observations": 4,
+      "observations": 8,
       "sports": {
-        "NBA": 3,
-        "NFL": 1
-      },
-      "status": "known",
-      "auto_enable": true
-    },
-    {
-      "market_base": "total touchdowns by chicago bears including overtime",
-      "sample": "total_touchdowns_by_chicago_bears_including_overtime",
-      "observations": 4,
-      "sports": {
-        "NFL": 4
-      },
-      "status": "known",
-      "auto_enable": true
-    },
-    {
-      "market_base": "total touchdowns by philadelphia eagles including overtime",
-      "sample": "total_touchdowns_by_philadelphia_eagles_including_overtime",
-      "observations": 4,
-      "sports": {
-        "NFL": 4
-      },
-      "status": "known",
-      "auto_enable": true
-    },
-    {
-      "market_base": "total touchdowns by tampa bay buccaneers including overtime",
-      "sample": "total_touchdowns_by_tampa_bay_buccaneers_including_overtime",
-      "observations": 3,
-      "sports": {
-        "NFL": 3
-      },
-      "status": "known",
-      "auto_enable": true
-    },
-    {
-      "market_base": "tyler shough passing tds",
-      "sample": "tyler_shough_passing_tds",
-      "observations": 2,
-      "sports": {
-        "NFL": 2
-      },
-      "status": "known",
-      "auto_enable": true
-    },
-    {
-      "market_base": "joe burrow passing tds",
-      "sample": "joe_burrow_passing_tds",
-      "observations": 2,
-      "sports": {
-        "NFL": 2
-      },
-      "status": "known",
-      "auto_enable": true
-    },
-    {
-      "market_base": "brock purdy passing tds",
-      "sample": "brock_purdy_passing_tds",
-      "observations": 2,
-      "sports": {
-        "NFL": 2
-      },
-      "status": "known",
-      "auto_enable": true
-    },
-    {
-      "market_base": "kirk cousins passing yds",
-      "sample": "kirk_cousins_passing_yds",
-      "observations": 2,
-      "sports": {
-        "NFL": 2
-      },
-      "status": "known",
-      "auto_enable": true
-    },
-    {
-      "market_base": "deebo samuel rushing yds",
-      "sample": "deebo_samuel_rushing_yds",
-      "observations": 2,
-      "sports": {
+        "NBA": 6,
         "NFL": 2
       },
       "status": "known",
@@ -503,16 +411,56 @@
     {
       "market_base": "total saves",
       "sample": "total_saves",
-      "observations": 2,
+      "observations": 5,
       "sports": {
-        "NHL": 2
+        "NHL": 5
       },
       "status": "shadow",
       "auto_enable": false
     },
     {
-      "market_base": "total touchdowns by dallas cowboys including overtime",
-      "sample": "total_touchdowns_by_dallas_cowboys_including_overtime",
+      "market_base": "triple double",
+      "sample": "triple_double",
+      "observations": 5,
+      "sports": {
+        "NBA": 5
+      },
+      "status": "shadow",
+      "auto_enable": false
+    },
+    {
+      "market_base": "jared goff rushing yds",
+      "sample": "jared_goff_rushing_yds",
+      "observations": 3,
+      "sports": {
+        "NFL": 3
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
+      "market_base": "jared goff passing yds",
+      "sample": "jared_goff_passing_yds",
+      "observations": 3,
+      "sports": {
+        "NFL": 3
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
+      "market_base": "touchdown to be scored by the player including overtime",
+      "sample": "4_touchdown_to_be_scored_by_the_player_including_overtime",
+      "observations": 3,
+      "sports": {
+        "NCAAF": 3
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
+      "market_base": "caleb williams rushing yds",
+      "sample": "caleb_williams_rushing_yds",
       "observations": 2,
       "sports": {
         "NFL": 2
@@ -521,41 +469,31 @@
       "auto_enable": true
     },
     {
-      "market_base": "chris brooks rushing yds",
-      "sample": "chris_brooks_rushing_yds",
-      "observations": 1,
+      "market_base": "jared goff passing tds",
+      "sample": "jared_goff_passing_tds",
+      "observations": 2,
       "sports": {
-        "NFL": 1
+        "NFL": 2
       },
       "status": "known",
       "auto_enable": true
     },
     {
-      "market_base": "touchdown to be scored by the player including overtime",
-      "sample": "4_touchdown_to_be_scored_by_the_player_including_overtime",
-      "observations": 1,
+      "market_base": "caleb williams passing yds",
+      "sample": "caleb_williams_passing_yds",
+      "observations": 2,
       "sports": {
-        "NCAAF": 1
+        "NFL": 2
       },
       "status": "known",
       "auto_enable": true
     },
     {
-      "market_base": "player to have at least sacks including overtime",
-      "sample": "player_to_have_at_least_0_5_sacks_including_overtime",
-      "observations": 1,
+      "market_base": "joe milton iii passing tds",
+      "sample": "joe_milton_iii_passing_tds",
+      "observations": 2,
       "sports": {
-        "NFL": 1
-      },
-      "status": "shadow",
-      "auto_enable": false
-    },
-    {
-      "market_base": "total touchdowns by green bay packers including overtime",
-      "sample": "total_touchdowns_by_green_bay_packers_including_overtime",
-      "observations": 1,
-      "sports": {
-        "NFL": 1
+        "NFL": 2
       },
       "status": "known",
       "auto_enable": true
@@ -563,6 +501,96 @@
     {
       "market_base": "dak prescott passing tds",
       "sample": "dak_prescott_passing_tds",
+      "observations": 2,
+      "sports": {
+        "NFL": 2
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
+      "market_base": "will shipley rushing yds",
+      "sample": "will_shipley_rushing_yds",
+      "observations": 2,
+      "sports": {
+        "NFL": 2
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
+      "market_base": "saquon barkley rushing yds",
+      "sample": "saquon_barkley_rushing_yds",
+      "observations": 2,
+      "sports": {
+        "NFL": 2
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
+      "market_base": "joe milton iii passing yds",
+      "sample": "joe_milton_iii_passing_yds",
+      "observations": 2,
+      "sports": {
+        "NFL": 2
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
+      "market_base": "joe milton iii rushing yds",
+      "sample": "joe_milton_iii_rushing_yds",
+      "observations": 2,
+      "sports": {
+        "NFL": 2
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
+      "market_base": "d andre swift rushing yds",
+      "sample": "d_andre_swift_rushing_yds",
+      "observations": 2,
+      "sports": {
+        "NFL": 2
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
+      "market_base": "jahmyr gibbs rushing yds",
+      "sample": "jahmyr_gibbs_rushing_yds",
+      "observations": 2,
+      "sports": {
+        "NFL": 2
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
+      "market_base": "sione vaki rushing yds",
+      "sample": "sione_vaki_rushing_yds",
+      "observations": 2,
+      "sports": {
+        "NFL": 2
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
+      "market_base": "caleb williams passing tds",
+      "sample": "caleb_williams_passing_tds",
+      "observations": 2,
+      "sports": {
+        "NFL": 2
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
+      "market_base": "luther burden iii rushing yds",
+      "sample": "luther_burden_iii_rushing_yds",
       "observations": 1,
       "sports": {
         "NFL": 1
@@ -571,8 +599,28 @@
       "auto_enable": true
     },
     {
-      "market_base": "joe milton iii passing yds",
-      "sample": "joe_milton_iii_passing_yds",
+      "market_base": "kyle monangai rushing yds",
+      "sample": "kyle_monangai_rushing_yds",
+      "observations": 1,
+      "sports": {
+        "NFL": 1
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
+      "market_base": "rbi",
+      "sample": "rbi",
+      "observations": 1,
+      "sports": {
+        "NFL": 1
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
+      "market_base": "dak prescott rushing yds",
+      "sample": "dak_prescott_rushing_yds",
       "observations": 1,
       "sports": {
         "NFL": 1
@@ -591,8 +639,8 @@
       "auto_enable": true
     },
     {
-      "market_base": "jordan mason rushing yds",
-      "sample": "jordan_mason_rushing_yds",
+      "market_base": "dak prescott passing yds",
+      "sample": "dak_prescott_passing_yds",
       "observations": 1,
       "sports": {
         "NFL": 1
@@ -601,18 +649,8 @@
       "auto_enable": true
     },
     {
-      "market_base": "aaron jones rushing yds",
-      "sample": "aaron_jones_rushing_yds",
-      "observations": 1,
-      "sports": {
-        "NFL": 1
-      },
-      "status": "known",
-      "auto_enable": true
-    },
-    {
-      "market_base": "christian mccaffrey rushing yds",
-      "sample": "christian_mccaffrey_rushing_yds",
+      "market_base": "to score touchdowns",
+      "sample": "to_score_4_touchdowns",
       "observations": 1,
       "sports": {
         "NFL": 1
@@ -621,5 +659,5 @@
       "auto_enable": true
     }
   ],
-  "shadow_count": 18
+  "shadow_count": 21
 }
