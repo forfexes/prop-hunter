@@ -1,3 +1,5 @@
+import os
+os.environ["PH_MASTER_CARDS"] = "0"  # legacy-layout/identity regression; master design: test_prop_hunter_master_sports.py
 """NFL render and existing Telegram transport with a fake HTTP endpoint."""
 import ast
 import os

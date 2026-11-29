@@ -69,7 +69,7 @@ def _official_game(away, home, value, get_json):
     return when, localized(matching[0].get("venue"))
 
 
-def render_nhl_pick(pick, details, cards, *, formula_quote=None):
+def _legacy_render_nhl_pick(pick, details, cards, *, formula_quote=None):
     import cairosvg
 
     features = pick.features or {}
@@ -166,3 +166,37 @@ def render_nhl_pick(pick, details, cards, *, formula_quote=None):
         l10=hits("l10"), l15=hits("l15"), result=result,
         production=True, calculated=formula_quote is not None,
     ).encode())
+
+
+def render_nhl_pick(pick, details, cards, *, formula_quote=None):
+    """Strict legacy validation/data path first; final drawing on the shared master."""
+    import prop_hunter_master_sports as S
+    if not S.enabled():
+        return _legacy_render_nhl_pick(pick, details, cards, formula_quote=formula_quote)
+    import prop_hunter_nhl_cards as me
+    captured = {}
+    real = me.render
+
+    def grab(kind, rows, **kw):
+        captured.update(kind=kind, rows=rows, **kw)
+        return "<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>"
+    me.render = grab
+    try:
+        _legacy_render_nhl_pick(pick, details, cards, formula_quote=formula_quote)
+    finally:
+        me.render = real
+    kind, rows = captured["kind"], captured["rows"]
+    first = re.split(r"\s+@\s+", rows[0]["match"], maxsplit=1)
+    names = (first[0], first[1]) if len(first) == 2 else ("", "")
+    mk = {"kombi": "kombi", "cross": "cross", "lottery": "lottery", "builder": "builder",
+          "single": "single", "ladder": "ladder"}[kind]
+    when = getattr(pick, "commence_time", None) or (pick.features or {}).get("commence_time")
+    subtitle = S.subtitle_from(when)
+    if not subtitle:
+        m = re.search(r"(\d{2})\.(\d{2})\.(\d{4}) (\d{2}:\d{2})", rows[0].get("event", ""))
+        if m:
+            import datetime as _d
+            dt = _d.date(int(m[3]), int(m[2]), int(m[1]))
+            subtitle = f"{S._WD[dt.weekday()]} {m[1]}.{m[2]}.{m[3]} · {m[4]}"
+    return S.nhl(mk, rows, captured["assets"], captured["price"], captured["calculated"],
+                 captured["result"], captured["l10"], captured["l15"], names, subtitle)

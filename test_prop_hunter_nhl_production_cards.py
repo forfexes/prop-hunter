@@ -1,3 +1,5 @@
+import os
+os.environ["PH_MASTER_CARDS"] = "0"  # legacy-layout/identity regression; master design: test_prop_hunter_master_sports.py
 """Production image routes with deterministic official-source fixtures and no sends."""
 import ast
 from datetime import datetime, timedelta, timezone
