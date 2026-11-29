@@ -208,6 +208,7 @@ def render_owner(pick, key: str, rows: list, teams: list,
     # Unlike the older stadium master, it has different field geometry.
     # Never reuse the old text coordinates or silently switch to a substitute.
     if (family == "single" and title == "SINGLE"
+            and os.getenv("PH_MASTER_CARDS", "1") == "0"
             and user_single_original_enabled(pick)):
         # This revised no-silhouette source must be shown to the owner
         # BEFORE any Telegram publication or in-place image replacement.
