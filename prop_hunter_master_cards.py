@@ -54,11 +54,20 @@ def _sport_bytes(sport):
     from PIL import ImageChops
     im = Image.frombytes("RGBA", (W, H), _master_bytes())
     # Replace the baked NBA mark with mirrored arena lights (no flat patch).
-    strip = im.crop((171, 0, 172, 170)).resize((170, 170), Image.Resampling.BILINEAR)
-    strip = strip.filter(ImageFilter.GaussianBlur(8))
-    soft = Image.new("L", (170, 170), 0)
-    ImageDraw.Draw(soft).rectangle((0, 0, 150, 170), fill=255)
-    im.paste(strip, (0, 0), soft.filter(ImageFilter.GaussianBlur(14)))
+    # Remove the baked NBA mark: sample the clean column right of it, blur, feather out.
+    pw, ph = 190, 200
+    strip = im.crop((195, 0, 196, ph)).resize((pw, ph), Image.Resampling.BILINEAR)
+    strip = strip.filter(ImageFilter.GaussianBlur(10))
+    soft = Image.new("L", (pw, ph), 0)
+    sd = ImageDraw.Draw(soft)
+    for y in range(ph):
+        sd.line([(0, y), (pw - 1, y)], fill=255 if y < 150 else max(0, int(255 * (ph - y) / 50)))
+    hm = Image.new("L", (pw, ph), 255)
+    hd = ImageDraw.Draw(hm)
+    for x in range(pw):
+        hd.line([(x, 0), (x, ph)], fill=255 if x < 150 else max(0, int(255 * (pw - x) / 40)))
+    from PIL import ImageChops as _IC
+    im.paste(strip, (0, 0), _IC.multiply(soft, hm))
     floor_y = 1090
     surf = Image.new("RGBA", (W, H - floor_y))
     d = ImageDraw.Draw(surf)
