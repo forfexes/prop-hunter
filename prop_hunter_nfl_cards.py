@@ -247,7 +247,9 @@ def render_nfl_pick(pick, details, cards, *, formula_quote=None):
         else:
             rows = [dict(name=player, label=cards._label(d), odds=d["odds"], photo=portrait,
                          form=cards._ladder_exact_form(d), result=cards._result_text(d)) for d in details]
-        return S.render("nfl", mk, subtitle, team_pair(pick.game), rows, "", result, title=market)
+        stake = getattr(pick, "stake", None)
+        footer = f"Einsatz {float(stake):g}u" if stake else ""
+        return S.render("nfl", mk, subtitle, team_pair(pick.game), rows, footer, result, title=market)
     rows = [dict(name=str(d.get("player") or ""), label=cards._label(d), odds=d["odds"],
                  form=cards._form_text(d.get("features") or {})) for d in details]
     teams = team_pair(pick.game) if mk == "builder" else []
