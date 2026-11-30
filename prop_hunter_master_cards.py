@@ -74,6 +74,27 @@ def _nhl_arena_bytes():
     return im.tobytes()
 
 
+def _nfl_arena_bytes():
+    """Owner-supplied NFL stadium photo (below the big shield) + NFL shield."""
+    root = Path(__file__).resolve().parent / "assets"
+    src = Image.open(root / "prop_hunter_nfl_arena_source.jpg").convert("RGB")
+    y0 = 620
+    ch = src.height - y0
+    cw = round(ch * W / H)
+    x0 = (src.width - cw) // 2
+    im = src.crop((x0, y0, x0 + cw, src.height)).resize((W, H), Image.Resampling.LANCZOS).convert("RGBA")
+    shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shade)
+    for y in range(H):
+        t = abs(y - H * 0.55) / (H * 0.55)
+        sd.line([(0, y), (W, y)], fill=(2, 8, 20, int(70 + 70 * t * t)))
+    im.alpha_composite(shade)
+    logo = Image.open(root / "prop_hunter_nfl_logo.png").convert("RGBA")
+    logo.thumbnail((112, 138), Image.Resampling.LANCZOS)
+    im.alpha_composite(logo, (24, 20))
+    return im.tobytes()
+
+
 @lru_cache(maxsize=4)
 def _sport_bytes(sport):
     """Deterministic per-sport master: NBA arena top + code-drawn playing surface."""
@@ -81,6 +102,8 @@ def _sport_bytes(sport):
         return _master_bytes()
     if sport == "nhl":
         return _nhl_arena_bytes()
+    if sport == "nfl":
+        return _nfl_arena_bytes()
     from PIL import ImageChops
     im = Image.frombytes("RGBA", (W, H), _master_bytes())
     # Replace the baked NBA mark with mirrored arena lights (no flat patch).
