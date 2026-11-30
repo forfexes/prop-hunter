@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T18:55:26.159685+00:00",
+  "updated_at": "2026-11-30T18:59:05.398706+00:00",
   "groups": {
     "MLB|pitcher k": {
       "group_type": "sport_market",
@@ -19,24 +19,6 @@
       "status": "collecting",
       "min_active_samples": 60
     },
-    "NBA|NBA|points": {
-      "group_type": "market",
-      "samples": 836,
-      "roi": 0.21747,
-      "hit_rate": 0.47727,
-      "weight": 1.251,
-      "status": "active",
-      "min_active_samples": 60
-    },
-    "NBA|points": {
-      "group_type": "sport_market",
-      "samples": 836,
-      "roi": 0.21747,
-      "hit_rate": 0.47727,
-      "weight": 1.251,
-      "status": "active",
-      "min_active_samples": 60
-    },
     "MLB|hits runs rbis": {
       "group_type": "sport_market",
       "samples": 2,
@@ -46,13 +28,22 @@
       "status": "collecting",
       "min_active_samples": 60
     },
-    "NFL|NFL|rushing yards": {
+    "NBA|NBA|points": {
       "group_type": "market",
-      "samples": 48,
-      "roi": -0.3775,
-      "hit_rate": 0.27083,
-      "weight": 0.877,
-      "status": "shadow",
+      "samples": 850,
+      "roi": 0.22127,
+      "hit_rate": 0.48,
+      "weight": 1.253,
+      "status": "active",
+      "min_active_samples": 60
+    },
+    "NBA|points": {
+      "group_type": "sport_market",
+      "samples": 850,
+      "roi": 0.22127,
+      "hit_rate": 0.48,
+      "weight": 1.253,
+      "status": "active",
       "min_active_samples": 60
     },
     "WNBA|WNBA|rebs asts": {
@@ -73,20 +64,20 @@
       "status": "collecting",
       "min_active_samples": 60
     },
-    "NFL|rushing yards": {
-      "group_type": "sport_market",
-      "samples": 48,
-      "roi": -0.3775,
-      "hit_rate": 0.27083,
-      "weight": 0.877,
-      "status": "shadow",
-      "min_active_samples": 60
-    },
     "MLB|to hit a double": {
       "group_type": "sport_market",
       "samples": 4,
       "roi": 0.0,
       "hit_rate": null,
+      "weight": 1.0,
+      "status": "collecting",
+      "min_active_samples": 60
+    },
+    "MLB|MLB|hits runs rbis": {
+      "group_type": "market",
+      "samples": 2,
+      "roi": -0.07947,
+      "hit_rate": 0.5,
       "weight": 1.0,
       "status": "collecting",
       "min_active_samples": 60
@@ -109,31 +100,31 @@
       "status": "collecting",
       "min_active_samples": 60
     },
-    "MLB|MLB|hits runs rbis": {
-      "group_type": "market",
-      "samples": 2,
-      "roi": -0.07947,
-      "hit_rate": 0.5,
-      "weight": 1.0,
-      "status": "collecting",
-      "min_active_samples": 60
-    },
     "NFL|NFL|receptions": {
       "group_type": "market",
-      "samples": 63,
-      "roi": 0.13472,
-      "hit_rate": 0.53968,
-      "weight": 1.112,
+      "samples": 65,
+      "roi": 0.0557,
+      "hit_rate": 0.52308,
+      "weight": 1.055,
       "status": "active",
       "min_active_samples": 60
     },
-    "NFL|receptions": {
+    "NFL|NFL|rushing yards": {
+      "group_type": "market",
+      "samples": 52,
+      "roi": -0.1015,
+      "hit_rate": 0.32692,
+      "weight": 0.928,
+      "status": "shadow",
+      "min_active_samples": 60
+    },
+    "NFL|rushing yards": {
       "group_type": "sport_market",
-      "samples": 63,
-      "roi": 0.13472,
-      "hit_rate": 0.53968,
-      "weight": 1.112,
-      "status": "active",
+      "samples": 52,
+      "roi": -0.1015,
+      "hit_rate": 0.32692,
+      "weight": 0.928,
+      "status": "shadow",
       "min_active_samples": 60
     },
     "NFL|NFL|points": {
@@ -172,22 +163,22 @@
       "status": "collecting",
       "min_active_samples": 60
     },
-    "MLB|MLB|home run": {
-      "group_type": "market",
-      "samples": 173,
-      "roi": -0.18928,
-      "hit_rate": 0.14634,
-      "weight": 0.765,
-      "status": "degraded",
+    "NFL|receptions": {
+      "group_type": "sport_market",
+      "samples": 65,
+      "roi": 0.0557,
+      "hit_rate": 0.52308,
+      "weight": 1.055,
+      "status": "active",
       "min_active_samples": 60
     },
-    "MLB|home run": {
+    "NHL|points": {
       "group_type": "sport_market",
-      "samples": 173,
-      "roi": -0.18928,
-      "hit_rate": 0.14634,
-      "weight": 0.765,
-      "status": "degraded",
+      "samples": 88,
+      "roi": 0.52508,
+      "hit_rate": 0.73134,
+      "weight": 1.258,
+      "status": "active",
       "min_active_samples": 60
     },
     "MLB|MLB|runs": {
@@ -244,40 +235,49 @@
       "status": "collecting",
       "min_active_samples": 60
     },
-    "NHL|NHL|points": {
+    "MLB|MLB|home run": {
       "group_type": "market",
-      "samples": 87,
-      "roi": 0.53568,
-      "hit_rate": 0.73134,
-      "weight": 1.255,
-      "status": "active",
-      "min_active_samples": 60
-    },
-    "NHL|points": {
-      "group_type": "sport_market",
-      "samples": 87,
-      "roi": 0.53568,
-      "hit_rate": 0.73134,
-      "weight": 1.255,
-      "status": "active",
+      "samples": 173,
+      "roi": -0.18928,
+      "hit_rate": 0.14634,
+      "weight": 0.765,
+      "status": "degraded",
       "min_active_samples": 60
     },
     "NHL|NHL|shots on goal": {
       "group_type": "market",
-      "samples": 109,
-      "roi": 0.46077,
-      "hit_rate": 0.59633,
-      "weight": 1.296,
+      "samples": 110,
+      "roi": 0.43816,
+      "hit_rate": 0.59091,
+      "weight": 1.295,
       "status": "active",
       "min_active_samples": 60
     },
     "NHL|shots on goal": {
       "group_type": "sport_market",
-      "samples": 109,
-      "roi": 0.46077,
-      "hit_rate": 0.59633,
-      "weight": 1.296,
+      "samples": 110,
+      "roi": 0.43816,
+      "hit_rate": 0.59091,
+      "weight": 1.295,
       "status": "active",
+      "min_active_samples": 60
+    },
+    "NHL|NHL|points": {
+      "group_type": "market",
+      "samples": 88,
+      "roi": 0.52508,
+      "hit_rate": 0.73134,
+      "weight": 1.258,
+      "status": "active",
+      "min_active_samples": 60
+    },
+    "MLB|home run": {
+      "group_type": "sport_market",
+      "samples": 173,
+      "roi": -0.18928,
+      "hit_rate": 0.14634,
+      "weight": 0.765,
+      "status": "degraded",
       "min_active_samples": 60
     },
     "EUROLEAGUE|EUROLEAGUE|points": {
@@ -289,6 +289,24 @@
       "status": "collecting",
       "min_active_samples": 60
     },
+    "NBA|NBA|assists": {
+      "group_type": "market",
+      "samples": 243,
+      "roi": -0.32793,
+      "hit_rate": 0.39918,
+      "weight": 0.715,
+      "status": "degraded",
+      "min_active_samples": 60
+    },
+    "NBA|assists": {
+      "group_type": "sport_market",
+      "samples": 243,
+      "roi": -0.32793,
+      "hit_rate": 0.39918,
+      "weight": 0.715,
+      "status": "degraded",
+      "min_active_samples": 60
+    },
     "EUROLEAGUE|points": {
       "group_type": "sport_market",
       "samples": 1,
@@ -296,42 +314,6 @@
       "hit_rate": 1,
       "weight": 1.0,
       "status": "collecting",
-      "min_active_samples": 60
-    },
-    "NBA|NBA|rebounds": {
-      "group_type": "market",
-      "samples": 442,
-      "roi": 0.3788,
-      "hit_rate": 0.50679,
-      "weight": 1.291,
-      "status": "active",
-      "min_active_samples": 60
-    },
-    "NBA|rebounds": {
-      "group_type": "sport_market",
-      "samples": 442,
-      "roi": 0.3788,
-      "hit_rate": 0.50679,
-      "weight": 1.291,
-      "status": "active",
-      "min_active_samples": 60
-    },
-    "NBA|NBA|assists": {
-      "group_type": "market",
-      "samples": 238,
-      "roi": -0.34617,
-      "hit_rate": 0.39076,
-      "weight": 0.713,
-      "status": "degraded",
-      "min_active_samples": 60
-    },
-    "NBA|assists": {
-      "group_type": "sport_market",
-      "samples": 238,
-      "roi": -0.34617,
-      "hit_rate": 0.39076,
-      "weight": 0.713,
-      "status": "degraded",
       "min_active_samples": 60
     },
     "BASKETBALL|BASKETBALL|rebounds": {
@@ -359,6 +341,24 @@
       "hit_rate": 1,
       "weight": 1.0,
       "status": "collecting",
+      "min_active_samples": 60
+    },
+    "NBA|NBA|rebounds": {
+      "group_type": "market",
+      "samples": 442,
+      "roi": 0.3788,
+      "hit_rate": 0.50679,
+      "weight": 1.291,
+      "status": "active",
+      "min_active_samples": 60
+    },
+    "NBA|rebounds": {
+      "group_type": "sport_market",
+      "samples": 442,
+      "roi": 0.3788,
+      "hit_rate": 0.50679,
+      "weight": 1.291,
+      "status": "active",
       "min_active_samples": 60
     },
     "MLB|MLB|to hit a triple": {
@@ -399,19 +399,19 @@
     },
     "NFL|NFL|receiving yards": {
       "group_type": "market",
-      "samples": 65,
-      "roi": -0.09179,
-      "hit_rate": 0.47692,
-      "weight": 0.914,
+      "samples": 69,
+      "roi": -0.04014,
+      "hit_rate": 0.49275,
+      "weight": 0.957,
       "status": "active",
       "min_active_samples": 60
     },
     "NFL|receiving yards": {
       "group_type": "sport_market",
-      "samples": 65,
-      "roi": -0.09179,
-      "hit_rate": 0.47692,
-      "weight": 0.914,
+      "samples": 69,
+      "roi": -0.04014,
+      "hit_rate": 0.49275,
+      "weight": 0.957,
       "status": "active",
       "min_active_samples": 60
     },
@@ -433,15 +433,6 @@
       "status": "collecting",
       "min_active_samples": 60
     },
-    "NHL|NHL|assists": {
-      "group_type": "market",
-      "samples": 32,
-      "roi": -0.24293,
-      "hit_rate": 0.34483,
-      "weight": 0.936,
-      "status": "shadow",
-      "min_active_samples": 60
-    },
     "NCAAF|points": {
       "group_type": "sport_market",
       "samples": 1,
@@ -460,22 +451,13 @@
       "status": "shadow",
       "min_active_samples": 60
     },
-    "NBA|NBA|threes": {
+    "NHL|NHL|assists": {
       "group_type": "market",
-      "samples": 131,
-      "roi": -0.23196,
-      "hit_rate": 0.34351,
-      "weight": 0.742,
-      "status": "degraded",
-      "min_active_samples": 60
-    },
-    "NBA|threes": {
-      "group_type": "sport_market",
-      "samples": 131,
-      "roi": -0.23196,
-      "hit_rate": 0.34351,
-      "weight": 0.742,
-      "status": "degraded",
+      "samples": 32,
+      "roi": -0.24293,
+      "hit_rate": 0.34483,
+      "weight": 0.936,
+      "status": "shadow",
       "min_active_samples": 60
     },
     "WNBA|pr": {
@@ -485,6 +467,33 @@
       "hit_rate": 0.52632,
       "weight": 0.979,
       "status": "shadow",
+      "min_active_samples": 60
+    },
+    "NBA|NBA|threes": {
+      "group_type": "market",
+      "samples": 131,
+      "roi": -0.23196,
+      "hit_rate": 0.34351,
+      "weight": 0.742,
+      "status": "degraded",
+      "min_active_samples": 60
+    },
+    "WNBA|pa": {
+      "group_type": "sport_market",
+      "samples": 35,
+      "roi": 0.00847,
+      "hit_rate": 0.54286,
+      "weight": 1.004,
+      "status": "shadow",
+      "min_active_samples": 60
+    },
+    "NBA|threes": {
+      "group_type": "sport_market",
+      "samples": 131,
+      "roi": -0.23196,
+      "hit_rate": 0.34351,
+      "weight": 0.742,
+      "status": "degraded",
       "min_active_samples": 60
     },
     "NHL|NHL|shots on goal ladder": {
@@ -505,15 +514,6 @@
       "status": "collecting",
       "min_active_samples": 60
     },
-    "WNBA|pa": {
-      "group_type": "sport_market",
-      "samples": 35,
-      "roi": 0.00847,
-      "hit_rate": 0.54286,
-      "weight": 1.004,
-      "status": "shadow",
-      "min_active_samples": 60
-    },
     "MLB|MLB|pitcher k": {
       "group_type": "market",
       "samples": 1,
@@ -530,51 +530,6 @@
       "hit_rate": 0,
       "weight": 1.0,
       "status": "collecting",
-      "min_active_samples": 60
-    },
-    "NHL|assists": {
-      "group_type": "sport_market",
-      "samples": 32,
-      "roi": -0.24293,
-      "hit_rate": 0.34483,
-      "weight": 0.936,
-      "status": "shadow",
-      "min_active_samples": 60
-    },
-    "WNBA|WNBA|points ladder": {
-      "group_type": "market",
-      "samples": 3,
-      "roi": 0.706,
-      "hit_rate": 0.66667,
-      "weight": 1.0,
-      "status": "collecting",
-      "min_active_samples": 60
-    },
-    "WNBA|points ladder": {
-      "group_type": "sport_market",
-      "samples": 3,
-      "roi": 0.706,
-      "hit_rate": 0.66667,
-      "weight": 1.0,
-      "status": "collecting",
-      "min_active_samples": 60
-    },
-    "NBA|NBA|steals": {
-      "group_type": "market",
-      "samples": 36,
-      "roi": 0.06111,
-      "hit_rate": 0.5,
-      "weight": 1.028,
-      "status": "shadow",
-      "min_active_samples": 60
-    },
-    "NBA|steals": {
-      "group_type": "sport_market",
-      "samples": 36,
-      "roi": 0.06111,
-      "hit_rate": 0.5,
-      "weight": 1.028,
-      "status": "shadow",
       "min_active_samples": 60
     },
     "WNBA|WNBA|points assists": {
@@ -613,6 +568,33 @@
       "status": "collecting",
       "min_active_samples": 60
     },
+    "WNBA|WNBA|points ladder": {
+      "group_type": "market",
+      "samples": 3,
+      "roi": 0.706,
+      "hit_rate": 0.66667,
+      "weight": 1.0,
+      "status": "collecting",
+      "min_active_samples": 60
+    },
+    "WNBA|points ladder": {
+      "group_type": "sport_market",
+      "samples": 3,
+      "roi": 0.706,
+      "hit_rate": 0.66667,
+      "weight": 1.0,
+      "status": "collecting",
+      "min_active_samples": 60
+    },
+    "NHL|assists": {
+      "group_type": "sport_market",
+      "samples": 32,
+      "roi": -0.24293,
+      "hit_rate": 0.34483,
+      "weight": 0.936,
+      "status": "shadow",
+      "min_active_samples": 60
+    },
     "WNBA|WNBA|pts rebs asts": {
       "group_type": "market",
       "samples": 1,
@@ -622,6 +604,15 @@
       "status": "collecting",
       "min_active_samples": 60
     },
+    "NBA|NBA|steals": {
+      "group_type": "market",
+      "samples": 36,
+      "roi": 0.06111,
+      "hit_rate": 0.5,
+      "weight": 1.028,
+      "status": "shadow",
+      "min_active_samples": 60
+    },
     "WNBA|pts rebs asts": {
       "group_type": "sport_market",
       "samples": 1,
@@ -629,6 +620,15 @@
       "hit_rate": 1,
       "weight": 1.0,
       "status": "collecting",
+      "min_active_samples": 60
+    },
+    "NBA|steals": {
+      "group_type": "sport_market",
+      "samples": 36,
+      "roi": 0.06111,
+      "hit_rate": 0.5,
+      "weight": 1.028,
+      "status": "shadow",
       "min_active_samples": 60
     },
     "NBA/WNBA|rebounds": {
@@ -647,24 +647,6 @@
       "hit_rate": 0.44118,
       "weight": 0.952,
       "status": "shadow",
-      "min_active_samples": 60
-    },
-    "NBA|NBA|blocks": {
-      "group_type": "market",
-      "samples": 284,
-      "roi": 0.67076,
-      "hit_rate": 0.82042,
-      "weight": 1.3,
-      "status": "active",
-      "min_active_samples": 60
-    },
-    "NBA|blocks": {
-      "group_type": "sport_market",
-      "samples": 284,
-      "roi": 0.67076,
-      "hit_rate": 0.82042,
-      "weight": 1.3,
-      "status": "active",
       "min_active_samples": 60
     },
     "WNBA|rebounds assists": {
@@ -703,6 +685,33 @@
       "status": "collecting",
       "min_active_samples": 60
     },
+    "NBA|NBA|blocks": {
+      "group_type": "market",
+      "samples": 286,
+      "roi": 0.67348,
+      "hit_rate": 0.82168,
+      "weight": 1.3,
+      "status": "active",
+      "min_active_samples": 60
+    },
+    "NBA|blocks": {
+      "group_type": "sport_market",
+      "samples": 286,
+      "roi": 0.67348,
+      "hit_rate": 0.82168,
+      "weight": 1.3,
+      "status": "active",
+      "min_active_samples": 60
+    },
+    "WNBA|threes": {
+      "group_type": "sport_market",
+      "samples": 12,
+      "roi": 0.02992,
+      "hit_rate": 0.33333,
+      "weight": 1.001,
+      "status": "collecting",
+      "min_active_samples": 60
+    },
     "WNBA|WNBA|points": {
       "group_type": "market",
       "samples": 27,
@@ -730,24 +739,6 @@
       "status": "collecting",
       "min_active_samples": 60
     },
-    "WNBA|threes": {
-      "group_type": "sport_market",
-      "samples": 12,
-      "roi": 0.02992,
-      "hit_rate": 0.33333,
-      "weight": 1.001,
-      "status": "collecting",
-      "min_active_samples": 60
-    },
-    "WNBA|WNBA|rebounds": {
-      "group_type": "market",
-      "samples": 26,
-      "roi": 0.84546,
-      "hit_rate": 0.53846,
-      "weight": 1.053,
-      "status": "shadow",
-      "min_active_samples": 60
-    },
     "WNBA|WNBA|rebounds ladder": {
       "group_type": "market",
       "samples": 2,
@@ -766,12 +757,57 @@
       "status": "collecting",
       "min_active_samples": 60
     },
+    "WNBA|WNBA|rebounds": {
+      "group_type": "market",
+      "samples": 26,
+      "roi": 0.84546,
+      "hit_rate": 0.53846,
+      "weight": 1.053,
+      "status": "shadow",
+      "min_active_samples": 60
+    },
     "WNBA|rebounds": {
       "group_type": "sport_market",
       "samples": 26,
       "roi": 0.84546,
       "hit_rate": 0.53846,
       "weight": 1.053,
+      "status": "shadow",
+      "min_active_samples": 60
+    },
+    "NBA|NBA|points ladder": {
+      "group_type": "market",
+      "samples": 97,
+      "roi": 0.01197,
+      "hit_rate": 0.53608,
+      "weight": 1.019,
+      "status": "active",
+      "min_active_samples": 60
+    },
+    "NBA|points ladder": {
+      "group_type": "sport_market",
+      "samples": 97,
+      "roi": 0.01197,
+      "hit_rate": 0.53608,
+      "weight": 1.019,
+      "status": "active",
+      "min_active_samples": 60
+    },
+    "MLB|MLB|total bases": {
+      "group_type": "market",
+      "samples": 21,
+      "roi": 0.25485,
+      "hit_rate": 0.61905,
+      "weight": 1.033,
+      "status": "shadow",
+      "min_active_samples": 60
+    },
+    "MLB|total bases": {
+      "group_type": "sport_market",
+      "samples": 21,
+      "roi": 0.25485,
+      "hit_rate": 0.61905,
+      "weight": 1.033,
       "status": "shadow",
       "min_active_samples": 60
     },
@@ -793,51 +829,6 @@
       "status": "shadow",
       "min_active_samples": 60
     },
-    "MLB|MLB|total bases": {
-      "group_type": "market",
-      "samples": 21,
-      "roi": 0.25485,
-      "hit_rate": 0.61905,
-      "weight": 1.033,
-      "status": "shadow",
-      "min_active_samples": 60
-    },
-    "NBA|NBA|points ladder": {
-      "group_type": "market",
-      "samples": 92,
-      "roi": 0.05647,
-      "hit_rate": 0.54348,
-      "weight": 1.083,
-      "status": "active",
-      "min_active_samples": 60
-    },
-    "NBA|points ladder": {
-      "group_type": "sport_market",
-      "samples": 92,
-      "roi": 0.05647,
-      "hit_rate": 0.54348,
-      "weight": 1.083,
-      "status": "active",
-      "min_active_samples": 60
-    },
-    "MLB|total bases": {
-      "group_type": "sport_market",
-      "samples": 21,
-      "roi": 0.25485,
-      "hit_rate": 0.61905,
-      "weight": 1.033,
-      "status": "shadow",
-      "min_active_samples": 60
-    },
-    "WNBA|WNBA|ra": {
-      "group_type": "market",
-      "samples": 1,
-      "roi": -1.0,
-      "hit_rate": 0,
-      "weight": 1.0,
-      "status": "collecting",
-      "min_active_samples": 60
-    },
     "NBA|NBA|blocks ladder": {
       "group_type": "market",
       "samples": 9,
@@ -856,15 +847,6 @@
       "status": "collecting",
       "min_active_samples": 60
     },
-    "WNBA|ra": {
-      "group_type": "sport_market",
-      "samples": 1,
-      "roi": -1.0,
-      "hit_rate": 0,
-      "weight": 1.0,
-      "status": "collecting",
-      "min_active_samples": 60
-    },
     "NBA|NBA|threes ladder": {
       "group_type": "market",
       "samples": 3,
@@ -874,48 +856,57 @@
       "status": "collecting",
       "min_active_samples": 60
     },
+    "WNBA|WNBA|ra": {
+      "group_type": "market",
+      "samples": 1,
+      "roi": -1.0,
+      "hit_rate": 0,
+      "weight": 1.0,
+      "status": "collecting",
+      "min_active_samples": 60
+    },
+    "WNBA|ra": {
+      "group_type": "sport_market",
+      "samples": 1,
+      "roi": -1.0,
+      "hit_rate": 0,
+      "weight": 1.0,
+      "status": "collecting",
+      "min_active_samples": 60
+    },
+    "NFL|NFL|rushing attempts": {
+      "group_type": "market",
+      "samples": 23,
+      "roi": -0.24547,
+      "hit_rate": 0.34783,
+      "weight": 0.962,
+      "status": "shadow",
+      "min_active_samples": 60
+    },
+    "NFL|rushing attempts": {
+      "group_type": "sport_market",
+      "samples": 23,
+      "roi": -0.24547,
+      "hit_rate": 0.34783,
+      "weight": 0.962,
+      "status": "shadow",
+      "min_active_samples": 60
+    },
     "NFL|NFL|passing yards": {
       "group_type": "market",
-      "samples": 22,
-      "roi": 0.17047,
-      "hit_rate": 0.5,
-      "weight": 1.03,
+      "samples": 26,
+      "roi": 0.34357,
+      "hit_rate": 0.57692,
+      "weight": 1.051,
       "status": "shadow",
       "min_active_samples": 60
     },
     "NFL|passing yards": {
       "group_type": "sport_market",
-      "samples": 22,
-      "roi": 0.17047,
-      "hit_rate": 0.5,
-      "weight": 1.03,
-      "status": "shadow",
-      "min_active_samples": 60
-    },
-    "NFL|NFL|rushing attempts": {
-      "group_type": "market",
-      "samples": 21,
-      "roi": -0.51391,
-      "hit_rate": 0.28571,
-      "weight": 0.964,
-      "status": "shadow",
-      "min_active_samples": 60
-    },
-    "BASKETBALL|assists": {
-      "group_type": "sport_market",
-      "samples": 1,
-      "roi": 0.77,
-      "hit_rate": 1,
-      "weight": 1.0,
-      "status": "collecting",
-      "min_active_samples": 60
-    },
-    "NFL|rushing attempts": {
-      "group_type": "sport_market",
-      "samples": 21,
-      "roi": -0.51391,
-      "hit_rate": 0.28571,
-      "weight": 0.964,
+      "samples": 26,
+      "roi": 0.34357,
+      "hit_rate": 0.57692,
+      "weight": 1.051,
       "status": "shadow",
       "min_active_samples": 60
     },
@@ -933,6 +924,15 @@
       "samples": 4,
       "roi": -1.0,
       "hit_rate": 0,
+      "weight": 1.0,
+      "status": "collecting",
+      "min_active_samples": 60
+    },
+    "BASKETBALL|assists": {
+      "group_type": "sport_market",
+      "samples": 1,
+      "roi": 0.77,
+      "hit_rate": 1,
       "weight": 1.0,
       "status": "collecting",
       "min_active_samples": 60
@@ -955,24 +955,6 @@
       "status": "collecting",
       "min_active_samples": 60
     },
-    "NFL|NFL|passing touchdowns": {
-      "group_type": "market",
-      "samples": 6,
-      "roi": 0.03914,
-      "hit_rate": 0.5,
-      "weight": 1.0,
-      "status": "collecting",
-      "min_active_samples": 60
-    },
-    "NFL|passing touchdowns": {
-      "group_type": "sport_market",
-      "samples": 6,
-      "roi": 0.03914,
-      "hit_rate": 0.5,
-      "weight": 1.0,
-      "status": "collecting",
-      "min_active_samples": 60
-    },
     "NFL|NFL|pass yds": {
       "group_type": "market",
       "samples": 5,
@@ -987,6 +969,24 @@
       "samples": 5,
       "roi": -0.63,
       "hit_rate": 0.2,
+      "weight": 1.0,
+      "status": "collecting",
+      "min_active_samples": 60
+    },
+    "NFL|NFL|passing touchdowns": {
+      "group_type": "market",
+      "samples": 7,
+      "roi": -0.29606,
+      "hit_rate": 0.42857,
+      "weight": 1.0,
+      "status": "collecting",
+      "min_active_samples": 60
+    },
+    "NFL|passing touchdowns": {
+      "group_type": "sport_market",
+      "samples": 7,
+      "roi": -0.29606,
+      "hit_rate": 0.42857,
       "weight": 1.0,
       "status": "collecting",
       "min_active_samples": 60
@@ -1009,15 +1009,6 @@
       "status": "collecting",
       "min_active_samples": 60
     },
-    "NFL|NFL|anytime td": {
-      "group_type": "market",
-      "samples": 15,
-      "roi": -0.27647,
-      "hit_rate": 0.26667,
-      "weight": 0.985,
-      "status": "collecting",
-      "min_active_samples": 60
-    },
     "NBA/WNBA|NBA/WNBA|rebounds": {
       "group_type": "market",
       "samples": 1,
@@ -1034,6 +1025,24 @@
       "hit_rate": 1,
       "weight": 1.0,
       "status": "collecting",
+      "min_active_samples": 60
+    },
+    "NFL|NFL|anytime td": {
+      "group_type": "market",
+      "samples": 18,
+      "roi": 0.27575,
+      "hit_rate": 0.27778,
+      "weight": 1.024,
+      "status": "collecting",
+      "min_active_samples": 60
+    },
+    "MLB|MLB|rbi": {
+      "group_type": "market",
+      "samples": 128,
+      "roi": 0.31736,
+      "hit_rate": 0.60156,
+      "weight": 1.283,
+      "status": "active",
       "min_active_samples": 60
     },
     "NFL|NFL|receiving yards ladder": {
@@ -1063,15 +1072,6 @@
       "status": "collecting",
       "min_active_samples": 60
     },
-    "MLB|MLB|rbi": {
-      "group_type": "market",
-      "samples": 128,
-      "roi": 0.31736,
-      "hit_rate": 0.60156,
-      "weight": 1.283,
-      "status": "active",
-      "min_active_samples": 60
-    },
     "WNBA|WNBA|assists": {
       "group_type": "market",
       "samples": 18,
@@ -1092,19 +1092,10 @@
     },
     "NFL|anytime td": {
       "group_type": "sport_market",
-      "samples": 15,
-      "roi": -0.27647,
-      "hit_rate": 0.26667,
-      "weight": 0.985,
-      "status": "collecting",
-      "min_active_samples": 60
-    },
-    "MLB|MLB|home runs": {
-      "group_type": "market",
-      "samples": 3,
-      "roi": -0.06494,
-      "hit_rate": 0,
-      "weight": 1.0,
+      "samples": 18,
+      "roi": 0.27575,
+      "hit_rate": 0.27778,
+      "weight": 1.024,
       "status": "collecting",
       "min_active_samples": 60
     },
@@ -1113,6 +1104,15 @@
       "samples": 3,
       "roi": -0.44412,
       "hit_rate": 0.33333,
+      "weight": 1.0,
+      "status": "collecting",
+      "min_active_samples": 60
+    },
+    "MLB|MLB|home runs": {
+      "group_type": "market",
+      "samples": 3,
+      "roi": -0.06494,
+      "hit_rate": 0,
       "weight": 1.0,
       "status": "collecting",
       "min_active_samples": 60
@@ -1128,20 +1128,20 @@
     },
     "NBA|NBA|assists ladder": {
       "group_type": "market",
-      "samples": 19,
-      "roi": 0.34141,
-      "hit_rate": 0.73684,
-      "weight": 1.029,
-      "status": "collecting",
+      "samples": 21,
+      "roi": 0.38727,
+      "hit_rate": 0.7619,
+      "weight": 1.036,
+      "status": "shadow",
       "min_active_samples": 60
     },
     "NBA|assists ladder": {
       "group_type": "sport_market",
-      "samples": 19,
-      "roi": 0.34141,
-      "hit_rate": 0.73684,
-      "weight": 1.029,
-      "status": "collecting",
+      "samples": 21,
+      "roi": 0.38727,
+      "hit_rate": 0.7619,
+      "weight": 1.036,
+      "status": "shadow",
       "min_active_samples": 60
     },
     "MLB|to hit a triple": {
@@ -1176,42 +1176,42 @@
     "status": "active",
     "validated_for_live": true,
     "validation": {
-      "brier": 0.23520706624997334,
-      "baseline_brier": 0.24550841365273676,
-      "log_loss": 0.6630702917208752,
-      "baseline_log_loss": 0.6847312053052791,
-      "test_samples": 782,
+      "brier": 0.2375282206913083,
+      "baseline_brier": 0.24470168597778605,
+      "log_loss": 0.6687426305557758,
+      "baseline_log_loss": 0.6831103500992576,
+      "test_samples": 972,
       "folds": [
         {
-          "train_last_day": "2026-11-02",
-          "test_first_day": "2026-11-03",
-          "test_samples": 206
+          "train_last_day": "2026-10-28",
+          "test_first_day": "2026-10-29",
+          "test_samples": 223
         },
         {
-          "train_last_day": "2026-11-07",
-          "test_first_day": "2026-11-08",
-          "test_samples": 190
+          "train_last_day": "2026-11-04",
+          "test_first_day": "2026-11-05",
+          "test_samples": 285
         },
         {
-          "train_last_day": "2026-11-12",
-          "test_first_day": "2026-11-13",
-          "test_samples": 202
+          "train_last_day": "2026-11-10",
+          "test_first_day": "2026-11-11",
+          "test_samples": 236
         },
         {
-          "train_last_day": "2026-11-17",
-          "test_first_day": "2026-11-18",
-          "test_samples": 105
+          "train_last_day": "2026-11-16",
+          "test_first_day": "2026-11-17",
+          "test_samples": 123
         },
         {
           "train_last_day": "2026-11-23",
           "test_first_day": "2026-11-24",
-          "test_samples": 79
+          "test_samples": 105
         }
       ]
     },
-    "samples": 1156,
-    "auc": 0.61,
-    "trained_at": "2026-11-29T18:55:26.158502+00:00"
+    "samples": 1182,
+    "auc": 0.6065,
+    "trained_at": "2026-11-30T18:59:05.397752+00:00"
   },
   "active_groups": 24
 }
