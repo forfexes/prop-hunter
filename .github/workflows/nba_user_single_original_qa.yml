@@ -20,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 7
     env:
+      PH_MASTER_CARDS: "0"  # legacy owner-single regression; master design has its own tests
       TELEGRAM_TOKEN: ""
       TELEGRAM_BOT_TOKEN: ""
       SUPABASE_URL: ""
