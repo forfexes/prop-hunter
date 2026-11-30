@@ -87,7 +87,6 @@ def _sport_bytes(sport):
             t = y / sh
             d.line([(0, y), (W, y)], fill=(int(14 + 22 * t), int(34 + 40 * t), int(62 + 50 * t), 255))
         d.line([(0, 70), (W, 70)], fill=(40, 110, 230, 70), width=5)
-        d.ellipse((W / 2 - 230, 120, W / 2 + 230, 330), outline=(230, 60, 70, 70), width=4)
         d.line([(0, 250), (W, 250)], fill=(230, 60, 70, 50), width=3)
     mask = Image.linear_gradient("L").resize((W, 160))
     fade = Image.new("L", (W, H - floor_y), 255)
@@ -135,6 +134,16 @@ def _gold_pill(im, box, skew=36):
     d = ImageDraw.Draw(im, "RGBA")
     d.polygon(pts, fill=(255, 196, 40, 255), outline=(255, 238, 160, 255))
     d.line([(x0 + skew + 8, y0 + 6), (x1 - 8, y0 + 6)], fill=(255, 245, 190, 255), width=2)
+
+
+def _plate(im, box, color=GOLD, skew=22, fill=(4, 12, 26, 215), width=4):
+    """Slanted glowing plate (owner-original look)."""
+    x0, y0, x1, y1 = box
+    pts = [(x0 + skew, y0), (x1, y0), (x1 - skew, y1), (x0, y1)]
+    glow = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(glow).polygon(pts, outline=color + (255,), width=width + 4)
+    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(9)))
+    ImageDraw.Draw(im, "RGBA").polygon(pts, fill=fill, outline=color + (255,), width=width)
 
 
 def _rgba(source, what):
@@ -273,9 +282,9 @@ def _when(im, subtitle, y):
 
 def _foot(im, y, settlement):
     label, col = _state(settlement)
-    _panel(im, (170, y, 910, y + 84), GOLD, 22)
+    _plate(im, (170, y, 910, y + 84), GOLD, skew=28)
     d = ImageDraw.Draw(im)
-    _text(d, (540, y + 42), f"AUSWERTUNG   {label}", 680, 42, col)
+    _text(d, (540, y + 42), f"AUSWERTUNG   {label}", 640, 42, col)
 
 
 def _png(im):
@@ -297,17 +306,17 @@ def render_single(title, subtitle, teams, row, footer="", settlement="OFFEN"):
     _teams(im, teams, 400, 190)
     _when(im, subtitle, 590)
     name, label, odds = str(_need(row, "name")), str(_need(row, "label")), _odds(row.get("odds"))
-    _cutout(im, row.get("photo"), (20, 640, 470, 1030))
-    _panel(im, (440, 668, 1050, 760), GOLD, 22)
+    _cutout(im, row.get("photo"), (20, 690, 470, 1050))
+    _plate(im, (440, 700, 1050, 790), GOLD)
     d = ImageDraw.Draw(im)
-    _text(d, (745, 714), name, 560, 46)
+    _text(d, (745, 745), name, 540, 46)
     market = str(title or "").strip()
     if market and market.upper() not in ("SINGLE", "PRO TIP — SINGLE"):
-        _text(d, (745, 800), market.upper(), 560, 30, CYAN)
-    _panel(im, (440, 830, 800, 930), GREEN, 22, fill=(4, 44, 35, 220))
-    _text(ImageDraw.Draw(im), (620, 880), label, 330, 40)
-    _panel(im, (820, 830, 1050, 930), GOLD, 22, fill=(65, 39, 5, 225))
-    _text(ImageDraw.Draw(im), (935, 880), odds, 200, 46, GOLD)
+        _text(d, (745, 826), market.upper(), 560, 30, CYAN)
+    _plate(im, (440, 850, 800, 950), GREEN, fill=(4, 44, 35, 225))
+    _text(ImageDraw.Draw(im), (620, 900), label, 330, 40)
+    _plate(im, (820, 850, 1050, 950), GOLD, fill=(65, 39, 5, 230))
+    _text(ImageDraw.Draw(im), (935, 900), odds, 200, 46, GOLD)
     # Statistic panels: only real windows / metrics / stake.
     panels = []
     form = _windows(row.get("form"))
@@ -330,14 +339,14 @@ def render_single(title, subtitle, teams, row, footer="", settlement="OFFEN"):
         step = 1000 / len(panels)
         for i, (head, lines) in enumerate(panels):
             x0 = 40 + i * step
-            box = (round(x0 + 8), 1060, round(x0 + step - 8), 1250)
+            box = (round(x0 + 8), 1075, round(x0 + step - 8), 1255)
             _panel(im, box, CYAN, 22)
             dd = ImageDraw.Draw(im)
             cx = (box[0] + box[2]) // 2
-            _text(dd, (cx, 1090), head, box[2] - box[0] - 40, 30, WHITE)
-            gap = 150 / (len(lines) + 0.4)
+            _text(dd, (cx, 1103), head, box[2] - box[0] - 40, 30, WHITE)
+            gap = 140 / (len(lines) + 0.4)
             for j, (a, b, col) in enumerate(lines):
-                yy = round(1130 + gap * (j + 0.3))
+                yy = round(1140 + gap * (j + 0.3))
                 if a:
                     _text(dd, (box[0] + 28, yy), a, 120, 28, WHITE, "lm")
                     _text(dd, (box[2] - 28, yy), b, box[2] - box[0] - 150, 30, col, "rm")

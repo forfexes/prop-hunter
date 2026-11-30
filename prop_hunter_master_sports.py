@@ -51,7 +51,18 @@ def nfl(pick, details, cards, kind, teams, rows, subtitle, result, formula_quote
     return render("nfl", kind, subtitle, teams, rows, footer, result or "OFFEN")
 
 
-def nhl(kind, rows_in, assets, price, calculated, result, l10, l15, away_home_names, subtitle):
+_BET = re.compile(r"^(over|under)\s+([\d.,]+)\s*(.*)$", re.I)
+
+
+def _split_bet(text):
+    """'Under 1.5 shots on goal' -> ('UNDER 1.5', 'SHOTS ON GOAL')."""
+    m = _BET.match(str(text or "").strip())
+    if not m:
+        return str(text or ""), ""
+    return f"{m[1].upper()} {m[2]}", m[3].upper()
+
+
+def nhl(kind, rows_in, assets, price, calculated, result, l10, l15, away_home_names, subtitle, stake=None):
     import io
     from PIL import Image
 
@@ -63,9 +74,11 @@ def nhl(kind, rows_in, assets, price, calculated, result, l10, l15, away_home_na
     if kind in ("single", "ladder"):
         teams = [(away, img(assets["away"])), (home, img(assets["home"]))]
         photo = img(assets["player"])
+        market = ""
         for r in rows_in:
-            rows.append(dict(name=r["player"], label=r["market"], odds=r["odds"], photo=photo,
-                             form=_form(("L10", l10), ("L15", l15)) if kind == "single" else ""))
+            label, market = _split_bet(r["market"])
+            rows.append(dict(name=r["player"], label=label if kind == "single" else r["market"], odds=r["odds"],
+                             photo=photo, form=_form(("L10", l10), ("L15", l15)) if kind == "single" else ""))
         teams_arg = teams
     else:
         teams_arg = []
@@ -74,4 +87,7 @@ def nhl(kind, rows_in, assets, price, calculated, result, l10, l15, away_home_na
         for i, r in enumerate(rows_in):
             rows.append(dict(name=r["player"], label=r["market"], odds=r["odds"], form=r.get("form", "")))
     footer = "" if kind in ("single", "ladder") else (f"Berechnet {price}" if calculated else f"Quote {price}")
-    return render("nhl", kind, subtitle, teams_arg, rows, footer, result or "OFFEN")
+    if kind in ("single", "ladder") and stake:
+        footer = f"Einsatz {float(stake):g}u"
+    return render("nhl", kind, subtitle, teams_arg, rows, footer, result or "OFFEN",
+                  title=market if kind == "single" else "")

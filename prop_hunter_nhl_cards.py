@@ -199,4 +199,5 @@ def render_nhl_pick(pick, details, cards, *, formula_quote=None):
             dt = _d.date(int(m[3]), int(m[2]), int(m[1]))
             subtitle = f"{S._WD[dt.weekday()]} {m[1]}.{m[2]}.{m[3]} · {m[4]}"
     return S.nhl(mk, rows, captured["assets"], captured["price"], captured["calculated"],
-                 captured["result"], captured["l10"], captured["l15"], names, subtitle)
+                 captured["result"], captured["l10"], captured["l15"], names, subtitle,
+                 stake=getattr(pick, "stake", None))
