@@ -19,11 +19,18 @@ MASTER = ROOT / "assets" / "prop_hunter_arena_master.png"
 W, H = 1080, 1440
 CYAN, GOLD, GREEN, RED, WHITE = (60, 200, 255), (255, 205, 70), (60, 235, 140), (255, 90, 90), (245, 248, 255)
 NAVY = (5, 14, 30)
+_OSWALD = ROOT / "assets" / "Oswald-Variable.ttf"
 _FONTS = ("/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-BoldOblique.ttf",
           "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
 
 
 def _font(size, oblique=True):
+    try:
+        f = ImageFont.truetype(str(_OSWALD), size)
+        f.set_variation_by_axes([700])
+        return f
+    except (OSError, AttributeError, ValueError):
+        pass
     for path in (_FONTS if oblique else _FONTS[1:]):
         try:
             return ImageFont.truetype(path, size)
@@ -270,10 +277,26 @@ def _state(settlement):
     return s.upper() or "OFFEN", GOLD
 
 
+def _crown(im, cx, top, w=96, h=56):
+    """Gold crown above the title (code-drawn, same idea as NETRATTLER)."""
+    x0, y1 = cx - w // 2, top + h
+    pts = [(x0, y1), (x0 - 4, top + 8), (x0 + w * 0.25, top + h * 0.45), (cx, top),
+           (x0 + w * 0.75, top + h * 0.45), (x0 + w + 4, top + 8), (x0 + w, y1)]
+    glow = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(glow).polygon(pts, fill=GOLD + (150,))
+    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(9)))
+    d = ImageDraw.Draw(im, "RGBA")
+    d.polygon(pts, fill=GOLD + (255,), outline=(255, 240, 180, 255))
+    d.rectangle((x0, y1 - 10, x0 + w, y1), fill=(230, 160, 30, 255))
+    for px, py in ((x0 - 4, top + 8), (cx, top), (x0 + w + 4, top + 8)):
+        d.ellipse((px - 6, py - 6, px + 6, py + 6), fill=(255, 245, 200, 255))
+
+
 def _head(im, kind_label):
     d = ImageDraw.Draw(im, "RGBA")
-    _text(d, (540, 92), "PROP HUNTER", 640, 96, WHITE)
-    d.line([(300, 148), (780, 148)], fill=GOLD + (255,), width=3)
+    _crown(im, 540, 14)
+    _text(d, (540, 104), "PROP HUNTER", 640, 84, WHITE)
+    d.line([(300, 150), (780, 150)], fill=GOLD + (255,), width=3)
     _gold_pill(im, (230, 168, 850, 252))
     _text(ImageDraw.Draw(im), (540, 210), kind_label, 520, 52, (14, 10, 0))
 
