@@ -46,11 +46,34 @@ _CTX = {"sport": "nba"}
 SPORTS = ("nba", "nfl", "nhl")
 
 
+def _nhl_arena_bytes():
+    """Owner-supplied NHL arena photo (portrait crop right of the shooter) + NHL shield."""
+    root = Path(__file__).resolve().parent / "assets"
+    src = Image.open(root / "prop_hunter_nhl_arena_source.jpg").convert("RGB")
+    # Right part only (goalie, net, ice, crowd): the shooter and his stick stay out of frame.
+    x0, cw = 1110, src.width - 1110
+    ch = round(cw * H / W)
+    y0 = src.height - ch
+    im = src.crop((x0, y0, src.width, y0 + ch)).resize((W, H), Image.Resampling.LANCZOS).convert("RGBA")
+    shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shade)
+    for y in range(H):  # keep text areas readable without flattening the photo
+        t = abs(y - H * 0.55) / (H * 0.55)
+        sd.line([(0, y), (W, y)], fill=(2, 8, 20, int(70 + 70 * t * t)))
+    im.alpha_composite(shade)
+    logo = Image.open(root / "prop_hunter_nhl_logo.png").convert("RGBA")
+    logo.thumbnail((118, 138), Image.Resampling.LANCZOS)
+    im.alpha_composite(logo, (24, 20))
+    return im.tobytes()
+
+
 @lru_cache(maxsize=4)
 def _sport_bytes(sport):
     """Deterministic per-sport master: NBA arena top + code-drawn playing surface."""
     if sport == "nba":
         return _master_bytes()
+    if sport == "nhl":
+        return _nhl_arena_bytes()
     from PIL import ImageChops
     im = Image.frombytes("RGBA", (W, H), _master_bytes())
     # Replace the baked NBA mark with mirrored arena lights (no flat patch).
