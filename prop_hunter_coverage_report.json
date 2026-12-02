@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T08:10:03.429844+00:00",
+  "updated_at": "2026-12-02T15:02:53.927005+00:00",
   "window_hours": 36,
   "sports": {
     "MLB": {
@@ -16,16 +16,14 @@
       ]
     },
     "NBA": {
-      "rows": 1678,
+      "rows": 588,
       "sources": [
         "betrivers_direct",
         "bovada_direct",
-        "draftkings_direct",
-        "fanduel_direct",
-        "kambi"
+        "draftkings_direct"
       ],
-      "market_count": 11,
-      "latest": "2026-12-02T04:53:05.105445+00:00",
+      "market_count": 10,
+      "latest": "2026-12-02T14:06:43.777889+00:00",
       "missing_core": []
     },
     "WNBA": {
@@ -41,27 +39,33 @@
       ]
     },
     "NFL": {
-      "rows": 354,
+      "rows": 155,
       "sources": [
         "22bet_linefeed",
-        "betrivers_direct",
-        "bovada_direct",
-        "kambi"
-      ],
-      "market_count": 19,
-      "latest": "2026-12-02T04:55:39.050474+00:00",
-      "missing_core": []
-    },
-    "NHL": {
-      "rows": 251,
-      "sources": [
         "betrivers_direct",
         "draftkings_direct",
         "kambi"
       ],
-      "market_count": 5,
-      "latest": "2026-12-01T09:50:53.407817+00:00",
+      "market_count": 7,
+      "latest": "2026-12-02T04:53:14.380920+00:00",
       "missing_core": [
+        "touchdown"
+      ]
+    },
+    "NHL": {
+      "rows": 198,
+      "sources": [
+        "betrivers_direct",
+        "draftkings_direct",
+        "fanduel_direct",
+        "kambi"
+      ],
+      "market_count": 1,
+      "latest": "2026-12-02T04:53:23.630331+00:00",
+      "missing_core": [
+        "shots",
+        "points",
+        "assists",
         "saves"
       ]
     }
@@ -101,10 +105,21 @@
       ]
     },
     {
+      "sport": "NFL",
+      "severity": "low",
+      "issue": "market_gaps",
+      "markets": [
+        "touchdown"
+      ]
+    },
+    {
       "sport": "NHL",
       "severity": "low",
       "issue": "market_gaps",
       "markets": [
+        "shots",
+        "points",
+        "assists",
         "saves"
       ]
     }
