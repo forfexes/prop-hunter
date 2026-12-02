@@ -1,5 +1,13 @@
 name: PROP HUNTER NHL Offline Portrait QA
 "on":
+  push:
+    branches: [main]
+    paths:
+      - prop_hunter_nhl_cards.py
+      - test_prop_hunter_nhl_production_cards.py
+      - prop_hunter_nhl_offline_assets.py
+      - prop_hunter_nhl_offline_layout.py
+      - .github/workflows/prop_hunter_nhl_offline_qa.yml
   pull_request:
     branches: [main]
     paths:
