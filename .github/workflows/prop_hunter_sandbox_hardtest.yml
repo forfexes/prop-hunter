@@ -16,6 +16,14 @@ name: Prop Hunter Sandbox Hardtest
       - 'test_prop_hunter_single_overlay_geometry.py'
       - 'test_prop_hunter_owner_ladder_settlement_rows.py'
       - 'test_prop_hunter_owner_leg_status.py'
+      - 'requirements.txt'
+      - 'prop_hunter_card_quality_test.py'
+      - 'prop_hunter_form_windows_test.py'
+      - 'prop_hunter_media_settlement_test.py'
+      - 'prop_hunter_mixed_builders_test.py'
+      - 'prop_hunter_ladder_l15_test.py'
+      - 'prop_hunter_runtime_guard.py'
+      - 'test_prop_hunter_nba_owner_bridge.py'
 permissions:
   contents: read
 jobs:
