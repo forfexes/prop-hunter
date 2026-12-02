@@ -102,3 +102,20 @@ def test_nhl_and_nfl_strict_production_preflight(monkeypatch):
     monkeypatch.setattr(cards, "_get_image", lambda _: art)
     assert filter_verified_nba_images([nfl], cards) == ([nfl], 0)
     assert ns["_payload_card_image"]({"kind": "single", "single_indices": [0]}, [nfl]) == nfl._verified_owner_png
+
+
+def test_nhl_official_slate_exact_utc_identity():
+    import pytest
+    when = "2026-12-02T01:00:00Z"
+    game = {"awayTeam": {"abbrev": "SEA"}, "homeTeam": {"abbrev": "EDM"},
+            "startTimeUTC": when, "venue": {"default": "Official Arena"}}
+    calls = []
+    def fetch(url):
+        calls.append(url)
+        return {"gameWeek": [{"games": [game] if url.endswith("2026-12-01") else []}]}
+    assert nhl._official_game("SEA", "EDM", when, fetch)[1] == "Official Arena"
+    assert calls == [nhl.API + "/schedule/2026-12-01"]
+    with pytest.raises(ValueError):
+        nhl._official_game("SEA", "EDM", "2026-12-02T01:30:00Z", fetch)
+    with pytest.raises(ValueError):
+        nhl._official_game("EDM", "SEA", when, fetch)

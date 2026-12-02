@@ -56,14 +56,20 @@ def _official_game(away, home, value, get_json):
     if when.tzinfo is None:
         raise ValueError("NHL kickoff needs a timezone")
     # Games starting after midnight UTC are often on the preceding NHL slate.
-    day = when.astimezone(timezone.utc).date() - timedelta(days=1)
-    matching = [
-        game for game in _schedule(day, get_json)
-        if (game.get("awayTeam") or {}).get("abbrev") == away
-        and (game.get("homeTeam") or {}).get("abbrev") == home
-        and game.get("startTimeUTC")
-        and datetime.fromisoformat(game["startTimeUTC"].replace("Z", "+00:00")) == when
-    ]
+    day = when.astimezone(ZoneInfo("America/New_York")).date()
+    def matches(slate):
+        return [
+            game for game in _schedule(slate, get_json)
+            if (game.get("awayTeam") or {}).get("abbrev") == away
+            and (game.get("homeTeam") or {}).get("abbrev") == home
+            and game.get("startTimeUTC")
+            and datetime.fromisoformat(game["startTimeUTC"].replace("Z", "+00:00")) == when
+        ]
+    matching = matches(day)
+    # Some date-scoped feeds include the game only in the preceding slate.
+    # Never relax exact team or timestamp matching to recover it.
+    if not matching:
+        matching = matches(day - timedelta(days=1))
     if len(matching) != 1:
         raise ValueError("NHL kickoff differs from the official schedule")
     return when, localized(matching[0].get("venue"))
@@ -92,9 +98,14 @@ def _legacy_render_nhl_pick(pick, details, cards, *, formula_quote=None):
     aliases = {name_key(name): code for code, name in teams.items()}
 
     def code_for(name):
-        canonical, _ = normalized_team(name, "nhl")
-        key = str(canonical or "").upper()
-        code = key if key in teams else aliases.get(name_key(canonical))
+        raw = str(name or "").strip()
+        # The source is already verified NHL. Exact official abbreviations
+        # and full names take precedence over the cross-sport alias table.
+        code = raw.upper() if raw.upper() in teams else aliases.get(name_key(raw))
+        if code is None:
+            canonical, _ = normalized_team(raw, "nhl")
+            key = str(canonical or "").upper()
+            code = key if key in teams else aliases.get(name_key(canonical))
         if code is None:
             raise ValueError("Unknown NHL fixture team")
         return code
