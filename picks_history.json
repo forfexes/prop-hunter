@@ -450329,8 +450329,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-02T14:14:04.241995+00:00",
@@ -450369,7 +450369,10 @@
           },
           "gamelog_n": 15,
           "venue": "Moda Center|Portland"
-        }
+        },
+        "actual_value": 21,
+        "settled_at": "2026-12-03T06:46:08.699869+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-02",
@@ -450539,8 +450542,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-02T14:14:05.872097+00:00",
@@ -450579,7 +450582,10 @@
           },
           "gamelog_n": 15,
           "venue": "Moda Center|Portland"
-        }
+        },
+        "actual_value": 2,
+        "settled_at": "2026-12-03T06:46:08.068771+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-02",
@@ -451346,7 +451352,12 @@
               "gamelog_n": 13,
               "venue": "Moda Center|Portland"
             },
-            "commence_time": "2026-12-03 03:30:00+00:00"
+            "commence_time": "2026-12-03 03:30:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-02",
+            "created_at": "2026-12-02T14:14:09.034664+00:00",
+            "result": "loss",
+            "actual_value": 32
           },
           {
             "player": "Bones Hyland",
@@ -451355,7 +451366,7 @@
             "source_market": "points",
             "direction": "under",
             "point": 15.5,
-            "odds": 1.5556,
+            "odds": 1.56,
             "probability": 0.7745,
             "edge_pct": 20.5,
             "gamelog_l15_hits": 12,
@@ -451399,7 +451410,12 @@
               "gamelog_n": 13,
               "venue": "Moda Center|Portland"
             },
-            "commence_time": "2026-12-03 03:30:00+00:00"
+            "commence_time": "2026-12-03 03:30:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-02",
+            "created_at": "2026-12-02T14:14:09.034664+00:00",
+            "result": "loss",
+            "actual_value": 32
           },
           {
             "player": "Bones Hyland",
@@ -451408,7 +451424,7 @@
             "source_market": "points",
             "direction": "under",
             "point": 17.5,
-            "odds": 1.339,
+            "odds": 1.34,
             "probability": 0.7745,
             "edge_pct": 3.7,
             "gamelog_l15_hits": 12,
@@ -451452,7 +451468,12 @@
               "gamelog_n": 13,
               "venue": "Moda Center|Portland"
             },
-            "commence_time": "2026-12-03 03:30:00+00:00"
+            "commence_time": "2026-12-03 03:30:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-02",
+            "created_at": "2026-12-02T14:14:09.034664+00:00",
+            "result": "loss",
+            "actual_value": 32
           }
         ],
         "odds": 2.65,
@@ -451467,7 +451488,7 @@
         "commence_time": "2026-12-03T03:30:00+00:00",
         "event_id": null,
         "probability": 0.6804,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-02T14:14:09.034664+00:00",
         "ladder_legs": [
           {
@@ -451515,7 +451536,184 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-02"
+        "date": "2026-12-02",
+        "profit": -1.0,
+        "settlement_legs": [
+          {
+            "player": "Bones Hyland",
+            "sport": "NBA",
+            "market": "Points Under 11.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 11.5,
+            "odds": 2.65,
+            "probability": 0.6804,
+            "edge_pct": 80.3,
+            "gamelog_l15_hits": 11,
+            "gamelog_l15_n": 13,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Los Angeles Clippers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-03",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-11-29",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 13,
+              "gamelog_l15_line": 11.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 11.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 5.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 6.8
+                },
+                "l15": {
+                  "n": 13,
+                  "hits": 11,
+                  "avg": 5.2308
+                },
+                "previous": {
+                  "n": 8,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 13,
+              "venue": "Moda Center|Portland"
+            },
+            "commence_time": "2026-12-03 03:30:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-02",
+            "created_at": "2026-12-02T14:14:09.034664+00:00",
+            "result": "loss",
+            "actual_value": 32
+          },
+          {
+            "player": "Bones Hyland",
+            "sport": "NBA",
+            "market": "Points Under 15.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 15.5,
+            "odds": 1.56,
+            "probability": 0.7745,
+            "edge_pct": 20.5,
+            "gamelog_l15_hits": 12,
+            "gamelog_l15_n": 13,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Los Angeles Clippers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-03",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-11-29",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 13,
+              "gamelog_l15_line": 15.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 15.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 5.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 6.8
+                },
+                "l15": {
+                  "n": 13,
+                  "hits": 12,
+                  "avg": 5.2308
+                },
+                "previous": {
+                  "n": 8,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 13,
+              "venue": "Moda Center|Portland"
+            },
+            "commence_time": "2026-12-03 03:30:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-02",
+            "created_at": "2026-12-02T14:14:09.034664+00:00",
+            "result": "loss",
+            "actual_value": 32
+          },
+          {
+            "player": "Bones Hyland",
+            "sport": "NBA",
+            "market": "Points Under 17.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 17.5,
+            "odds": 1.34,
+            "probability": 0.7745,
+            "edge_pct": 3.7,
+            "gamelog_l15_hits": 12,
+            "gamelog_l15_n": 13,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Los Angeles Clippers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-03",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-11-29",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 13,
+              "gamelog_l15_line": 17.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 17.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 5.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 6.8
+                },
+                "l15": {
+                  "n": 13,
+                  "hits": 12,
+                  "avg": 5.2308
+                },
+                "previous": {
+                  "n": 8,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 13,
+              "venue": "Moda Center|Portland"
+            },
+            "commence_time": "2026-12-03 03:30:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-02",
+            "created_at": "2026-12-02T14:14:09.034664+00:00",
+            "result": "loss",
+            "actual_value": 32
+          }
+        ]
       },
       {
         "type": "ladder",
@@ -451576,7 +451774,12 @@
               "gamelog_n": 15,
               "venue": "Moda Center|Portland"
             },
-            "commence_time": "2026-12-03 03:30:00+00:00"
+            "commence_time": "2026-12-03 03:30:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-02",
+            "created_at": "2026-12-02T14:14:09.722775+00:00",
+            "result": "loss",
+            "actual_value": 21
           },
           {
             "player": "Terrence Shannon Jr.",
@@ -451585,7 +451788,7 @@
             "source_market": "points",
             "direction": "under",
             "point": 15.5,
-            "odds": 1.9091,
+            "odds": 1.91,
             "probability": 0.6413,
             "edge_pct": 22.4,
             "gamelog_l15_hits": 12,
@@ -451629,7 +451832,12 @@
               "gamelog_n": 15,
               "venue": "Moda Center|Portland"
             },
-            "commence_time": "2026-12-03 03:30:00+00:00"
+            "commence_time": "2026-12-03 03:30:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-02",
+            "created_at": "2026-12-02T14:14:09.722775+00:00",
+            "result": "loss",
+            "actual_value": 21
           },
           {
             "player": "Terrence Shannon Jr.",
@@ -451638,7 +451846,7 @@
             "source_market": "points",
             "direction": "under",
             "point": 19.5,
-            "odds": 1.3448,
+            "odds": 1.34,
             "probability": 0.8013,
             "edge_pct": 7.8,
             "gamelog_l15_hits": 14,
@@ -451682,7 +451890,12 @@
               "gamelog_n": 15,
               "venue": "Moda Center|Portland"
             },
-            "commence_time": "2026-12-03 03:30:00+00:00"
+            "commence_time": "2026-12-03 03:30:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-02",
+            "created_at": "2026-12-02T14:14:09.722775+00:00",
+            "result": "loss",
+            "actual_value": 21
           }
         ],
         "odds": 3.0,
@@ -451697,7 +451910,7 @@
         "commence_time": "2026-12-03T03:30:00+00:00",
         "event_id": null,
         "probability": 0.5012,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-02T14:14:09.722775+00:00",
         "ladder_legs": [
           {
@@ -451745,7 +451958,184 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-02"
+        "date": "2026-12-02",
+        "profit": -1.0,
+        "settlement_legs": [
+          {
+            "player": "Terrence Shannon Jr.",
+            "sport": "NBA",
+            "market": "Points Under 12.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 12.5,
+            "odds": 3.0,
+            "probability": 0.5012,
+            "edge_pct": 50.4,
+            "gamelog_l15_hits": 10,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Los Angeles Clippers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-03",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-11-29",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 12.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 12.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 11.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 11.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 10.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Moda Center|Portland"
+            },
+            "commence_time": "2026-12-03 03:30:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-02",
+            "created_at": "2026-12-02T14:14:09.722775+00:00",
+            "result": "loss",
+            "actual_value": 21
+          },
+          {
+            "player": "Terrence Shannon Jr.",
+            "sport": "NBA",
+            "market": "Points Under 15.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 15.5,
+            "odds": 1.91,
+            "probability": 0.6413,
+            "edge_pct": 22.4,
+            "gamelog_l15_hits": 12,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Los Angeles Clippers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-03",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-11-29",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 15.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 15.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 11.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 11.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 10.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Moda Center|Portland"
+            },
+            "commence_time": "2026-12-03 03:30:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-02",
+            "created_at": "2026-12-02T14:14:09.722775+00:00",
+            "result": "loss",
+            "actual_value": 21
+          },
+          {
+            "player": "Terrence Shannon Jr.",
+            "sport": "NBA",
+            "market": "Points Under 19.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 19.5,
+            "odds": 1.34,
+            "probability": 0.8013,
+            "edge_pct": 7.8,
+            "gamelog_l15_hits": 14,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Los Angeles Clippers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-03",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-11-29",
+              "gamelog_l15_hits": 14,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 19.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 19.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 11.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 11.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 14,
+                  "avg": 10.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Moda Center|Portland"
+            },
+            "commence_time": "2026-12-03 03:30:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-02",
+            "created_at": "2026-12-02T14:14:09.722775+00:00",
+            "result": "loss",
+            "actual_value": 21
+          }
+        ]
       },
       {
         "type": "ladder",
@@ -453994,9 +454384,9 @@
             "venue": "Moda Center|Portland"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 21,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-03T03:30:00+00:00",
           "game_date": null,
@@ -454014,8 +454404,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 02.12.2026\n\n🏀 Terrence Shannon Jr.\n🏟 Minnesota Timberwolves @ Los Angeles Clippers\n\n• points Under 16.5 @1.74 → 1.0u\n📈 Prob 70% · Edge +12.3% · Confidence 82/100\n💡 src:bovada | DATA+: Basket Line vorhanden | Form L5 5/5 · L15(+11 Vorsaison) avg 10.6, 86% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-03T06:51:23.548952+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 02.12.2026\n\n🏀 Terrence Shannon Jr.\n🏟 Minnesota Timberwolves @ Los Angeles Clippers\n\n   ❌ • points Under 16.5 @1.74 → 1.0u · Ergebnis 21 · -1.00u\n📈 Prob 70% · Edge +12.3% · Confidence 82/100\n💡 src:bovada | DATA+: Basket Line vorhanden | Form L5 5/5 · L15(+11 Vorsaison) avg 10.6, 86% unter Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-03T12:46:51.531865+00:00"
       },
       {
         "created_at": "2026-12-02T14:14:11.877918+00:00",
@@ -454371,9 +454761,9 @@
             "venue": "Moda Center|Portland"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 2,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-03T03:30:00+00:00",
           "game_date": null,
@@ -454391,8 +454781,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 02.12.2026\n\n🏀 Brook Lopez\n🏟 Minnesota Timberwolves @ Los Angeles Clippers\n\n• assists Under 1.5 @1.77 → 1.0u\n📈 Prob 68% · Edge +12.0% · Confidence 81/100\n💡 src:bovada | DATA+: Basket Line vorhanden | Form L5 4/5 · L15(+12 Vorsaison) avg 1.3, 66% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-03T06:51:40.433044+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 02.12.2026\n\n🏀 Brook Lopez\n🏟 Minnesota Timberwolves @ Los Angeles Clippers\n\n   ❌ • assists Under 1.5 @1.77 → 1.0u · Ergebnis 2 · -1.00u\n📈 Prob 68% · Edge +12.0% · Confidence 81/100\n💡 src:bovada | DATA+: Basket Line vorhanden | Form L5 4/5 · L15(+12 Vorsaison) avg 1.3, 66% unter Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-03T12:46:56.258916+00:00"
       },
       {
         "created_at": "2026-12-02T14:14:11.877930+00:00",
@@ -455025,39 +455415,183 @@
           },
           "leg_details": [
             {
+              "player": "Bones Hyland",
+              "sport": "NBA",
               "market": "Points Under 11.5",
-              "odds": 2.65,
-              "stake": 0.34,
-              "point": 11.5,
+              "source_market": "points",
               "direction": "under",
+              "point": 11.5,
+              "odds": 2.65,
               "probability": 0.6804,
               "edge_pct": 80.3,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 13,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Los Angeles Clippers",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-03",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-11-29",
+                "gamelog_l15_hits": 11,
+                "gamelog_l15_n": 13,
+                "gamelog_l15_line": 11.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 11.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 4,
+                    "avg": 5.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 8,
+                    "avg": 6.8
+                  },
+                  "l15": {
+                    "n": 13,
+                    "hits": 11,
+                    "avg": 5.2308
+                  },
+                  "previous": {
+                    "n": 8,
+                    "hits": 7
+                  }
+                },
+                "gamelog_n": 13,
+                "venue": "Moda Center|Portland"
+              },
+              "commence_time": "2026-12-03 03:30:00+00:00",
+              "stake": 0.34,
+              "date": "2026-12-02",
+              "created_at": "2026-12-02T14:14:09.034664+00:00",
+              "result": "loss",
+              "actual_value": 32
             },
             {
+              "player": "Bones Hyland",
+              "sport": "NBA",
               "market": "Points Under 15.5",
-              "odds": 1.56,
-              "stake": 0.33,
-              "point": 15.5,
+              "source_market": "points",
               "direction": "under",
+              "point": 15.5,
+              "odds": 1.56,
               "probability": 0.7745,
               "edge_pct": 20.5,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 13,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Los Angeles Clippers",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-03",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-11-29",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 13,
+                "gamelog_l15_line": 15.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 15.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 5,
+                    "avg": 5.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 9,
+                    "avg": 6.8
+                  },
+                  "l15": {
+                    "n": 13,
+                    "hits": 12,
+                    "avg": 5.2308
+                  },
+                  "previous": {
+                    "n": 8,
+                    "hits": 7
+                  }
+                },
+                "gamelog_n": 13,
+                "venue": "Moda Center|Portland"
+              },
+              "commence_time": "2026-12-03 03:30:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-02",
+              "created_at": "2026-12-02T14:14:09.034664+00:00",
+              "result": "loss",
+              "actual_value": 32
             },
             {
+              "player": "Bones Hyland",
+              "sport": "NBA",
               "market": "Points Under 17.5",
-              "odds": 1.34,
-              "stake": 0.33,
-              "point": 17.5,
+              "source_market": "points",
               "direction": "under",
+              "point": 17.5,
+              "odds": 1.34,
               "probability": 0.7745,
               "edge_pct": 3.7,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 13,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Los Angeles Clippers",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-03",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-11-29",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 13,
+                "gamelog_l15_line": 17.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 17.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 5,
+                    "avg": 5.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 9,
+                    "avg": 6.8
+                  },
+                  "l15": {
+                    "n": 13,
+                    "hits": 12,
+                    "avg": 5.2308
+                  },
+                  "previous": {
+                    "n": 8,
+                    "hits": 7
+                  }
+                },
+                "gamelog_n": 13,
+                "venue": "Moda Center|Portland"
+              },
+              "commence_time": "2026-12-03 03:30:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-02",
+              "created_at": "2026-12-02T14:14:09.034664+00:00",
+              "result": "loss",
+              "actual_value": 32
             }
           ],
-          "result": "pending",
+          "result": "loss",
           "actual_value": null,
-          "profit": null,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-03T03:30:00+00:00",
           "game_date": null,
@@ -455136,8 +455670,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 02.12.2026\n\n🏀 Bones Hyland\n🏟 Minnesota Timberwolves @ Los Angeles Clippers\n\n• Points Under 11.5 @2.65 → 0.34u\n  📈 Prob konservativ 68% · EV konservativ +80.3% · L15 11/13\n• Points Under 15.5 @1.56 → 0.33u\n  📈 Prob konservativ 77% · EV konservativ +20.5% · L15 12/13\n• Points Under 17.5 @1.34 → 0.33u\n  📈 Prob konservativ 77% · EV konservativ +3.7% · L15 12/13\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-03T06:52:08.702682+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 02.12.2026\n\n🏀 Bones Hyland\n🏟 Minnesota Timberwolves @ Los Angeles Clippers\n\n❌ Points Under 11.5 @2.65 → 0.34u · Ergebnis 32 · -0.34u\n  📈 Prob konservativ 68% · EV konservativ +80.3% · L15 11/13\n❌ Points Under 15.5 @1.56 → 0.33u · Ergebnis 32 · -0.33u\n  📈 Prob konservativ 77% · EV konservativ +20.5% · L15 12/13\n❌ Points Under 17.5 @1.34 → 0.33u · Ergebnis 32 · -0.33u\n  📈 Prob konservativ 77% · EV konservativ +3.7% · L15 12/13\n\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-03T12:47:00.954117+00:00",
+        "ladder_rung_version": 3
       },
       {
         "created_at": "2026-12-02T14:14:11.877955+00:00",
@@ -455168,39 +455703,183 @@
           },
           "leg_details": [
             {
+              "player": "Terrence Shannon Jr.",
+              "sport": "NBA",
               "market": "Points Under 12.5",
-              "odds": 3.0,
-              "stake": 0.34,
-              "point": 12.5,
+              "source_market": "points",
               "direction": "under",
+              "point": 12.5,
+              "odds": 3.0,
               "probability": 0.5012,
               "edge_pct": 50.4,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Los Angeles Clippers",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-03",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-11-29",
+                "gamelog_l15_hits": 10,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 12.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 12.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 11.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 6,
+                    "avg": 11.6
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 10,
+                    "avg": 10.6
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 7
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Moda Center|Portland"
+              },
+              "commence_time": "2026-12-03 03:30:00+00:00",
+              "stake": 0.34,
+              "date": "2026-12-02",
+              "created_at": "2026-12-02T14:14:09.722775+00:00",
+              "result": "loss",
+              "actual_value": 21
             },
             {
+              "player": "Terrence Shannon Jr.",
+              "sport": "NBA",
               "market": "Points Under 15.5",
-              "odds": 1.91,
-              "stake": 0.33,
-              "point": 15.5,
+              "source_market": "points",
               "direction": "under",
+              "point": 15.5,
+              "odds": 1.91,
               "probability": 0.6413,
               "edge_pct": 22.4,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Los Angeles Clippers",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-03",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-11-29",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 15.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 15.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 5,
+                    "avg": 11.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 8,
+                    "avg": 11.6
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 12,
+                    "avg": 10.6
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 7
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Moda Center|Portland"
+              },
+              "commence_time": "2026-12-03 03:30:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-02",
+              "created_at": "2026-12-02T14:14:09.722775+00:00",
+              "result": "loss",
+              "actual_value": 21
             },
             {
+              "player": "Terrence Shannon Jr.",
+              "sport": "NBA",
               "market": "Points Under 19.5",
-              "odds": 1.34,
-              "stake": 0.33,
-              "point": 19.5,
+              "source_market": "points",
               "direction": "under",
+              "point": 19.5,
+              "odds": 1.34,
               "probability": 0.8013,
               "edge_pct": 7.8,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 14,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Los Angeles Clippers",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-03",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-11-29",
+                "gamelog_l15_hits": 14,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 19.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 19.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 5,
+                    "avg": 11.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 9,
+                    "avg": 11.6
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 14,
+                    "avg": 10.6
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 9
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Moda Center|Portland"
+              },
+              "commence_time": "2026-12-03 03:30:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-02",
+              "created_at": "2026-12-02T14:14:09.722775+00:00",
+              "result": "loss",
+              "actual_value": 21
             }
           ],
-          "result": "pending",
+          "result": "loss",
           "actual_value": null,
-          "profit": null,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-03T03:30:00+00:00",
           "game_date": null,
@@ -455279,8 +455958,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 02.12.2026\n\n🏀 Terrence Shannon Jr.\n🏟 Minnesota Timberwolves @ Los Angeles Clippers\n\n• Points Under 12.5 @3.00 → 0.34u\n  📈 Prob konservativ 50% · EV konservativ +50.4% · L15 10/15\n• Points Under 15.5 @1.91 → 0.33u\n  📈 Prob konservativ 64% · EV konservativ +22.4% · L15 12/15\n• Points Under 19.5 @1.34 → 0.33u\n  📈 Prob konservativ 80% · EV konservativ +7.8% · L15 14/15\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-03T06:52:13.851162+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 02.12.2026\n\n🏀 Terrence Shannon Jr.\n🏟 Minnesota Timberwolves @ Los Angeles Clippers\n\n❌ Points Under 12.5 @3.00 → 0.34u · Ergebnis 21 · -0.34u\n  📈 Prob konservativ 50% · EV konservativ +50.4% · L15 10/15\n❌ Points Under 15.5 @1.91 → 0.33u · Ergebnis 21 · -0.33u\n  📈 Prob konservativ 64% · EV konservativ +22.4% · L15 12/15\n❌ Points Under 19.5 @1.34 → 0.33u · Ergebnis 21 · -0.33u\n  📈 Prob konservativ 80% · EV konservativ +7.8% · L15 14/15\n\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-03T12:47:05.220684+00:00",
+        "ladder_rung_version": 3
       },
       {
         "created_at": "2026-12-02T14:14:11.877958+00:00",
@@ -456191,8 +456871,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 02.12.2026\n\n🏀 Cade Cunningham\n🏟 Memphis Grizzlies @ Detroit Pistons\n\n• blocks Under 1.5 @1.82 → 1.0u\n📈 Prob 80% · Edge +25.1% · Confidence 95/100\n💡 src:kambi_ub | DATA+: Basket Line vorhanden | Form L5 5/5 · L14(+5 Vorsaison) avg 0.7, 85% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-03T06:52:35.530532+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 02.12.2026\n\n🏀 Cade Cunningham\n🏟 Memphis Grizzlies @ Detroit Pistons\n\n• blocks Under 1.5 @1.82 → 1.0u\n📈 Prob 80% · Edge +25.1% · Confidence 95/100\n💡 src:kambi_ub | DATA+: Basket Line vorhanden | Form L5 5/5 · L14(+5 Vorsaison) avg 0.7, 85% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-03T12:47:10.304551+00:00"
       },
       {
         "created_at": "2026-12-02T16:48:52.328765+00:00",
@@ -457957,7 +458637,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-03"
       },
       {
         "type": "ladder",
@@ -458186,7 +458867,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-03"
       },
       {
         "type": "ladder",
@@ -458478,7 +459160,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-03"
       }
     ],
     "cards": [
@@ -458581,13 +459264,13 @@
             "venue": "SoFi Stadium|Inglewood"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-04 01:15:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-03",
           "team": "",
           "combo_scope": null,
           "probability": 0.9605,
@@ -458697,13 +459380,13 @@
             "venue": "Lenovo Center|Raleigh"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-04 00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-03",
           "team": "",
           "combo_scope": null,
           "probability": 0.9299,
@@ -458813,13 +459496,13 @@
             "venue": "SoFi Stadium|Inglewood"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-04 01:15:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-03",
           "team": "",
           "combo_scope": null,
           "probability": 0.8831,
@@ -458929,13 +459612,13 @@
             "venue": "Scotiabank Arena|Toronto"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-04 00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-03",
           "team": "",
           "combo_scope": null,
           "probability": 0.8484,
@@ -459045,13 +459728,13 @@
             "venue": "Madison Square Garden|New York"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-04 00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-03",
           "team": "",
           "combo_scope": null,
           "probability": 0.8159,
@@ -459161,13 +459844,13 @@
             "venue": "Lenovo Center|Raleigh"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-04 00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-03",
           "team": "",
           "combo_scope": null,
           "probability": 0.785,
@@ -459277,13 +459960,13 @@
             "venue": "Scotiabank Arena|Toronto"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-04 00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-03",
           "team": "",
           "combo_scope": null,
           "probability": 0.7807,
@@ -459393,13 +460076,13 @@
             "venue": "SoFi Stadium|Inglewood"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-04 01:15:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-03",
           "team": "",
           "combo_scope": null,
           "probability": 0.7443,
@@ -459509,13 +460192,13 @@
             "venue": "Lenovo Center|Raleigh"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-04 00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-03",
           "team": "",
           "combo_scope": null,
           "probability": 0.744,
@@ -459626,13 +460309,13 @@
             "venue": "SoFi Stadium|Inglewood"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-04 01:15:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-03",
           "team": "",
           "combo_scope": null,
           "probability": 0.7353,
@@ -459746,13 +460429,13 @@
             "venue": "Moda Center|Portland"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
-          "commence_time": null,
+          "commence_time": "2026-12-04T03:10:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-03",
           "team": "",
           "combo_scope": null,
           "probability": 0.6844,
@@ -459764,7 +460447,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 03.12.2026\n\n🏀 Scoot Henderson\n🏟 UTA Jazz @ POR Trail Blazers\n\n• rebounds Under 2.5 @1.93 → 1.0u\n📈 Prob 68% · Edge +16.5% · Confidence 86/100\n💡 src:draftkings | DATA+: Basket Line vorhanden | Form L5 4/5 · L15(+5 Vorsaison) avg 1.8, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-03T12:46:21.326005+00:00"
       },
       {
         "created_at": "2026-12-03T09:37:36.669034+00:00",
@@ -459869,13 +460555,13 @@
             "venue": "Moda Center|Portland"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
-          "commence_time": null,
+          "commence_time": "2026-12-04T03:10:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-03",
           "team": "",
           "combo_scope": null,
           "probability": 0.6773,
@@ -459887,7 +460573,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 03.12.2026\n\n🏀 Donovan Clingan\n🏟 UTA Jazz @ POR Trail Blazers\n\n• points Under 11.5 @1.94 → 1.0u\n📈 Prob 68% · Edge +16.3% · Confidence 85/100\n💡 src:draftkings | DATA+: Basket Line vorhanden | Form L5 4/5 · L15(+5 Vorsaison) avg 8.8, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-03T12:46:25.981522+00:00"
       },
       {
         "created_at": "2026-12-03T09:37:36.669037+00:00",
@@ -459992,13 +460681,13 @@
             "venue": "United Center|Chicago"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
-          "commence_time": null,
+          "commence_time": "2026-12-04T01:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-03",
           "team": "",
           "combo_scope": null,
           "probability": 0.6739,
@@ -460010,7 +460699,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 03.12.2026\n\n🏀 Matas Buzelis\n🏟 CLE Cavaliers @ CHI Bulls\n\n• points Under 19.5 @1.86 → 1.0u\n📈 Prob 67% · Edge +13.6% · Confidence 82/100\n💡 src:betrivers | DATA+: Basket Line vorhanden | Form L5 4/5 · L15(+11 Vorsaison) avg 15.2, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-03T12:46:30.785410+00:00"
       },
       {
         "created_at": "2026-12-03T09:37:36.669041+00:00",
@@ -460111,13 +460803,13 @@
             "venue": "Madison Square Garden|New York"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-04 00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-03",
           "team": "",
           "combo_scope": null,
           "probability": 0.668,
@@ -460228,13 +460920,13 @@
             "venue": "SoFi Stadium|Inglewood"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-04 01:15:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-03",
           "team": "",
           "combo_scope": null,
           "probability": 0.6625,
@@ -460348,13 +461040,13 @@
             "learning_combined_weight": 1.25
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-04 00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-03",
           "team": "",
           "combo_scope": null,
           "probability": 0.524,
@@ -460394,119 +461086,33 @@
           },
           "leg_details": [
             {
-              "player": "Scoot Henderson",
-              "sport": "NBA",
               "market": "Rebounds Under 3.5",
-              "source_market": "rebounds",
-              "direction": "under",
+              "odds": 1.38,
+              "stake": 0.5,
               "point": 3.5,
-              "odds": 1.3846,
+              "direction": "under",
               "probability": 0.8013,
               "edge_pct": 10.9,
-              "gamelog_l15_hits": 14,
-              "gamelog_l15_n": 15,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "bovada",
-              "game": "Utah Jazz @ Portland Trail Blazers",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-04",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-11-19",
-                "gamelog_l15_hits": 14,
-                "gamelog_l15_n": 15,
-                "gamelog_l15_line": 3.5,
-                "gamelog_l15_direction": "under",
-                "recent_form": {
-                  "version": 1,
-                  "line": 3.5,
-                  "direction": "under",
-                  "l5": {
-                    "n": 5,
-                    "hits": 4,
-                    "avg": 2.2
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 9,
-                    "avg": 2.0
-                  },
-                  "l15": {
-                    "n": 15,
-                    "hits": 14,
-                    "avg": 1.8
-                  },
-                  "previous": {
-                    "n": 10,
-                    "hits": 10
-                  }
-                },
-                "gamelog_n": 15,
-                "venue": "Moda Center|Portland"
-              },
-              "commence_time": "2026-12-04 03:00:00+00:00"
+              "bookmaker": "bovada"
             },
             {
-              "player": "Scoot Henderson",
-              "sport": "NBA",
               "market": "Rebounds Under 2.5",
-              "source_market": "rebounds",
-              "direction": "under",
+              "odds": 1.91,
+              "stake": 0.5,
               "point": 2.5,
-              "odds": 1.9091,
+              "direction": "under",
               "probability": 0.7177,
               "edge_pct": 37.0,
-              "gamelog_l15_hits": 13,
-              "gamelog_l15_n": 15,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "bovada",
-              "game": "Utah Jazz @ Portland Trail Blazers",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-04",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-11-19",
-                "gamelog_l15_hits": 13,
-                "gamelog_l15_n": 15,
-                "gamelog_l15_line": 2.5,
-                "gamelog_l15_direction": "under",
-                "recent_form": {
-                  "version": 1,
-                  "line": 2.5,
-                  "direction": "under",
-                  "l5": {
-                    "n": 5,
-                    "hits": 4,
-                    "avg": 2.2
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 9,
-                    "avg": 2.0
-                  },
-                  "l15": {
-                    "n": 15,
-                    "hits": 13,
-                    "avg": 1.8
-                  },
-                  "previous": {
-                    "n": 10,
-                    "hits": 9
-                  }
-                },
-                "gamelog_n": 15,
-                "venue": "Moda Center|Portland"
-              },
-              "commence_time": "2026-12-04 03:00:00+00:00"
+              "bookmaker": "bovada"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-04T03:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-03",
           "team": "",
           "combo_scope": null,
           "probability": 0.8013,
@@ -460535,9 +461141,34 @@
               "bookmaker": "bovada"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "Rebounds Under 3.5",
+              "odds": 1.38,
+              "stake": 0.5,
+              "point": 3.5,
+              "direction": "under",
+              "probability": 0.8013,
+              "edge_pct": 10.9,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Rebounds Under 2.5",
+              "odds": 1.91,
+              "stake": 0.5,
+              "point": 2.5,
+              "direction": "under",
+              "probability": 0.7177,
+              "edge_pct": 37.0,
+              "bookmaker": "bovada"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 03.12.2026\n\n🏀 Scoot Henderson\n🏟 Utah Jazz @ Portland Trail Blazers\n\n• Rebounds Under 3.5 @1.38 → 0.5u\n  📈 Prob konservativ 80% · EV konservativ +10.9% · L15 14/15\n• Rebounds Under 2.5 @1.91 → 0.5u\n  📈 Prob konservativ 72% · EV konservativ +37.0% · L15 13/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-03T12:46:35.057241+00:00"
       },
       {
         "created_at": "2026-12-03T09:37:36.669054+00:00",
@@ -460568,172 +461199,43 @@
           },
           "leg_details": [
             {
-              "player": "Donovan Clingan",
-              "sport": "NBA",
               "market": "Rebounds Under 13.5",
-              "source_market": "rebounds",
-              "direction": "under",
+              "odds": 1.45,
+              "stake": 0.34,
               "point": 13.5,
-              "odds": 1.4545,
+              "direction": "under",
               "probability": 0.86,
               "edge_pct": 25.1,
-              "gamelog_l15_hits": 15,
-              "gamelog_l15_n": 15,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "bovada",
-              "game": "Utah Jazz @ Portland Trail Blazers",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-04",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-11-27",
-                "gamelog_l15_hits": 15,
-                "gamelog_l15_n": 15,
-                "gamelog_l15_line": 13.5,
-                "gamelog_l15_direction": "under",
-                "recent_form": {
-                  "version": 1,
-                  "line": 13.5,
-                  "direction": "under",
-                  "l5": {
-                    "n": 5,
-                    "hits": 5,
-                    "avg": 11.2
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 10,
-                    "avg": 9.9
-                  },
-                  "l15": {
-                    "n": 15,
-                    "hits": 15,
-                    "avg": 9.0
-                  },
-                  "previous": {
-                    "n": 10,
-                    "hits": 10
-                  }
-                },
-                "gamelog_n": 15,
-                "venue": "Moda Center|Portland"
-              },
-              "commence_time": "2026-12-04 03:00:00+00:00"
+              "bookmaker": "bovada"
             },
             {
-              "player": "Donovan Clingan",
-              "sport": "NBA",
               "market": "Rebounds Under 12.5",
-              "source_market": "rebounds",
-              "direction": "under",
+              "odds": 1.69,
+              "stake": 0.33,
               "point": 12.5,
-              "odds": 1.6897,
+              "direction": "under",
               "probability": 0.8013,
               "edge_pct": 35.4,
-              "gamelog_l15_hits": 14,
-              "gamelog_l15_n": 15,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "bovada",
-              "game": "Utah Jazz @ Portland Trail Blazers",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-04",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-11-27",
-                "gamelog_l15_hits": 14,
-                "gamelog_l15_n": 15,
-                "gamelog_l15_line": 12.5,
-                "gamelog_l15_direction": "under",
-                "recent_form": {
-                  "version": 1,
-                  "line": 12.5,
-                  "direction": "under",
-                  "l5": {
-                    "n": 5,
-                    "hits": 4,
-                    "avg": 11.2
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 9,
-                    "avg": 9.9
-                  },
-                  "l15": {
-                    "n": 15,
-                    "hits": 14,
-                    "avg": 9.0
-                  },
-                  "previous": {
-                    "n": 10,
-                    "hits": 10
-                  }
-                },
-                "gamelog_n": 15,
-                "venue": "Moda Center|Portland"
-              },
-              "commence_time": "2026-12-04 03:00:00+00:00"
+              "bookmaker": "bovada"
             },
             {
-              "player": "Donovan Clingan",
-              "sport": "NBA",
               "market": "Rebounds Under 11.5",
-              "source_market": "rebounds",
-              "direction": "under",
-              "point": 11.5,
               "odds": 2.05,
+              "stake": 0.33,
+              "point": 11.5,
+              "direction": "under",
               "probability": 0.6413,
               "edge_pct": 31.5,
-              "gamelog_l15_hits": 12,
-              "gamelog_l15_n": 15,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "bovada",
-              "game": "Utah Jazz @ Portland Trail Blazers",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-04",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-11-27",
-                "gamelog_l15_hits": 12,
-                "gamelog_l15_n": 15,
-                "gamelog_l15_line": 11.5,
-                "gamelog_l15_direction": "under",
-                "recent_form": {
-                  "version": 1,
-                  "line": 11.5,
-                  "direction": "under",
-                  "l5": {
-                    "n": 5,
-                    "hits": 2,
-                    "avg": 11.2
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 7,
-                    "avg": 9.9
-                  },
-                  "l15": {
-                    "n": 15,
-                    "hits": 12,
-                    "avg": 9.0
-                  },
-                  "previous": {
-                    "n": 10,
-                    "hits": 10
-                  }
-                },
-                "gamelog_n": 15,
-                "venue": "Moda Center|Portland"
-              },
-              "commence_time": "2026-12-04 03:00:00+00:00"
+              "bookmaker": "bovada"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-04T03:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-03",
           "team": "",
           "combo_scope": null,
           "probability": 0.86,
@@ -460772,9 +461274,44 @@
               "bookmaker": "bovada"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "Rebounds Under 13.5",
+              "odds": 1.45,
+              "stake": 0.34,
+              "point": 13.5,
+              "direction": "under",
+              "probability": 0.86,
+              "edge_pct": 25.1,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Rebounds Under 12.5",
+              "odds": 1.69,
+              "stake": 0.33,
+              "point": 12.5,
+              "direction": "under",
+              "probability": 0.8013,
+              "edge_pct": 35.4,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Rebounds Under 11.5",
+              "odds": 2.05,
+              "stake": 0.33,
+              "point": 11.5,
+              "direction": "under",
+              "probability": 0.6413,
+              "edge_pct": 31.5,
+              "bookmaker": "bovada"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 03.12.2026\n\n🏀 Donovan Clingan\n🏟 Utah Jazz @ Portland Trail Blazers\n\n• Rebounds Under 13.5 @1.45 → 0.34u\n  📈 Prob konservativ 86% · EV konservativ +25.1% · L15 15/15\n• Rebounds Under 12.5 @1.69 → 0.33u\n  📈 Prob konservativ 80% · EV konservativ +35.4% · L15 14/15\n• Rebounds Under 11.5 @2.05 → 0.33u\n  📈 Prob konservativ 64% · EV konservativ +31.5% · L15 12/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-03T12:46:39.305070+00:00"
       },
       {
         "created_at": "2026-12-03T09:37:36.669057+00:00",
@@ -460805,225 +461342,53 @@
           },
           "leg_details": [
             {
-              "player": "Josh Giddey",
-              "sport": "NBA",
               "market": "Assists Under 11.5",
-              "source_market": "assists",
-              "direction": "under",
+              "odds": 1.45,
+              "stake": 0.25,
               "point": 11.5,
-              "odds": 1.4545,
+              "direction": "under",
               "probability": 0.7177,
               "edge_pct": 4.4,
-              "gamelog_l15_hits": 13,
-              "gamelog_l15_n": 15,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "bovada",
-              "game": "Cleveland Cavaliers @ Chicago Bulls",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-04",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-12-01",
-                "gamelog_l15_hits": 13,
-                "gamelog_l15_n": 15,
-                "gamelog_l15_line": 11.5,
-                "gamelog_l15_direction": "under",
-                "recent_form": {
-                  "version": 1,
-                  "line": 11.5,
-                  "direction": "under",
-                  "l5": {
-                    "n": 5,
-                    "hits": 4,
-                    "avg": 8.6
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 8,
-                    "avg": 9.0
-                  },
-                  "l15": {
-                    "n": 15,
-                    "hits": 13,
-                    "avg": 8.4
-                  },
-                  "previous": {
-                    "n": 10,
-                    "hits": 9
-                  }
-                },
-                "gamelog_n": 15,
-                "venue": "United Center|Chicago"
-              },
-              "commence_time": "2026-12-04 01:00:00+00:00"
+              "bookmaker": "bovada"
             },
             {
-              "player": "Josh Giddey",
-              "sport": "NBA",
               "market": "Assists Under 10.5",
-              "source_market": "assists",
-              "direction": "under",
+              "odds": 1.74,
+              "stake": 0.25,
               "point": 10.5,
-              "odds": 1.7407,
+              "direction": "under",
               "probability": 0.6413,
               "edge_pct": 11.6,
-              "gamelog_l15_hits": 12,
-              "gamelog_l15_n": 15,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "bovada",
-              "game": "Cleveland Cavaliers @ Chicago Bulls",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-04",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-12-01",
-                "gamelog_l15_hits": 12,
-                "gamelog_l15_n": 15,
-                "gamelog_l15_line": 10.5,
-                "gamelog_l15_direction": "under",
-                "recent_form": {
-                  "version": 1,
-                  "line": 10.5,
-                  "direction": "under",
-                  "l5": {
-                    "n": 5,
-                    "hits": 3,
-                    "avg": 8.6
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 7,
-                    "avg": 9.0
-                  },
-                  "l15": {
-                    "n": 15,
-                    "hits": 12,
-                    "avg": 8.4
-                  },
-                  "previous": {
-                    "n": 10,
-                    "hits": 9
-                  }
-                },
-                "gamelog_n": 15,
-                "venue": "United Center|Chicago"
-              },
-              "commence_time": "2026-12-04 01:00:00+00:00"
+              "bookmaker": "bovada"
             },
             {
-              "player": "Josh Giddey",
-              "sport": "NBA",
               "market": "Assists Under 9.5",
-              "source_market": "assists",
-              "direction": "under",
-              "point": 9.5,
               "odds": 2.2,
+              "stake": 0.25,
+              "point": 9.5,
+              "direction": "under",
               "probability": 0.5012,
               "edge_pct": 10.3,
-              "gamelog_l15_hits": 10,
-              "gamelog_l15_n": 15,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "bovada",
-              "game": "Cleveland Cavaliers @ Chicago Bulls",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-04",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-12-01",
-                "gamelog_l15_hits": 10,
-                "gamelog_l15_n": 15,
-                "gamelog_l15_line": 9.5,
-                "gamelog_l15_direction": "under",
-                "recent_form": {
-                  "version": 1,
-                  "line": 9.5,
-                  "direction": "under",
-                  "l5": {
-                    "n": 5,
-                    "hits": 3,
-                    "avg": 8.6
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 5,
-                    "avg": 9.0
-                  },
-                  "l15": {
-                    "n": 15,
-                    "hits": 10,
-                    "avg": 8.4
-                  },
-                  "previous": {
-                    "n": 10,
-                    "hits": 7
-                  }
-                },
-                "gamelog_n": 15,
-                "venue": "United Center|Chicago"
-              },
-              "commence_time": "2026-12-04 01:00:00+00:00"
+              "bookmaker": "bovada"
             },
             {
-              "player": "Josh Giddey",
-              "sport": "NBA",
               "market": "Assists Under 8.5",
-              "source_market": "assists",
-              "direction": "under",
-              "point": 8.5,
               "odds": 3.0,
+              "stake": 0.25,
+              "point": 8.5,
+              "direction": "under",
               "probability": 0.3733,
               "edge_pct": 12.0,
-              "gamelog_l15_hits": 8,
-              "gamelog_l15_n": 15,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "bovada",
-              "game": "Cleveland Cavaliers @ Chicago Bulls",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-04",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-12-01",
-                "gamelog_l15_hits": 8,
-                "gamelog_l15_n": 15,
-                "gamelog_l15_line": 8.5,
-                "gamelog_l15_direction": "under",
-                "recent_form": {
-                  "version": 1,
-                  "line": 8.5,
-                  "direction": "under",
-                  "l5": {
-                    "n": 5,
-                    "hits": 3,
-                    "avg": 8.6
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 5,
-                    "avg": 9.0
-                  },
-                  "l15": {
-                    "n": 15,
-                    "hits": 8,
-                    "avg": 8.4
-                  },
-                  "previous": {
-                    "n": 10,
-                    "hits": 5
-                  }
-                },
-                "gamelog_n": 15,
-                "venue": "United Center|Chicago"
-              },
-              "commence_time": "2026-12-04 01:00:00+00:00"
+              "bookmaker": "bovada"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-04T01:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-03",
           "team": "",
           "combo_scope": null,
           "probability": 0.7177,
@@ -461072,9 +461437,54 @@
               "bookmaker": "bovada"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "Assists Under 11.5",
+              "odds": 1.45,
+              "stake": 0.25,
+              "point": 11.5,
+              "direction": "under",
+              "probability": 0.7177,
+              "edge_pct": 4.4,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Assists Under 10.5",
+              "odds": 1.74,
+              "stake": 0.25,
+              "point": 10.5,
+              "direction": "under",
+              "probability": 0.6413,
+              "edge_pct": 11.6,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Assists Under 9.5",
+              "odds": 2.2,
+              "stake": 0.25,
+              "point": 9.5,
+              "direction": "under",
+              "probability": 0.5012,
+              "edge_pct": 10.3,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Assists Under 8.5",
+              "odds": 3.0,
+              "stake": 0.25,
+              "point": 8.5,
+              "direction": "under",
+              "probability": 0.3733,
+              "edge_pct": 12.0,
+              "bookmaker": "bovada"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 03.12.2026\n\n🏀 Josh Giddey\n🏟 Cleveland Cavaliers @ Chicago Bulls\n\n• Assists Under 11.5 @1.45 → 0.25u\n  📈 Prob konservativ 72% · EV konservativ +4.4% · L15 13/15\n• Assists Under 10.5 @1.74 → 0.25u\n  📈 Prob konservativ 64% · EV konservativ +11.6% · L15 12/15\n• Assists Under 9.5 @2.20 → 0.25u\n  📈 Prob konservativ 50% · EV konservativ +10.3% · L15 10/15\n• Assists Under 8.5 @3.00 → 0.25u\n  📈 Prob konservativ 37% · EV konservativ +12.0% · L15 8/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-03T12:46:44.107889+00:00"
       }
     ]
   }
