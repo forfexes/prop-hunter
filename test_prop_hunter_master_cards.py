@@ -83,3 +83,30 @@ def test_provenance_accepts_master_with_margin_and_rejects_altered():
 def test_handle_never_drawn_in_image():
     import inspect
     assert "@prophunter" not in inspect.getsource(P).replace('"@prophunter" not in', "")
+
+
+@pytest.mark.parametrize("n", [2, 3, 4, 5, 6])
+def test_master_ladder_large_portrait_and_separate_name(monkeypatch, n):
+    photos = []
+    panels = []
+    real_cutout, real_panel = P._cutout, P._panel
+
+    def capture_cutout(im, source, box, *args, **kwargs):
+        photos.append(box)
+        return real_cutout(im, source, box, *args, **kwargs)
+
+    def capture_panel(im, box, *args, **kwargs):
+        panels.append(box)
+        return real_panel(im, box, *args, **kwargs)
+
+    monkeypatch.setattr(P, "_cutout", capture_cutout)
+    monkeypatch.setattr(P, "_panel", capture_panel)
+    rows = [row(label=f"UNDER {15.5-i}", result="GEWONNEN") for i in range(n)]
+    assert size(P.render_ladder("L", "Sa 28.11.2026", TEAMS, rows, "Einsatz 1u")) == (1080, 1440)
+    assert len(photos) == 1
+    x0, y0, x1, y1 = photos[0]
+    assert x1 - x0 >= 500
+    assert y1 - y0 >= 580
+    # No left-side name panel may cover the visible player.
+    assert all(x >= x1 or y >= y1 or xx <= x0 or yy <= y0
+               for x, y, xx, yy in panels if y >= 550)
