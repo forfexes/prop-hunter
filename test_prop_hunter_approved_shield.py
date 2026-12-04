@@ -12,7 +12,8 @@ from test_prop_hunter_master_cards import TEAMS, row
 
 
 @pytest.mark.parametrize("sport", M.SPORTS)
-def test_exact_owner_shield_in_production_render(sport):
+def test_exact_owner_shield_in_production_render(sport, monkeypatch):
+    monkeypatch.setenv("PH_MASTER_CARDS", "1")
     assert hashlib.sha256(M.SHIELD_LOGO.read_bytes()).hexdigest() == M.SHIELD_SHA256
     rows = [row(label="Under 12.5"), row(label="Under 11.5")]
     if sport == "nba":
