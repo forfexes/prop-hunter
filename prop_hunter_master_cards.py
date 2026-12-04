@@ -2,7 +2,7 @@
 
 No baked screenshots, no opaque patches, no placeholder dashes: every value
 shown comes from the row data; a missing window/metric is simply not drawn.
-The Telegram handle never appears in the image (it is sent as caption text).
+The Telegram paper plane and handle occupy a footer inside the poster only.
 Fails closed (ValueError) when a real photo, crest, quote or name is missing.
 """
 from __future__ import annotations
@@ -74,7 +74,7 @@ def _nhl_arena_bytes():
         sd.line([(0, y), (W, y)], fill=(2, 8, 20, int(70 + 70 * t * t)))
     im.alpha_composite(shade)
     logo = Image.open(root / "prop_hunter_nhl_logo.png").convert("RGBA")
-    logo.thumbnail((118, 138), Image.Resampling.LANCZOS)
+    logo.thumbnail((86, 102), Image.Resampling.LANCZOS)
     im.alpha_composite(logo, (24, 20))
     return im.tobytes()
 
@@ -95,7 +95,7 @@ def _nfl_arena_bytes():
         sd.line([(0, y), (W, y)], fill=(2, 8, 20, int(70 + 70 * t * t)))
     im.alpha_composite(shade)
     logo = Image.open(root / "prop_hunter_nfl_logo.png").convert("RGBA")
-    logo.thumbnail((112, 138), Image.Resampling.LANCZOS)
+    logo.thumbnail((86, 102), Image.Resampling.LANCZOS)
     im.alpha_composite(logo, (24, 20))
     return im.tobytes()
 
@@ -365,11 +365,30 @@ def _when(im, subtitle, y):
     return True
 
 
+TELEGRAM_BADGE_BOX = (748, 1388, 1047, 1431)
+
+
+def draw_telegram_footer(im):
+    """Vector paper plane plus one handle, above the transport metadata gutter."""
+    x0, y0, x1, y1 = TELEGRAM_BADGE_BOX
+    d = ImageDraw.Draw(im, "RGBA")
+    d.rounded_rectangle(TELEGRAM_BADGE_BOX, radius=18, fill=(5, 23, 40, 255),
+                        outline=CYAN + (255,), width=2)
+    x, y = x0 + 20, y0 + 10
+    d.polygon([(x, y + 9), (x + 29, y), (x + 23, y + 23),
+               (x + 14, y + 17), (x + 10, y + 21), (x + 10, y + 13)],
+              fill=CYAN + (255,))
+    d.line([(x + 10, y + 13), (x + 23, y + 5), (x + 14, y + 17)],
+           fill=(5, 23, 40, 255), width=2)
+    _text(d, (x0 + 64, (y0 + y1) // 2), "@prophunter", x1 - x0 - 82, 29, WHITE, "lm")
+
+
 def _foot(im, y, settlement):
     label, col = _state(settlement)
     _plate(im, (170, y, 910, y + 84), GOLD, skew=28)
     d = ImageDraw.Draw(im)
     _text(d, (540, y + 42), f"AUSWERTUNG   {label}", 640, 42, col)
+    draw_telegram_footer(im)
 
 
 def _png(im):
@@ -388,24 +407,21 @@ def _need(row, key):
 def render_single(title, subtitle, teams, row, footer="", settlement="OFFEN"):
     im = _canvas()
     _head(im, "PRO TIP — SINGLE")
-    _teams(im, teams, 400, 190)
-    _when(im, subtitle, 590)
+    _teams(im, teams, 374, 165)
+    _when(im, subtitle, 515)
     name, label, odds = str(_need(row, "name")), str(_need(row, "label")), _odds(row.get("odds"))
-    _cutout(im, row.get("photo"), (20, 690, 470, 1050))
-    # The NFL title/price column must not touch the portrait, even with a
-    # wide cutout. Leave room for the visible plate's outer glow as well.
-    nfl = _CTX["sport"] == "nfl"
-    left, center = (510, 780) if nfl else (440, 745)
-    _plate(im, (left, 700, 1050, 790), GOLD)
+    _cutout(im, row.get("photo"), (30, 610, 485, 1050))
+    # Reserve separate columns for every sport; leave room for the name plate glow.
+    _plate(im, (520, 674, 1050, 772), GOLD)
     d = ImageDraw.Draw(im)
-    _text(d, (center, 745), name, 480 if nfl else 540, 46)
+    _text(d, (785, 724), name, 480, 50)
     market = str(title or "").strip()
     if market and market.upper() not in ("SINGLE", "PRO TIP — SINGLE"):
-        _text(d, (center, 826), market.upper(), 520 if nfl else 560, 30, CYAN)
-    _plate(im, (left, 850, 800, 950), GREEN, fill=(4, 44, 35, 225))
-    _text(ImageDraw.Draw(im), ((left + 800) // 2, 900), label, 250 if nfl else 330, 40)
-    _plate(im, (820, 850, 1050, 950), GOLD, fill=(65, 39, 5, 230))
-    _text(ImageDraw.Draw(im), (935, 900), odds, 200, 46, GOLD)
+        _text(d, (785, 805), market.upper(), 480, 32, CYAN)
+    _plate(im, (520, 840, 813, 946), GREEN, fill=(4, 33, 32, 235))
+    _text(ImageDraw.Draw(im), (667, 891), label, 245, 40)
+    _plate(im, (834, 840, 1050, 946), GOLD, fill=(50, 33, 9, 235))
+    _text(ImageDraw.Draw(im), (942, 891), odds, 171, 49, GOLD)
     # Statistic panels: only real windows / metrics / stake.
     panels = []
     form = _windows(row.get("form"))
@@ -492,32 +508,34 @@ def render_ladder(title, subtitle, teams, rows, footer="", settlement="OFFEN"):
 
 def render_list(kind, title, subtitle, teams, rows, footer="", settlement="OFFEN"):
     """Builder / lottery: one row per verified leg with its real portrait."""
-    if not 2 <= len(rows) <= 10:
-        raise ValueError("Master list card supports 2-10 legs")
+    if not 2 <= len(rows) <= 12:
+        raise ValueError("Master list card supports 2-12 legs")
     im = _canvas()
     _head(im, "PRO TIP — " + {"builder": "BUILDER", "kombi": "KOMBI", "cross": "CROSS"}.get(kind, "LOTTERY"))
     top = 290
-    if len(teams) == 2:
-        _teams(im, teams, 400, 150)
-        _when(im, subtitle, 560)
-        top = 650
     n = len(rows)
+    if len(teams) == 2:
+        dense = n > 6
+        _teams(im, teams, 342 if dense else 380, 105 if dense else 135)
+        _when(im, subtitle, 448 if dense else 502)
+        top = 530 if dense else 590
     total = re.search(r"\b(Quote|Berechnet|FORMEL-QA)\s+(\d+(?:[.,]\d+)?)", str(footer or ""), re.I)
     bottom = 1190 if total else 1250
     rh = min(130, (bottom - top) // n)
     for i, r in enumerate(rows):
         y = top + i * rh
         _panel(im, (40, y, 1040, y + rh - 12), CYAN, 20)
-        compact = rh < 92 or _CTX["sport"] != "nba"
+        compact = rh < 92
         dd = ImageDraw.Draw(im)
         mid = y + (rh - 12) // 2
-        if not compact:
-            _cutout(im, r.get("photo"), (50, y + 6, 50 + rh - 24, y + rh - 18))
+        photo = r.get("photo")
+        if photo is not None:
+            _cutout(im, photo, (52, y + 2, 52 + rh - 15, y + rh - 14))
             dd = ImageDraw.Draw(im)
-        x = 50 + (rh if not compact else 20)
-        fs_n, fs_l, off = (34, 30, 22) if not compact else (26, 21, 14)
+        x = 58 + (rh if photo is not None else 14)
+        fs_n, fs_l, off = (34, 30, 22) if not compact else (23, 18, 11)
         _text(dd, (x, mid - off), str(_need(r, "name")), 540, fs_n, WHITE, "lm")
-        _text(dd, (x, mid + off - (2 if compact else 0)), str(_need(r, "label")), 540, fs_l, GOLD, "lm")
+        _text(dd, (x, mid + off), str(_need(r, "label")), 540, fs_l, GOLD, "lm")
         _text(dd, (1015, mid - (10 if compact else 14)), _odds(r.get("odds")), 220, 32 if compact else 40, GOLD, "rm")
         w = _windows(r.get("form"))
         if w:
@@ -552,6 +570,7 @@ def is_master_card(png):
     from PIL import ImageChops
     for sport in SPORTS:
         canvas = Image.frombytes("RGBA", (W, H), _sport_bytes(sport))
+        draw_telegram_footer(canvas)
         master = canvas.convert("RGB")
         if all(ImageChops.difference(body.crop(b), master.crop(b)).getbbox() is None
                for b in ((0, 0, 170, 170), (0, 1404, W, H))):

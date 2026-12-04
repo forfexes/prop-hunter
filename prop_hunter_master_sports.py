@@ -72,20 +72,22 @@ def nhl(kind, rows_in, assets, price, calculated, result, l10, l15, away_home_na
     away, home = away_home_names
     rows = []
     if kind in ("single", "ladder"):
-        teams = [(away, img(assets["away"])), (home, img(assets["home"]))]
-        photo = img(assets["player"])
+        prefix = "" if kind == "single" else "leg_0_"
+        teams = [(away, img(assets[prefix + "away"])), (home, img(assets[prefix + "home"]))]
+        photo = img(assets[prefix + "player"])
         market = ""
         for r in rows_in:
             label, market = _split_bet(r["market"])
             rows.append(dict(name=r["player"], label=label if kind == "single" else r["market"], odds=r["odds"],
-                             photo=photo, form=_form(("L10", l10), ("L15", l15)) if kind == "single" else ""))
+                             photo=photo, form=_form(("L10", l10), ("L15", l15)) if kind == "single" else r.get("form", "")))
         teams_arg = teams
     else:
         teams_arg = []
         if kind == "builder":
             teams_arg = [(away, img(assets["leg_0_away"])), (home, img(assets["leg_0_home"]))]
         for i, r in enumerate(rows_in):
-            rows.append(dict(name=r["player"], label=r["market"], odds=r["odds"], form=r.get("form", "")))
+            rows.append(dict(name=r["player"], label=r["market"], odds=r["odds"], form=r.get("form", ""),
+                             photo=img(assets[f"leg_{i}_player"])))
     footer = "" if kind in ("single", "ladder") else (f"Berechnet {price}" if calculated else f"Quote {price}")
     if kind in ("single", "ladder") and stake:
         footer = f"Einsatz {float(stake):g}u"

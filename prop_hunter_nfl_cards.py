@@ -155,18 +155,19 @@ def _legacy_render_nfl_pick(pick, details, cards, *, formula_quote=None):
             text(cards._form_text(features), (450, 1010), 27, color=ice)
             text(cards._result_text(vars(pick)), (450, 1060), 24)
         else:
-            if not 2 <= len(details) <= 4:
-                raise ValueError("NFL ladder requires two to four rungs")
+            if not 2 <= len(details) <= 6:
+                raise ValueError("NFL ladder requires two to six rungs")
+            pitch = min(96, 352 // len(details))
             for i, leg in enumerate(details):
-                y = 728 + i*96
+                y = 728 + i*pitch
                 text(cards._label(leg).upper(), (52, y+16), 27, 575, anchor="lm")
                 text(f"{float(leg['odds']):.2f}", (840, y+16), 29, color=ice, anchor="rm")
                 stats = "   ·   ".join(filter(None, (cards._ladder_exact_form(leg), model(leg), cards._result_text(leg))))
-                text(stats, (52, y+55), 24, 790, color=ice, anchor="lm")
-                rule(y+78)
+                text(stats, (52, y+round(.60*pitch)), min(24, pitch//3), 790, color=ice, anchor="lm")
+                rule(y+round(.83*pitch))
     else:
-        if not 2 <= len(details) <= 6 or not all(str(d.get("player") or "").strip() for d in details):
-            raise ValueError("NFL combo requires two to six named legs")
+        if not 2 <= len(details) <= 12 or not all(str(d.get("player") or "").strip() for d in details):
+            raise ValueError("NFL combo requires two to twelve named legs")
         games = [fixture(d.get("game") or d.get("match") or (pick.game if title == "BUILDER" else "")) for d in details]
         distinct = {frozenset(game) for game in games}
         if (title == "BUILDER" and (len(distinct) != 1 or frozenset(fixture(pick.game)) not in distinct)) or (title == "CROSS" and len(distinct) < 2):
@@ -180,14 +181,14 @@ def _legacy_render_nfl_pick(pick, details, cards, *, formula_quote=None):
             y = 333+i*row_height
             rule(y)
             if title != "BUILDER":
-                logos(game, 90, y+34, 26, 45)
+                logos(game, 90, y+round(.32*row_height), min(26, row_height//3), 45)
                 text(" vs ".join(TEAMS[code].upper() for code in game),
-                     (90, y+69), 15, 120, color=ice)
+                     (90, y+round(.76*row_height)), 15, 120, color=ice)
             x = 55 if title == "BUILDER" else 151
-            text(str(leg.get("player") or "").upper(), (x, y+20), 30, 840-x, anchor="lm")
-            text(cards._label(leg), (x, y+48), 24, 840-x, anchor="lm")
+            text(str(leg.get("player") or "").upper(), (x, y+round(.20*row_height)), min(30, row_height//3), 840-x, anchor="lm")
+            text(cards._label(leg), (x, y+round(.50*row_height)), min(24, row_height//3), 840-x, anchor="lm")
             evidence = "   ·   ".join(filter(None, (cards._form_text(leg.get("features") or {}), cards._result_text(leg))))
-            text(evidence, (x, y+76), 21, 840-x, color=ice, anchor="lm")
+            text(evidence, (x, y+round(.81*row_height)), min(21, row_height//3), 840-x, color=ice, anchor="lm")
         rule(333+row_height*len(details))
         if formula_quote is None:
             text(f"GESAMTQUOTE {float(pick.odds):.2f}", (450, 980), 49)
@@ -250,8 +251,16 @@ def render_nfl_pick(pick, details, cards, *, formula_quote=None):
         stake = getattr(pick, "stake", None)
         footer = f"Einsatz {float(stake):g}u" if stake else ""
         return S.render("nfl", mk, subtitle, team_pair(pick.game), rows, footer, result, title=market)
-    rows = [dict(name=str(d.get("player") or ""), label=cards._label(d), odds=d["odds"],
-                 form=cards._form_text(d.get("features") or {})) for d in details]
+    rows = []
+    portraits = {}
+    for d in details:
+        name = str(d.get("player") or "").strip()
+        teams_for_leg = fixture(d.get("game") or d.get("match") or (pick.game if mk == "builder" else ""))
+        key = (name, teams_for_leg)
+        if key not in portraits:
+            portraits[key] = _fixture_portrait(name, teams_for_leg, cards)
+        rows.append(dict(name=name, label=cards._label(d), odds=d["odds"],
+                         photo=portraits[key], form=cards._form_text(d.get("features") or {})))
     teams = team_pair(pick.game) if mk == "builder" else []
     footer = f"Berechnet {formula_quote:.2f}" if formula_quote is not None else f"Quote {float(pick.odds):.2f}"
     return S.render("nfl", mk, subtitle, teams, rows, footer, result)
