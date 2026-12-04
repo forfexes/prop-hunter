@@ -438,26 +438,27 @@ def render_ladder(title, subtitle, teams, rows, footer="", settlement="OFFEN"):
     _text(d, (270, 365 + 105), teams[0][0], 380, 30)
     _text(d, (810, 365 + 105), teams[1][0], 380, 30)
     _when(im, subtitle, 510)
-    _cutout(im, rows[0].get("photo"), (10, 610, 400, 1180))
-    _panel(im, (30, 1100, 390, 1170), CYAN, 18)
-    _text(ImageDraw.Draw(im), (210, 1135), str(rows[0]["name"]), 330, 34)
+    # Keep the portrait aspect ratio; reserve a separate name strip below it.
+    _cutout(im, rows[0].get("photo"), (10, 550, 510, 1130))
+    _panel(im, (25, 1140, 495, 1205), CYAN, 18)
+    _text(ImageDraw.Draw(im), (260, 1172), str(rows[0]["name"]), 435, 34)
     n = len(rows)
     rh = min(150, 600 // n)
     top = 610 + (600 - rh * n) // 2
     for i, r in enumerate(rows):
         y = top + i * rh
-        _panel(im, (420, y, 1050, y + rh - 14), CYAN, 20)
+        _panel(im, (525, y, 1050, y + rh - 14), CYAN, 20)
         dd = ImageDraw.Draw(im)
-        _text(dd, (452, y + 30), f"{i + 1}. STUFE", 160, 24, GOLD, "lm")
-        _text(dd, (452, y + (rh - 14) // 2 + 10), str(_need(r, "label")), 360, 38, WHITE, "lm")
-        _text(dd, (1020, y + (rh - 14) // 2 - 2), _odds(r.get("odds")), 200, 44, GOLD, "rm")
+        _text(dd, (545, y + 30), f"{i + 1}. STUFE", 150, 24, GOLD, "lm")
+        _text(dd, (545, y + (rh - 14) // 2 + 10), str(_need(r, "label")), 300, 36, WHITE, "lm")
+        _text(dd, (1020, y + (rh - 14) // 2 - 2), _odds(r.get("odds")), 155, 42, GOLD, "rm")
         w = _windows(r.get("form"))
         if w:
             _text(dd, (1020, y + rh - 14 - 26), "  ".join(f"{a} {b}" for a, b in w), 330, 22, GREEN, "rm")
         res = str(r.get("result") or "").strip()
         if res:
             col = RED if "VERLOREN" in res.upper() else GREEN if "GEWONNEN" in res.upper() else WHITE
-            _text(dd, (452, y + rh - 14 - 26), res, 220, 22, col, "lm")
+            _text(dd, (545, y + rh - 14 - 26), res, 220, 22, col, "lm")
     stake = re.search(r"Einsatz\s+([\d.,]+u)", str(footer), re.I)
     if stake:
         _panel(im, (690, 1218, 1050, 1276), GOLD, 16)
