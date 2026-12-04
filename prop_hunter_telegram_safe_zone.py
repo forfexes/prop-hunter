@@ -3,7 +3,7 @@
 Telegram draws message time/edit metadata over the bottom-right of photo
 thumbnails. Append a metadata-only gutter UNDER the completed original card;
 never resize, crop, repaint or move any of the owner's card pixels. The gutter
-is a repeat of the last, text-free scanline of the finished stadium image.
+is a solid dark metadata area, never a stretched stadium scanline.
 This is independent of device-specific Telegram UI geometry.
 """
 from __future__ import annotations
@@ -13,6 +13,7 @@ import io
 from PIL import Image, ImageChops
 
 PNG = b"\x89PNG\r\n\x1a\n"
+METADATA_RGB = (3, 15, 29)
 
 
 def margin_height(body_height: int) -> int:
@@ -35,12 +36,9 @@ def append_owner_margin(png: bytes) -> bytes:
     width, height = original.size
     gap = margin_height(height)
     # Preserve the rendered owner image EXACTLY. Only the extra, empty area
-    # is filled with actual floor pixels; no old text/odds are painted over.
-    last_line = original.crop((0, height - 1, width, height))
-    background = last_line.resize((width, gap), Image.Resampling.NEAREST)
-    result = Image.new("RGB", (width, height + gap))
+    # uses a plain metadata background; never stretch arena artwork.
+    result = Image.new("RGB", (width, height + gap), METADATA_RGB)
     result.paste(original, (0, 0))
-    result.paste(background, (0, height))
     output = io.BytesIO()
     result.save(output, "PNG", optimize=True)
     return output.getvalue()
@@ -60,11 +58,9 @@ def split_owner_margin(img: Image.Image, body_heights: tuple[int, ...]):
         if source.height != height + margin_height(height):
             continue
         gap = source.height - height
-        repeated = source.crop((0, height - 1, source.width, height)).resize(
-            (source.width, gap), Image.Resampling.NEAREST
-        )
+        expected = Image.new("RGB", (source.width, gap), METADATA_RGB)
         actual = source.crop((0, height, source.width, source.height))
-        if ImageChops.difference(repeated, actual).getbbox() is not None:
+        if ImageChops.difference(expected, actual).getbbox() is not None:
             raise ValueError("Telegram margin has nonempty or altered content")
         return source.crop((0, 0, source.width, height)), True
     raise ValueError("Telegram owner card has invalid full-height geometry")

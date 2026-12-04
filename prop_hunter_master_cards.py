@@ -2,11 +2,12 @@
 
 No baked screenshots, no opaque patches, no placeholder dashes: every value
 shown comes from the row data; a missing window/metric is simply not drawn.
-The Telegram handle never appears in the image (it is sent as caption text).
+The Telegram paper plane and handle occupy a footer inside the poster only.
 Fails closed (ValueError) when a real photo, crest, quote or name is missing.
 """
 from __future__ import annotations
 
+import hashlib
 import io
 import re
 from functools import lru_cache
@@ -16,6 +17,10 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent
 MASTER = ROOT / "assets" / "prop_hunter_arena_master.png"
+SHIELD_LOGO = ROOT / "assets" / "prop_hunter_shield_logo.png"
+SHIELD_SHA256 = "d1776d7d2660910b562864e55928a5b533ce0bb3a51e65df1209bf0f794c509c"
+_SHIELD_POS = (297, 1)
+_SHIELD_SIZE = (486, 162)
 W, H = 1080, 1440
 CYAN, GOLD, GREEN, RED, WHITE = (60, 200, 255), (255, 205, 70), (60, 235, 140), (255, 90, 90), (245, 248, 255)
 NAVY = (5, 14, 30)
@@ -69,7 +74,7 @@ def _nhl_arena_bytes():
         sd.line([(0, y), (W, y)], fill=(2, 8, 20, int(70 + 70 * t * t)))
     im.alpha_composite(shade)
     logo = Image.open(root / "prop_hunter_nhl_logo.png").convert("RGBA")
-    logo.thumbnail((118, 138), Image.Resampling.LANCZOS)
+    logo.thumbnail((86, 102), Image.Resampling.LANCZOS)
     im.alpha_composite(logo, (24, 20))
     return im.tobytes()
 
@@ -90,7 +95,7 @@ def _nfl_arena_bytes():
         sd.line([(0, y), (W, y)], fill=(2, 8, 20, int(70 + 70 * t * t)))
     im.alpha_composite(shade)
     logo = Image.open(root / "prop_hunter_nfl_logo.png").convert("RGBA")
-    logo.thumbnail((112, 138), Image.Resampling.LANCZOS)
+    logo.thumbnail((86, 102), Image.Resampling.LANCZOS)
     im.alpha_composite(logo, (24, 20))
     return im.tobytes()
 
@@ -300,27 +305,38 @@ def _state(settlement):
     return s.upper() or "OFFEN", GOLD
 
 
-def _crown(im, cx, top, w=96, h=56):
-    """Gold crown above the title (code-drawn, same idea as NETRATTLER)."""
-    x0, y1 = cx - w // 2, top + h
-    pts = [(x0, y1), (x0 - 4, top + 8), (x0 + w * 0.25, top + h * 0.45), (cx, top),
-           (x0 + w * 0.75, top + h * 0.45), (x0 + w + 4, top + 8), (x0 + w, y1)]
-    glow = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    ImageDraw.Draw(glow).polygon(pts, fill=GOLD + (150,))
-    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(9)))
-    d = ImageDraw.Draw(im, "RGBA")
-    d.polygon(pts, fill=GOLD + (255,), outline=(255, 240, 180, 255))
-    d.rectangle((x0, y1 - 10, x0 + w, y1), fill=(230, 160, 30, 255))
-    for px, py in ((x0 - 4, top + 8), (cx, top), (x0 + w + 4, top + 8)):
-        d.ellipse((px - 6, py - 6, px + 6, py + 6), fill=(255, 245, 200, 255))
+@lru_cache(maxsize=1)
+def _owner_shield_bytes():
+    try:
+        data = SHIELD_LOGO.read_bytes()
+    except OSError as exc:
+        raise ValueError("Approved Prop Hunter shield missing") from exc
+    if hashlib.sha256(data).hexdigest() != SHIELD_SHA256:
+        raise ValueError("Approved Prop Hunter shield asset changed")
+    with Image.open(io.BytesIO(data)) as original:
+        if original.width * _SHIELD_SIZE[1] != original.height * _SHIELD_SIZE[0]:
+            raise ValueError("Approved Prop Hunter shield proportions changed")
+        shield = original.convert("RGB").resize(_SHIELD_SIZE, Image.Resampling.LANCZOS).convert("RGBA")
+    # Blend only the artwork's plain navy perimeter into the arena.
+    # The shield and lettering are entirely inside the fully opaque region.
+    width, height = shield.size
+    edge = Image.new("L", shield.size)
+    edge.putdata([
+        round(255 * min(1, x / 12, (width - 1 - x) / 12, y / 4, (height - 1 - y) / 4))
+        for y in range(height) for x in range(width)
+    ])
+    shield.putalpha(edge)
+    return shield.tobytes()
+
+
+def _draw_owner_shield(im):
+    shield = Image.frombytes("RGBA", _SHIELD_SIZE, _owner_shield_bytes())
+    im.alpha_composite(shield, _SHIELD_POS)
 
 
 def _head(im, kind_label):
-    d = ImageDraw.Draw(im, "RGBA")
-    _crown(im, 540, 14)
-    _text(d, (540, 104), "PROP HUNTER", 640, 84, WHITE)
-    d.line([(300, 150), (780, 150)], fill=GOLD + (255,), width=3)
     _gold_pill(im, (230, 168, 850, 252))
+    _draw_owner_shield(im)
     _text(ImageDraw.Draw(im), (540, 210), kind_label, 520, 52, (14, 10, 0))
 
 
@@ -349,11 +365,30 @@ def _when(im, subtitle, y):
     return True
 
 
+TELEGRAM_BADGE_BOX = (748, 1388, 1047, 1431)
+
+
+def draw_telegram_footer(im):
+    """Vector paper plane plus one handle, above the transport metadata gutter."""
+    x0, y0, x1, y1 = TELEGRAM_BADGE_BOX
+    d = ImageDraw.Draw(im, "RGBA")
+    d.rounded_rectangle(TELEGRAM_BADGE_BOX, radius=18, fill=(5, 23, 40, 255),
+                        outline=CYAN + (255,), width=2)
+    x, y = x0 + 20, y0 + 10
+    d.polygon([(x, y + 9), (x + 29, y), (x + 23, y + 23),
+               (x + 14, y + 17), (x + 10, y + 21), (x + 10, y + 13)],
+              fill=CYAN + (255,))
+    d.line([(x + 10, y + 13), (x + 23, y + 5), (x + 14, y + 17)],
+           fill=(5, 23, 40, 255), width=2)
+    _text(d, (x0 + 64, (y0 + y1) // 2), "@prophunter", x1 - x0 - 82, 29, WHITE, "lm")
+
+
 def _foot(im, y, settlement):
     label, col = _state(settlement)
     _plate(im, (170, y, 910, y + 84), GOLD, skew=28)
     d = ImageDraw.Draw(im)
     _text(d, (540, y + 42), f"AUSWERTUNG   {label}", 640, 42, col)
+    draw_telegram_footer(im)
 
 
 def _png(im):
@@ -372,20 +407,21 @@ def _need(row, key):
 def render_single(title, subtitle, teams, row, footer="", settlement="OFFEN"):
     im = _canvas()
     _head(im, "PRO TIP — SINGLE")
-    _teams(im, teams, 400, 190)
-    _when(im, subtitle, 590)
+    _teams(im, teams, 374, 165)
+    _when(im, subtitle, 515)
     name, label, odds = str(_need(row, "name")), str(_need(row, "label")), _odds(row.get("odds"))
-    _cutout(im, row.get("photo"), (20, 690, 470, 1050))
-    _plate(im, (440, 700, 1050, 790), GOLD)
+    _cutout(im, row.get("photo"), (30, 610, 485, 1050))
+    # Reserve separate columns for every sport; leave room for the name plate glow.
+    _plate(im, (520, 674, 1050, 772), GOLD)
     d = ImageDraw.Draw(im)
-    _text(d, (745, 745), name, 540, 46)
+    _text(d, (785, 724), name, 480, 50)
     market = str(title or "").strip()
     if market and market.upper() not in ("SINGLE", "PRO TIP — SINGLE"):
-        _text(d, (745, 826), market.upper(), 560, 30, CYAN)
-    _plate(im, (440, 850, 800, 950), GREEN, fill=(4, 44, 35, 225))
-    _text(ImageDraw.Draw(im), (620, 900), label, 330, 40)
-    _plate(im, (820, 850, 1050, 950), GOLD, fill=(65, 39, 5, 230))
-    _text(ImageDraw.Draw(im), (935, 900), odds, 200, 46, GOLD)
+        _text(d, (785, 805), market.upper(), 480, 32, CYAN)
+    _plate(im, (520, 840, 813, 946), GREEN, fill=(4, 33, 32, 235))
+    _text(ImageDraw.Draw(im), (667, 891), label, 245, 40)
+    _plate(im, (834, 840, 1050, 946), GOLD, fill=(50, 33, 9, 235))
+    _text(ImageDraw.Draw(im), (942, 891), odds, 171, 49, GOLD)
     # Statistic panels: only real windows / metrics / stake.
     panels = []
     form = _windows(row.get("form"))
@@ -438,26 +474,30 @@ def render_ladder(title, subtitle, teams, rows, footer="", settlement="OFFEN"):
     _text(d, (270, 365 + 105), teams[0][0], 380, 30)
     _text(d, (810, 365 + 105), teams[1][0], 380, 30)
     _when(im, subtitle, 510)
-    _cutout(im, rows[0].get("photo"), (10, 610, 400, 1180))
-    _panel(im, (30, 1100, 390, 1170), CYAN, 18)
-    _text(ImageDraw.Draw(im), (210, 1135), str(rows[0]["name"]), 330, 34)
+    # Full-height portrait beside every rung, with a separate name strip.
+    # Start below the date panel and keep the original proportional fit.
+    _cutout(im, rows[0].get("photo"), (10, 585, 520, 1210))
+    _panel(im, (25, 1218, 505, 1276), CYAN, 18)
+    _text(ImageDraw.Draw(im), (265, 1247), str(rows[0]["name"]), 430, 34)
     n = len(rows)
     rh = min(150, 600 // n)
     top = 610 + (600 - rh * n) // 2
     for i, r in enumerate(rows):
         y = top + i * rh
-        _panel(im, (420, y, 1050, y + rh - 14), CYAN, 20)
+        panel_h = rh - 14
+        _panel(im, (535, y, 1050, y + panel_h), CYAN, 20)
         dd = ImageDraw.Draw(im)
-        _text(dd, (452, y + 30), f"{i + 1}. STUFE", 160, 24, GOLD, "lm")
-        _text(dd, (452, y + (rh - 14) // 2 + 10), str(_need(r, "label")), 360, 38, WHITE, "lm")
-        _text(dd, (1020, y + (rh - 14) // 2 - 2), _odds(r.get("odds")), 200, 44, GOLD, "rm")
+        step_y, market_y, footer_y = (y + round(panel_h * p) for p in (0.20, 0.49, 0.82))
+        _text(dd, (555, step_y), f"{i + 1}. STUFE", 150, 22, GOLD, "lm")
+        _text(dd, (555, market_y), str(_need(r, "label")), 310, 34, WHITE, "lm")
+        _text(dd, (1030, market_y), _odds(r.get("odds")), 147, 40, GOLD, "rm")
         w = _windows(r.get("form"))
         if w:
-            _text(dd, (1020, y + rh - 14 - 26), "  ".join(f"{a} {b}" for a, b in w), 330, 22, GREEN, "rm")
+            _text(dd, (1030, footer_y), "  ".join(f"{a} {b}" for a, b in w), 285, 22, GREEN, "rm")
         res = str(r.get("result") or "").strip()
         if res:
             col = RED if "VERLOREN" in res.upper() else GREEN if "GEWONNEN" in res.upper() else WHITE
-            _text(dd, (452, y + rh - 14 - 26), res, 220, 22, col, "lm")
+            _text(dd, (555, footer_y), res, 174, 22, col, "lm")
     stake = re.search(r"Einsatz\s+([\d.,]+u)", str(footer), re.I)
     if stake:
         _panel(im, (690, 1218, 1050, 1276), GOLD, 16)
@@ -468,32 +508,34 @@ def render_ladder(title, subtitle, teams, rows, footer="", settlement="OFFEN"):
 
 def render_list(kind, title, subtitle, teams, rows, footer="", settlement="OFFEN"):
     """Builder / lottery: one row per verified leg with its real portrait."""
-    if not 2 <= len(rows) <= 10:
-        raise ValueError("Master list card supports 2-10 legs")
+    if not 2 <= len(rows) <= 12:
+        raise ValueError("Master list card supports 2-12 legs")
     im = _canvas()
     _head(im, "PRO TIP — " + {"builder": "BUILDER", "kombi": "KOMBI", "cross": "CROSS"}.get(kind, "LOTTERY"))
     top = 290
-    if len(teams) == 2:
-        _teams(im, teams, 400, 150)
-        _when(im, subtitle, 560)
-        top = 650
     n = len(rows)
+    if len(teams) == 2:
+        dense = n > 6
+        _teams(im, teams, 342 if dense else 380, 105 if dense else 135)
+        _when(im, subtitle, 448 if dense else 502)
+        top = 530 if dense else 590
     total = re.search(r"\b(Quote|Berechnet|FORMEL-QA)\s+(\d+(?:[.,]\d+)?)", str(footer or ""), re.I)
     bottom = 1190 if total else 1250
     rh = min(130, (bottom - top) // n)
     for i, r in enumerate(rows):
         y = top + i * rh
         _panel(im, (40, y, 1040, y + rh - 12), CYAN, 20)
-        compact = rh < 92 or _CTX["sport"] != "nba"
+        compact = rh < 92
         dd = ImageDraw.Draw(im)
         mid = y + (rh - 12) // 2
-        if not compact:
-            _cutout(im, r.get("photo"), (50, y + 6, 50 + rh - 24, y + rh - 18))
+        photo = r.get("photo")
+        if photo is not None:
+            _cutout(im, photo, (52, y + 2, 52 + rh - 15, y + rh - 14))
             dd = ImageDraw.Draw(im)
-        x = 50 + (rh if not compact else 20)
-        fs_n, fs_l, off = (34, 30, 22) if not compact else (26, 21, 14)
+        x = 58 + (rh if photo is not None else 14)
+        fs_n, fs_l, off = (34, 30, 22) if not compact else (23, 18, 11)
         _text(dd, (x, mid - off), str(_need(r, "name")), 540, fs_n, WHITE, "lm")
-        _text(dd, (x, mid + off - (2 if compact else 0)), str(_need(r, "label")), 540, fs_l, GOLD, "lm")
+        _text(dd, (x, mid + off), str(_need(r, "label")), 540, fs_l, GOLD, "lm")
         _text(dd, (1015, mid - (10 if compact else 14)), _odds(r.get("odds")), 220, 32 if compact else 40, GOLD, "rm")
         w = _windows(r.get("form"))
         if w:
@@ -527,9 +569,22 @@ def is_master_card(png):
         return None
     from PIL import ImageChops
     for sport in SPORTS:
-        master = Image.frombytes("RGBA", (W, H), _sport_bytes(sport)).convert("RGB")
+        canvas = Image.frombytes("RGBA", (W, H), _sport_bytes(sport))
+        draw_telegram_footer(canvas)
+        master = canvas.convert("RGB")
         if all(ImageChops.difference(body.crop(b), master.crop(b)).getbbox() is None
                for b in ((0, 0, 170, 170), (0, 1404, W, H))):
+            try:
+                # The category ribbon's glow reaches the transparent edge of the shield.
+                _gold_pill(canvas, (230, 168, 850, 252))
+                _draw_owner_shield(canvas)
+            except ValueError:
+                return False, "approved_shield_asset_missing_or_modified"
+            x, y = _SHIELD_POS
+            w, h = _SHIELD_SIZE
+            b = (x, y, x + w, y + h)
+            if ImageChops.difference(body.crop(b), canvas.convert("RGB").crop(b)).getbbox() is not None:
+                return False, "approved_shield_missing_or_modified"
             return True, "master_background_verified"
     return False, "master_arena_or_league_mark_altered"
 
