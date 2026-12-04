@@ -112,7 +112,7 @@ def nflreadpy_weekly(seasons=None, players=None) -> List[Dict[str, Any]]:
             "rushing_attempts": to_float(r.get("carries")),
             "passing_yards": to_float(r.get("passing_yards")),
             "passing_touchdowns": pass_td,
-            "interceptions": to_float(r.get("interceptions")),
+            "interceptions": passing_interceptions(r),
             "receiving_touchdowns": rec_td,
             "rushing_touchdowns": rush_td,
             "touchdowns": total_td,
@@ -126,6 +126,32 @@ def nflreadpy_weekly(seasons=None, players=None) -> List[Dict[str, Any]]:
         if len(rows) >= cap:
             break
     return rows
+
+def passing_interceptions(row):
+    """Observed QB interceptions thrown, not picks made by a defender."""
+    def count(key):
+        value = row.get(key)
+        if value is None or isinstance(value, bool):
+            return None
+        try:
+            n = float(value)
+            return n if n >= 0 and n.is_integer() else None
+        except (TypeError, ValueError, OverflowError):
+            return None
+
+    attempts = count('attempts')
+    if attempts is None or attempts <= 0:
+        return None
+    legacy = count('interceptions')
+    if 'passing_interceptions' in row:
+        modern = count('passing_interceptions')
+        if modern is None or (legacy is not None and modern != legacy):
+            return None
+        value = modern
+    else:
+        value = legacy
+    return value if value is not None and value <= attempts else None
+
 
 def kicking_stats(row):
     """Only a verified kicker row can resolve generic NFL player points."""
