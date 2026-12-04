@@ -7,23 +7,96 @@ from sklearn.model_selection import TimeSeriesSplit
 from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
 
 
+def _finite(value):
+    if isinstance(value, bool):
+        return None
+    try:
+        result = float(value)
+        return result if np.isfinite(result) else None
+    except (ValueError, TypeError, OverflowError):
+        return None
+
+
+def _observed_price(pick):
+    features = pick.get('features') or {}
+    if (pick.get('odds_observed') is False
+            or (isinstance(features, dict) and features.get('odds_observed') is False)):
+        return None
+    values = [_finite(pick.get(field)) for field in ('odds', 'odds_decimal')]
+    decimal, alternative = (v if v is not None and v > 1.0 else None for v in values)
+    if decimal is not None and alternative is not None and abs(decimal - alternative) > 1e-9:
+        return None
+    return decimal if decimal is not None else alternative
+
+
+def _exact_pick_key(pick, utc_issue_day):
+    """Exact persisted identity, without bare DB IDs or fuzzy name/team joins."""
+    explicit = pick.get('pick_id') or pick.get('row_hash') or pick.get('selection_id')
+    if explicit:
+        return ('explicit', str(explicit))
+    raw = pick.get('raw')
+    raw = raw if isinstance(raw, dict) else {}
+    day = str(pick.get('sent_date') or pick.get('date') or pick.get('created_at') or utc_issue_day)[:10]
+    dedup = str(pick.get('dedup_key') or pick.get('pick_key') or '').strip()
+    event = str(pick.get('event_id') or pick.get('game_id') or pick.get('source_game_id')
+                or raw.get('source_event_id') or raw.get('event_id') or '').strip()
+    book = str(pick.get('bookmaker') or pick.get('book') or raw.get('bookmaker') or '').strip().lower()
+    if dedup:
+        return ('dedup', day, dedup, event, book)
+    player = pick.get('player') or pick.get('player_name') or pick.get('selection')
+    market = pick.get('market') or pick.get('prop_type')
+    line = pick.get('line') if pick.get('line') is not None else pick.get('point')
+    side = pick.get('side') or pick.get('direction')
+    if all((event, book, player, market, side)) and _finite(line) is not None:
+        return ('exact_leg', day, event, book, str(player), str(market), str(line), str(side))
+    return None
+
+
 def dataset(history, extract):
-    rows=[]
+    selected, disagreements, evidence = {}, set(), {}
     for entry in history:
-        for pick in entry.get('picks',[]):
-            if pick.get('result') not in ('win','loss') or pick.get('quote_invalidated') or pick.get('settlement_invalidated'):
+        for pick in entry.get('picks', []):
+            result = pick.get('result')
+            invalidated = pick.get('quote_invalidated') or pick.get('settlement_invalidated')
+            if result not in ('win', 'loss') and not invalidated:
                 continue
-            # Group by the tip's UTC issue day: no same-day rows cross a fold.
             try:
-                stamp=str(pick.get('created_at') or pick.get('date') or entry.get('date'))
-                dt=datetime.fromisoformat(stamp.replace('Z','+00:00'))
-                dt=dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
-                feats=extract(pick)
-                if feats is None or not np.isfinite(feats).all() or not 1.0<float(feats[0]):continue
-            except (ValueError,TypeError,OverflowError):continue
-            rows.append((dt.isoformat(),feats,int(pick['result']=='win')))
-    rows.sort(key=lambda r:r[0])
-    return [r[1] for r in rows],[r[2] for r in rows],[r[0][:10] for r in rows]
+                stamp = str(pick.get('created_at') or pick.get('date') or entry.get('date'))
+                dt = datetime.fromisoformat(stamp.replace('Z', '+00:00'))
+                dt = dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
+                key = _exact_pick_key(pick, dt.date().isoformat())
+            except (ValueError, TypeError, OverflowError):
+                continue
+            if key is None:
+                continue
+            if invalidated:
+                disagreements.add(key)
+                continue
+            actual = _finite(pick.get('actual_value'))
+            price = _observed_price(pick)
+            prior = evidence.setdefault(key, {'outcomes': set(), 'actuals': set(), 'prices': set(), 'days': set()})
+            prior['outcomes'].add(result)
+            prior['days'].add(dt.date())
+            if actual is not None:
+                prior['actuals'].add(actual)
+            if price is not None:
+                prior['prices'].add(price)
+            if (len(prior['outcomes']) > 1 or len(prior['actuals']) > 1 or len(prior['days']) > 1
+                    or (prior['prices'] and max(prior['prices']) - min(prior['prices']) > 1e-9)):
+                disagreements.add(key)
+            if price is None:
+                continue
+            try:
+                feats = extract(dict(pick, odds=price))
+                if feats is None or not np.isfinite(feats).all() or abs(float(feats[0]) - price) > 1e-9:
+                    continue
+            except (ValueError, TypeError, OverflowError, IndexError):
+                continue
+            row = (dt.isoformat(), feats, int(result == 'win'))
+            if key not in selected or row[0] < selected[key][0]:
+                selected[key] = row
+    rows = sorted((row for key, row in selected.items() if key not in disagreements), key=lambda r: r[0])
+    return [r[1] for r in rows], [r[2] for r in rows], [r[0][:10] for r in rows]
 
 
 def _fit_calibrated(Xtr, ytr, Xte):
