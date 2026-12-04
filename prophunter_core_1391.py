@@ -217,9 +217,10 @@ logging.getLogger("PIL").setLevel(logging.ERROR)
 # ─────────────────────────────────────────────
 def season_for(sport, now=None):
     now = now or datetime.now(timezone.utc); y,m = now.year,now.month
-    if sport=="baseball_mlb": return y if 3<=m<=11 else y-1
+    # Once a calendar-year league opens its next season, keep that year through December.
+    if sport=="baseball_mlb": return y if m>=3 else y-1
     if sport in ("basketball_nba","basketball_euroleague"): return y-1 if m<10 else y
-    if sport=="basketball_wnba": return y if 5<=m<=10 else y-1
+    if sport=="basketball_wnba": return y if m>=5 else y-1
     if sport=="americanfootball_nfl": return y-1 if m<8 else y
     if sport=="icehockey_nhl": return y-1 if m<9 else y
     return y
