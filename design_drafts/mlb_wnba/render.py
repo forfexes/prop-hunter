@@ -8,14 +8,26 @@ W,H=1080,1440
 G='#f3c877'; T='#f4f4f1'; M='#a7b3bb'
 SHIELD=Path(os.getenv('PH_DRAFT_SHIELD',Path(__file__).resolve().parents[2] / 'assets' / 'prop_hunter_shield_logo.png'))
 ONLY_BACKGROUNDS = os.getenv('PH_DRAFT_BACKGROUNDS_ONLY') == '1'
-if not ONLY_BACKGROUNDS and hashlib.sha256(SHIELD.read_bytes()).hexdigest() != 'd1776d7d2660910b562864e55928a5b533ce0bb3a51e65df1209bf0f794c509c':
- raise ValueError('The authentic approved Prop Hunter shield must be supplied locally')
 DATA={
  'mlb':dict(ton=(5,25,24),light='#7ae3bb',series='DIAMOND SERIES',prop='Hits',cut='Over 0.5 Hits',stats=('L5  4/5','L10  7/10','L15  11/15'),steps=['Over 0.5 Hits','Over 1.5 Hits','Over 2.5 Hits','Over 3.5 Hits'],players=[('Shohei Ohtani','ohtani.real','Dodgers','lad'),('Aaron Judge','judge.real','Yankees','nyy'),('Juan Soto','soto.real','Mets','nym'),('Bobby Witt Jr.','witt.real','Royals','kc')]),
  'wnba':dict(ton=(28,9,24),light='#ff9f87',series='HARDWOOD SERIES',prop='Points',cut='Over 19.5 Points',stats=('L5  4/5','L10  8/10','L15  11/15'),steps=['Over 16.5 Points','Over 19.5 Points','Over 22.5 Points','Over 25.5 Points'],players=[('Caitlin Clark','clark','Fever','ind'),('A’ja Wilson','wilson','Aces','lv'),('Sabrina Ionescu','ionescu','Liberty','ny'),('Napheesa Collier','collier','Lynx','min')]),
 }
 FONT='/usr/share/fonts/truetype/open-sans/OpenSans-'
 def ff(n,s='Bold'):return ImageFont.truetype(FONT+s+'.ttf',n)
+TELEGRAM_BADGE_BOX = (754, 1316, 1040, 1365)
+
+
+def draw_telegram_footer(im, sport):
+ x0,y0,x1,y1=TELEGRAM_BADGE_BOX
+ d=ImageDraw.Draw(im)
+ ink=DATA[sport]['light']
+ d.rounded_rectangle(TELEGRAM_BADGE_BOX,radius=18,fill='#0a121b',outline=ink,width=2)
+ x,y=x0+19,y0+12
+ d.polygon([(x,y+9),(x+29,y),(x+23,y+23),(x+14,y+17),(x+10,y+21),(x+10,y+13)],fill=ink)
+ d.line([(x+10,y+13),(x+23,y+5),(x+14,y+17)],fill='#0a121b',width=2)
+ d.text((x0+62,(y0+y1)//2),'@prophunter',font=ff(25,'BoldItalic'),fill=T,anchor='lm')
+
+
 def stadium(sport,c):
  rgb=Image.new('RGB',(W,H)); d=ImageDraw.Draw(rgb); base=c['ton']; rnd=random.Random(741 if sport=='mlb' else 897)
  for y in range(H):
@@ -125,15 +137,23 @@ def render(sport,kind):
   t(992,1108,f'{math.prod(odds):.2f}',45,G,'rm')
  panel(40,1194,1040,1274,G);t(78,1232,'AUSWERTUNG',22,G,'lm');t(1000,1232,'NICHT FREIGEGEBEN  /  OFFLINE QA',23,T,'rm')
  t(540,1340,'PROP HUNTER  //  DESIGNSTUDIE',22,M,style='ExtraBold')
+ draw_telegram_footer(im,sport)
  path=O/f'PROP_HUNTER_{sport.upper()}_{kind}_MASTER_ENTWURF.png'
  tmp=path.with_suffix('.tmp'); im.convert('RGB').save(tmp,format='PNG',optimize=True); tmp.replace(path)
  print(path,flush=True)
-for sport,conf in DATA.items():
- try:
-  stadium(sport,conf).convert('RGB').save(O.parent/f'{sport}_master_base.png',optimize=True)
-  if ONLY_BACKGROUNDS: continue
-  seen={hashlib.sha256((A/f'{r[1]}.png').read_bytes()).digest() for r in conf['players']}
-  if len(seen)!=4: raise ValueError('duplicate portrait bytes')
-  for r in conf['players']: get(r[1]);get(sport+r[3])
-  for k in ('Single','Ladder','Builder','Cross','Lottery'):render(sport,k)
- except Exception as e: raise RuntimeError(f'{sport} draft failed') from e
+def main():
+ if not ONLY_BACKGROUNDS and hashlib.sha256(SHIELD.read_bytes()).hexdigest() != 'd1776d7d2660910b562864e55928a5b533ce0bb3a51e65df1209bf0f794c509c':
+  raise ValueError('The authentic approved Prop Hunter shield must be supplied locally')
+ for sport,conf in DATA.items():
+  try:
+   stadium(sport,conf).convert('RGB').save(O.parent/f'{sport}_master_base.png',optimize=True)
+   if ONLY_BACKGROUNDS: continue
+   seen={hashlib.sha256((A/f'{r[1]}.png').read_bytes()).digest() for r in conf['players']}
+   if len(seen)!=4: raise ValueError('duplicate portrait bytes')
+   for r in conf['players']: get(r[1]);get(sport+r[3])
+   for k in ('Single','Ladder','Builder','Cross','Lottery'):render(sport,k)
+  except Exception as e: raise RuntimeError(f'{sport} draft failed') from e
+
+
+if __name__ == '__main__':
+ main()
