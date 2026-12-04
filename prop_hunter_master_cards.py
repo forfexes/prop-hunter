@@ -392,14 +392,18 @@ def render_single(title, subtitle, teams, row, footer="", settlement="OFFEN"):
     _when(im, subtitle, 590)
     name, label, odds = str(_need(row, "name")), str(_need(row, "label")), _odds(row.get("odds"))
     _cutout(im, row.get("photo"), (20, 690, 470, 1050))
-    _plate(im, (440, 700, 1050, 790), GOLD)
+    # The NFL title/price column must not touch the portrait, even with a
+    # wide cutout. Leave room for the visible plate's outer glow as well.
+    nfl = _CTX["sport"] == "nfl"
+    left, center = (510, 780) if nfl else (440, 745)
+    _plate(im, (left, 700, 1050, 790), GOLD)
     d = ImageDraw.Draw(im)
-    _text(d, (745, 745), name, 540, 46)
+    _text(d, (center, 745), name, 480 if nfl else 540, 46)
     market = str(title or "").strip()
     if market and market.upper() not in ("SINGLE", "PRO TIP — SINGLE"):
-        _text(d, (745, 826), market.upper(), 560, 30, CYAN)
-    _plate(im, (440, 850, 800, 950), GREEN, fill=(4, 44, 35, 225))
-    _text(ImageDraw.Draw(im), (620, 900), label, 330, 40)
+        _text(d, (center, 826), market.upper(), 520 if nfl else 560, 30, CYAN)
+    _plate(im, (left, 850, 800, 950), GREEN, fill=(4, 44, 35, 225))
+    _text(ImageDraw.Draw(im), ((left + 800) // 2, 900), label, 250 if nfl else 330, 40)
     _plate(im, (820, 850, 1050, 950), GOLD, fill=(65, 39, 5, 230))
     _text(ImageDraw.Draw(im), (935, 900), odds, 200, 46, GOLD)
     # Statistic panels: only real windows / metrics / stake.

@@ -130,3 +130,27 @@ def test_master_ladder_wide_realistic_portrait_renders_larger_without_stretch():
     x0, y0, x1, y1 = seen.getbbox()
     assert x1 - x0 >= 500  # Old slot rendered no wider than 390px.
     assert abs((x1 - x0) / (y1 - y0) - 580 / 460) < .02
+
+
+def test_nfl_single_wide_portrait_has_no_name_or_price_overlap(monkeypatch):
+    from PIL import ImageChops
+
+    portrait = Image.new("RGBA", (500, 400), (0, 0, 0, 0))
+    ImageDraw.Draw(portrait).rectangle((1, 1, 498, 398), fill=(247, 23, 178, 255))
+    snapshots = []
+    real_cutout = P._cutout
+
+    def capture_portrait(im, photo, box):
+        real_cutout(im, photo, box)
+        snapshots.append((box, im.crop(box).convert("RGB")))
+
+    monkeypatch.setattr(P, "_cutout", capture_portrait)
+    png = P.render_for_sport("nfl", P.render_single, "PASSING TOUCHDOWNS OVER 1.5",
+                             "Fr 04.12.2026 · 02:15", TEAMS,
+                             row(name="Matthew Stafford", photo=portrait), "Einsatz 1u")
+    assert len(snapshots) == 1
+    box, after_portrait = snapshots[0]
+    assert after_portrait.getpixel((225, 180)) == (247, 23, 178)
+    with Image.open(io.BytesIO(png)) as rendered:
+        assert ImageChops.difference(after_portrait, rendered.crop(box).convert("RGB")).getbbox() is None
+    assert P.is_master_card(png) == (True, "master_background_verified")
