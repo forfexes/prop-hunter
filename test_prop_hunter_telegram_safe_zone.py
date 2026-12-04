@@ -7,7 +7,7 @@ import os
 from types import SimpleNamespace as N
 from PIL import Image, ImageDraw, ImageChops
 
-from prop_hunter_telegram_safe_zone import append_owner_margin, margin_height, split_owner_margin
+from prop_hunter_telegram_safe_zone import append_owner_margin, margin_height, split_owner_margin, METADATA_RGB
 from prop_hunter_owner_pixel_qa import APPROVED, owner_pixel_provenance
 
 
@@ -23,6 +23,8 @@ for body_height in (1183, 1352, 1540, 1700):
         (850, body_height - 80, 1079, body_height - 10),
         fill=(50, 130, 230),
     )
+    # Nonuniform last row reproduces the old vertically stretched stadium.
+    ImageDraw.Draw(source).line((0, body_height-1, 539, body_height-1), fill=(150, 90, 40), width=1)
     original = encode(source)
     extended = append_owner_margin(original)
     with Image.open(io.BytesIO(extended)) as result:
@@ -31,11 +33,16 @@ for body_height in (1183, 1352, 1540, 1700):
         assert padded is True
         assert ImageChops.difference(source, pristine).getbbox() is None
         # No copied handle, text, time, odds or rectangle in the blank tail.
-        last_row = result.crop((0, body_height - 1, 1080, body_height))
-        for y in (body_height, result.height - 1):
-            assert ImageChops.difference(
-                last_row, result.crop((0, y, 1080, y + 1))
-            ).getbbox() is None
+        expected = Image.new('RGB', (1080, margin_height(body_height)), METADATA_RGB)
+        assert ImageChops.difference(expected, result.crop((0, body_height, 1080, result.height))).getbbox() is None
+        stretched = result.copy()
+        stretched.paste(source.crop((0, body_height-1, 1080, body_height)).resize(expected.size), (0, body_height))
+        try:
+            split_owner_margin(stretched, (body_height,))
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('Stretched stadium strip was accepted')
         vandal = result.copy()
         ImageDraw.Draw(vandal).text(
             (1010, result.height - 40), "@OLD", fill=(255, 255, 255)
