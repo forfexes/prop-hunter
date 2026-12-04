@@ -165,6 +165,47 @@ def kicking_stats(row):
             'kicking_points': 3 * fg + pat if fg is not None and pat is not None else None,
             'longest_field_goal': to_float(row.get('fg_long'))}
 
+_NFL_OBSERVED_STATS = ('interceptions', 'tackle_assists')
+_NFL_GAMELOG_CONFLICT_KEYS = ('sport', 'league', 'season', 'game_id', 'normalized_name')
+
+
+def nfl_gamelog_write_groups(rows):
+    """Omit unavailable stats from PostgREST merge columns, not just JSON values.
+
+    Each batch must expose the same set of protected columns. Otherwise the
+    upsert's union of columns can turn another row's omitted stat into NULL.
+    """
+    def observed(value):
+        if isinstance(value, bool):
+            return None
+        try:
+            x = float(value)
+            return x if x >= 0 and x.is_integer() else None
+        except (TypeError, ValueError, OverflowError):
+            return None
+
+    recent, evidence = {}, {}
+    for i, row in enumerate(rows):
+        identity = tuple(str(row.get(key) or '') for key in _NFL_GAMELOG_CONFLICT_KEYS)
+        key = ('exact', *identity) if all(identity) else ('incomplete', i)
+        saved = {k: v for k, v in row.items() if k not in _NFL_OBSERVED_STATS}
+        recent[key] = saved
+        observed_by_field = evidence.setdefault(key, {})
+        for stat in _NFL_OBSERVED_STATS:
+            value = observed(row.get(stat))
+            if value is not None:
+                observed_by_field.setdefault(stat, set()).add(value)
+
+    groups = {}
+    for key, saved in recent.items():
+        for stat, values in evidence[key].items():
+            if len(values) == 1:
+                saved[stat] = next(iter(values))
+        signature = tuple(stat for stat in _NFL_OBSERVED_STATS if stat in saved)
+        groups.setdefault(signature, []).append(saved)
+    return list(groups.values())
+
+
 def main():
     players = pending_players(limit=int(os.getenv("NFL_PICK_SCAN_LIMIT", "5000")))
     seasons = [
@@ -180,7 +221,8 @@ def main():
     dated = sum(1 for r in rows if r.get("game_date"))
     safe_json_write(OUT, rows)
     if rows:
-        upsert_rows("prop_hunter_player_gamelogs", rows, "sport,league,season,game_id,normalized_name")
+        for batch in nfl_gamelog_write_groups(rows):
+            upsert_rows("prop_hunter_player_gamelogs", batch, ",".join(_NFL_GAMELOG_CONFLICT_KEYS))
     log(f"NFL results done: pending_players={len(players)} rows={len(rows)} dated={dated}")
 
 if __name__ == "__main__":
