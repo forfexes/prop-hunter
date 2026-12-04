@@ -1,7 +1,7 @@
 """Prop Hunter cards on the clean arena master (no overpaint, no placeholders)."""
 import io
 import pytest
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 import prop_hunter_master_cards as P
 from prop_hunter_telegram_safe_zone import append_owner_margin
 
@@ -83,3 +83,74 @@ def test_provenance_accepts_master_with_margin_and_rejects_altered():
 def test_handle_never_drawn_in_image():
     import inspect
     assert "@prophunter" not in inspect.getsource(P).replace('"@prophunter" not in', "")
+
+
+@pytest.mark.parametrize("n", [2, 3, 4, 5, 6])
+def test_master_ladder_large_portrait_and_separate_name(monkeypatch, n):
+    photos = []
+    panels = []
+    real_cutout, real_panel = P._cutout, P._panel
+
+    def capture_cutout(im, source, box, *args, **kwargs):
+        photos.append(box)
+        return real_cutout(im, source, box, *args, **kwargs)
+
+    def capture_panel(im, box, *args, **kwargs):
+        panels.append(box)
+        return real_panel(im, box, *args, **kwargs)
+
+    monkeypatch.setattr(P, "_cutout", capture_cutout)
+    monkeypatch.setattr(P, "_panel", capture_panel)
+    rows = [row(label=f"UNDER {15.5-i}", result="GEWONNEN") for i in range(n)]
+    assert size(P.render_ladder("L", "Sa 28.11.2026", TEAMS, rows, "Einsatz 1u")) == (1080, 1440)
+    assert len(photos) == 1
+    x0, y0, x1, y1 = photos[0]
+    assert x1 - x0 >= 500
+    assert y1 - y0 >= 625
+    # No left-side name panel may cover the visible player.
+    assert all(x >= x1 or y >= y1 or xx <= x0 or yy <= y0
+               for x, y, xx, yy in panels if y >= 550)
+
+def test_master_ladder_wide_realistic_portrait_renders_larger_without_stretch():
+    # An opaque visible colour patch inside transparent portrait padding exercises
+    # the real cutout path and lets us measure its output pixels unambiguously.
+    source = Image.new("RGBA", (650, 540), (0, 0, 0, 0))
+    ImageDraw.Draw(source).rectangle((35, 40, 614, 499), fill=(249, 4, 192, 255))
+    rows = [row(label=f"Assists Under {11.5-i}", result="GEWONNEN", photo=source)
+            for i in range(4)]
+    raw = P.render_ladder("L", "Sa 28.11.2026 · 01:30", TEAMS, rows, "Einsatz 1u")
+    sent = append_owner_margin(raw)
+    from prop_hunter_telegram_safe_zone import split_owner_margin
+    body, padded = split_owner_margin(Image.open(io.BytesIO(sent)), (1440,))
+    assert padded
+    assert ImageChops.difference(Image.open(io.BytesIO(raw)).convert("RGB"), body).getbbox() is None
+    region = body.crop((0, 580, 532, 1211))
+    seen = Image.new("1", region.size)
+    seen.putdata([c == (249, 4, 192) for c in region.getdata()])
+    x0, y0, x1, y1 = seen.getbbox()
+    assert x1 - x0 >= 500  # Old slot rendered no wider than 390px.
+    assert abs((x1 - x0) / (y1 - y0) - 580 / 460) < .02
+
+
+def test_nfl_single_wide_portrait_has_no_name_or_price_overlap(monkeypatch):
+    from PIL import ImageChops
+
+    portrait = Image.new("RGBA", (500, 400), (0, 0, 0, 0))
+    ImageDraw.Draw(portrait).rectangle((1, 1, 498, 398), fill=(247, 23, 178, 255))
+    snapshots = []
+    real_cutout = P._cutout
+
+    def capture_portrait(im, photo, box):
+        real_cutout(im, photo, box)
+        snapshots.append((box, im.crop(box).convert("RGB")))
+
+    monkeypatch.setattr(P, "_cutout", capture_portrait)
+    png = P.render_for_sport("nfl", P.render_single, "PASSING TOUCHDOWNS OVER 1.5",
+                             "Fr 04.12.2026 · 02:15", TEAMS,
+                             row(name="Matthew Stafford", photo=portrait), "Einsatz 1u")
+    assert len(snapshots) == 1
+    box, after_portrait = snapshots[0]
+    assert after_portrait.getpixel((225, 180)) == (247, 23, 178)
+    with Image.open(io.BytesIO(png)) as rendered:
+        assert ImageChops.difference(after_portrait, rendered.crop(box).convert("RGB")).getbbox() is None
+    assert P.is_master_card(png) == (True, "master_background_verified")

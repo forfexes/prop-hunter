@@ -202,7 +202,7 @@ def render_owner(pick, key: str, rows: list, teams: list,
              "LONGSHOT" if render_family == "longshot" else family.upper())
     from prop_hunter_telegram_safe_zone import append_owner_margin
     # Telegram overlays its message time/edited status at bottom right.
-    # Preserve the entire approved owner poster; append an EMPTY scanline-only
+    # Preserve the entire approved owner poster; append a separate, solid
     # metadata margin AFTER rendering (never cover original text or artwork).
     # New user's actual 22.11.26 SINGLE is an independent, 512px source.
     # Unlike the older stadium master, it has different field geometry.
