@@ -75,6 +75,79 @@ def _official_game(away, home, value, get_json):
     return when, localized(matching[0].get("venue"))
 
 
+def _team_resolver(teams):
+    aliases = {name_key(name): code for code, name in teams.items()}
+
+    def code_for(name):
+        raw = str(name or "").strip()
+        # The source is already verified NHL. Exact official abbreviations
+        # and full names take precedence over the cross-sport alias table.
+        code = raw.upper() if raw.upper() in teams else aliases.get(name_key(raw))
+        if code is None:
+            canonical, _ = normalized_team(raw, "nhl")
+            key = str(canonical or "").upper()
+            code = key if key in teams else aliases.get(name_key(canonical))
+        if code is None:
+            raise ValueError("Unknown NHL fixture team")
+        return code
+
+    return code_for
+
+def is_nhl_prop(prop):
+    return str(getattr(prop, "sport", "") or "").strip().casefold() in {
+        "nhl", "icehockey_nhl",
+    }
+
+
+def filter_verified_nhl_starts(props, get_json, *, now=None):
+    """Reject unverified NHL source timing before any ranking; never retime a quote."""
+    now = now or datetime.now(timezone.utc)
+    rejected = {}
+    codes = None
+    checked = {}
+    kept = []
+    for prop in props:
+        if not is_nhl_prop(prop):
+            kept.append(prop)
+            continue
+        feats = getattr(prop, "features", None)
+        kickoff = getattr(prop, "commence_time", None) or (
+            feats.get("commence_time") if isinstance(feats, dict) else None)
+        game = str(getattr(prop, "game", "") or "").strip()
+        key = (game, str(kickoff))
+        if key not in checked:
+            reason = None
+            try:
+                when = datetime.fromisoformat(str(kickoff).replace("Z", "+00:00"))
+                if when.tzinfo is None or when.utcoffset() is None:
+                    raise ValueError
+            except (TypeError, ValueError, OverflowError):
+                reason = "missing_or_invalid_source_time"
+            else:
+                if when <= now:
+                    reason = "stale_source_time"
+                else:
+                    try:
+                        if codes is None:
+                            codes = _team_resolver(_teams(now.date(), get_json))
+                        parts = re.split(r"\s+@\s+", game, maxsplit=1)
+                        if len(parts) != 2:
+                            raise ValueError("Missing oriented NHL team pair")
+                        away, home = map(codes, parts)
+                        if away == home:
+                            raise ValueError("Duplicate NHL team")
+                        _official_game(away, home, when, get_json)
+                    except (TypeError, ValueError, KeyError, AttributeError, OverflowError):
+                        reason = "official_exact_fixture_unverified"
+            checked[key] = reason
+        reason = checked[key]
+        if reason is None:
+            kept.append(prop)
+        else:
+            rejected[reason] = rejected.get(reason, 0) + 1
+    return kept, rejected
+
+
 def _legacy_render_nhl_pick(pick, details, cards, *, formula_quote=None):
     import cairosvg
 
@@ -95,20 +168,7 @@ def _legacy_render_nhl_pick(pick, details, cards, *, formula_quote=None):
         raise ValueError("Unsupported NHL card type")
     day = datetime.now(timezone.utc).date()
     teams = _teams(day, cards._get_json)
-    aliases = {name_key(name): code for code, name in teams.items()}
-
-    def code_for(name):
-        raw = str(name or "").strip()
-        # The source is already verified NHL. Exact official abbreviations
-        # and full names take precedence over the cross-sport alias table.
-        code = raw.upper() if raw.upper() in teams else aliases.get(name_key(raw))
-        if code is None:
-            canonical, _ = normalized_team(raw, "nhl")
-            key = str(canonical or "").upper()
-            code = key if key in teams else aliases.get(name_key(canonical))
-        if code is None:
-            raise ValueError("Unknown NHL fixture team")
-        return code
+    code_for = _team_resolver(teams)
 
     if kind == "single":
         data = pick.model_dump() if callable(getattr(pick, "model_dump", None)) else vars(pick)

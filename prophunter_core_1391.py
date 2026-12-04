@@ -3975,7 +3975,10 @@ def enrich_commence(props):
                     log.warning("NBA_OFFICIAL_KICKOFF_MISMATCH: game=%s source=%s official=%s",
                                 gm_, str(claim), str(official))
                     continue
-            if not getattr(p, "commence_time", None):
+            # NHL needs timing actually observed with the source quote; a
+            # schedule lookup must not fabricate or silently retime that claim.
+            if (not getattr(p, "commence_time", None)
+                    and sp_.strip().casefold() not in {"nhl", "icehockey_nhl"}):
                 st = game_start(sp_, gm_)
                 if st:
                     p.commence_time = datetime.fromisoformat(st.replace("Z", "+00:00"))
@@ -5583,6 +5586,17 @@ def run(dry_run=False,sport_filter=None):
         if not dry_run and os.getenv("PH_FAIL_ON_EMPTY_CARD", "1") == "1":
             raise RuntimeError("PROP HUNTER EMPTY CARD: no observed props from gather")
         return
+
+    # Do this before LLM, rescue, ladders and best-per-player ranking so an
+    # unverified book cannot consume the slot of an independently valid quote.
+    from prop_hunter_nhl_cards import filter_verified_nhl_starts, is_nhl_prop
+    if any(is_nhl_prop(p) for p in props):
+        from prop_hunter_image_cards import _get_json
+        props, nhl_rejected = filter_verified_nhl_starts(props, _get_json)
+        log.info("NHL source kickoff prefilter: rejected=%s", nhl_rejected)
+        if not props:
+            log.warning("NO_QUALIFIED_PICKS: no NHL source quotes matched the official fixture start")
+            return
 
     log.info("CARD PIPELINE: gathered_props=%d", len(props))
     analysis_diagnostics = {}
