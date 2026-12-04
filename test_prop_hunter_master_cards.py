@@ -90,7 +90,10 @@ def test_single_telegram_footer_is_below_result_and_outside_metadata():
     # footer draw entry point. A duplicate handle or overlap changes its region.
     expected = P._canvas()
     P.draw_telegram_footer(expected)
-    assert ImageChops.difference(im.crop(badge), expected.convert("RGB").crop(badge)).getbbox() is None
+    # The rounded transparent corners may show the result plate's glow.
+    # The opaque rectangle containing the icon and text must match exactly.
+    inside = (badge[0]+16, badge[1]+3, badge[2]-16, badge[3]-3)
+    assert ImageChops.difference(im.crop(inside), expected.convert("RGB").crop(inside)).getbbox() is None
     wrapped = append_owner_margin(valid)
     assert P.is_master_card(wrapped) == (True, "master_background_verified")
     # Removing a badge pixel cannot bypass the master/source verification.
