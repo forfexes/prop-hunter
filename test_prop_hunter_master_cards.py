@@ -80,9 +80,24 @@ def test_provenance_accepts_master_with_margin_and_rejects_altered():
     assert P.is_master_card(b.getvalue())[0] is False
 
 
-def test_handle_never_drawn_in_image():
-    import inspect
-    assert "@prophunter" not in inspect.getsource(P).replace('"@prophunter" not in', "")
+def test_single_telegram_footer_is_below_result_and_outside_metadata():
+    valid = P.render_single("Single", "", TEAMS, row())
+    with Image.open(io.BytesIO(valid)) as source:
+        im = source.convert("RGB")
+    badge = P.TELEGRAM_BADGE_BOX
+    assert 1290 + 84 < badge[1] < badge[3] < P.H
+    # The proof image is generated independently from the bare master using the
+    # footer draw entry point. A duplicate handle or overlap changes its region.
+    expected = P._canvas()
+    P.draw_telegram_footer(expected)
+    assert ImageChops.difference(im.crop(badge), expected.convert("RGB").crop(badge)).getbbox() is None
+    wrapped = append_owner_margin(valid)
+    assert P.is_master_card(wrapped) == (True, "master_background_verified")
+    # Removing a badge pixel cannot bypass the master/source verification.
+    ImageDraw.Draw(im).point((badge[0]+15, badge[3]-1), (255, 0, 255))
+    bad = io.BytesIO()
+    im.save(bad, "PNG")
+    assert P.is_master_card(bad.getvalue())[0] is False
 
 
 @pytest.mark.parametrize("n", [2, 3, 4, 5, 6])

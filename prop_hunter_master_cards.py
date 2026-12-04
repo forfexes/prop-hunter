@@ -2,7 +2,7 @@
 
 No baked screenshots, no opaque patches, no placeholder dashes: every value
 shown comes from the row data; a missing window/metric is simply not drawn.
-The Telegram handle never appears in the image (it is sent as caption text).
+The Telegram paper plane and handle occupy a footer inside the poster only.
 Fails closed (ValueError) when a real photo, crest, quote or name is missing.
 """
 from __future__ import annotations
@@ -365,11 +365,30 @@ def _when(im, subtitle, y):
     return True
 
 
+TELEGRAM_BADGE_BOX = (748, 1388, 1047, 1431)
+
+
+def draw_telegram_footer(im):
+    """Vector paper plane plus one handle, above the transport metadata gutter."""
+    x0, y0, x1, y1 = TELEGRAM_BADGE_BOX
+    d = ImageDraw.Draw(im, "RGBA")
+    d.rounded_rectangle(TELEGRAM_BADGE_BOX, radius=18, fill=(5, 23, 40, 255),
+                        outline=CYAN + (255,), width=2)
+    x, y = x0 + 20, y0 + 10
+    d.polygon([(x, y + 9), (x + 29, y), (x + 23, y + 23),
+               (x + 14, y + 17), (x + 10, y + 21), (x + 10, y + 13)],
+              fill=CYAN + (255,))
+    d.line([(x + 10, y + 13), (x + 23, y + 5), (x + 14, y + 17)],
+           fill=(5, 23, 40, 255), width=2)
+    _text(d, (x0 + 64, (y0 + y1) // 2), "@prophunter", x1 - x0 - 82, 29, WHITE, "lm")
+
+
 def _foot(im, y, settlement):
     label, col = _state(settlement)
     _plate(im, (170, y, 910, y + 84), GOLD, skew=28)
     d = ImageDraw.Draw(im)
     _text(d, (540, y + 42), f"AUSWERTUNG   {label}", 640, 42, col)
+    draw_telegram_footer(im)
 
 
 def _png(im):
@@ -551,6 +570,7 @@ def is_master_card(png):
     from PIL import ImageChops
     for sport in SPORTS:
         canvas = Image.frombytes("RGBA", (W, H), _sport_bytes(sport))
+        draw_telegram_footer(canvas)
         master = canvas.convert("RGB")
         if all(ImageChops.difference(body.crop(b), master.crop(b)).getbbox() is None
                for b in ((0, 0, 170, 170), (0, 1404, W, H))):
