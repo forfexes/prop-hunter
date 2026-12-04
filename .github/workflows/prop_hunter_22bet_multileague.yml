@@ -4,6 +4,7 @@ name: Prop Hunter 22bet Multi-League Probe
   push:
     paths:
       - 'prop_hunter_22bet_multileague_probe.py'
+      - 'prop_hunter_22bet_multileague_probe_test.py'
       - 'prop_hunter_22bet_candidates.py'
       - 'prop_hunter_22bet_candidates_test.py'
       - '.github/workflows/prop_hunter_22bet_multileague.yml'
@@ -21,6 +22,8 @@ jobs:
       - name: Install
         run: pip install requests
       - name: Verify NFL NHL raw market safety
-        run: python prop_hunter_22bet_candidates_test.py
+        run: |
+          python prop_hunter_22bet_candidates_test.py
+          python -m unittest -v prop_hunter_22bet_multileague_probe_test.py
       - name: Multi-league discovery (no publishing)
         run: python prop_hunter_22bet_multileague_probe.py
