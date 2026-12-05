@@ -661,6 +661,24 @@ def _label(detail: Dict[str, Any]) -> str:
     return f"{sign} {pt:g} {rest}".strip()
 
 
+def _ladder_rung_label(detail):
+    """Show an observed structured side and line, without guessing either."""
+    market = re.sub(r"\s+", " ", str(detail.get("market") or "").replace("_", " ")).strip()
+    if re.search(r"\b(over|under)\b", market, re.I):
+        # The NBA adapter independently checks an embedded line against
+        # separately stored fields. Preserve conflicts so that check can fail.
+        return market
+    direction = str(detail.get("direction") or "").strip().lower()
+    point = detail.get("point")
+    if point is None:
+        point = detail.get("line")
+    if market and direction in {"over", "under"} and not isinstance(point, bool):
+        literal = str(point).strip().replace(",", ".")
+        if re.fullmatch(r"\d+(?:\.\d+)?", literal):
+            return f"{market} {direction.title()} {literal}"
+    return market
+
+
 def _display_model_evidence(pick: Any) -> Dict[str, str]:
     """Format real saved model outputs, never calculate predictions from odds.
 
@@ -849,7 +867,7 @@ def build_for_pick(pick: Any, *, formula_preview=False) -> Optional[bytes]:
             for det in ladder_src:
                 _odds = det.get("odds")
                 rows.append({"name": name, "photo": photo,
-                             "label": str(det.get("market", "")).replace("_", " "),
+                             "label": _ladder_rung_label(det),
                              "result": _result_text(det),
                              "form": _ladder_exact_form(det),
                              "odds": f"@{float(_odds):.2f}" if _odds else ""})
