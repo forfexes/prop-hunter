@@ -112,7 +112,7 @@ def nflreadpy_weekly(seasons=None, players=None) -> List[Dict[str, Any]]:
             "rushing_attempts": to_float(r.get("carries")),
             "passing_yards": to_float(r.get("passing_yards")),
             "passing_touchdowns": pass_td,
-            "interceptions": to_float(r.get("interceptions")),
+            "interceptions": passing_interceptions(r),
             "receiving_touchdowns": rec_td,
             "rushing_touchdowns": rush_td,
             "touchdowns": total_td,
@@ -127,17 +127,91 @@ def nflreadpy_weekly(seasons=None, players=None) -> List[Dict[str, Any]]:
             break
     return rows
 
+def passing_interceptions(row):
+    """Observed QB interceptions thrown, not picks made by a defender."""
+    def count(key):
+        value = row.get(key)
+        if value is None or isinstance(value, bool):
+            return None
+        try:
+            n = float(value)
+            return n if n >= 0 and n.is_integer() else None
+        except (TypeError, ValueError, OverflowError):
+            return None
+
+    attempts = count('attempts')
+    if attempts is None or attempts <= 0:
+        return None
+    legacy = count('interceptions')
+    if 'passing_interceptions' in row:
+        modern = count('passing_interceptions')
+        if modern is None or (legacy is not None and modern != legacy):
+            return None
+        value = modern
+    else:
+        value = legacy
+    return value if value is not None and value <= attempts else None
+
+
 def kicking_stats(row):
     """Only a verified kicker row can resolve generic NFL player points."""
     if str(row.get('position') or '').upper() != 'K':
         return {}
     def count(key):
-        value = to_float(row.get(key))
-        return value if value is not None and value >= 0 and value.is_integer() else None
+        raw = row.get(key)
+        if raw is None or isinstance(raw, bool):
+            return None
+        try:
+            value = float(raw)
+            return value if value >= 0 and value.is_integer() else None
+        except (TypeError, ValueError, OverflowError):
+            return None
+    # nflverse player-stat dictionary: fg_made counts successful attempts.
     fg, pat = count('fg_made'), count('pat_made')
     return {'field_goals_made': fg,
             'kicking_points': 3 * fg + pat if fg is not None and pat is not None else None,
             'longest_field_goal': to_float(row.get('fg_long'))}
+
+_NFL_OBSERVED_STATS = ('interceptions', 'tackle_assists', 'field_goals_made')
+_NFL_GAMELOG_CONFLICT_KEYS = ('sport', 'league', 'season', 'game_id', 'normalized_name')
+
+
+def nfl_gamelog_write_groups(rows):
+    """Omit unavailable stats from PostgREST merge columns, not just JSON values.
+
+    Each batch must expose the same set of protected columns. Otherwise the
+    upsert's union of columns can turn another row's omitted stat into NULL.
+    """
+    def observed(value):
+        if isinstance(value, bool):
+            return None
+        try:
+            x = float(value)
+            return x if x >= 0 and x.is_integer() else None
+        except (TypeError, ValueError, OverflowError):
+            return None
+
+    recent, evidence = {}, {}
+    for i, row in enumerate(rows):
+        identity = tuple(str(row.get(key) or '') for key in _NFL_GAMELOG_CONFLICT_KEYS)
+        key = ('exact', *identity) if all(identity) else ('incomplete', i)
+        saved = {k: v for k, v in row.items() if k not in _NFL_OBSERVED_STATS}
+        recent[key] = saved
+        observed_by_field = evidence.setdefault(key, {})
+        for stat in _NFL_OBSERVED_STATS:
+            value = observed(row.get(stat))
+            if value is not None:
+                observed_by_field.setdefault(stat, set()).add(value)
+
+    groups = {}
+    for key, saved in recent.items():
+        for stat, values in evidence[key].items():
+            if len(values) == 1:
+                saved[stat] = next(iter(values))
+        signature = tuple(stat for stat in _NFL_OBSERVED_STATS if stat in saved)
+        groups.setdefault(signature, []).append(saved)
+    return list(groups.values())
+
 
 def main():
     players = pending_players(limit=int(os.getenv("NFL_PICK_SCAN_LIMIT", "5000")))
@@ -154,7 +228,8 @@ def main():
     dated = sum(1 for r in rows if r.get("game_date"))
     safe_json_write(OUT, rows)
     if rows:
-        upsert_rows("prop_hunter_player_gamelogs", rows, "sport,league,season,game_id,normalized_name")
+        for batch in nfl_gamelog_write_groups(rows):
+            upsert_rows("prop_hunter_player_gamelogs", batch, ",".join(_NFL_GAMELOG_CONFLICT_KEYS))
     log(f"NFL results done: pending_players={len(players)} rows={len(rows)} dated={dated}")
 
 if __name__ == "__main__":
