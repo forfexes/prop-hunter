@@ -4424,7 +4424,8 @@ def analyse(props, *, diagnostics=None):
         if not m:
             continue
         source_is_nfl_or_nhl = str(m.sport or "").upper() in ("NFL", "NHL")
-        if source_is_nfl_or_nhl and not _same_market(pk.market or "", m.market or ""):
+        binary_source = _basket_binary_special(m)
+        if (source_is_nfl_or_nhl or binary_source) and not _same_market(pk.market or "", m.market or ""):
             pk.features = {}
             continue
         # Originaldaten übernehmen: verhindert Basket ohne Linie und falsche Teams.
@@ -4446,7 +4447,7 @@ def analyse(props, *, diagnostics=None):
         pk.source_sport = m.sport
         pk.source_game = m.game
         pk.features = getattr(m, "features", {}) or {}
-        if source_is_nfl_or_nhl:
+        if source_is_nfl_or_nhl or binary_source:
             pk.game = m.game
             pk.commence_time = getattr(m, "commence_time", None)
             pk.team = _source_prop_team(m)
@@ -4577,6 +4578,53 @@ def _has_observed_price(p) -> bool:
         return bool(explicit)
     return str(feats.get("price_type") or "").lower() in {"bookmaker", "observed", "exchange"}
 
+def _basket_binary_special(p):
+    sport = str(getattr(p, "source_sport", None) or getattr(p, "sport", "")).upper()
+    if sport not in {"NBA", "WNBA"}:
+        return None
+    label = re.sub(r"[_‐‑–-]+", " ", str(getattr(p, "market", "")).lower())
+    match = re.fullmatch(r"\s*(double double|triple double)(?:[\s:]+(yes|no|over\s+0[.,]5|under\s+0[.,]5))?\s*", label)
+    return (match.group(1), " ".join((match.group(2) or "").split())) if match else None
+
+
+def _basket_binary_yes_metrics(p, special):
+    """Use verified Yes prices and binary-form thresholds; never grade No with Yes form."""
+    import math
+    market, suffix = special
+    feats = getattr(p, "features", {}) or {}
+    direction = str(getattr(p, "direction", "") or "").strip().lower()
+    selection = str(feats.get("selection") or getattr(p, "selection", "") or "").strip().lower()
+    if (direction not in {"over", "yes"} or suffix.startswith(("no", "under"))
+            or selection in {"no", "under"}):
+        return None, "ddtd_unverified_side"
+    if (feats.get("odds_observed") is not True
+            or not str(feats.get("bookmaker") or getattr(p, "bookmaker", "") or "").strip()
+            or not str(feats.get("source") or "").strip()):
+        return None, "unverified_odds"
+    point = getattr(p, "point", None)
+    try:
+        if point is not None and float(point) != 0.5:
+            return None, "ddtd_unverified_line"
+        n = int(feats.get("gamelog_n"))
+        l15_n = int(feats.get("gamelog_l15_n"))
+        rate = float(feats.get("gamelog_dd_rate"))
+        odds = float(p.odds)
+    except (TypeError, ValueError, OverflowError):
+        return None, "ddtd_l15_sample"
+    if not (10 <= n == l15_n <= 15 and math.isfinite(rate) and 0 <= rate <= 1):
+        return None, "ddtd_l15_sample"
+    if not math.isfinite(odds) or odds <= 1:
+        return None, "bad_odds"
+    triple = market == "triple double"
+    prob = max(0.01, min(0.98, rate))
+    edge = edge_pct(prob, odds) * 100
+    if prob < (0.04 if triple else 0.28):
+        return None, "ddtd_prob"
+    if edge < (4.0 if triple else 2.0):
+        return None, "ddtd_edge"
+    return (prob, edge), None
+
+
 def quality_filter_picks(picks: list[Pick]) -> list[Pick]:
     """Strenger v4 Filter: weniger Picks, keine negativen Edges, Basket nur mit Line."""
     accepted_singles=[]
@@ -4620,6 +4668,12 @@ def quality_filter_picks(picks: list[Pick]) -> list[Pick]:
     for p in singles:
         edge = p.edge_pct
         prob = p.probability
+        special = _basket_binary_special(p)
+        if special:
+            metrics, why = _basket_binary_yes_metrics(p, special)
+            if metrics is None:
+                rejected[why] += 1; continue
+            prob, edge = metrics
         # Reject invalid prices/probabilities and unsupported extreme longshots.
         try:
             import math
@@ -4651,14 +4705,16 @@ def quality_filter_picks(picks: list[Pick]) -> list[Pick]:
         # Spiel. Darum: Over nur bei niedriger Quote zulassen, wo es echt trifft.
         _over_cap = float(os.getenv("PH_OVER_ODDS_CAP", "2.0"))
         if (os.getenv("PH_OVER_ODDS_FILTER", "1").lower() in {"1","true","yes","on"}
-                and (p.direction or "over").lower() == "over"
+                and not special and (p.direction or "over").lower() == "over"
                 and float(p.odds) >= _over_cap):
             # Ausnahme: Home-Run-Lotterie (bewusst Longshot) nicht hierdurch kippen.
             if "home run" not in (p.market or "").lower() and "hr" != (p.market or "").lower():
                 rejected["over_odds_too_high"] += 1; continue
         if not _sanity_line(p):
             rejected["bad_line"] += 1; continue
-        if _is_basket_pick(p):
+        if special:
+            p.probability, p.edge_pct, p.ev = round(prob, 4), round(edge, 2), round(ev(prob, price), 3)
+        elif _is_basket_pick(p):
             if getattr(p, "point", None) is None and not re.search(r"\d+(?:\.\d+)?", p.market or ""):
                 rejected["basket_no_line"] += 1; continue
             if edge < MIN_EDGE_BASKET:
@@ -5079,7 +5135,15 @@ def rescue_picks_from_props(props, max_picks=RESCUE_MAX_PICKS):
         if eventish:
             rejected["event_market_single"] += 1
             continue
-        prob = _source_prop_probability(sp)
+        special = _basket_binary_special(sp)
+        if special:
+            metrics, why = _basket_binary_yes_metrics(sp, special)
+            if metrics is None:
+                rejected[why] += 1
+                continue
+            prob, _ = metrics
+        else:
+            prob = _source_prop_probability(sp)
         # PropsMadness Blocker auch im Rescue
         _pm = (getattr(sp, "features", {}) or {}).get("pm_hit_rate")
         try:
@@ -5127,7 +5191,7 @@ def rescue_picks_from_props(props, max_picks=RESCUE_MAX_PICKS):
                         bool(re.search(r"\bover\b", _mkt_low)) or
                         ("under" not in _mkt_low and bool(feats.get("is_over"))))))
         if (os.getenv("PH_OVER_ODDS_FILTER", "1").lower() in {"1", "true", "yes", "on"}
-                and not is_hr and not is_td_scorer and _is_over):
+                and not special and not is_hr and not is_td_scorer and _is_over):
             _over_cap = float(os.getenv("PH_OVER_ODDS_CAP", "2.0"))
             if odds >= _over_cap:
                 rejected["over_odds_too_high"] += 1
@@ -5177,10 +5241,7 @@ def rescue_picks_from_props(props, max_picks=RESCUE_MAX_PICKS):
         point = getattr(sp, "point", None)
         direction = _source_prop_direction(sp)
         is_basket = sport in ("NBA", "WNBA")
-        market_low = market.lower().replace("-", " ")
-        is_double_double = "double double" in market_low and "triple double" not in market_low
-        is_triple_double = "triple double" in market_low
-        is_ddtd = is_double_double or is_triple_double
+        is_ddtd = bool(special)
         is_mlb = sport == "MLB"
         is_nhl = sport == "NHL"
         is_hits = ("hit" in market.lower()) and not is_hr
@@ -5209,26 +5270,7 @@ def rescue_picks_from_props(props, max_picks=RESCUE_MAX_PICKS):
             # Double-/Triple-Double sind echte Yes/No-Märkte und haben absichtlich
             # keine Zahlenlinie. Sie werden ausschließlich aus realer L15-Historie
             # plus beobachteter Bookmaker-Quote bewertet.
-            if is_ddtd:
-                try:
-                    dd_n = int((feats or {}).get("gamelog_n") or 0)
-                    dd_rate = float((feats or {}).get("gamelog_dd_rate"))
-                except Exception:
-                    dd_n, dd_rate = 0, -1.0
-                if dd_n < 10 or dd_rate < 0:
-                    rejected["ddtd_l15_sample"] += 1
-                    continue
-                prob = max(0.01, min(0.98, dd_rate))
-                edge = edge_pct(prob, odds) * 100
-                min_prob = 0.04 if is_triple_double else 0.28
-                min_edge = 4.0 if is_triple_double else 2.0
-                if prob < min_prob:
-                    rejected["ddtd_prob"] += 1
-                    continue
-                if edge < min_edge:
-                    rejected["ddtd_edge"] += 1
-                    continue
-            elif point is None:
+            if not is_ddtd and point is None:
                 rejected["basket_no_line"] += 1
                 continue
             # Sanity check für Basket Linien
@@ -5307,7 +5349,7 @@ def rescue_picks_from_props(props, max_picks=RESCUE_MAX_PICKS):
             pk.source_sport = sport
             pk.sport = sport
             pk.source_game = _source_prop_game(sp)
-            if sport in ("NFL", "NHL"):
+            if sport in ("NFL", "NHL") or special:
                 pk.commence_time = getattr(sp, "commence_time", None)
             pk.features = getattr(sp, "features", {}) or {}
             candidates.append(pk)
