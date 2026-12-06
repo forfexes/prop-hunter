@@ -1,7 +1,13 @@
 name: Prop Hunter Results Autonomous
 
 "on":
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      nfl_nhl_caption_targets:
+        description: 'Optional: up to five exact chat_id:message_id pairs, comma-separated. Verified NFL/NHL results only.'
+        required: false
+        type: string
+        default: ''
   push:
     branches: [main]
     paths:
@@ -252,6 +258,7 @@ jobs:
           SUPABASE_SECONDARY_URL: ${{ secrets.SUPABASE_SECONDARY_URL }}
           SUPABASE_SECONDARY_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SECONDARY_SERVICE_ROLE_KEY }}
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+          PH_NFL_NHL_CAPTION_TARGETS: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.nfl_nhl_caption_targets || '' }}
           PH_RESULTS_LOOKBACK_DAYS: '30'
           PH_RESULTS_FALLBACK_SUMMARY: '0'
           PH_CARD_VISUAL_MIGRATIONS: ${{ contains(github.event.head_commit.message, '[today-cards]') && 'today' || '0' }}

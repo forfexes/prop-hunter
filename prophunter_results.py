@@ -839,14 +839,31 @@ def _verified_owner_rung_refresh_due(card, source, slate_day, version=3, *, now_
     return _recent_owner_visual_window(card, slate_day, now_utc=now_utc)
 
 
+def _nfl_nhl_card_leagues(image_pick):
+    from prop_hunter_image_cards import league_of
+    if not isinstance(image_pick, dict):
+        return set()
+    leagues = [league_of(image_pick.get(key)) for key in ("source_sport", "sport", "league")]
+    return {league for league in leagues if league and league[1] in ("nfl", "nhl")}
+
+
 def _original_photo_caption_only(image_pick) -> bool:
     """Preserve the SAME Telegram photo: results update its caption only."""
-    # Master-background cards: result goes into the card image itself
-    # (fail-closed render; on failure the edit is retried, text untouched).
-    if (os.getenv("PH_MASTER_CARDS", "1") != "0"
-            and os.getenv("PH_MASTER_SETTLE_IMAGE", "1") != "0"
-            and isinstance(image_pick, dict)):
-        return False
+    if isinstance(image_pick, dict):
+        # Historic NFL/NHL photos cannot prove that a current-renderer PNG
+        # was sent. Keep the same media and publish only the result caption.
+        # A design version or inferred date is not a send-time provenance stamp.
+        routed = _nfl_nhl_card_leagues(image_pick)
+        if routed:
+            from prop_hunter_image_publication_gate import sport_card_enabled
+            if (len(routed) != 1
+                    or image_pick.get("_verified_nfl_nhl_master_photo_v1") is not True
+                    or not sport_card_enabled(next(iter(routed)))):
+                return True
+        # New verified master photos can show the result in the same photo.
+        if (os.getenv("PH_MASTER_CARDS", "1") != "0"
+                and os.getenv("PH_MASTER_SETTLE_IMAGE", "1") != "0"):
+            return False
     # The old overlay/screenshot compositor must NEVER modify Telegram
     # media. Only NEW photos explicitly tagged after a pixel-verified
     # layered source render can receive a result inside the SAME photo.
@@ -884,6 +901,75 @@ def _original_photo_caption_only(image_pick) -> bool:
         if not linked or linked[1] != "nba":
             return True
     return False
+
+
+def _settlement_text_signature(text):
+    """Compare settled meaning alone, not formatting or visual upgrades."""
+    summary, outcomes = None, []
+    for line in str(text or "").splitlines():
+        line = line.strip()
+        if line.startswith("🏁 Auswertung:") and re.search(r"\d+[✅❌↔]", line):
+            counts = tuple(int(match.group(1)) if (match := re.search(r"(\d+)" + icon, line)) else 0
+                           for icon in ("✅", "❌", "↔", "⏳"))
+            units = re.search(r"[+-]\d+(?:\.\d+)?u\s*$", line)
+            summary = counts, float(units.group()[:-1]) if units else None
+        elif line.startswith(("✅", "❌", "↔")):
+            actual = re.search(r"·\s*Ergebnis\s+([^·]+)", line)
+            outcomes.append((line[0], " ".join(actual.group(1).split()) if actual else None))
+    return summary, tuple(outcomes)
+
+
+def _historical_caption_has_new_result(card, text, linked, verified_keys):
+    """Require a newly visible outcome backed by the present run's scoped result lookup."""
+    if not linked or not _status_icon(linked.get("result")):
+        return False
+    if linked.get("quality_invalidated") or linked.get("quote_invalidated") or linked.get("settlement_invalidated"):
+        return False
+    key = (("pick", str(linked.get("dedup_key") or "")) if linked.get("type") == "single"
+           else ("combo", str(linked.get("combo_id") or "")))
+    if not key[1] or key not in verified_keys:
+        return False
+    current, current_details = _settlement_text_signature(text)
+    previous, previous_details = _settlement_text_signature(card.get("settlement_text") or card.get("text"))
+    # Old captions without per-selection details must not be 'upgraded' just
+    # because the same verified outcome now has a different display format.
+    return bool(current and (current != previous or
+                (any(actual is not None for _, actual in previous_details) and current_details
+                 and current_details != previous_details)))
+
+
+def _skip_unproven_historical_caption(card, text, linked, verified_keys):
+    image = card.get("image_pick") if card.get("media_type") == "photo" else None
+    return bool(_nfl_nhl_card_leagues(image) and _original_photo_caption_only(image)
+                and not _historical_caption_has_new_result(card, text, linked, verified_keys))
+
+
+def _approved_caption_targets():
+    """Exact Telegram chat/message pairs, enabled only with a bounded manual input."""
+    tokens = [token.strip() for token in os.getenv("PH_NFL_NHL_CAPTION_TARGETS", "").split(",") if token.strip()]
+    if not 1 <= len(tokens) <= 5 or any(not re.fullmatch(r"-?\d+:[1-9]\d*", token) for token in tokens):
+        return set()
+    return {tuple(token.split(":", 1)) for token in tokens}
+
+
+def _caption_target_pair(card):
+    return str(card.get("chat_id") or TG_CHAT or ""), str(card.get("message_id") or "")
+
+
+def _edit_card_settlement(card, text, linked, verified_keys, caption_targets=None):
+    kwargs = ({"image_pick":card["image_pick"]} if card.get("media_type")=="photo" and card.get("image_pick")
+              else {"fallback_pick":linked} if linked else {})
+    if _skip_unproven_historical_caption(card, text, linked, verified_keys):
+        return None
+    image = kwargs.get("image_pick")
+    if _nfl_nhl_card_leagues(image) and _original_photo_caption_only(image):
+        target = _caption_target_pair(card)
+        if caption_targets is None or target not in caption_targets:
+            return None
+        # Deduct before the call, including negative or ambiguous acknowledgments.
+        # Duplicate historical entries cannot exceed the selected scope.
+        caption_targets.remove(target)
+    return _edit_message(card.get("message_id"), text, card.get("chat_id"), **kwargs)
 
 
 def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=None, fallback_pick=None) -> bool:
@@ -1339,12 +1425,14 @@ def main() -> int:
 
     # Refresh latest cards first; the migration limit must not be exhausted
     # by historical cards before this week's user-visible tips.
+    caption_targets = _approved_caption_targets()
     for entry in sorted(history, key=lambda e: str(e.get("date") or ""), reverse=True):
         day = str(entry.get("date") or "")[:10]
         # Retained history can still contain unresolved ladders older than the
         # notification lookback. Merge them using newly verified results too.
         picks = entry.get("picks") or []
         combos = entry.get("kombis") or []
+        verified_caption_keys = set()
         for p in picks:
             if p.get("quote_invalidated") or p.get("quality_invalidated"):
                 continue
@@ -1358,6 +1446,10 @@ def main() -> int:
                 changed = True
                 merged += 1
                 _sync_pick_table(p)
+            if (_result_status(row) in CLOSED and row.get("actual_value") is not None
+                    and _status_icon(p.get("result"))
+                    and _settlement_ready_time(p) and p.get("dedup_key")):
+                verified_caption_keys.add(("pick", str(p["dedup_key"])))
         for combo in combos:
             if combo.get("quote_invalidated"):
                 continue
@@ -1372,9 +1464,15 @@ def main() -> int:
                     if key:
                         combo["dedup_key"] = key
                         changed = True
+            prior_legs = combo.get("settlement_legs")
             if _settle_combo(combo, by_dedup, by_signature, context_picks=picks):
                 changed = True
                 _sync_pick_table(combo)
+            # Successful scoped grading always installs a fresh list of
+            # observed settlement legs, even on retries after a bad ack.
+            if (combo.get("settlement_legs") is not prior_legs and combo.get("settlement_legs")
+                    and _status_icon(combo.get("result")) and combo.get("combo_id")):
+                verified_caption_keys.add(("combo", str(combo["combo_id"])))
 
         for card in entry.get("cards") or []:
             if card.get("tg_gone"):
@@ -1385,6 +1483,12 @@ def main() -> int:
             cards_ready += 1
             # Skip network call when identical to the last successful in-place settlement.
             legacy_source = _card_pick(card,picks,combos)
+            if _skip_unproven_historical_caption(card, text, legacy_source, verified_caption_keys):
+                continue
+            historical_photo = card.get("image_pick") if card.get("media_type") == "photo" else None
+            if (_nfl_nhl_card_leagues(historical_photo) and _original_photo_caption_only(historical_photo)
+                    and _caption_target_pair(card) not in caption_targets):
+                continue
             # Einmaliges Force-Re-Render fuer gesettlete Ladders, deren Karte die
             # Stufen-Auswertung (Ist: N je Stufe) noch nicht zeigt. LADDER_RUNG_CARD_VERSION
             # hochzaehlen, um kuenftig erneut alle Ladder-Karten aufzufrischen.
@@ -1465,7 +1569,9 @@ def main() -> int:
                 changed = True
                 continue
             _EDIT_STATE["gone"] = False
-            _edit_ok = _edit_message(card.get("message_id"), text, card.get("chat_id"), **({"image_pick":card["image_pick"]} if card.get("media_type")=="photo" and card.get("image_pick") else {"fallback_pick":legacy_source} if legacy_source else {}))
+            _edit_ok = _edit_card_settlement(card, text, legacy_source, verified_caption_keys, caption_targets)
+            if _edit_ok is None:
+                continue
             if not _edit_ok and _EDIT_STATE["gone"]:
                 # Nachricht existiert nicht mehr (geloescht): nie wieder versuchen.
                 card["tg_gone"] = True
