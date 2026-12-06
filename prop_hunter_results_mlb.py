@@ -10,6 +10,8 @@ Design goals for the normal card/results paths:
 """
 from __future__ import annotations
 
+from prop_hunter_mlb_pa import observed_pa, write_mlb_gamelogs
+
 import hashlib
 import json
 import os
@@ -172,6 +174,7 @@ def parse_hitting(name: str, split: Dict[str, Any], season: str) -> Dict[str, An
     stat = split.get("stat") or {}
     row = base_row(name, split, season)
     row.update({
+        **observed_pa(stat),
         "hits": to_float(stat.get("hits")),
         "doubles": to_float(stat.get("doubles")),
         "triples": to_float(stat.get("triples")),
@@ -273,11 +276,7 @@ def main() -> None:
     rows = merge_rows(rows)
     safe_json_write(OUT, rows)
     if rows:
-        upsert_rows(
-            "prop_hunter_player_gamelogs",
-            rows,
-            "sport,league,season,game_id,normalized_name",
-        )
+        write_mlb_gamelogs(rows, upsert_rows)
     log(f"MLB results done: pending_players={len(requests)} rows={len(rows)}")
 
 

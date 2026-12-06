@@ -7,6 +7,7 @@ prop_hunter_player_gamelogs with the canonical conflict key.
 """
 from __future__ import annotations
 import os, re, time
+from prop_hunter_mlb_pa import observed_pa, write_mlb_gamelogs
 from prop_hunter_basketball_boxscore import official_gameday, observed_stats
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
@@ -17,7 +18,11 @@ CUTOFF=(datetime.now(timezone.utc).date()-timedelta(days=DAYS))
 BATCH=max(100,int(os.getenv("PH_BACKFILL_FLUSH_ROWS","1500")))
 
 def flush(rows):
-    if rows:
+    if rows and all(row.get("league") == "MLB" for row in rows):
+        write_mlb_gamelogs(rows, upsert_rows)
+        log(f"backfill flush rows={len(rows)}")
+        rows.clear()
+    elif rows:
         upsert_rows("prop_hunter_player_gamelogs",rows,"sport,league,season,game_id,normalized_name")
         log(f"backfill flush rows={len(rows)}")
         rows.clear()
@@ -100,7 +105,7 @@ def mlb():
                          "player_name":name,"normalized_name":norm_name(name),"team":tab,
                          "raw":{"person_id":person.get("id"),"backfill_days":DAYS}}
                     if bat:
-                        row.update({"hits":to_float(bat.get("hits")),"doubles":to_float(bat.get("doubles")),
+                        row.update({**observed_pa(bat), "hits":to_float(bat.get("hits")),"doubles":to_float(bat.get("doubles")),
                          "triples":to_float(bat.get("triples")),"total_bases":to_float(bat.get("totalBases")),
                          "home_runs":to_float(bat.get("homeRuns")),"rbi":to_float(bat.get("rbi")),
                          "runs":to_float(bat.get("runs")),"strikeouts_batter":to_float(bat.get("strikeOuts")),
