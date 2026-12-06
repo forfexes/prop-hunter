@@ -265,6 +265,7 @@ def _candidate_from_prop(prop: Any, PickCls: Any) -> Optional[Any]:
             market = "Home Run"
 
     features = dict(_features(prop))
+    features["formula_origin_observed"] = features.get("odds_observed") is True
     features["odds_observed"] = True
     features["price_type"] = "bookmaker"
 
@@ -292,6 +293,7 @@ def _candidate_from_prop(prop: Any, PickCls: Any) -> Optional[Any]:
     pick.features = features
     pick.odds_observed = True
     pick.sport = _sport(prop)
+    pick.commence_time = getattr(prop, "commence_time", None) or features.get("commence_time")
     return pick
 
 
@@ -664,6 +666,54 @@ def _real_ladders(props: Iterable[Any], PickCls: Any, LadderLegCls: Any, selecte
     max_ladders = max(0, min(12, int(os.getenv("PH_MAX_LADDERS", "6"))))
     return deduped[:max_ladders]
 
+def _formula_source_key(p):
+    return (_candidate_key(p), _sport(p), " ".join(_game(p).casefold().split()),
+            round(_odds(p), 2))
+
+
+def _enrich_formula_leg_clock(pick, proven_source):
+    """Carry time from the matching observed selection, never from another leg."""
+    from prop_hunter_combo_prices import _formula_datetime
+    from copy import copy
+    source = proven_source.get(_formula_source_key(pick), ())
+    existing = _formula_datetime(getattr(pick,"commence_time",None) or
+                                 _features(pick).get("commence_time"))
+    times = {existing} if existing else set()
+    for item in source:
+        stamp = _formula_datetime(getattr(item,"commence_time",None) or
+                                 _features(item).get("commence_time"))
+        if stamp:
+            times.add(stamp)
+    if len(times) == 1 and source and not existing:
+        pick = copy(pick)
+        pick.commence_time = next(iter(times)).isoformat()
+    elif len(times) > 1:
+        pick = copy(pick)
+        pick.features = dict(_features(pick), formula_origin_observed=False)
+    return pick
+
+
+def formula_leg_detail(p):
+    """Carry source evidence into a prospective formula without upgrading weak prices."""
+    from prop_hunter_form_quality import evidence
+    f = _features(p)
+    details = evidence(f)
+    details.update({k:f[k] for k in (
+        "odds_observed","price_type","bookmaker","source","estimated","synthetic",
+        "_synthetic","_no_real_odds","estimated_odds","odds_calculated","price_calculated",
+        "model_odds") if k in f})
+    if f.get("formula_origin_observed") is False:
+        details["odds_observed"] = False
+    return {
+        "player":_player(p), "team":getattr(p,"team",""), "sport":_sport(p),
+        "market":getattr(p,"market",""), "direction":_direction(p),
+        "point":_point(p), "odds":_odds(p), "probability":_prob(p),
+        "bookmaker":_book(p), "game":_game(p), "features":details,
+        "event_id":getattr(p,"event_id",None) or f.get("event_id") or f.get("source_event_id"),
+        "commence_time":getattr(p,"commence_time",None) or f.get("commence_time"),
+    }
+
+
 def _make_builder(legs: Sequence[Any], label: str, PickCls: Any, pairs: Dict[str, Any]) -> Optional[Any]:
     if not _valid_combo(legs):
         return None
@@ -744,13 +794,10 @@ def _make_builder(legs: Sequence[Any], label: str, PickCls: Any, pairs: Dict[str
         analysis=analysis,
         legs=[_leg_text(x) for x in legs],
     )
-    built.leg_details = [{
-        "player": _player(x), "sport": _sport(x), "market": getattr(x, "market", ""),
-        "direction": _direction(x), "point": _point(x), "odds": _odds(x),
-        "bookmaker": _book(x), "game": _game(x),
-        "features": __import__("prop_hunter_form_quality").evidence(_features(x)),
-        "commence_time": getattr(x,"commence_time",None),
-    } for x in legs]
+    built.leg_details = [formula_leg_detail(x) for x in legs]
+    built.sport = _sport(legs[0])
+    if same_game:
+        built.commence_time = built.leg_details[0]["commence_time"]
     built.features = {"odds_observed": True, "price_type": "bookmaker", "bookmaker": _book(legs[0])}
     # Same-Game-Builder ohne bestaetigte Buchmacher-Kombiquote: die Gesamtquote
     # ist aus korrelierten Einzelquoten MULTIPLIZIERT, also nur eine Schaetzung —
@@ -779,7 +826,11 @@ def build_autonomous_extras(picks: Sequence[Any], props: Iterable[Any], PickCls:
         and _prob(p) >= 0.50 and _odds(p) > 1 and _real_price(p)
     ]
 
-    pool: List[Any] = list(selected)
+    source_index = {}
+    for source in props:
+        if _features(source).get("odds_observed") is True:
+            source_index.setdefault(_formula_source_key(source), []).append(source)
+    pool: List[Any] = [_enrich_formula_leg_clock(p, source_index) for p in selected]
     seen = {_candidate_key(p) for p in selected}
 
     for prop in props or []:

@@ -2900,6 +2900,8 @@ def persist(picks, telegram_message_id=None, telegram_text=None, telegram_cards=
         if formula_quote is not None:
             combo["calculated_display_quote"] = formula_quote
             combo["stake"] = 0.0
+            combo["profit"] = None
+            combo["probability"] = None
         if p.type == "ladder":
             combo["ladder_legs"]=[x.model_dump() for x in (p.picks or [])]
             combo["direction"]=p.direction or "over"
@@ -3450,7 +3452,7 @@ def _combo_pro_title(p):
     feats=getattr(p,"features",{}) or {}
     typ=str(getattr(p,"type","") or "")
     if typ=="ladder":return "🪜 PROP HUNTER PRO TIP — LADDER"
-    if feats.get("combo_scope")=="cross_game":return "🌐 PROP HUNTER PRO TIP — CROSS"
+    if feats.get("combo_scope")=="cross_game":return "🌐 PROP HUNTER PRO TIP — CROSS MIX"
     if typ=="betbuilder":return "🎯 PROP HUNTER PRO TIP — BUILDER"
     if typ in ("big","super","lottery"):return "💣 PROP HUNTER PRO TIP — LOTTERY"
     if typ=="kombi3":return "🔥 PROP HUNTER PRO TIP — 3-LEG"
@@ -3487,7 +3489,7 @@ def _render_combo_pro_tip(p):
     for i,leg in enumerate(legs):
         out.append(f"  {'└' if i==len(legs)-1 else '├'} {_fmt_leg(leg,singles)}")
     meta=[];prob=getattr(p,"probability",None);edge=getattr(p,"edge_pct",None)
-    if prob is not None:
+    if prob is not None and formula_quote is None:
         try:meta.append(f"Prob {float(prob)*100:.1f}%")
         except Exception:pass
     if edge is not None and not estimated and formula_quote is None:
@@ -3495,8 +3497,14 @@ def _render_combo_pro_tip(p):
         except Exception:pass
     if meta:out.append("📈 "+" · ".join(meta))
     if feats.get("combo_scope")=="cross_game":out.append("🌐 Cross-Game")
-    if estimated or formula_quote is not None:out.append("⚠️ Einzelquoten multipliziert · keine bestätigte Buchmacherquote")
-    out+=["","🏁 Auswertung: ⏳ offen","@prophunter"]
+    if formula_quote is not None:
+        out.append("Einzelquoten multipliziert · keine Buchmacherquote")
+        if feats.get("combo_scope") == "same_game":
+            out.append("Nur Richtwert: Spielauswahlen können zusammenhängen.")
+        out+=["","@prophunter"]
+    else:
+        if estimated:out.append("⚠️ Einzelquoten multipliziert · keine bestätigte Buchmacherquote")
+        out+=["","🏁 Auswertung: ⏳ offen","@prophunter"]
     return "\n".join(out)
 
 def _telegram_payloads(text,picks=None):
@@ -3552,13 +3560,17 @@ def _payload_card_image(payload,picks):
               or leg_sport)
         league=cards.league_of(hint)
         from prop_hunter_combo_prices import calculated_combo_quote
-        from prop_hunter_image_publication_gate import sport_card_enabled
+        from prop_hunter_image_publication_gate import sport_card_enabled, formula_card_enabled
         enabled = sport_card_enabled(league)
         is_nba = bool(league and league[1] == "nba")
         payload["premium_required"] = bool(payload["premium_required"] or enabled
                                            or (is_nba and os.getenv("PH_NBA_OWNER_ORIGINALS") == "1"))
-        if calculated_combo_quote(pick) is not None and not enabled:
-            return None  # No caption-only fallback in owner mode.
+        formula_quote = calculated_combo_quote(pick)
+        if formula_quote is not None:
+            from prop_hunter_combo_prices import current_formula_quote
+            payload["premium_required"] = True
+            if not formula_card_enabled(league) or current_formula_quote(pick,datetime.now(timezone.utc)) != formula_quote:
+                return None  # No caption-only fallback, even if eligibility changed.
         payload["image_pick"]=cards.snapshot(pick)
         if not cards.ON:
             return None
@@ -5727,10 +5739,10 @@ def run(dry_run=False,sport_filter=None):
             log.info("Isolated NBA formula previews rendered=%d", _formula_count)
     from prop_hunter_combo_prices import calculated_combo_quote
     from prop_hunter_image_cards import league_of
-    from prop_hunter_image_publication_gate import sport_card_enabled
+    from prop_hunter_image_publication_gate import formula_card_enabled
     for candidate in formula_deferred:
         sport = getattr(candidate, "source_sport", None) or getattr(candidate, "sport", None)
-        if sport_card_enabled(league_of(sport)) and calculated_combo_quote(candidate) is not None:
+        if formula_card_enabled(league_of(sport)) and calculated_combo_quote(candidate) is not None:
             picks.append(candidate)
     from prop_hunter_form_quality import filter_tickets
     picks, form_rejected = filter_tickets(picks)
@@ -5763,7 +5775,10 @@ def run(dry_run=False,sport_filter=None):
                 # One published 1u ticket -> ALL its rung stakes must add up to
                 # the same unit displayed in the Telegram premium card and
                 # settled in the bankroll. Previously legs still said 0.05u.
-                apply_flat_ticket_stake(_ticket, _stake_all)
+                if calculated_combo_quote(_ticket) is None:
+                    apply_flat_ticket_stake(_ticket, _stake_all)
+                else:
+                    _ticket.stake=0.0
         except (ValueError, TypeError) as _stake_exc:
             raise RuntimeError("Invalid PH_FLAT_ALL_STAKE") from _stake_exc
     # Verify each enabled league's renderer, image and quote before sending.

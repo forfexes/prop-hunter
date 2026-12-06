@@ -224,25 +224,110 @@ def _ladder_stages_are_individual(obj, legs):
     return True
 
 
-def calculated_combo_quote(obj):
-    """Indicative figure for formula cards, separate from settlement prices."""
-    kind = str(value(obj, "type") or "").strip().lower()
-    scope = str(value(obj, "combo_scope") or features(obj).get("combo_scope") or "").strip().lower()
-    if kind not in {"kombi", "kombi2", "kombi3", "combo", "cross", "big", "super", "lottery"}:
-        if kind not in {"builder", "betbuilder"} or scope != "cross_game":
-            return None
-    from premium_joint_formula import estimate_combo
-    if confirmed_ticket(obj):
-        return None
+_FORMULA_KINDS = {"builder", "betbuilder", "cross", "cross_mix", "combo",
+                  "kombi", "kombi2", "kombi3", "big", "super", "lottery"}
+
+def _formula_datetime(raw):
+    from datetime import datetime, timezone
     try:
-        analysis = estimate_combo(value(obj, "leg_details") or [])
+        stamp = raw if isinstance(raw, datetime) else datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+        return stamp.astimezone(timezone.utc) if stamp.utcoffset() is not None else None
     except (TypeError, ValueError, OverflowError):
         return None
-    if (not analysis["individual_prices_observed"] or
-            analysis["scope"] == "event_identity_unknown"):
-        return None
-    return analysis["indicative_leg_product"]
 
+def _explicit_formula_legs(obj, *, now=None):
+    """Recheck exact per-leg identities, quote and clock; never inherit parent price."""
+    if str(value(obj, "type", "") or "").strip().lower() not in _FORMULA_KINDS:
+        return None
+    f = features(obj)
+    if (confirmed_ticket(obj) or f.get("combined_odds_observed") is True
+            or value(obj, "combined_odds_observed") is True
+            or f.get("combined_quote_id") or value(obj, "combined_quote_id")):
+        return None
+    legs = list(value(obj, "leg_details") or [])
+    if not 2 <= len(legs) <= 12:
+        return None
+    from premium_joint_formula import estimate_combo
+    try:
+        report = estimate_combo(legs)
+    except (ValueError, TypeError, OverflowError):
+        return None
+    if not report["individual_prices_observed"]:
+        return None
+    identities = set()
+    fixtures = set()
+    fixture_clocks = {}
+    fixture_ids = {}
+    event_ids_by_fixture = {}
+    leagues = set()
+    books = set()
+    for leg in legs:
+        lf = features(leg)
+        clean = lambda x: " ".join(str(x or "").casefold().split())
+        player = clean(value(leg, "player"))
+        market = clean(value(leg, "market"))
+        sport = clean(value(leg, "sport"))
+        sport = {"basketball_nba": "nba", "icehockey_nhl": "nhl",
+                 "americanfootball_nfl": "nfl"}.get(sport, sport)
+        side = clean(value(leg, "direction"))
+        book = clean(value(leg, "bookmaker") or lf.get("bookmaker"))
+        if (not all((player, market, sport, book)) or side not in {"over","under","yes","no"}
+                or book in {"unknown", "model", "estimated", "synthetic", "calculated", "n/a", "none"}
+                or (lf.get("bookmaker") and clean(lf["bookmaker"]) != book)):
+            return None
+        game = clean(value(leg, "game") or value(leg, "match"))
+        pair = re.split(r"\s+(?:@|vs\.?|v\.)\s+", game)
+        stamp = _formula_datetime(value(leg, "commence_time"))
+        if len(pair) != 2 or not all(pair) or pair[0] == pair[1] or stamp is None:
+            return None
+        if now is not None and stamp <= now:
+            return None
+        fixture = (sport, tuple(sorted(pair)))
+        if fixture in fixture_clocks and fixture_clocks[fixture] != stamp:
+            return None
+        fixture_clocks[fixture] = stamp
+        event = clean(value(leg, "event_id") or value(leg,"source_event_id"))
+        if event and event in fixture_ids and fixture_ids[event] != fixture:
+            return None
+        if event:
+            if fixture in event_ids_by_fixture and event_ids_by_fixture[fixture] != event:
+                return None
+            fixture_ids[event] = fixture
+            event_ids_by_fixture[fixture] = event
+        # Normalize selection display suffixes before identifying a duplicate.
+        market = re.sub(r"\b(?:over|under)\s*[+-]?\d+(?:[.,]\d+)?\s*$","",market).strip()
+        market = re.sub(r"^\d+(?:[.,]\d+)?\+\s+", "", market)
+        identity = (fixture, player, market, side, str(value(leg, "point")))
+        if not market or identity in identities:
+            return None
+        identities.add(identity)
+        fixtures.add(fixture)
+        leagues.add(sport)
+        books.add(book)
+    if len(leagues) != 1 or len(books) != 1:
+        return None
+    scope = "same_game" if len(fixtures) == 1 else "cross_game" if len(fixtures) == len(legs) else ""
+    declared = str(value(obj,"combo_scope") or f.get("combo_scope") or "").strip().lower()
+    if not scope or (declared and declared != scope):
+        return None
+    kind = str(value(obj, "type", "") or "").lower()
+    if scope == "same_game" and (kind not in {"builder","betbuilder"} or leagues != {"nba"}):
+        return None
+    if kind in {"cross","cross_mix"} and scope != "cross_game":
+        return None
+    return report["indicative_leg_product"], scope
+
+
+def calculated_combo_quote(obj):
+    """Explicitly observed component-price product; never a bookmaker ticket."""
+    formula = _explicit_formula_legs(obj)
+    return formula[0] if formula else None
+
+
+def current_formula_quote(obj, now):
+    """Publication-only quote that also checks every leg is still pre-match."""
+    formula = _explicit_formula_legs(obj, now=now)
+    return formula[0] if formula else None
 
 def publishable_tip(obj):
     """Allow explicitly labelled formula tips without accepting them as tickets."""

@@ -511,7 +511,8 @@ def render_list(kind, title, subtitle, teams, rows, footer="", settlement="OFFEN
     if not 2 <= len(rows) <= 12:
         raise ValueError("Master list card supports 2-12 legs")
     im = _canvas()
-    _head(im, "PRO TIP — " + {"builder": "BUILDER", "kombi": "KOMBI", "cross": "CROSS"}.get(kind, "LOTTERY"))
+    _head(im, "PRO TIP — " + ("CROSS MIX" if title=="CROSS MIX" else
+             {"builder": "BUILDER", "kombi": "KOMBI", "cross": "CROSS"}.get(kind, "LOTTERY")))
     top = 290
     n = len(rows)
     if len(teams) == 2:
@@ -519,7 +520,7 @@ def render_list(kind, title, subtitle, teams, rows, footer="", settlement="OFFEN
         _teams(im, teams, 342 if dense else 380, 105 if dense else 135)
         _when(im, subtitle, 448 if dense else 502)
         top = 530 if dense else 590
-    total = re.search(r"\b(Quote|Berechnet|FORMEL-QA)\s+(\d+(?:[.,]\d+)?)", str(footer or ""), re.I)
+    total = re.search(r"\b(Quote|Berechnet|FORMEL-QA|FORMELQUOTE)\s+(?:~\s+)?(\d+(?:[.,]\d+)?)", str(footer or ""), re.I)
     bottom = 1190 if total else 1250
     rh = min(130, (bottom - top) // n)
     for i, r in enumerate(rows):
@@ -542,12 +543,15 @@ def render_list(kind, title, subtitle, teams, rows, footer="", settlement="OFFEN
             _text(dd, (1015, mid + (16 if compact else 24)), "  ".join(f"{a} {b}" for a, b in w), 300, 16 if compact else 20, GREEN, "rm")
     if total:
         real = total.group(1).lower() == "quote"
+        formula_live = total.group(1).lower() == "formelquote"
+        if formula_live and settlement != "KEINE BUCHMACHERQUOTE":
+            raise ValueError("Formula price lacks non-wager status")
         _panel(im, (40, 1200, 1040, 1280), GOLD, 20)
         dd = ImageDraw.Draw(im)
-        _text(dd, (70, 1240), "GESAMTQUOTE" if real else "BERECHNET", 300, 30, WHITE, "lm")
-        _text(dd, (1010, 1240), f"{float(total.group(2).replace(',', '.')):.2f}", 240, 48, GOLD, "rm")
+        _text(dd, (70, 1240), "GESAMTQUOTE" if real else ("FORMELQUOTE" if formula_live else "BERECHNET"), 300, 30, WHITE, "lm")
+        _text(dd, (1010, 1240), ("~ " if formula_live and "~" in total.group(0) else "") + f"{float(total.group(2).replace(',', '.')):.2f}", 240, 48, GOLD, "rm")
         if not real:
-            _text(dd, (540, 1240), "KEINE BOOKIE-QUOTE", 380, 24, CYAN)
+            _text(dd, (540, 1240), "KEINE BUCHMACHERQUOTE" if formula_live else "KEINE BOOKIE-QUOTE", 470, 23, CYAN)
     _foot(im, 1296, settlement)
     return _png(im)
 

@@ -778,9 +778,9 @@ def build_for_pick(pick: Any, *, formula_preview=False) -> Optional[bytes]:
         # must never reach a photo, regardless of caller or workflow version.
         from prop_hunter_combo_prices import publishable_extra, formula_card_metadata, isolated_formula_qa
         from prop_hunter_combo_prices import calculated_combo_quote
-        from prop_hunter_image_publication_gate import sport_card_enabled
+        from prop_hunter_image_publication_gate import sport_card_enabled, formula_card_enabled
         league_enabled = sport_card_enabled(league) and not formula_preview
-        formula_quote = calculated_combo_quote(pick) if league_enabled else None
+        formula_quote = calculated_combo_quote(pick) if formula_card_enabled(league) and not formula_preview else None
         if formula_preview:
             if not isolated_formula_qa() or formula_card_metadata(pick) is None:
                 return None
@@ -913,7 +913,8 @@ def build_for_pick(pick: Any, *, formula_preview=False) -> Optional[bytes]:
             try:
                 from prop_hunter_nba_premium_adapter import render_nba_pick
                 png = (render_nba_pick(pick, rows, teams, formula_preview=True)
-                       if formula_preview else render_nba_pick(pick, rows, teams))
+                       if formula_preview else (render_nba_pick(pick, rows, teams, formula_production=True)
+                                                if formula_quote is not None else render_nba_pick(pick, rows, teams)))
                 print("NBA_PREMIUM_V2_RENDER_OK type=%s legs=%d" % (typ, len(rows)), flush=True)
                 return png
             except Exception as exc:
