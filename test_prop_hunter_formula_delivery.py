@@ -21,6 +21,7 @@ def source(name, game, clock, event, *, book="qa_book", observed=True):
     return N(sport="NBA",player=name,market="Points Over 20.5",direction="over",
              point=20.5,odds=1.90,game=game,event_id=event,commence_time=clock,
              features={"bookmaker":book,"source":"qa_feed","odds_observed":observed,
+                       "quote_observed_at":(datetime.now(timezone.utc)-timedelta(minutes=15)).isoformat(),
                        "price_type":"bookmaker","gamelog_n":15,
                        "gamelog_l15_n":15,"gamelog_l15_line":20.5,
                        "gamelog_l15_direction":"over"})
@@ -65,7 +66,7 @@ def test_formula_rejects_duplicate_incompatible_or_stale_legs():
 
 def test_active_original_publication_renders_non_bookmaker_formula():
     env={"PH_NBA_OWNER_ORIGINALS":"1","PH_ALLOW_VERIFIED_LAYERED_OWNER":"1",
-         "PH_OWNER_APPROVED_ALL_SPORTS":"1","PH_OWNER_PIXEL_QA":"0","PH_MASTER_CARDS":"1"}
+         "PH_OWNER_APPROVED_ALL_SPORTS":"1","PH_OWNER_PIXEL_QA":"1","PH_MASTER_CARDS":"1"}
     for cross in (False,True):
         pick=formula(cross)
         with patch.dict("os.environ",env), patch.object(cards,"ON",True), \
@@ -104,3 +105,27 @@ def test_real_builder_and_acca_keep_source_provenance():
         assert built is not None and built.sport=="NBA"
         assert prices.calculated_combo_quote(built)==3.61
         assert all(row["features"]["odds_observed"] is True for row in built.leg_details)
+
+def test_formula_requires_real_fresh_quote_timestamp_and_explicit_format():
+    now=datetime.now(timezone.utc)
+    for captured in (None,now-timedelta(hours=3),now+timedelta(minutes=2)):
+        pick=formula()
+        pick.leg_details[0]["features"]["quote_observed_at"]=captured
+        assert prices.current_formula_quote(pick,now) is None
+    for kind in ("big","super","lottery"):
+        pick=formula(cross=True)
+        pick.type=kind
+        assert prices.calculated_combo_quote(pick) is None
+
+def test_exact_price_receipt_from_real_22bet_parser_is_not_database_creation_time():
+    from prop_hunter_22bet_points import parse_nba_points_subgame
+    from prop_hunter_quote_guard import sanitize_row
+    event={"I":99,"O1":"Boston Celtics","O2":"New York Knicks","S":"2099-01-01T19:00:00Z"}
+    payload={"Value":{"GE":[{"E":[[{"PL":{"N":"QA Athlete A","I":77},
+                      "T":1807,"P":20.5,"C":1.91}]]}]}}
+    row=sanitize_row(parse_nba_points_subgame(payload,event)[0])
+    observed=prices.captured_22bet_quote(row,direct_payload=True)
+    assert observed==row["observed_at"] and observed!=row["commence_time"]
+    assert prices.captured_22bet_quote(dict(row,created_at=observed)) is None
+    assert prices.captured_22bet_quote(dict(row,snapshot_ts=observed))==observed
+    assert prices.captured_22bet_quote(dict(row,snapshot_ts=observed,cache_fallback=True)) is None

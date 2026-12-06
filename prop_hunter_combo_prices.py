@@ -224,9 +224,6 @@ def _ladder_stages_are_individual(obj, legs):
     return True
 
 
-_FORMULA_KINDS = {"builder", "betbuilder", "cross", "cross_mix", "combo",
-                  "kombi", "kombi2", "kombi3", "big", "super", "lottery"}
-
 def _formula_datetime(raw):
     from datetime import datetime, timezone
     try:
@@ -235,9 +232,24 @@ def _formula_datetime(raw):
     except (TypeError, ValueError, OverflowError):
         return None
 
+def captured_22bet_quote(row, *, direct_payload=False):
+    """Return a captured receipt timestamp for this exact, uncached observed offer."""
+    if (value(row,"source") != "22bet_linefeed" or value(row,"bookmaker") != "22bet"
+            or value(row,"odds_observed") is not True or not value(row,"source_event_id")
+            or value(row,"cache_fallback") is True):
+        return None
+    raw = value(row,"raw") or {}
+    if not isinstance(raw,dict) or not raw.get("player_id"):
+        return None
+    field = "observed_at" if direct_payload else "snapshot_ts"
+    captured = _formula_datetime(value(row,field))
+    return captured.isoformat() if captured else None
+
+
 def _explicit_formula_legs(obj, *, now=None):
     """Recheck exact per-leg identities, quote and clock; never inherit parent price."""
-    if str(value(obj, "type", "") or "").strip().lower() not in _FORMULA_KINDS:
+    kind = str(value(obj, "type", "") or "").strip().lower()
+    if kind not in {"builder","betbuilder","cross","cross_mix","kombi","kombi2","kombi3","combo"}:
         return None
     f = features(obj)
     if (confirmed_ticket(obj) or f.get("combined_odds_observed") is True
@@ -280,8 +292,14 @@ def _explicit_formula_legs(obj, *, now=None):
         stamp = _formula_datetime(value(leg, "commence_time"))
         if len(pair) != 2 or not all(pair) or pair[0] == pair[1] or stamp is None:
             return None
-        if now is not None and stamp <= now:
+        receipt = _formula_datetime(value(leg, "quote_observed_at") or lf.get("quote_observed_at"))
+        if (receipt is None or receipt >= stamp or not clean(value(leg, "source") or lf.get("source"))
+                or lf.get("cache_fallback") is True):
             return None
+        if now is not None:
+            from datetime import timedelta
+            if stamp <= now or receipt > now or now-receipt > timedelta(hours=2):
+                return None
         fixture = (sport, tuple(sorted(pair)))
         if fixture in fixture_clocks and fixture_clocks[fixture] != stamp:
             return None
@@ -310,10 +328,9 @@ def _explicit_formula_legs(obj, *, now=None):
     declared = str(value(obj,"combo_scope") or f.get("combo_scope") or "").strip().lower()
     if not scope or (declared and declared != scope):
         return None
-    kind = str(value(obj, "type", "") or "").lower()
     if scope == "same_game" and (kind not in {"builder","betbuilder"} or leagues != {"nba"}):
         return None
-    if kind in {"cross","cross_mix"} and scope != "cross_game":
+    if scope == "cross_game" and (declared != "cross_game" and kind not in {"cross","cross_mix"}):
         return None
     return report["indicative_leg_product"], scope
 

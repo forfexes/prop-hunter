@@ -120,13 +120,18 @@ def _joint_probability(legs: Sequence[Any], pairs: Dict[str, Any]) -> Tuple[floa
 def _candidate_pool(picks: Sequence[Any], props: Iterable[Any], PickCls: Any) -> List[Any]:
     pool: List[Any] = []
     seen = set()
+    props = list(props or [])
+    source_by_quote = {}
+    for prop in props:
+        if base._features(prop).get("odds_observed") is True:
+            source_by_quote.setdefault(base._formula_source_key(prop), []).append(prop)
     for p in picks or []:
         if getattr(p, "type", None) != "single" or not base._real_price(p) or base._direction(p) != "over":
             continue
         key = base._candidate_key(p)
         if key not in seen and base._prob(p) > 0 and base._odds(p) > 1.01:
             seen.add(key)
-            pool.append(p)
+            pool.append(base._enrich_formula_leg_clock(p,source_by_quote))
     for prop in props or []:
         c = base._candidate_from_prop(prop, PickCls)
         if c is None or base._direction(c) != "over":
@@ -196,23 +201,14 @@ def _make_profile_builder(legs: Sequence[Any], profile: str, PickCls: Any, pairs
         legs=[base._leg_text(x) for x in legs],
     )
     built.sport = base._sport(legs[0])
-    built.leg_details = [{
-        "player": base._player(x),
-        "sport": base._sport(x),
-        "market": getattr(x, "market", ""),
-        "market_family": _market_family(x),
-        "direction": base._direction(x),
-        "point": base._point(x),
-        "odds": base._odds(x),
-        "probability": base._prob(x),
-        "bookmaker": base._book(x),
-        "game": base._game(x),
-    } for x in legs]
+    built.leg_details = [dict(base.formula_leg_detail(x),market_family=_market_family(x)) for x in legs]
+    built.commence_time = built.leg_details[0]["commence_time"]
     built.features = {
         "odds_observed": False,
         "price_type": "derived_builder",
         "bookmaker": book,
         "builder_profile": profile.lower(),
+        "combo_scope": "same_game",
         "leg_count": len(legs),
         "same_player_multistat": same_player,
         "builder_odds_estimated_from_legs": True,

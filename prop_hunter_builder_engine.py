@@ -684,9 +684,22 @@ def _enrich_formula_leg_clock(pick, proven_source):
                                  _features(item).get("commence_time"))
         if stamp:
             times.add(stamp)
-    if len(times) == 1 and source and not existing:
+    if len(times) == 1 and source:
+        selected_stamp = next(iter(times))
+        receipts = {}
+        for item in source:
+            sf = _features(item)
+            if _formula_datetime(getattr(item,"commence_time",None) or sf.get("commence_time")) != selected_stamp:
+                continue
+            receipt = _formula_datetime(sf.get("quote_observed_at"))
+            if receipt and sf.get("source") and sf.get("cache_fallback") is not True:
+                receipts[receipt] = sf.get("source")
         pick = copy(pick)
-        pick.commence_time = next(iter(times)).isoformat()
+        pick.commence_time = selected_stamp.isoformat()
+        if receipts:
+            newest = max(receipts)
+            pick.features = dict(_features(pick), quote_observed_at=newest.isoformat(),
+                                 source=receipts[newest])
     elif len(times) > 1:
         pick = copy(pick)
         pick.features = dict(_features(pick), formula_origin_observed=False)
@@ -699,7 +712,7 @@ def formula_leg_detail(p):
     f = _features(p)
     details = evidence(f)
     details.update({k:f[k] for k in (
-        "odds_observed","price_type","bookmaker","source","estimated","synthetic",
+        "odds_observed","price_type","bookmaker","source","quote_observed_at","cache_fallback","estimated","synthetic",
         "_synthetic","_no_real_odds","estimated_odds","odds_calculated","price_calculated",
         "model_odds") if k in f})
     if f.get("formula_origin_observed") is False:

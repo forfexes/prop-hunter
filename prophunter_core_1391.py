@@ -2220,7 +2220,7 @@ def extract_props_from_data(data,mkey,label,min_pt,min_odds,sport,emoji,home,awa
                     if ot in ("Over","Yes"): rec["po"]=price
                     elif ot in ("Under","No"): rec["pu"]=price
                 side="over" if ot in ("Over","Yes","") else ("under" if ot in ("Under","No") else None)
-                if side: rec["side_prices"][side].append((price,bk))
+                if side: rec["side_prices"][side].append((price,bk,mkt.get("last_update")))
     out=[]; ct=None
     if ct_iso:
         try: ct=datetime.fromisoformat(ct_iso.replace("Z","+00:00"))
@@ -2230,10 +2230,12 @@ def extract_props_from_data(data,mkey,label,min_pt,min_odds,sport,emoji,home,awa
         for direction,prices in rec["side_prices"].items():
             prices=[x for x in prices if x[0]>1 and x[1]]
             if not prices: continue
-            best_price,best_book=max(prices,key=lambda x:x[0])
+            best_price,best_book,quote_observed_at=max(prices,key=lambda x:x[0])
             if best_price<min_odds: continue
             fair=fair_over if direction=="over" else ((1.0-fair_over) if fair_over is not None else None)
             feats={"odds_observed":True,"price_type":"bookmaker","bookmaker":best_book,"source":"the_odds_api"}
+            if quote_observed_at:
+                feats["quote_observed_at"] = quote_observed_at
             if fair is not None: feats["fair_prob"]=fair
             out.append(Prop(player=rec["player"],market=label,odds=round(best_price,2),point=rec["point"],
                 sport=sport,emoji=emoji,game=f"{away} @ {home}",home=home,away=away,commence_time=ct,direction=direction,
