@@ -173,9 +173,14 @@ def _ladder_stages_are_individual(obj, legs):
     if not parent and not players:
         return False
 
+    # The ladder builder deliberately emits e.g. "10+ Points" for Over
+    # 9.5. Drop the anchored rung threshold, not "+" within a stat name.
+    plus_prefix = re.compile(r'^\d+(?:[.,]\d+)?\+\s+(?=\S)')
+
     def market_key(raw):
         # Ignore each rung's threshold while keeping the underlying prop.
         market = str(raw or '').strip().casefold()
+        market = plus_prefix.sub('', market)
         market = re.sub(r'\b(?:over|under)\s*\d+(?:[.,]\d+)?', '', market)
         market = re.sub(r'\s+', ' ', market).strip(' -:')
         return market
@@ -188,11 +193,16 @@ def _ladder_stages_are_individual(obj, legs):
         return False
     def stage_direction(leg):
         explicit = str(value(leg, 'direction') or value(obj, 'direction') or '').strip().lower()
-        raw = str(value(leg, 'market') or value(obj, 'market') or '').lower()
+        raw = str(value(leg, 'market') or value(obj, 'market') or '').strip().lower()
         embedded = re.search(r'\b(over|under)\b', raw)
-        if explicit and embedded and explicit != embedded.group(1):
+        stated = embedded.group(1) if embedded else ''
+        if plus_prefix.match(raw):
+            if stated == 'under':
+                return 'conflicting:under'
+            stated = 'over'
+        if explicit and stated and explicit != stated:
             return 'conflicting:' + explicit
-        return explicit or (embedded.group(1) if embedded else '')
+        return explicit or stated
     directions = {stage_direction(leg) for leg in legs}
     directions.discard('')
     if len(directions) > 1 or any(x.startswith('conflicting:') for x in directions):
