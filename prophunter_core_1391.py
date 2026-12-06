@@ -3604,6 +3604,13 @@ def _payload_card_image(payload,picks):
                 payload["image_pick"]["_owner_single_master_20261122"] = True
                 from prop_hunter_nba_owner_bridge import centered_single_enabled
                 payload["image_pick"]["_owner_single_centered_20261125"] = centered_single_enabled(pick)
+        if png and enabled and os.getenv("PH_MASTER_CARDS", "1") != "0":
+            # Only stamp the snapshot that actually travels with the photo.
+            # The strict PNG check excludes unverified or legacy artwork.
+            from prop_hunter_master_cards import is_master_card
+            proof = is_master_card(png)
+            if proof and proof[0] is True:
+                payload["image_pick"]["_verified_nfl_nhl_master_photo_v1"] = True
         if png: payload["media_type"]="photo"
         return png
     except Exception as exc:
