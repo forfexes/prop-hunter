@@ -1,0 +1,69 @@
+"""Run the exact card settlement entrypoint with no Telegram network."""
+import os
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import prophunter_results as R
+
+
+class HistoricalSportsVerifiedCaption(unittest.TestCase):
+    def attempt(self, league="NFL", known=True, current="win", previous=None, text=None, media=False, bad=False):
+        pending = "Original\n🏁 Auswertung: ⏳ offen\n@prophunter"
+        new = "Original\n   ✅ Rebounds · Ergebnis 7 · +0.50u\n🏁 Auswertung: 1✅ 0❌ · +0.50u\n@prophunter"
+        caption = text if text is not None else new
+        photo = {"source_sport":league,"type":"ladder" if league=="NBA" else "single"}
+        if media: photo["_owner_layered_original_v1"] = True
+        record = {"message_id":41,"chat_id":"-1","media_type":"photo","image_pick":photo,
+                  "text":pending,"settlement_text":previous}
+        pick = {"dedup_key":"exact","result":current,"type":"single"}
+        keys = {("pick","exact")} if known else set()
+        reply = SimpleNamespace(status_code=200,json=lambda:{"ok":True,"result":{
+            "message_id":42 if bad else 41,"photo":[{"file_id":"mock"}]}})
+        with patch.dict(os.environ,{"PH_MASTER_CARDS":"1","PH_MASTER_SETTLE_IMAGE":"1",
+              "PH_OWNER_PIXEL_QA":"1","PH_TELEGRAM_EDIT_DELAY":"0"}), \
+            patch.object(R,"TG_TOKEN","OFFLINE"), patch.dict(R._EDIT_STATE,{},clear=True), \
+            patch.object(R.requests,"post",return_value=reply) as post, \
+            patch("prop_hunter_image_cards.settled_image",return_value=b"dummy offline PNG") as render, \
+            patch("prop_hunter_owner_pixel_qa.owner_pixel_provenance",return_value=(True,"mock")):
+            result = R._edit_card_settlement(record,caption,pick,keys)
+            return result,post,render
+
+    def test_new_verified_nfl_and_nhl_go_to_same_caption(self):
+        for league in ("NFL","NHL"):
+            with self.subTest(league=league):
+                ok,post,render = self.attempt(league=league)
+                self.assertTrue(ok)
+                self.assertTrue(post.call_args.args[0].endswith("/editMessageCaption"))
+                self.assertEqual(post.call_args.kwargs["json"]["message_id"],41)
+                self.assertNotIn("files", post.call_args.kwargs)
+                render.assert_not_called()
+
+    def test_pending_unverified_and_already_acknowledged_do_not_edit(self):
+        previous = "Old look\n🏁 Auswertung: 1✅ 0❌ · +0.50u\n@prophunter"
+        for args in ({"current":"pending"},{"known":False},{"previous":previous},
+                     {"text":"New look, no result\n🏁 Auswertung: ⏳ offen"}):
+            with self.subTest(args=args):
+                ok,post,render = self.attempt(**args)
+                self.assertIsNone(ok)
+                post.assert_not_called()
+                render.assert_not_called()
+
+    def test_corrected_verified_actual_is_not_mistaken_for_visual_only(self):
+        previous = "Old look\n✅ Rebounds · Ergebnis 6 · +0.50u\n🏁 Auswertung: 1✅ 0❌ · +0.50u"
+        ok,post,render=self.attempt(previous=previous)
+        self.assertTrue(ok)
+        post.assert_called_once()
+        render.assert_not_called()
+
+    def test_nba_ladder_media_route_unchanged(self):
+        ok,post,render = self.attempt(league="NBA",known=False,media=True)
+        self.assertTrue(ok)
+        self.assertTrue(post.call_args.args[0].endswith("/editMessageMedia"))
+        render.assert_called_once()
+
+    def test_bad_ack_remains_unconfirmed(self):
+        ok,post,render = self.attempt(bad=True)
+        self.assertFalse(ok)
+        post.assert_called_once()
+        render.assert_not_called()
