@@ -841,12 +841,23 @@ def _verified_owner_rung_refresh_due(card, source, slate_day, version=3, *, now_
 
 def _original_photo_caption_only(image_pick) -> bool:
     """Preserve the SAME Telegram photo: results update its caption only."""
-    # Master-background cards: result goes into the card image itself
-    # (fail-closed render; on failure the edit is retried, text untouched).
-    if (os.getenv("PH_MASTER_CARDS", "1") != "0"
-            and os.getenv("PH_MASTER_SETTLE_IMAGE", "1") != "0"
-            and isinstance(image_pick, dict)):
-        return False
+    if isinstance(image_pick, dict):
+        from prop_hunter_image_cards import league_of
+        leagues = [league_of(image_pick.get(key)) for key in ("source_sport", "sport", "league")]
+        # Historic NFL/NHL photos cannot prove that a current-renderer PNG
+        # was sent. Keep the same media and publish only the result caption.
+        # A design version or inferred date is not a send-time provenance stamp.
+        routed = {league for league in leagues if league and league[1] in ("nfl", "nhl")}
+        if routed:
+            from prop_hunter_image_publication_gate import sport_card_enabled
+            if (len(routed) != 1
+                    or image_pick.get("_verified_nfl_nhl_master_photo_v1") is not True
+                    or not sport_card_enabled(next(iter(routed)))):
+                return True
+        # New verified master photos can show the result in the same photo.
+        if (os.getenv("PH_MASTER_CARDS", "1") != "0"
+                and os.getenv("PH_MASTER_SETTLE_IMAGE", "1") != "0"):
+            return False
     # The old overlay/screenshot compositor must NEVER modify Telegram
     # media. Only NEW photos explicitly tagged after a pixel-verified
     # layered source render can receive a result inside the SAME photo.
