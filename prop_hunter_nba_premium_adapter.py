@@ -277,7 +277,7 @@ def _family_from_key(key):
     raise PremiumDataMissing("Unsupported NBA premium card master: " + key)
 
 
-def render_nba_pick(pick, rows, teams, *, formula_preview=False):
+def render_nba_pick(pick, rows, teams, *, formula_preview=False, formula_production=False):
     """Return a 1080×1440 PNG for a fully verified NBA pick, otherwise fail closed."""
     from importlib import import_module
     if str(MASTER_DIR) not in sys.path:
@@ -297,6 +297,15 @@ def render_nba_pick(pick, rows, teams, *, formula_preview=False):
     key = _template(pick, rows)
     family = _family_from_key(key)
     multi_game = family in ("lottery", "combo", "cross_game")
+    live_formula_quote = None
+    if formula_production:
+        from datetime import datetime, timezone
+        from prop_hunter_combo_prices import current_formula_quote
+        from prop_hunter_image_publication_gate import formula_card_enabled
+        live_formula_quote = current_formula_quote(pick, datetime.now(timezone.utc))
+        if (formula_preview or family not in ("builder", "lottery", "combo", "cross_game")
+                or not formula_card_enabled(("basketball_nba","nba")) or live_formula_quote is None):
+            raise PremiumDataMissing("Formula production needs an approved original and verified pre-match legs")
     if formula_preview:
         # Use the exact normal adapter (identity/market/fixture guards)
         # rather than hand-populated test card values. This route is analysis
@@ -341,7 +350,7 @@ def render_nba_pick(pick, rows, teams, *, formula_preview=False):
         values.update({"home_name": str(teams[0][0]), "away_name": str(teams[1][0]),
                        "date": date, "time": time, "venue": str(feats.get("venue") or "")})
     stake = _get(pick, "stake")
-    if stake is not None and not formula_preview:
+    if stake is not None and not (formula_preview or formula_production):
         try:
             stake_value = float(stake)
         except (TypeError, ValueError, OverflowError):
@@ -446,7 +455,7 @@ def render_nba_pick(pick, rows, teams, *, formula_preview=False):
         else:
             from prop_hunter_combo_prices import confirmed_ticket
             verified_combo = confirmed_ticket(pick)
-            if os.getenv("PH_NBA_OWNER_ORIGINALS", "0").strip() == "1" and not verified_combo and not formula_preview:
+            if os.getenv("PH_NBA_OWNER_ORIGINALS", "0").strip() == "1" and not verified_combo and not (formula_preview or formula_production):
                 # Production and settlement must obey the SAME genuine-price
                 # rule. Never repaint an existing real owner card with a
                 # calculated accumulator when its bookmaker ticket is absent.
@@ -457,6 +466,8 @@ def render_nba_pick(pick, rows, teams, *, formula_preview=False):
             values["combo_quote_calculated"] = not verified_combo
             if verified_combo:
                 values["total_odds"] = _price(_get(pick, "odds"))
+            elif formula_production:
+                values["total_odds"] = f"@{live_formula_quote:.2f}"
             else:
                 from prop_hunter_combo_prices import calculated_combo_odds
                 calculated = calculated_combo_odds(pick)
@@ -488,6 +499,8 @@ def render_nba_pick(pick, rows, teams, *, formula_preview=False):
         from prop_hunter_nba_owner_bridge import render_owner
         if formula_preview:
             return render_owner(pick,key,rows,teams,values,details,formula_preview=True)
+        if formula_production:
+            return render_owner(pick,key,rows,teams,values,details,formula_production=True)
         return render_owner(pick, key, rows, teams, values,
                             list(_get(pick, "leg_details") or []))
     return renderer.render_png(key, values, images, strict=True)

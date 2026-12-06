@@ -75,12 +75,17 @@ def _eligible(obj: Any) -> bool:
 def _pool(picks: Sequence[Any], props: Iterable[Any], PickCls: Any) -> List[Any]:
     out: List[Any] = []
     seen = set()
+    props = list(props or [])
+    source_index = {}
+    for source in props:
+        if base._features(source).get("odds_observed") is True:
+            source_index.setdefault(base._formula_source_key(source), []).append(source)
     for p in picks or []:
         if getattr(p, "type", None) != "single" or not _eligible(p):
             continue
         key = base._candidate_key(p)
         if key not in seen:
-            seen.add(key); out.append(p)
+            seen.add(key); out.append(base._enrich_formula_leg_clock(p, source_index))
     for prop in props or []:
         c = base._candidate_from_prop(prop, PickCls)
         if c is None or not _eligible(c):
@@ -147,12 +152,7 @@ def _make(legs: Sequence[Any], profile: str, PickCls: Any) -> Any:
         legs=[base._leg_text(x) for x in legs],
     )
     built.sport = sport
-    built.leg_details = [{
-        "player": base._player(x), "sport": base._sport(x), "market": getattr(x, "market", ""),
-        "market_family": _family(x), "direction": base._direction(x), "point": base._point(x),
-        "odds": base._odds(x), "probability": base._prob(x), "bookmaker": base._book(x),
-        "game": base._game(x),
-    } for x in legs]
+    built.leg_details = [dict(base.formula_leg_detail(x), market_family=_family(x)) for x in legs]
     built.features = {
         "odds_observed": False,
         "price_type": "derived_acca",

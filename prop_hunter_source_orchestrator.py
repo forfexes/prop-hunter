@@ -12,8 +12,28 @@ def _normalise(row,source):
     if out is None:return None
     try:
         from prop_hunter_quote_guard import sanitize_row
-        return sanitize_row(out)
+        from prop_hunter_combo_prices import captured_22bet_quote
+        clean=sanitize_row(out)
+        # 22bet's parser already captured the timestamp of this exact
+        # observed book outcome. Store it separately from DB ingestion time.
+        if clean and clean.get("source") == "22bet_linefeed":
+            observed=captured_22bet_quote(clean,direct_payload=True)
+            if observed:
+                clean["snapshot_ts"]=observed
+                kickoff=str(clean.get("commence_time") or "")
+                if len(kickoff)==10 and kickoff.isdigit():
+                    clean["commence_time"]=datetime.fromtimestamp(int(kickoff),tz=timezone.utc).isoformat()
+        return clean
     except Exception:return out
+
+_base_snapshot_rows_for_db=_snapshot_rows_for_db
+def _snapshot_rows_for_db(rows):
+    # Keep the parsed receipt in memory and source artifacts; the database
+    # already has snapshot_ts, but no separate observed_at column.
+    return _base_snapshot_rows_for_db([
+        {k:v for k,v in row.items() if k!="observed_at"} if row.get("source")=="22bet_linefeed" else row
+        for row in rows or []])
+
 
 def _row_key(row):
     return str(row.get('snapshot_id') or hash_key(row.get('source'),row.get('bookmaker'),row.get('sport'),row.get('source_event_id') or row.get('game_id'),row.get('player_name'),row.get('market_key') or row.get('market'),row.get('direction'),row.get('line'),row.get('odds_decimal'),row.get('period'),row.get('is_live')))

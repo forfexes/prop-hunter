@@ -87,7 +87,8 @@ def fetch_snapshot_props(sport_filter=None):
         # Live/in-play tips belong to an explicitly live-priced model.
         event_floor=now_utc.isoformat()
         event_ceiling=(now_utc+timedelta(hours=float(os.getenv('PH_SNAPSHOT_EVENT_HORIZON_HOURS','18')))).isoformat()
-        fields=('sport,league,source_event_id,player_name,market,market_key,direction,line,odds_decimal,commence_time,created_at,home_team,away_team,bookmaker,source,raw')
+        legacy_fields=('sport,league,source_event_id,player_name,market,market_key,direction,line,odds_decimal,commence_time,created_at,home_team,away_team,bookmaker,source,raw')
+        fields=legacy_fields+',snapshot_ts,odds_observed,cache_fallback'
         max_rows=max(5000,min(50000,int(os.getenv('PH_SNAPSHOT_MAX_ROWS','30000'))))
         page_size=1000
         def _load_snapshot_pages(select_fields):
@@ -110,8 +111,8 @@ def fetch_snapshot_props(sport_filter=None):
         try:
             rows=_load_snapshot_pages(fields)
         except Exception:
-            fields=fields.rsplit(',raw',1)[0]
-            rows=_load_snapshot_pages(fields)
+            try:rows=_load_snapshot_pages(legacy_fields)
+            except Exception:rows=_load_snapshot_pages(legacy_fields.rsplit(',raw',1)[0])
         if len(rows)>=max_rows:
             log.warning('Snapshot row cap reached: %d current rows; raise PH_SNAPSHOT_MAX_ROWS if needed',len(rows))
         else:
@@ -181,6 +182,10 @@ def fetch_snapshot_props(sport_filter=None):
         for r in best.values():
             sport=str(r.get('sport') or r.get('league') or '').upper();book=str(r.get('bookmaker') or r.get('source') or '').lower();raw=r.get('raw') if isinstance(r.get('raw'),dict) else {};cons=raw.get('consensus') if isinstance(raw.get('consensus'),dict) else {};fair=_fair(r);odds=float(r.get('odds_decimal'))
             feats={'odds_observed':True,'price_type':'bookmaker','bookmaker':book,'source':r.get('source') or book,'sport':sport,'league':sport,'source_event_id':r.get('source_event_id'),'commence_time':r.get('commence_time'),'home_team':r.get('home_team'),'away_team':r.get('away_team'),'event_market':bool(raw.get('event_market')),'confirmed_builder_quotes':raw.get('confirmed_builder_quotes') or [],'consensus_sources':cons.get('source_count') or consensus_count(r,rows),'consensus_books':cons.get('book_count') or 1,'paired_book_count':cons.get('paired_book_count') or 0,'consensus_fair_method':cons.get('fair_method'),**(_movement.get(_mi_key(r),{}) or {})}
+            from prop_hunter_combo_prices import captured_22bet_quote
+            observed=captured_22bet_quote(r)
+            if observed:
+                feats["quote_observed_at"] = observed
             if fair is not None and probability_sane(fair,odds):feats['fair_prob']=round(float(fair),6);feats['fair_prob_source']='market_no_vig_consensus'
             elif fair is not None:fair_rejected+=1;feats['fair_prob_rejected']=round(float(fair),6);feats['fair_prob_reject_reason']='market_gap_guard'
             ct=None
