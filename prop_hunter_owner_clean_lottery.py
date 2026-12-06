@@ -72,6 +72,9 @@ def render(plate: Image.Image, *, rows: list,
     _text(d, (603, 149), f"{n} SPIELE",
           size=23, max_width=158, color=WHITE)
     formula = re.fullmatch(r"FORMEL-QA ([\d.]+)", str(footer or ""))
+    formula_live = re.fullmatch(r"FORMELQUOTE\s+(~\s+)?([\d.]+)", str(footer or ""))
+    if formula_live and settlement != "KEINE BUCHMACHERQUOTE":
+        raise ValueError("Formula price lacks non-wager status")
     if formula:
         import os
         if os.getenv("PH_NBA_FORMULA_OFFLINE_QA") != "1" or settlement != "QA ONLY":
@@ -79,6 +82,10 @@ def render(plate: Image.Image, *, rows: list,
         _text(d, (600, 188), "BERECHNET", size=13, max_width=160, color=GOLD)
         _text(d, (601, 220), formula.group(1), size=28, max_width=161, color=GOLD)
         _text(d, (600, 247), "KEINE BOOKIE-QUOTE", size=12, max_width=160, color=WHITE)
+    elif formula_live:
+        _text(d, (600, 188), "FORMELQUOTE", size=13, max_width=160, color=GOLD)
+        _text(d, (601, 220), (formula_live.group(1) or "") + formula_live.group(2), size=28, max_width=161, color=GOLD)
+        _text(d, (600, 247), "KEINE BUCHMACHERQUOTE", size=10, max_width=168, color=WHITE)
     else:
         _text(d, (600, 188), "BUCHMACHER-QUOTE",
               size=13, max_width=160, color=GOLD)
@@ -131,7 +138,7 @@ def render(plate: Image.Image, *, rows: list,
           size=18, max_width=183, color=GOLD)
     state, color = owner_settlement_state(
         settlement, green=GREEN, red=RED, white=WHITE)
-    _text(d, (405, 673 + extra), state,
+    _text(d, (405, 673 + extra), "" if formula_live else state,
           size=20, max_width=150, color=color)
 
     output = im.convert("RGB").resize(

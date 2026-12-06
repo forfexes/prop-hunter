@@ -25,6 +25,14 @@ def sport_card_enabled(league):
                 and os.getenv(f"PH_{league[1].upper()}_PREMIUM_CARDS") == "1")
 
 
+def formula_card_enabled(league):
+    """Reuse only the already approved original designs; no fallback renderer."""
+    return sport_card_enabled(league) or bool(
+        league and league[1] == "nba"
+        and os.getenv("PH_NBA_OWNER_ORIGINALS") == "1"
+        and os.getenv("PH_ALLOW_VERIFIED_LAYERED_OWNER") == "1")
+
+
 def owner_image_signature(pick):
     """Hash all ticket fields that can invalidate a pre-verified owner PNG.
 
@@ -136,7 +144,12 @@ def pre_match_quote_provenance(pick, *, calculated_price=None, league_routed=Fal
         return False, "ladder_rungs_missing"
     scope=str(_pick_value(pick, "combo_scope") or f.get("combo_scope") or "").lower()
     kickoff = _pick_value(pick, "commence_time") or f.get("commence_time")
-    if scope == "cross_game":
+    if calculated_price is not None:
+        from prop_hunter_combo_prices import current_formula_quote
+        if current_formula_quote(pick, datetime.now(timezone.utc)) != calculated_price:
+            return False, "formula_legs_unverified_or_started"
+        times = [_pick_value(leg, "commence_time") for leg in details]
+    elif scope == "cross_game":
         if len(details)<2:
             return False, "cross_game_leg_timestamps_missing"
         times=[_pick_value(leg, "commence_time") for leg in details]
@@ -210,7 +223,7 @@ def filter_verified_nba_images(picks, cards):
         enabled = sport_card_enabled(league)
         is_nba = bool(league and league[1] == "nba")
         calculated_price = calculated_combo_quote(pick)
-        if calculated_price is not None and not enabled:
+        if calculated_price is not None and not formula_card_enabled(league):
             # NBA's owner-original route is photo-only even when the
             # all-sports rollout flag is disabled. A formula candidate
             # without an approved renderer must not escape as legacy text.
@@ -237,7 +250,7 @@ def filter_verified_nba_images(picks, cards):
                 print("OWNER_PREMIUM_QUALITY_BLOCKED reason=" + reason, flush=True)
                 blocked += 1
                 continue
-        if enabled or os.getenv("PH_OWNER_QUOTE_QA", "0").strip() == "1":
+        if calculated_price is not None or enabled or os.getenv("PH_OWNER_QUOTE_QA", "0").strip() == "1":
             proven, reason=pre_match_quote_provenance(pick, calculated_price=calculated_price, league_routed=enabled)
             if not proven:
                 print("OWNER_QUOTE_PREFLIGHT_BLOCKED reason="+reason, flush=True)

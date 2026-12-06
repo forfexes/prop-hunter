@@ -70,7 +70,8 @@ def _layered_owner_release_ready() -> bool:
 
 
 def render_owner(pick, key: str, rows: list, teams: list,
-                 values: dict, details: list, *, formula_preview: bool = False) -> bytes:
+                 values: dict, details: list, *, formula_preview: bool = False,
+                 formula_production: bool = False) -> bytes:
     # Production fail-closed: the legacy owner compositor still draws large
     # opaque rectangles over original artwork. Re-enable only after a reviewed
     # overlay-free clean-plate renderer replaces this path.
@@ -154,9 +155,9 @@ def render_owner(pick, key: str, rows: list, teams: list,
     # rung prices and does not claim a combined booking price.
     combined_ticket=(family in ("builder","lottery")
                      or render_family=="same_player")
-    if combined_ticket and not verified and not formula_preview:
+    if combined_ticket and not verified and not (formula_preview or formula_production):
         raise ValueError("Observed bookmaker combined ticket ID required; calculated quote forbidden")
-    if combined_ticket and not observed_quote and not formula_preview:
+    if combined_ticket and not observed_quote and not (formula_preview or formula_production):
         raise ValueError("Observed bookmaker combined ticket price missing")
     footer=("Quote "+str(observed_quote)) if observed_quote and (
         verified or not combined_ticket) else ""
@@ -173,6 +174,14 @@ def render_owner(pick, key: str, rows: list, teams: list,
             legs.append({"odds": float(raw.lstrip("@").replace(",", "."))})
         calculated = estimate_combo(legs)["indicative_leg_product"]
         footer = f"FORMEL-QA {calculated:.2f}"
+    elif formula_production:
+        from datetime import timezone
+        from prop_hunter_combo_prices import current_formula_quote
+        from prop_hunter_image_publication_gate import formula_card_enabled
+        quote = current_formula_quote(pick, datetime.now(timezone.utc))
+        if verified or not combined_ticket or quote is None or not formula_card_enabled(("basketball_nba","nba")):
+            raise ValueError("Unverified or expired formula price")
+        footer = ("FORMELQUOTE ~ " if family == "builder" else "FORMELQUOTE ") + f"{quote:.2f}"
     elif stake:
         footer += (" · " if footer else "") + "Einsatz " + str(stake)
     labels=[]
@@ -198,7 +207,8 @@ def render_owner(pick, key: str, rows: list, teams: list,
     if family == "ladder":
         if len({r["name"].casefold() for r in labels}) != 1:
             raise ValueError("Original Ladder cannot mix athletes")
-    title = ("SAME PLAYER" if render_family == "same_player" else
+    title = ("CROSS MIX" if formula_production and render_family == "cross_game" else
+             "SAME PLAYER" if render_family == "same_player" else
              "LONGSHOT" if render_family == "longshot" else family.upper())
     from prop_hunter_telegram_safe_zone import append_owner_margin
     # Telegram overlays its message time/edited status at bottom right.
@@ -225,5 +235,6 @@ def render_owner(pick, key: str, rows: list, teams: list,
             centered_qa=centered_single_enabled(pick))
     else:
         owner_png = original_card(family, title, subtitle,"NBA",teams,
-                                  labels,footer,"QA ONLY" if formula_preview else values.get("settlement") or "OFFEN")
+                                  labels,footer,"QA ONLY" if formula_preview else ("KEINE BUCHMACHERQUOTE" if formula_production
+                                  else values.get("settlement") or "OFFEN"))
     return append_owner_margin(owner_png)

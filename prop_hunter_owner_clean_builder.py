@@ -188,12 +188,18 @@ def render(plate: Image.Image, *, subtitle: str, teams: list,
                  str(footer or ""), re.I):
         raise ValueError("Calculated Builder quote is not an observed bookmaker price")
     formula = re.fullmatch(r"FORMEL-QA ([\d.]+)", str(footer or ""))
+    formula_live = re.fullmatch(r"FORMELQUOTE\s+(~\s+)?([\d.]+)", str(footer or ""))
+    if formula_live and settlement != "KEINE BUCHMACHERQUOTE":
+        raise ValueError("Formula price lacks non-wager status")
     if formula:
         import os
         if os.getenv("PH_NBA_FORMULA_OFFLINE_QA") != "1" or settlement != "QA ONLY":
             raise ValueError("Formula preview requires isolated offline QA")
         _text(d, (445, 746+portrait_extra+ticket_extra), formula.group(1),
               size=23, max_width=107, color=GOLD)
+    elif formula_live:
+        _text(d, (445, 746+portrait_extra+ticket_extra),
+              (formula_live.group(1) or "") + formula_live.group(2), size=23, max_width=107, color=GOLD)
     else:
         quote = re.search(r"\bQuote\s+@?([\d.,]+)\b",
                           str(footer or ""), re.I)
@@ -208,7 +214,7 @@ def render(plate: Image.Image, *, subtitle: str, teams: list,
     # WHITE when pending, without any extra sticker or opaque rectangle.
     # The sample-free stadium below the real quote has room for this text.
     _text(d, (350, 786+portrait_extra+ticket_extra),
-          "BERECHNET · KEINE BOOKIE-QUOTE" if formula else "AUSWERTUNG: " + state,
+          "BERECHNET · KEINE BOOKIE-QUOTE" if formula else ("FORMELQUOTE · KEINE BUCHMACHERQUOTE" if formula_live else "AUSWERTUNG: " + state),
           size=17, max_width=355, color=color)
 
     output = im.convert("RGB").resize(

@@ -237,6 +237,7 @@ def _snapshot_rows_for_db(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         "higher_american", "lower_american",
         "higher_payout_multiplier", "lower_payout_multiplier",
         "game_title", "position", "source_payload_observed",
+        "observed_at",  # provider receipt is persisted canonically as snapshot_ts
     }
     return [{k: v for k, v in row.items() if k not in transient} for row in (rows or [])]
 

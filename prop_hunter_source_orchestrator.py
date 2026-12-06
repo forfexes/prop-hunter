@@ -12,7 +12,18 @@ def _normalise(row,source):
     if out is None:return None
     try:
         from prop_hunter_quote_guard import sanitize_row
-        return sanitize_row(out)
+        from prop_hunter_combo_prices import captured_22bet_quote
+        clean=sanitize_row(out)
+        # 22bet's parser already captured the timestamp of this exact
+        # observed book outcome. Store it separately from DB ingestion time.
+        if clean and clean.get("source") == "22bet_linefeed":
+            observed=captured_22bet_quote(clean,direct_payload=True)
+            if observed:
+                clean["snapshot_ts"]=observed
+                kickoff=str(clean.get("commence_time") or "")
+                if len(kickoff)==10 and kickoff.isdigit():
+                    clean["commence_time"]=datetime.fromtimestamp(int(kickoff),tz=timezone.utc).isoformat()
+        return clean
     except Exception:return out
 
 def _row_key(row):
