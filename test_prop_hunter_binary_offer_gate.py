@@ -16,6 +16,10 @@ try:
     SOURCE
 except NameError:
     SOURCE = Path(__file__).with_name("prophunter_core_1391.py").read_text(encoding="utf-8")
+try:
+    FORM
+except NameError:
+    FORM = Path(__file__).with_name("prop_hunter_form_quality.py").read_text(encoding="utf-8")
 
 
 class BinaryOffers(TestCase):
@@ -57,6 +61,14 @@ class BinaryOffers(TestCase):
                 self.assertEqual(len(rows), 1)
                 self.assertAlmostEqual(rows[0].probability, rate)
                 self.assertEqual(rows[0].odds, odds)
+
+    def test_composes_with_existing_final_form_gate(self):
+        form = {}
+        exec(FORM, form)
+        for candidate in self.both(self.quote(point=None, gamelog_l15_line=.5, gamelog_l15_direction="over")):
+            self.assertEqual(form["filter_tickets"](candidate), (candidate, {}))
+        for candidate in self.both(self.quote(point=None, gamelog_l15_line=1.5, gamelog_l15_direction="over")):
+            self.assertEqual(form["filter_tickets"](candidate), ([], {"mismatched_form_line": 1}))
 
     def test_numeric_over_still_blocked(self):
         self.assertEqual(self.both(self.quote("Points", price=2.4, point=10.5)), [[], []])
