@@ -1,8 +1,9 @@
 {
-  "generated_at": "2026-12-06T22:47:19.752350+00:00",
-  "unresolved": 50,
+  "generated_at": "2026-12-06T23:00:29.630252+00:00",
+  "unresolved": 49,
   "counts": {
-    "awaiting_game_completion": 14,
+    "ready_to_settle": 7,
+    "awaiting_game_completion": 6,
     "no_unique_official_game": 36
   },
   "picks": [
@@ -13,7 +14,7 @@
       "league": "NFL",
       "player": "Jahmyr Gibbs",
       "market": "receptions Over 4.5",
-      "reason": "awaiting_game_completion",
+      "reason": "ready_to_settle",
       "evidence": null
     },
     {
@@ -43,17 +44,7 @@
       "league": "NFL",
       "player": "Quinshon Judkins",
       "market": "receptions Over 1.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "70dfcbc52fda30ba26ef5b293bb2b011",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-06",
-      "league": "NBA",
-      "player": "Amen Thompson",
-      "market": "blocks Under 1.5",
-      "reason": "awaiting_game_completion",
+      "reason": "ready_to_settle",
       "evidence": null
     },
     {
@@ -103,7 +94,7 @@
       "league": "NFL",
       "player": "Malachi Fields",
       "market": "receiving_yards Over 0.5",
-      "reason": "awaiting_game_completion",
+      "reason": "ready_to_settle",
       "evidence": null
     },
     {
@@ -113,7 +104,7 @@
       "league": "NFL",
       "player": "Isaiah Likely",
       "market": "receiving_yards Over 6.5",
-      "reason": "awaiting_game_completion",
+      "reason": "ready_to_settle",
       "evidence": null
     },
     {
@@ -123,7 +114,7 @@
       "league": "NFL",
       "player": "Jahmyr Gibbs",
       "market": "rushing_yards Over 27.5",
-      "reason": "awaiting_game_completion",
+      "reason": "ready_to_settle",
       "evidence": null
     },
     {
@@ -133,7 +124,7 @@
       "league": "NFL",
       "player": "Jakobi Meyers",
       "market": "receiving_yards Over 7.5",
-      "reason": "awaiting_game_completion",
+      "reason": "ready_to_settle",
       "evidence": null
     },
     {
@@ -143,7 +134,7 @@
       "league": "NFL",
       "player": "Chase Brown",
       "market": "rushing_attempts Over 10.5",
-      "reason": "awaiting_game_completion",
+      "reason": "ready_to_settle",
       "evidence": null
     },
     {
@@ -856,9 +847,9 @@
   ],
   "history_pending_counts": {
     "kombis": 4,
-    "picks": 46
+    "picks": 35
   },
-  "history_pending_total": 50,
+  "history_pending_total": 39,
   "history_pending": [
     {
       "group": "kombis",
@@ -1031,20 +1022,6 @@
     {
       "group": "picks",
       "date": "2026-12-06",
-      "player": "Justin Herbert",
-      "market": "passing_yards Over 174.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-06",
-      "player": "Keenan Allen",
-      "market": "receptions Over 2.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-06",
       "player": "Chase Brown",
       "market": "rushing_attempts Over 10.5",
       "id": null
@@ -1052,29 +1029,8 @@
     {
       "group": "picks",
       "date": "2026-12-06",
-      "player": "Trevor Lawrence",
-      "market": "passing_yards Over 225.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-06",
       "player": "Jakobi Meyers",
       "market": "receiving_yards Over 7.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-06",
-      "player": "Joe Burrow",
-      "market": "passing_yards Over 56.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-06",
-      "player": "Jordan Love",
-      "market": "passing_yards Over 58.5",
       "id": null
     },
     {
@@ -1108,22 +1064,8 @@
     {
       "group": "picks",
       "date": "2026-12-06",
-      "player": "Bijan Robinson",
-      "market": "anytime_td Over 0.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-06",
       "player": "Rudy Gobert",
       "market": "points Under 10.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-06",
-      "player": "Michael Penix Jr.",
-      "market": "passing_yards Over 219.5",
       "id": null
     },
     {
@@ -1171,13 +1113,6 @@
     {
       "group": "picks",
       "date": "2026-12-06",
-      "player": "Joe Burrow",
-      "market": "passing_yards Over 249.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-06",
       "player": "Drake Batherson",
       "market": "points Under 1",
       "id": null
@@ -1185,29 +1120,8 @@
     {
       "group": "picks",
       "date": "2026-12-06",
-      "player": "Amon-Ra St. Brown",
-      "market": "receptions Over 7.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-06",
       "player": "Jahmyr Gibbs",
       "market": "receptions Over 4.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-06",
-      "player": "Trevor Lawrence",
-      "market": "passing_yards Over 239.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-06",
-      "player": "Jerry Jeudy",
-      "market": "receptions Over 2.5",
       "id": null
     }
   ]
