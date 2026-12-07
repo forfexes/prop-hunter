@@ -74,6 +74,9 @@ def test_nhl_and_nfl_strict_production_preflight(monkeypatch):
             features.update(combined_odds_observed=True, combined_quote_id="QA TICKET")
         if kind in ("kombi2", "cross", "lottery"):
             rows = [first, second]
+            # Exercise the confirmed bookmaker-ticket route, not an
+            # unpriced combo. Use synthetic receipt evidence only in QA.
+            features.update(combined_odds_observed=True, combined_quote_id="QA TICKET " + kind)
             if kind == "cross":
                 features["combo_scope"] = "cross_game"
         pick = SimpleNamespace(**first, type="kombi2" if kind == "cross" else kind, source_sport="NHL",
@@ -90,6 +93,9 @@ def test_nhl_and_nfl_strict_production_preflight(monkeypatch):
             assert image.size == (900, 1350)
             image.verify()
 
+    ticket_id = pick.features.pop("combined_quote_id")
+    assert filter_verified_nba_images([pick], cards) == ([], 1)
+    pick.features["combined_quote_id"] = ticket_id
     pick.leg_details = [first, dict(second, commence_time="2099-01-01T00:00:00Z")]
     assert filter_verified_nba_images([pick], cards) == ([], 1)
     pick.leg_details = [first, dict(second, player="Wrong Player")]
