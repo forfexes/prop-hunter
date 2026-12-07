@@ -1,0 +1,51 @@
+name: NHL Goalie Saves Import (data only)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'prop_hunter_nhl_goalie_import.py'
+      - '.github/workflows/prop_hunter_nhl_goalie_import.yml'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Write only verified missing NHL goalie saves to primary Supabase'
+        type: boolean
+        default: false
+        required: false
+
+permissions:
+  contents: read
+
+# Share the existing writer group so this cannot race the standard results job.
+concurrency:
+  group: prop-hunter-history-writer
+  cancel-in-progress: false
+
+jobs:
+  isolated-goalie-import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install minimal transport dependency
+        run: python -m pip install 'requests>=2.31.0,<3'
+      - name: Run offline tests before any database credentials are given
+        run: python -m unittest -v test_prop_hunter_nhl_goalie_import
+      - name: Import only NHL goalie saves
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          APPLY: ${{ github.event_name == 'workflow_dispatch' && inputs.apply }}
+        run: |
+          if [ "$APPLY" = "true" ]; then
+            python prop_hunter_nhl_goalie_import.py --apply
+          else
+            python prop_hunter_nhl_goalie_import.py
+          fi
