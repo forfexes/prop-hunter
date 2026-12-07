@@ -1,48 +1,18 @@
 {
-  "generated_at": "2026-12-07T00:02:49.143089+00:00",
-  "unresolved": 42,
+  "generated_at": "2026-12-07T19:02:22.260236+00:00",
+  "unresolved": 38,
   "counts": {
-    "awaiting_game_completion": 6,
-    "no_unique_official_game": 36
+    "awaiting_game_completion": 1,
+    "no_unique_official_game": 37
   },
   "picks": [
     {
-      "pick_id": "be4ae65bf1a57dce5bf7029f256897e3",
+      "pick_id": "0f0a61d7d10c94bf6bc762c6538283f7",
       "source": "prop_hunter_picks",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "league": "NHL",
-      "player": "Drake Batherson",
-      "market": "points Under 1",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "9a452a29bde8e08be6a75be70f25593b",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-06",
-      "league": "NBA",
-      "player": "Ace Bailey",
-      "market": "blocks Under 1.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "58a325c67385ea9c5d1ce50a98d70183",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-06",
-      "league": "NBA",
-      "player": "Darius Acuff Jr.",
-      "market": "points Under 26.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "e0e6fd70ed49974c40507ed965aab31e",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-06",
-      "league": "NBA",
-      "player": "Darryn Peterson",
-      "market": "blocks Under 1.5",
+      "player": "Nazem Kadri",
+      "market": "shots_on_goal Over 2.5",
       "reason": "awaiting_game_completion",
       "evidence": null
     },
@@ -53,18 +23,17 @@
       "league": "NBA",
       "player": "Jaden McDaniels",
       "market": "rebounds Under 6.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "21fe89137279d59d6b5aee6c9968a4e1",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-06",
-      "league": "NBA",
-      "player": "Rudy Gobert",
-      "market": "points Under 10.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": "34350254",
+        "quoted_kickoff": "2026-12-07T00:00:00+00:00",
+        "quoted_game": "Los Angeles Clippers @ Minnesota Timberwolves",
+        "loaded_player_rows": 2,
+        "loaded_game_dates": [
+          "2026-11-14",
+          "2026-11-17"
+        ]
+      }
     },
     {
       "pick_id": "d92da3b1d4c7bd6009364db01247f521",
@@ -145,11 +114,12 @@
         "quoted_game_id": "34185399",
         "quoted_kickoff": "2026-12-03T03:30:00+00:00",
         "quoted_game": "Minnesota Timberwolves @ Los Angeles Clippers",
-        "loaded_player_rows": 3,
+        "loaded_player_rows": 4,
         "loaded_game_dates": [
           "2026-11-14",
           "2026-11-16",
-          "2026-11-17"
+          "2026-11-17",
+          "2026-12-06"
         ]
       }
     },
@@ -265,9 +235,10 @@
         "quoted_game_id": "1028824899",
         "quoted_kickoff": "2026-11-29T18:00:00+00:00",
         "quoted_game": "BAL Ravens @ HOU Texans",
-        "loaded_player_rows": 1,
+        "loaded_player_rows": 2,
         "loaded_game_dates": [
-          "2026-11-19"
+          "2026-11-19",
+          "2026-12-06"
         ]
       }
     },
@@ -318,10 +289,11 @@
         "quoted_game_id": "1028824892",
         "quoted_kickoff": "2026-11-27T20:00:00+00:00",
         "quoted_game": "DEN Broncos @ PIT Steelers",
-        "loaded_player_rows": 2,
+        "loaded_player_rows": 3,
         "loaded_game_dates": [
           "2026-11-15",
-          "2026-11-22"
+          "2026-11-22",
+          "2026-12-06"
         ]
       }
     },
@@ -776,9 +748,9 @@
   ],
   "history_pending_counts": {
     "kombis": 4,
-    "picks": 26
+    "picks": 22
   },
-  "history_pending_total": 30,
+  "history_pending_total": 26,
   "history_pending": [
     {
       "group": "kombis",
@@ -951,43 +923,15 @@
     {
       "group": "picks",
       "date": "2026-12-06",
-      "player": "Rudy Gobert",
-      "market": "points Under 10.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-06",
       "player": "Jaden McDaniels",
       "market": "rebounds Under 6.5",
       "id": null
     },
     {
       "group": "picks",
-      "date": "2026-12-06",
-      "player": "Darryn Peterson",
-      "market": "blocks Under 1.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-06",
-      "player": "Darius Acuff Jr.",
-      "market": "points Under 26.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-06",
-      "player": "Ace Bailey",
-      "market": "blocks Under 1.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-06",
-      "player": "Drake Batherson",
-      "market": "points Under 1",
+      "date": "2026-12-07",
+      "player": "Nazem Kadri",
+      "market": "shots_on_goal Over 2.5",
       "id": null
     }
   ]
