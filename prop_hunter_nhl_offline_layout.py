@@ -9,7 +9,7 @@ from math import isfinite
 KINDS = ("single", "ladder", "builder", "kombi", "cross", "lottery")
 CREAM, WINE, INK = "#f0dfc4", "#641525", "#171411"
 
-def render(kind, rows=(), player="", price="", l10="", l15="", model="", result="OFFEN", assets=None, *, master=False, production=False, calculated=None):
+def render(kind, rows=(), player="", price="", l10="", l15="", model="", result="OFFEN", assets=None, *, master=False, production=False, calculated=None, l5=""):
     if kind not in KINDS:
         raise ValueError("Unknown NHL card family")
     rows = list(rows)
@@ -98,10 +98,14 @@ def render(kind, rows=(), player="", price="", l10="", l15="", model="", result=
     txt(38,952+extra,price or ("" if master else "—"),54,CREAM,limit=24)
     if calculated and price:
         txt(540,982+extra,"KEINE BUCHMACHERQUOTE",20,CREAM)
-    txt(38,1055+extra,"L10  "+str(l10 or "—"),29,max_width=260)
-    txt(326,1055+extra,"L15  "+str(l15 or "—"),29,max_width=260)
+    windows = [("L10", l10), ("L15", l15)]
+    if l5:
+        windows.insert(0, ("L5", l5))
     if model or not production:
-        txt(614,1055+extra,"P  "+str(model or "—"),29)
+        windows.append(("P", model))
+    step = 864 // max(3, len(windows))
+    for i, (label, value) in enumerate(windows):
+        txt(38+i*step,1055+extra,label+"  "+str(value or "—"),29,max_width=step-28)
     rect(0,1150+extra,900,200,INK)
     txt(38,1211+extra,"AUSWERTUNG: "+("" if master else str(result)),30,CREAM)
     txt(38,1293+extra,"@prophunter",27,CREAM)

@@ -62,7 +62,7 @@ def _split_bet(text):
     return f"{m[1].upper()} {m[2]}", m[3].upper()
 
 
-def nhl(kind, rows_in, assets, price, calculated, result, l10, l15, away_home_names, subtitle, stake=None):
+def nhl(kind, rows_in, assets, price, calculated, result, l10, l15, away_home_names, subtitle, stake=None, *, l5=""):
     import io
     from PIL import Image
 
@@ -79,7 +79,7 @@ def nhl(kind, rows_in, assets, price, calculated, result, l10, l15, away_home_na
         for r in rows_in:
             label, market = _split_bet(r["market"])
             rows.append(dict(name=r["player"], label=label if kind == "single" else r["market"], odds=r["odds"],
-                             photo=photo, form=_form(("L10", l10), ("L15", l15)) if kind == "single" else r.get("form", "")))
+                             photo=photo, form=_form(("L5", l5), ("L10", l10), ("L15", l15)) if kind == "single" else r.get("form", "")))
         teams_arg = teams
     else:
         teams_arg = []

@@ -171,10 +171,13 @@ def _legacy_render_nhl_pick(pick, details, cards, *, formula_quote=None):
     form = features.get("recent_form") or {}
     def hits(window):
         row = form.get(window) or {}
+        if window == "l5" and not (type(row.get("n")) is int and row["n"] == 5
+                                     and type(row.get("hits")) is int and 0 <= row["hits"] <= 5):
+            return ""
         return f"{row['hits']}/{row['n']}" if row.get("n") and row.get("hits") is not None else ""
     return cairosvg.svg2png(bytestring=render(
         kind, rows, player=pick.player, price=price, assets=assets,
-        l10=hits("l10"), l15=hits("l15"), result=result,
+        l5=hits("l5"), l10=hits("l10"), l15=hits("l15"), result=result,
         production=True, calculated=formula_quote is not None,
     ).encode())
 
@@ -211,4 +214,4 @@ def render_nhl_pick(pick, details, cards, *, formula_quote=None):
             subtitle = f"{S._WD[dt.weekday()]} {m[1]}.{m[2]}.{m[3]} · {m[4]}"
     return S.nhl(mk, rows, captured["assets"], captured["price"], captured["calculated"],
                  captured["result"], captured["l10"], captured["l15"], names, subtitle,
-                 stake=getattr(pick, "stake", None))
+                 stake=getattr(pick, "stake", None), l5=captured["l5"])

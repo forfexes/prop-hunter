@@ -119,3 +119,62 @@ def test_nhl_official_slate_exact_utc_identity():
         nhl._official_game("SEA", "EDM", "2026-12-02T01:30:00Z", fetch)
     with pytest.raises(ValueError):
         nhl._official_game("EDM", "SEA", when, fetch)
+
+
+def test_nhl_single_renders_complete_l5(monkeypatch):
+    when = "2026-12-07T19:00:00+00:00"
+    first = dict(player="Test Skater", sport="NHL", game="COL @ NYI", commence_time=when,
+                 market="Torschüsse", point=2.5, direction="over", odds=1.96, odds_observed=True)
+    art = Image.new("RGBA", (256, 256))
+    ImageDraw.Draw(art).ellipse((15, 15, 240, 240), fill=(159, 58, 49, 255))
+    buf = BytesIO()
+    art.save(buf, "PNG")
+    assets = {key: buf.getvalue() for key in ("away", "home", "player")}
+    monkeypatch.setattr(nhl, "_teams", lambda *_: {"COL": "Colorado Avalanche", "NYI": "New York Islanders"})
+    monkeypatch.setattr(nhl, "_official_game", lambda *_: (datetime.fromisoformat(when), "QA Arena"))
+    monkeypatch.setattr(nhl, "_roster", lambda code, *_: {
+        "forwards": [{"firstName": "Test", "lastName": "Skater"}] if code == "COL" else []})
+    monkeypatch.setattr(nhl, "resolve_single", lambda **_: assets)
+    # Exercise the exact production NHL single path and real shared renderer.
+    import prop_hunter_master_cards as master
+    observed = []
+    get_windows = master._windows
+
+    def record_windows(form):
+        windows = get_windows(form)
+        observed.append(windows)
+        return windows
+
+    single = SimpleNamespace(**first, type="single", source_sport="NHL", stake=1,
+                             features={"odds_observed": True, "bookmaker": "QA BOOK",
+                                       "recent_form": {"l5": {"hits": 4, "n": 5},
+                                                       "l10": {"hits": 6, "n": 10},
+                                                       "l15": {"hits": 9, "n": 15}}},
+                             leg_details=[])
+    with monkeypatch.context() as mp:
+        mp.setenv("PH_MASTER_CARDS", "0")
+        svg = []
+        real = nhl.render
+
+        def record_svg(*args, **kwargs):
+            svg.append(real(*args, **kwargs))
+            return svg[-1]
+
+        mp.setattr(nhl, "render", record_svg)
+        nhl.render_nhl_pick(single, [first], cards)
+        assert "L5  4/5" in svg[-1] and "L10  6/10" in svg[-1] and "L15  9/15" in svg[-1]
+    with monkeypatch.context() as mp:
+        mp.setenv("PH_MASTER_CARDS", "1")
+        mp.setattr(master, "_windows", record_windows)
+        png = nhl.render_nhl_pick(single, [first], cards)
+        with Image.open(BytesIO(png)) as image:
+            assert image.size == (1080, 1440)
+            image.verify()
+        assert observed[-1] == [("L5", "4/5"), ("L10", "6/10"), ("L15", "9/15")]
+        single.features["recent_form"]["l5"] = {"hits": 0, "n": 5}
+        nhl.render_nhl_pick(single, [first], cards)
+        assert observed[-1][0] == ("L5", "0/5")
+        for invalid in ({"hits": 3, "n": 4}, {"hits": 6, "n": 5}, None):
+            single.features["recent_form"]["l5"] = invalid
+            nhl.render_nhl_pick(single, [first], cards)
+            assert observed[-1] == [("L10", "6/10"), ("L15", "9/15")]
