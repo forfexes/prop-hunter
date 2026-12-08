@@ -2369,6 +2369,12 @@ def analyse(props):
     return picks
 
 
+def _is_lineless_binary_market(market) -> bool:
+    """Double-Double / Triple-Double are Yes/No markets: no line by design."""
+    text = re.sub(r"[^a-z]+", " ", str(market or "").lower())
+    return "double double" in text or "triple double" in text
+
+
 def _is_basket_pick(p: Pick) -> bool:
     sport = (getattr(p, "source_sport", "") or "").upper()
     return sport in ("NBA", "WNBA") or (p.emoji == "🏀")
@@ -2488,7 +2494,8 @@ def quality_filter_picks(picks: list[Pick]) -> list[Pick]:
         if not _sanity_line(p):
             rejected["bad_line"] += 1; continue
         if _is_basket_pick(p):
-            if getattr(p, "point", None) is None and not re.search(r"\d+(?:\.\d+)?", p.market or ""):
+            if (getattr(p, "point", None) is None and not re.search(r"\d+(?:\.\d+)?", p.market or "")
+                    and not _is_lineless_binary_market(p.market)):
                 rejected["basket_no_line"] += 1; continue
             if edge < MIN_EDGE_BASKET:
                 rejected["basket_edge"] += 1; continue
@@ -2789,7 +2796,7 @@ def _source_prop_probability(p):
 
         # Basket: ohne Line gar nicht, mit Line kleiner Boost möglich
         if sport in ("NBA", "WNBA") or "basketball" in sport.lower():
-            if point is None:
+            if point is None and not _is_lineless_binary_market(market):
                 return None
             boost += 0.020
 
@@ -2891,7 +2898,7 @@ def rescue_picks_from_props(props, max_picks=12):
         is_hits = ("hit" in market.lower()) and not is_hr
 
         if is_basket:
-            if point is None:
+            if point is None and not _is_lineless_binary_market(market):
                 rejected["basket_no_line"] += 1
                 continue
             # Sanity check für Basket Linien
