@@ -161,6 +161,14 @@ def team_logo(team: str, league: Optional[Tuple[str, str]]) -> Optional["Image.I
             names={_norm(t.get(k)) for k in ("displayName", "shortDisplayName", "name", "abbreviation", "nickname") if t.get(k)}
             for name in (t.get("name"),t.get("nickname")):
                 if name and t.get("abbreviation"):names.add(_norm(f"{t['abbreviation']} {name}"))
+            # College feeds say "San Diego State"; ESPN says "San Diego State Aztecs".
+            # Derive the bare school name only by removing the team's own nickname.
+            if league[1] in {"college-football", "mens-college-basketball"}:
+                disp = _norm(t.get("displayName"))
+                for nick in (t.get("name"), t.get("nickname")):
+                    nk = _norm(nick)
+                    if nk and disp.endswith(nk) and len(disp) > len(nk):
+                        names.add(disp[:-len(nk)])
             teams.append({"names": names,
                           "abbreviation": _norm(t.get("abbreviation")),
                           "nickname": _norm(t.get("nickname") or t.get("name")),
