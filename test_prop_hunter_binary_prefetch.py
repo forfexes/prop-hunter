@@ -43,14 +43,14 @@ class BinaryPrefetchRegression(unittest.TestCase):
     def setUp(self):
         full = [dict(normalized_name="test player", league="NBA",
             game_date=(date(2026, 12, 7) - timedelta(days=i)).isoformat(),
-            game_id=str(i), double_double=float(i < 9), triple_double=float(i < 4))
+            game_id=str(i), source="espn_summary_backfill", raw={"athlete_id": "831"}, double_double=float(i < 9), triple_double=float(i < 4))
             for i in range(16)]
         self.db = SimpleNamespace(full=full, batch=full[:7], reads=[], error=False)
         self.db.table = lambda table: Query(self.db)
         path = Path(__file__).with_name("prophunter_core_1391.py")
         source = path.read_text()
         compile(source, str(path), "exec")
-        names = {"enrich_gamelogs_fairprob", "_basket_binary_special",
+        names = {"enrich_gamelogs_fairprob", "_basket_binary_special", "_binary_history_identity",
                  "_basket_binary_yes_metrics"}
         tree = ast.parse(source)
         functions = [node for node in tree.body if isinstance(node, ast.FunctionDef)
@@ -87,6 +87,23 @@ class BinaryPrefetchRegression(unittest.TestCase):
         self.ns["_GAMELOG_CACHE"].clear()
         self.assertEqual(self.run_binary(fixture("Double Double", odds_observed=False))[0],
                          (None, "unverified_odds"))
+
+    def test_same_league_namesakes_cannot_pad_sample(self):
+        self.db.full[8]["raw"] = {"athlete_id": "471"}
+        dd = fixture("Double Double")
+        self.assertEqual(self.run_binary(dd)[0], (None, "ddtd_l15_sample"))
+        self.assertEqual(dd.features["gamelog_l15_n"], 0)
+
+    def test_unidentified_rows_do_not_expand_thin_history(self):
+        self.db.full[8]["raw"] = {}
+        dd = fixture("Double Double")
+        self.assertEqual(self.run_binary(dd)[0], (None, "ddtd_l15_sample"))
+        self.assertEqual(dd.features["gamelog_l15_n"], 7)
+
+    def test_provider_identifiers_are_not_interchangeable(self):
+        self.db.full[8].update(source="nba_api", raw={"Player_ID": 831})
+        self.assertEqual(self.run_binary(fixture("Double Double"))[0],
+                         (None, "ddtd_l15_sample"))
 
     def test_complete_batch_does_not_use_extra_read(self):
         self.db.batch = self.db.full

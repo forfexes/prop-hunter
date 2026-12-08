@@ -1142,6 +1142,34 @@ def learning_multiplier(p) -> float:
         return sport_dir["weight"]
     return 1.0
 
+def _binary_history_identity(rows, league):
+    """Use only producer-documented identifiers, never compare across namespaces."""
+    identities, unknown = set(), False
+    for row in rows:
+        if row.get("league") != league:
+            continue
+        raw = row.get("raw") or {}
+        source = row.get("source")
+        if not isinstance(raw, dict):
+            unknown = True
+            continue
+        if source in {"espn_summary", "espn_summary_backfill", "espn_cdn_boxscore"}:
+            athlete = raw.get("athlete")
+            values = [raw.get("athlete_id"), athlete.get("id") if isinstance(athlete, dict) else None]
+            namespace = "espn"
+        elif source == "nba_api" and league == "NBA":
+            values = [raw.get("Player_ID"), raw.get("PLAYER_ID")]
+            namespace = "nba"
+        else:
+            unknown = True
+            continue
+        digits = {str(v) for v in values if re.fullmatch(r"[1-9][0-9]*", str(v or ""))}
+        if not digits:
+            unknown = True
+        identities.update((namespace, value) for value in digits)
+    return identities, unknown
+
+
 def enrich_gamelogs_fairprob(props: list) -> list:
     """
     Nutzt prop_hunter_player_gamelogs: L15-Über-Linie-Rate → fair_prob Blend.
@@ -1281,7 +1309,7 @@ def enrich_gamelogs_fairprob(props: list) -> list:
     _binary_full_rows = {}
     try:
         wanted_names = sorted({norm_name(getattr(p, "player", "")) for p in props if getattr(p, "player", None)})
-        cols = ("normalized_name,league,season,game_id,game_date,raw,points,rebounds,assists,threes_made,"
+        cols = ("normalized_name,league,season,game_id,game_date,raw,source,points,rebounds,assists,threes_made,"
                 "double_double,triple_double,home_runs,pitcher_hits_allowed,"
                 "strikeouts_batter,pitcher_strikeouts,total_bases,rbi,walks_batter,"
                 "steals,blocks,stolen_bases,hits,runs,receptions,receiving_yards,targets,"
@@ -1361,8 +1389,16 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                         _binary_full_rows[binary_key] = None
                 full_rows = _binary_full_rows.get(binary_key)
                 if full_rows is not None:
-                    rows0 = full_rows
-                    fast_rows = select_form_rows(rows0, sport_label, reference)
+                    # A name is only a lookup key. Never expand a window by
+                    # merging namesakes or assuming provider IDs are compatible.
+                    old_ids, old_unknown = _binary_history_identity(rows0, sport_label)
+                    new_ids, new_unknown = _binary_history_identity(full_rows, sport_label)
+                    if len(old_ids | new_ids) > 1:
+                        rows0, fast_rows = [], []
+                        _GAMELOG_CACHE.pop(cache_k, None)
+                    elif len(old_ids) == 1 and old_ids == new_ids and not (old_unknown or new_unknown):
+                        rows0 = full_rows
+                        fast_rows = select_form_rows(rows0, sport_label, reference)
             n_current = len(fast_rows)
             prev_used = 0
             # Thin early-season sample: pad (never replace) with the previous
