@@ -1278,6 +1278,7 @@ def enrich_gamelogs_fairprob(props: list) -> list:
     # requests instead of doing one HTTP query per player/stat combination.
     # This cuts the enrichment phase from ~45-50s to a few seconds on Actions.
     _prefetched_rows = {}
+    _binary_full_rows = {}
     try:
         wanted_names = sorted({norm_name(getattr(p, "player", "")) for p in props if getattr(p, "player", None)})
         cols = ("normalized_name,league,season,game_id,game_date,raw,points,rebounds,assists,threes_made,"
@@ -1320,7 +1321,8 @@ def enrich_gamelogs_fairprob(props: list) -> list:
         try:
             point = getattr(p, "point", None)
             mkt = (p.market or "").lower()
-            stat = _detect_stat(mkt)
+            binary = _basket_binary_special(p)
+            stat = binary[0].replace(" ", "_") if binary else _detect_stat(mkt)
             if not stat: continue
             # Binary DD/TD markets intentionally have no numeric line.
             # They are evaluated from the real L15 P/R/A history below.
@@ -1344,6 +1346,23 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                 rows0 = list(res.data or [])
                 _prefetched_rows[key] = rows0
             fast_rows = select_form_rows(rows0, sport_label, reference)
+            if binary and len(fast_rows) < 15:
+                binary_key = (sport_label, key)
+                if binary_key not in _binary_full_rows and cache_k not in _GAMELOG_CACHE:
+                    # A batch row budget is shared by many names and leagues.
+                    # Re-read this exact player/league once before trusting a thin window.
+                    try:
+                        res = (c.table("prop_hunter_player_gamelogs").select(cols)
+                               .eq("normalized_name", key).eq("league", sport_label)
+                               .not_.is_("game_date", "null").order("game_date", desc=True)
+                               .limit(100).execute())
+                        _binary_full_rows[binary_key] = list(res.data or [])
+                    except Exception:
+                        _binary_full_rows[binary_key] = None
+                full_rows = _binary_full_rows.get(binary_key)
+                if full_rows is not None:
+                    rows0 = full_rows
+                    fast_rows = select_form_rows(rows0, sport_label, reference)
             n_current = len(fast_rows)
             prev_used = 0
             # Thin early-season sample: pad (never replace) with the previous
