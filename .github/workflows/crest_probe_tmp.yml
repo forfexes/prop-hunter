@@ -1,5 +1,7 @@
 name: crest probe tmp
-"on": workflow_dispatch
+"on":
+  push:
+    branches: [fix/crest-name-variants]
 permissions:
   contents: read
 jobs:
