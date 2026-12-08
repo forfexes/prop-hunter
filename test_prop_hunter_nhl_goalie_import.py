@@ -187,3 +187,22 @@ class IsolatedTest(unittest.TestCase):
         self.assertEqual([(r["normalized_name"],r["goalie_saves"]) for r in f.rows],
                          [("exact goalie",27),("better goalie",35)])
         self.assertEqual(stats["bench_skipped"],1)
+
+    def test_source_errors_are_broken_down_by_cause(self):
+        g=event(1,saves=27,goalsAgainst=1,saveShotsAgainst="27/28",toi="65:00")
+        f=FakeSession([g])
+        native_get=f.get
+
+        def fetch(url, **kwargs):
+            if "/roster/" in url:
+                return Response({}, status=307)
+            if "/landing" in url:
+                return Response({}, status=404)
+            return native_get(url,**kwargs)
+
+        with patch.object(f,"get",side_effect=fetch):
+            _,stats=self.entry(f,())
+        self.assertGreaterEqual(stats["source_errors_roster"],1)
+        self.assertEqual(stats["source_errors"],
+                         sum(v for k,v in stats.items() if k.startswith("source_errors_")))
+

@@ -96,17 +96,20 @@ def _candidate_rows(session, today, stats):
             box = _json_get(session, f"/gamecenter/{gid}/boxscore")
         except (RuntimeError, ValueError, requests.RequestException):
             stats["source_errors"] += 1
+            stats["source_errors_boxscore"] += 1
             continue
         if (_digits(box.get("id"), 10), box.get("gameDate"),
                 (box.get("awayTeam") or {}).get("abbrev"),
                 (box.get("homeTeam") or {}).get("abbrev")) != (gid, game_day.isoformat(), away, home) or box.get("gameState") not in FINAL:
             stats["source_errors"] += 1
+            stats["source_errors_boxscore_mismatch"] += 1
             continue
         players = box.get("playerByGameStats") or {}
         all_goalies = [(team, opp, (players.get(side) or {}).get("goalies"))
                       for side,team,opp in (("awayTeam",away,home),("homeTeam",home,away))]
         if any(not isinstance(goalies, list) or not goalies for _,_,goalies in all_goalies):
             stats["source_errors"] += 1
+            stats["source_errors_no_goalies"] += 1
             continue
         stats["boxscores_read"] += 1
         distinct = {}
@@ -133,6 +136,7 @@ def _candidate_rows(session, today, stats):
                         rosters[team] = names
                     except (RuntimeError, ValueError, requests.RequestException):
                         stats["source_errors"] += 1
+                        stats["source_errors_roster"] += 1
                         rosters[team] = {}
                 options = rosters[team].get(pid) or ()
                 if not options and pid not in landing and len(landing) < 8:
@@ -144,6 +148,7 @@ def _candidate_rows(session, today, stats):
                             landing[pid] = tuple(names)
                     except (RuntimeError, ValueError, requests.RequestException):
                         stats["source_errors"] += 1
+                        stats["source_errors_landing"] += 1
                 if len(options) == 1:
                     first, last = next(iter(options))
                 elif not options and landing.get(pid):
