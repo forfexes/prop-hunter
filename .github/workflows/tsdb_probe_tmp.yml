@@ -1,0 +1,13 @@
+name: tsdb probe tmp
+"on":
+  push:
+    branches: [probe/tsdb]
+permissions:
+  contents: read
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python tsdb_probe_tmp.py
