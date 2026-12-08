@@ -1,0 +1,13 @@
+name: probe tmp
+"on":
+  push:
+    branches: [probe/asset-audit-full]
+permissions:
+  contents: read
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python probe_tmp.py
