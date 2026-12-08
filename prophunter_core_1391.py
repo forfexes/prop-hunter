@@ -5739,18 +5739,35 @@ def run(dry_run=False,sport_filter=None):
             _formula_count = render_formula_previews(formula_deferred,
                 "output/formula_card_previews", _formula_cards.build_for_pick)
             log.info("Isolated NBA formula previews rendered=%d", _formula_count)
-    from prop_hunter_combo_prices import calculated_combo_quote
+    from collections import Counter
+    from prop_hunter_combo_prices import calculated_combo_quote, formula_reentry_rejection
     from prop_hunter_image_cards import league_of
     from prop_hunter_image_publication_gate import formula_card_enabled
+    formula_reentry_rejected = Counter()
+    formula_reentered = set()
     for candidate in formula_deferred:
         sport = getattr(candidate, "source_sport", None) or getattr(candidate, "sport", None)
-        if formula_card_enabled(league_of(sport)) and calculated_combo_quote(candidate) is not None:
-            picks.append(candidate)
+        if not formula_card_enabled(league_of(sport)):
+            formula_reentry_rejected["renderer_not_enabled"] += 1
+        else:
+            reason = formula_reentry_rejection(candidate)
+            if reason is not None:
+                formula_reentry_rejected[reason] += 1
+            else:
+                picks.append(candidate)
+                formula_reentered.add(id(candidate))
+    formula_reentered_count = sum(id(p) in formula_reentered for p in picks)
     from prop_hunter_form_quality import filter_tickets
     picks, form_rejected = filter_tickets(picks)
     log.info("final form evidence filter: %s", form_rejected)
+    formula_after_form = sum(id(p) in formula_reentered for p in picks)
     # Builder/Ladder/Kombi entstehen nach dem ersten Dedup -> hier gegen heute bereits Gepostetes pruefen.
     picks = filter_picks(picks)
+    if formula_deferred:
+        formula_after_dedup = sum(id(p) in formula_reentered for p in picks)
+        log.info("Formula strict re-entry: deferred=%d reentered=%d rejected=%s form_removed=%d dedup_removed=%d",
+                 len(formula_deferred), formula_reentered_count, dict(formula_reentry_rejected),
+                 formula_reentered_count-formula_after_form, formula_after_form-formula_after_dedup)
     if not picks:
         log.error("CARD EMPTY at FINAL GATES: gathered_props=%d; inspect recent-form, ticket-price, and dedup rejection logs above", len(props))
         if not dry_run and os.getenv("PH_FAIL_ON_EMPTY_CARD", "1") == "1":

@@ -246,26 +246,31 @@ def captured_22bet_quote(row, *, direct_payload=False):
     return captured.isoformat() if captured else None
 
 
-def _explicit_formula_legs(obj, *, now=None):
+def _explicit_formula_legs(obj, *, now=None, rejection=None):
     """Recheck exact per-leg identities, quote and clock; never inherit parent price."""
+    def deny(reason):
+        if rejection is not None:
+            rejection.append(reason)
+        return None
+
     kind = str(value(obj, "type", "") or "").strip().lower()
     if kind not in {"builder","betbuilder","cross","cross_mix","kombi","kombi2","kombi3","combo"}:
-        return None
+        return deny("unsupported_format")
     f = features(obj)
     if (confirmed_ticket(obj) or f.get("combined_odds_observed") is True
             or value(obj, "combined_odds_observed") is True
             or f.get("combined_quote_id") or value(obj, "combined_quote_id")):
-        return None
+        return deny("combined_ticket_marker")
     legs = list(value(obj, "leg_details") or [])
     if not 2 <= len(legs) <= 12:
-        return None
+        return deny("invalid_leg_count")
     from premium_joint_formula import estimate_combo
     try:
         report = estimate_combo(legs)
     except (ValueError, TypeError, OverflowError):
-        return None
+        return deny("invalid_formula_input")
     if not report["individual_prices_observed"]:
-        return None
+        return deny("individual_quote_unverified")
     identities = set()
     fixtures = set()
     fixture_clocks = {}
@@ -286,30 +291,30 @@ def _explicit_formula_legs(obj, *, now=None):
         if (not all((player, market, sport, book)) or side not in {"over","under","yes","no"}
                 or book in {"unknown", "model", "estimated", "synthetic", "calculated", "n/a", "none"}
                 or (lf.get("bookmaker") and clean(lf["bookmaker"]) != book)):
-            return None
+            return deny("invalid_selection_or_book")
         game = clean(value(leg, "game") or value(leg, "match"))
         pair = re.split(r"\s+(?:@|vs\.?|v\.)\s+", game)
         stamp = _formula_datetime(value(leg, "commence_time"))
         if len(pair) != 2 or not all(pair) or pair[0] == pair[1] or stamp is None:
-            return None
+            return deny("fixture_or_kickoff_missing")
         receipt = _formula_datetime(value(leg, "quote_observed_at") or lf.get("quote_observed_at"))
         if (receipt is None or receipt >= stamp or not clean(value(leg, "source") or lf.get("source"))
                 or lf.get("cache_fallback") is True):
-            return None
+            return deny("quote_receipt_missing_or_invalid")
         if now is not None:
             from datetime import timedelta
             if stamp <= now or receipt > now or now-receipt > timedelta(hours=2):
-                return None
+                return deny("stale_or_started")
         fixture = (sport, tuple(sorted(pair)))
         if fixture in fixture_clocks and fixture_clocks[fixture] != stamp:
-            return None
+            return deny("fixture_kickoff_conflict")
         fixture_clocks[fixture] = stamp
         event = clean(value(leg, "event_id") or value(leg,"source_event_id"))
         if event and event in fixture_ids and fixture_ids[event] != fixture:
-            return None
+            return deny("event_fixture_conflict")
         if event:
             if fixture in event_ids_by_fixture and event_ids_by_fixture[fixture] != event:
-                return None
+                return deny("fixture_event_conflict")
             fixture_ids[event] = fixture
             event_ids_by_fixture[fixture] = event
         # Normalize selection display suffixes before identifying a duplicate.
@@ -317,22 +322,29 @@ def _explicit_formula_legs(obj, *, now=None):
         market = re.sub(r"^\d+(?:[.,]\d+)?\+\s+", "", market)
         identity = (fixture, player, market, side, str(value(leg, "point")))
         if not market or identity in identities:
-            return None
+            return deny("duplicate_or_empty_selection")
         identities.add(identity)
         fixtures.add(fixture)
         leagues.add(sport)
         books.add(book)
     if len(leagues) != 1 or len(books) != 1:
-        return None
+        return deny("mixed_league_or_book")
     scope = "same_game" if len(fixtures) == 1 else "cross_game" if len(fixtures) == len(legs) else ""
     declared = str(value(obj,"combo_scope") or f.get("combo_scope") or "").strip().lower()
     if not scope or (declared and declared != scope):
-        return None
+        return deny("scope_conflict")
     if scope == "same_game" and (kind not in {"builder","betbuilder"} or leagues != {"nba"}):
-        return None
+        return deny("unsupported_same_game")
     if scope == "cross_game" and (declared != "cross_game" and kind not in {"cross","cross_mix"}):
-        return None
+        return deny("cross_scope_missing")
     return report["indicative_leg_product"], scope
+
+
+def formula_reentry_rejection(obj):
+    """Fixed reason for the exact production quote eligibility, or None."""
+    rejection = []
+    _explicit_formula_legs(obj, rejection=rejection)
+    return rejection[0] if rejection else None
 
 
 def calculated_combo_quote(obj):
