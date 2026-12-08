@@ -29,5 +29,13 @@ class SchoolNames(unittest.TestCase):
     def test_other_school_not_borrowed(self):
         self.assertFalse(any("sdsu" in u for u in self.run_lookup("San Diego")))
 
+    def test_trailing_rank_suffix_is_removed(self):
+        for n in ("San Diego State (#8)", "San Diego State (8)"):
+            self.assertTrue(any("sdsu" in u for u in self.run_lookup(n)), n)
+
+    def test_ranked_team_with_parenthesised_state_is_not_stripped(self):
+        self.assertFalse(any("sdsu" in u for u in self.run_lookup("San Diego State (FL)")))
+
+
 if __name__=="__main__":
     unittest.main()

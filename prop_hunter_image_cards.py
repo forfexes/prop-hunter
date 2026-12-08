@@ -152,7 +152,10 @@ def team_logo(team: str, league: Optional[Tuple[str, str]]) -> Optional["Image.I
     tkey = f"teams:{league[1]}"
     if tkey not in _CACHE:
         # ESPN college team endpoints may otherwise return only a small first page.
-        params = {"limit": 500} if league[1] in {"college-football", "mens-college-basketball"} else None
+        # ESPN silently caps limit at 500 and omits e.g. Toledo/UTSA; groups=90 +
+        # limit=1000 returns the full FBS+FCS list (763 teams verified 2026-12-08).
+        params = ({"limit": 1000, "groups": 90} if league[1] == "college-football"
+                  else {"limit": 500} if league[1] == "mens-college-basketball" else None)
         data = _get_json(f"https://site.api.espn.com/apis/site/v2/sports/{league[0]}/{league[1]}/teams", params)
         teams = []
         for grp in ((data or {}).get("sports") or [{}])[0].get("leagues", [{}])[0].get("teams", []) if data else []:
@@ -190,8 +193,14 @@ def team_logo(team: str, league: Optional[Tuple[str, str]]) -> Optional["Image.I
             "utamammoth": "utahmammoth",
             "nyrangers": "newyorkrangers",
             "wascapitals": "washingtoncapitals",
+            "nyislanders": "newyorkislanders",
+        },
+        "college-football": {
+            "miamiflorida": "miami",
+            "miamifl": "miami",
         },
         "nfl": {
+            "larams": "losangelesrams",
             "lachargers": "losangeleschargers",
             "wascommanders": "washingtoncommanders",
             "nygiants": "newyorkgiants",
@@ -200,6 +209,8 @@ def team_logo(team: str, league: Optional[Tuple[str, str]]) -> Optional["Image.I
     if league[1] in {"college-football", "mens-college-basketball"}:
         # Sportsbook feed text sometimes prefixes rankings, e.g. "(23) Florida".
         team = re.sub(r"^\s*\(\d{1,2}\)\s*", "", team)
+        # Feeds also append the ranking: "Texas Tech (#8)".
+        team = re.sub(r"\s*\(#?\d{1,2}\)\s*$", "", team).strip()
     want = _verified_aliases.get(league[1], {}).get(_norm(team), _norm(team))
     matches=[t for t in _CACHE[tkey] if want in t["names"]]
     if len(matches)!=1 and league[1]=="nba":
