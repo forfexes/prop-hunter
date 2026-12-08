@@ -96,17 +96,26 @@ def _candidate_rows(session, today, stats):
             box = _json_get(session, f"/gamecenter/{gid}/boxscore")
         except (RuntimeError, ValueError, requests.RequestException):
             stats["source_errors"] += 1
+            stats["source_errors_boxscore"] += 1
             continue
         if (_digits(box.get("id"), 10), box.get("gameDate"),
                 (box.get("awayTeam") or {}).get("abbrev"),
                 (box.get("homeTeam") or {}).get("abbrev")) != (gid, game_day.isoformat(), away, home) or box.get("gameState") not in FINAL:
             stats["source_errors"] += 1
+            stats["source_errors_boxscore_mismatch"] += 1
+            continue
+        yr = int(gid[:4])
+        season = f"{yr}{yr+1}"
+        if not yr <= game_day.year <= yr + 1 or str(box.get("season")) != season:
+            stats["source_errors"] += 1
+            stats["source_errors_boxscore_mismatch"] += 1
             continue
         players = box.get("playerByGameStats") or {}
         all_goalies = [(team, opp, (players.get(side) or {}).get("goalies"))
                       for side,team,opp in (("awayTeam",away,home),("homeTeam",home,away))]
         if any(not isinstance(goalies, list) or not goalies for _,_,goalies in all_goalies):
             stats["source_errors"] += 1
+            stats["source_errors_no_goalies"] += 1
             continue
         stats["boxscores_read"] += 1
         distinct = {}
@@ -121,20 +130,22 @@ def _candidate_rows(session, today, stats):
                 if not (pid and _norm(name) and goalie.get("position") == "G" and seconds and value is not None):
                     stats["unverified_skipped"] += 1
                     continue
-                if team not in rosters:
+                roster_key = (team, season)
+                if roster_key not in rosters:
                     try:
-                        roster = _json_get(session, f"/roster/{team}/current").get("goalies") or []
+                        roster = _json_get(session, f"/roster/{team}/{season}").get("goalies") or []
                         names = defaultdict(set)
                         for player in roster:
                             native = _digits(player.get("id"), 7)
                             first, last = (_name_part(player.get(k)) for k in ("firstName", "lastName"))
                             if native and _norm(first) and _norm(last):
                                 names[native].add((first, last))
-                        rosters[team] = names
+                        rosters[roster_key] = names
                     except (RuntimeError, ValueError, requests.RequestException):
                         stats["source_errors"] += 1
-                        rosters[team] = {}
-                options = rosters[team].get(pid) or ()
+                        stats["source_errors_roster"] += 1
+                        rosters[roster_key] = {}
+                options = rosters[roster_key].get(pid) or ()
                 if not options and pid not in landing and len(landing) < 8:
                     landing[pid] = None
                     try:
@@ -144,6 +155,7 @@ def _candidate_rows(session, today, stats):
                             landing[pid] = tuple(names)
                     except (RuntimeError, ValueError, requests.RequestException):
                         stats["source_errors"] += 1
+                        stats["source_errors_landing"] += 1
                 if len(options) == 1:
                     first, last = next(iter(options))
                 elif not options and landing.get(pid):
@@ -156,11 +168,7 @@ def _candidate_rows(session, today, stats):
                 if _norm(name) not in {_norm(full_name), short_key}:
                     stats["unverified_skipped"] += 1
                     continue
-                yr = int(gid[:4])
-                if not yr <= game_day.year <= yr + 1 or str(box.get("season")) != f"{yr}{yr+1}":
-                    stats["unverified_skipped"] += 1
-                    continue
-                row = dict(sport="NHL", league="NHL", season=f"{yr}{yr+1}", source=SOURCE,
+                row = dict(sport="NHL", league="NHL", season=season, source=SOURCE,
                            source_game_id=gid, game_id=gid, game_date=game_day.isoformat(), player_name=full_name,
                            normalized_name=_storage_key(full_name), team=team, opponent=opp, toi=goalie["toi"],
                            goalie_saves=value, raw={**goalie, "player_id":int(pid),
