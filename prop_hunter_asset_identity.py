@@ -34,9 +34,11 @@ _TEAM_ALIASES = {
     "NHL": {"LAK": "Los Angeles Kings", "SJS": "San Jose Sharks",
             "TBL": "Tampa Bay Lightning",
             "VGS GOLDEN KNIGHTS": "Vegas Golden Knights",
-            "VGK": "Vegas Golden Knights"},
-    "NFL": {"NY JETS": "New York Jets", "NYJ": "New York Jets"},
-    "MLB": {"CWS": "Chicago White Sox", "CHW": "Chicago White Sox"},
+            "VGK": "Vegas Golden Knights", "NJD": "New Jersey Devils"},
+    "NFL": {"NY JETS": "New York Jets", "NYJ": "New York Jets",
+            "WAS": "Washington Commanders"},
+    "MLB": {"CWS": "Chicago White Sox", "CHW": "Chicago White Sox",
+            "OAK": "Athletics"},
 }
 _KNOWN_NBA_TEAMS = {
     "UTAH JAZZ", "BOSTON CELTICS", "SACRAMENTO KINGS", "PHOENIX SUNS",
