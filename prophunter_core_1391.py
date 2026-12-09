@@ -2300,28 +2300,6 @@ def extract_props_from_data(data,mkey,label,min_pt,min_odds,sport,emoji,home,awa
 # ─────────────────────────────────────────────
 # WEATHER
 # ─────────────────────────────────────────────
-def fetch_weather(team):
-    park=BALLPARKS.get(team)
-    if not park: return None
-    lat,lon,outdoor=park
-    if not outdoor: return "Dome"
-    try:
-        r=requests.get("https://api.open-meteo.com/v1/forecast",params={
-            "latitude":lat,"longitude":lon,"forecast_days":1,
-            "hourly":"temperature_2m,wind_speed_10m,relative_humidity_2m,surface_pressure"},timeout=TIMEOUT)
-        if r.status_code!=200: return None
-        h=r.json().get("hourly",{}); i=min(22,len(h.get("temperature_2m",[]))-1)
-        if i<0: return None
-        t=h["temperature_2m"][i]; w=h["wind_speed_10m"][i]
-        hum=h.get("relative_humidity_2m",[None]*24)[i]; p=h.get("surface_pressure",[None]*24)[i]
-        note=f"{t:.0f}°C Wind{w:.0f}km/h"
-        if hum: note+=f" {hum:.0f}%Hum"
-        if p: note+=f" {p:.0f}hPa"
-        if t>=24 and w>=15: note+=" 🌬️HR+"
-        elif t<12: note+=" 🥶HR-"
-        return note
-    except: return None
-
 # ─────────────────────────────────────────────
 # MLB SOURCES
 # ─────────────────────────────────────────────
@@ -2472,17 +2450,42 @@ def fetch_mlb_pitchers():
             except: return None
         out[n]={"era":g("ERA"),"hr9":g("HR/9"),"k9":g("K/9"),"whip":g("WHIP"),"fip":g("FIP"),"xera":g("xERA")}
     log.info("MLB pitchers: %d",len(out)); return out
-def fetch_mlb_lineups():
+_MLB_PREGAME_OBSERVATIONS = []
+_MLB_PREGAME_SCHEDULE_ATTEMPTED = False
+
+
+def fetch_mlb_lineups(props_for_context=None):
+    global _MLB_PREGAME_SCHEDULE_ATTEMPTED
     if not MLB_STATS: return {}
-    today=datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    try: schedule=statsapi.schedule(date=today)
-    except Exception as e: log.warning("schedule: %s",e); return {}
+    now = datetime.now(timezone.utc)
+    try:
+        from prop_hunter_outdoor_runtime import mlb_schedule_rows, mlb_target_keys, select_mlb_fixture_rows
+        params = {"sportId": 1, "date": now.date().isoformat(), "hydrate": "probablePitcher"}
+        targets = None
+        if props_for_context is not None:
+            targets = mlb_target_keys(props_for_context, now)
+            if not targets or _MLB_PREGAME_SCHEDULE_ATTEMPTED:
+                return {}
+            # Schedule's local date can differ from the UTC kickoff date.
+            params.pop("date")
+            params["startDate"] = (min(key[3] for key in targets).date() - timedelta(days=1)).isoformat()
+            params["endDate"] = max(key[3] for key in targets).date().isoformat()
+        _MLB_PREGAME_SCHEDULE_ATTEMPTED = True
+        payload = statsapi.get("schedule", params)
+        observed_at = datetime.now(timezone.utc)
+        schedule = mlb_schedule_rows(payload, observed_at.isoformat())
+        if targets is not None:
+            schedule = select_mlb_fixture_rows(schedule, targets, observed_at, cap=6)
+    except Exception as e:
+        log.warning("schedule context unavailable: %s", type(e).__name__)
+        return {}
     out={}
     for game in schedule:
         gid=game.get("game_id")
         if not gid: continue
         try: box=statsapi.boxscore_data(gid)
         except: box=None
+        game["known_lineup"]=[]
         for side in ("home","away"):
             team=game.get(f"{side}_name","")
             opp="away" if side=="home" else "home"
@@ -2494,7 +2497,11 @@ def fetch_mlb_lineups():
                     pid=info.get("person",{}).get("id"); pn=info.get("person",{}).get("fullName","")
                     if pid: ids.append(int(pid))
                     if pn: names.append(pn)
+                    if pid and pn:
+                        game["known_lineup"].append({"team_id": game["fixture"][side+"_id"],
+                                                    "player_id": str(pid), "name": pn})
             out[team]={"lineup_ids":ids,"lineup_names":names,"opp_sp":osp}
+    _MLB_PREGAME_OBSERVATIONS.extend(schedule)
     log.info("MLB lineups: %d teams",len(out)); return out
 def resolve_mlb_id(name):
     if not PYBASEBALL: return None
@@ -4129,7 +4136,7 @@ def gather(sport_filter=None):
                     all_props.append(p)
                 except Exception: continue
         return found
-    mlb_b={}; mlb_p={}; mlb_lu={}; nfl_inj={}; wx={}
+    mlb_b={}; mlb_lu={}; nfl_inj={}
     sports=SPORTS
     if sport_filter:
         sports={k:v for k,v in SPORTS.items() if v.name.lower()==sport_filter.lower()}
@@ -4163,8 +4170,7 @@ def gather(sport_filter=None):
         active.append(f"{cfg.emoji}{cfg.name}({len(events)})")
         if sk=="baseball_mlb":
             if not mlb_b: mlb_b=fetch_mlb_batters()
-            if not mlb_p: mlb_p=fetch_mlb_pitchers()
-            if not mlb_lu: mlb_lu=fetch_mlb_lineups()
+            if not mlb_lu and not _MLB_PREGAME_SCHEDULE_ATTEMPTED: mlb_lu=fetch_mlb_lineups()
         if sk=="americanfootball_nfl" and not nfl_inj:
             nfl_inj=fetch_nfl_injuries()
         mkeys=[m.key for m in cfg.markets]
@@ -4176,32 +4182,19 @@ def gather(sport_filter=None):
             if not data: continue
             new_cache[ck]=data
             total=extract_total(data)
-            wxd=None; pf=None
-            if cfg.name=="MLB":
-                if home not in wx: wx[home]=fetch_weather(home)
-                wxd=wx[home]; pf=PARK_FACTORS.get(home)
             for m in cfg.markets:
                 for p in extract_props_from_data(data,m.key,m.label,m.min_point,m.min_odds,
                                                   cfg.name,cfg.emoji,home,away,ct):
                     p.game_total=total; extras=[]
                     # MLB enrichment
                     if cfg.name=="MLB":
-                        ok,team,osp=mlb_in_lineup(p.player,home,away,mlb_lu)
+                        ok,team,_=mlb_in_lineup(p.player,home,away,mlb_lu)
                         if not ok and mlb_lu: continue
                         if team: p.team=team
                         bat=_fuzzy(p.player,mlb_b)
                         if bat:
                             for k,lbl in [("barrel","Barrel"),("hardhit","HardHit"),("xwoba","xwOBA")]:
                                 if bat.get(k): extras.append(f"{lbl}{bat[k]}")
-                        # fetch_statcast skipped (FanGraphs blocked in CI)
-                        if osp and mlb_p:
-                            pit=_fuzzy(osp,mlb_p)
-                            if pit:
-                                s=f"vs {osp}"
-                                for k,lbl in [("era","ERA"),("hr9","HR/9"),("whip","WHIP")]:
-                                    if pit.get(k): s+=f" {lbl}{pit[k]}"
-                                extras.append(s)
-                        if pf: extras.append(f"Park{pf}")
                     # NFL enrichment
                     if cfg.name=="NFL":
                         status=nfl_inj.get(p.player.lower())
@@ -4209,7 +4202,6 @@ def gather(sport_filter=None):
                         if status: extras.append(f"⚠️{status}")
                         ns=fetch_nfl_stats(p.player)
                         if ns: extras+=[f"{k}:{v}" for k,v in list(ns.items())[:4]]
-                    if wxd: extras.append(f"WX:{wxd}")
                     if total: extras.append(f"O/U{total}")
                     # Player ML: historische Hit-Rate einrechnen
                     try:
@@ -5692,9 +5684,32 @@ def build_jk_extras(picks):
 
     return extras
 
+def _attach_pregame_outdoor_context(props):
+    try:
+        from prop_hunter_outdoor_runtime import attach_context, load_verified_context
+        # Keyless/snapshot HR candidates may bypass the legacy MLB gathering loop.
+        if not _MLB_PREGAME_SCHEDULE_ATTEMPTED and not _MLB_PREGAME_OBSERVATIONS:
+            fetch_mlb_lineups(props_for_context=props)
+        records = _MLB_PREGAME_OBSERVATIONS + load_verified_context(os.getenv("PH_OUTDOOR_CONTEXT_FILE"))
+        count = attach_context(props, records)
+        if count:
+            contexts = [(getattr(p, "features", {}) or {}).get("pregame_outdoor_context") for p in props]
+            contexts = [item for item in contexts if isinstance(item, dict)]
+            log.info("Pregame outdoor context: verified candidates=%d starters=%d roof=%d wind=%d (no model weight)",
+                     count, sum(item.get("opposing_starter") is not None for item in contexts),
+                     sum(item.get("roof") is not None for item in contexts),
+                     sum(item.get("wind") is not None for item in contexts))
+    except Exception as exc:
+        # Optional verified context must not block any candidate or existing market.
+        log.warning("Pregame outdoor context unavailable: %s", type(exc).__name__)
+
+
 def run(dry_run=False,sport_filter=None):
+    global _MLB_PREGAME_SCHEDULE_ATTEMPTED
+    _MLB_PREGAME_SCHEDULE_ATTEMPTED = False
     log.info("="*40)
     log.info("PROP HUNTER %s (dry=%s sport=%s)", PH_RUNTIME_VERSION, dry_run, sport_filter or "all")
+    _MLB_PREGAME_OBSERVATIONS.clear()
     props=gather(sport_filter)
     if not props:
         log.error("CARD EMPTY at DATA COLLECTION: gather returned zero observed props")
@@ -5702,6 +5717,7 @@ def run(dry_run=False,sport_filter=None):
             raise RuntimeError("PROP HUNTER EMPTY CARD: no observed props from gather")
         return
 
+    _attach_pregame_outdoor_context(props)
     log.info("CARD PIPELINE: gathered_props=%d", len(props))
     analysis_diagnostics = {}
     picks=analyse(props, diagnostics=analysis_diagnostics)

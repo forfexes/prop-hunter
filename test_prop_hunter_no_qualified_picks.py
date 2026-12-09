@@ -20,9 +20,24 @@ def execute(props, model_candidates, rescue_candidates=()):
     def rescue(*args, **kwargs):
         calls.append("rescue")
         return list(rescue_candidates)
+    weather_calls = []
+    previous_run_context = [object()]
+
+    def gather(_):
+        assert previous_run_context == [], "No stale game context after a new run starts"
+        assert ns["_MLB_PREGAME_SCHEDULE_ATTEMPTED"] is False
+        return props
+
+    def weather_context(gathered):
+        assert gathered is props
+        weather_calls.append("context")
+
     ns = dict(os=os, log=log, PH_RUNTIME_VERSION="offline",
+              _MLB_PREGAME_OBSERVATIONS=previous_run_context,
+              _MLB_PREGAME_SCHEDULE_ATTEMPTED=True,
+              _attach_pregame_outdoor_context=weather_context,
               RESCUE_MAX_PICKS=4, RESCUE_FILL_TARGET=4,
-              gather=lambda _: props,
+              gather=gather,
               build_prompt=lambda _: "",
               call_with_retry=lambda *_: [SimpleNamespace(type="builder")] * model_candidates,
               quality_filter_picks=lambda _: [],
@@ -30,7 +45,10 @@ def execute(props, model_candidates, rescue_candidates=()):
               filter_picks=lambda _: [],
               build_post=forbidden, send_telegram=forbidden, persist=forbidden)
     exec(compile(ast.Module(body=nodes, type_ignores=[]), str(path), "exec"), ns)
-    ns["run"]()
+    try:
+        ns["run"]()
+    finally:
+        assert weather_calls == (["context"] if props else [])
     return calls
 
 os.environ["PH_FAIL_ON_EMPTY_CARD"] = "1"

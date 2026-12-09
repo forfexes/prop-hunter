@@ -1,0 +1,30 @@
+name: Prop Hunter Outdoor Context Offline QA
+on:
+  push:
+    branches: [main, qa/pregame-outdoor-runtime]
+    paths:
+      - '.github/workflows/prop_hunter_outdoor_context_qa.yml'
+      - 'prop_hunter_outdoor_context*.py'
+      - 'prop_hunter_outdoor_runtime*.py'
+      - 'prophunter_core_1391.py'
+  pull_request:
+    paths:
+      - '.github/workflows/prop_hunter_outdoor_context_qa.yml'
+      - 'prop_hunter_outdoor_context*.py'
+      - 'prop_hunter_outdoor_runtime*.py'
+      - 'prophunter_core_1391.py'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m py_compile prophunter_core_1391.py prop_hunter_outdoor_context.py prop_hunter_outdoor_runtime.py
+      - run: python -B -m unittest prop_hunter_outdoor_context_test prop_hunter_outdoor_runtime_test
