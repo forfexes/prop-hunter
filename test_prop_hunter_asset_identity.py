@@ -86,5 +86,14 @@ class LeagueIdentity(unittest.TestCase):
             self.assertIsNone(cards.team_logo("Utah Jazz", ("basketball","euroleague")))
 
 
+class AbbreviationAliasTest(unittest.TestCase):
+    def test_exact_abbreviations_resolve(self):
+        import prop_hunter_asset_identity as a
+        self.assertEqual(a._TEAM_ALIASES["NHL"]["NJD"], "New Jersey Devils")
+        self.assertEqual(a._TEAM_ALIASES["NFL"]["WAS"], "Washington Commanders")
+        self.assertEqual(a._TEAM_ALIASES["MLB"]["OAK"], "Athletics")
+        self.assertNotIn("LA", a._TEAM_ALIASES["NFL"])  # LA = Rams or Chargers: stays blocked
+
+
 if __name__ == "__main__":
     unittest.main()
