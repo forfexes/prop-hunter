@@ -443,12 +443,16 @@ def _ladder_leg_candidate(prop: Any) -> Optional[Dict[str, Any]]:
         "gamelog_l15_hits": hits, "gamelog_l15_n": n,
     }
 
-def _real_ladders(props: Iterable[Any], PickCls: Any, LadderLegCls: Any, selected: Sequence[Any] = ()) -> List[Any]:
+def _real_ladders(props: Iterable[Any], PickCls: Any, LadderLegCls: Any, selected: Sequence[Any] = (), *, over_diagnostics=None) -> List[Any]:
     """Build every verified same-player/same-book ladder with >=2 +EV rungs.
 
     Important: exact alternate lines remain distinct. We do not collapse 10+/15+/20+
     into one pick and we do not invent missing rungs or prices.
     """
+    def count_over(direction, reason):
+        if direction == "over" and over_diagnostics is not None:
+            over_diagnostics[reason] += 1
+
     selected_keys = {
         (_player(p).lower(), _base_market(getattr(p, "market", "")), _direction(p))
         for p in (selected or [])
@@ -494,6 +498,7 @@ def _real_ladders(props: Iterable[Any], PickCls: Any, LadderLegCls: Any, selecte
 
     ladders: List[Any] = []
     for (_player_key, base, direction, book, game), rows in grouped.items():
+        count_over(direction, 'groups')
         # Same line at same book: retain best observed price, but never merge different lines.
         unique: Dict[float, Any] = {}
         for row in rows:
@@ -510,7 +515,9 @@ def _real_ladders(props: Iterable[Any], PickCls: Any, LadderLegCls: Any, selecte
             if candidate:
                 legs.append(candidate)
         if len(legs) < 2:
+            count_over(direction, 'one_qualified_line' if legs else 'no_qualified_line')
             continue
+        count_over(direction, 'two_plus_qualified_lines')
 
         # Natural ladder order: safer threshold first for overs, reverse for unders.
         legs.sort(key=lambda x: x["point"], reverse=(direction == "under"))
@@ -524,6 +531,7 @@ def _real_ladders(props: Iterable[Any], PickCls: Any, LadderLegCls: Any, selecte
             monotonic.append(item)
         legs = monotonic
         if len(legs) < 2:
+            count_over(direction, 'inverted_prices')
             continue
 
         # JK-Style Stufenraster fuer Basketball-Punkte: JK staffelt grob
@@ -630,8 +638,10 @@ def _real_ladders(props: Iterable[Any], PickCls: Any, LadderLegCls: Any, selecte
             _strong_first = float(os.getenv("PH_LADDER_NBA_STRONG_FIRST", "0.72"))
             _first_prob = float(first.get("probability") or 0)
             if len(legs) < _min_rungs and _first_prob < _strong_first:
+                count_over(direction, 'basketball_quality')
                 continue
 
+        count_over(direction, 'constructed')
         ladders.append(built)
 
     ladders.sort(key=lambda p: (
@@ -660,10 +670,15 @@ def _real_ladders(props: Iterable[Any], PickCls: Any, LadderLegCls: Any, selecte
         if _sport(ladder) == "NHL":
             sig = ("nhl_player_ladder", sig[0], sig[1], sig[2])
         if sig in seen:
+            count_over(_direction(ladder), 'duplicates')
             continue
         seen.add(sig)
         deduped.append(ladder)
     max_ladders = max(0, min(12, int(os.getenv("PH_MAX_LADDERS", "6"))))
+    for item in deduped[max_ladders:]:
+        count_over(_direction(item), 'output_cap')
+    for item in deduped[:max_ladders]:
+        count_over(_direction(item), 'selected')
     return deduped[:max_ladders]
 
 def _formula_source_key(p):
@@ -910,7 +925,11 @@ def build_autonomous_extras(picks: Sequence[Any], props: Iterable[Any], PickCls:
 
     # All genuine same-book ladders whose individual rungs are independently +EV.
     # Same player + same market at 10+/15+/20+ (or TD 1+/2+/3+) must survive.
-    extras.extend(_real_ladders(props, PickCls, LadderLegCls, selected=selected))
+    from collections import Counter
+    over_ladder_diagnostics = Counter()
+    extras.extend(_real_ladders(props, PickCls, LadderLegCls, selected=selected,
+                                over_diagnostics=over_ladder_diagnostics))
+    print(f"Over ladder support: {dict(over_ladder_diagnostics)}", flush=True)
 
     candidates: Dict[str, List[Any]] = {
         "SAFE": [], "VALUE": [], "RISK": [], "LOTTERY": []
