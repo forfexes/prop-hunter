@@ -11,7 +11,9 @@ from types import SimpleNamespace
 
 def main():
     tree = ast.parse(Path('prophunter_core_1391.py').read_text())
-    fn = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == 'enrich_gamelogs_fairprob')
+    names = {"enrich_gamelogs_fairprob", "_basket_binary_special", "_binary_history_identity"}
+    functions = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in names]
+    assert {node.name for node in functions} == names
     rows = []
     for i in range(15):
         rows.append({'normalized_name': 'fixture player', 'game_date': (date(2026,12,10)-timedelta(days=i)).isoformat(),
@@ -31,7 +33,7 @@ def main():
     scope = {'_sb_read': lambda: Query(), '_GAMELOG_CACHE': {},
              'norm_name': lambda value: ' '.join(str(value).lower().split()),
              'log': logging.getLogger('fixture'), 'os': os, 're': re, 'datetime':datetime, 'timezone':timezone}
-    exec(compile(ast.Module(body=[fn], type_ignores=[]), '<production enrichment>', 'exec'), scope)
+    exec(compile(ast.Module(body=functions, type_ignores=[]), '<production enrichment>', 'exec'), scope)
     def prop(market):
         return SimpleNamespace(player='Fixture Player', market=market, sport='NBA', point=None,
                                odds=3, commence_time='2026-12-11T02:00Z', features={}, enrichment='', direction='over')

@@ -25,7 +25,9 @@ assert len(select_form_rows([current[0],dict(current[0],game_id='duplicate')],'N
 
 # Execute the production enrichment, including its fallback query and cache.
 tree=ast.parse(Path('prophunter_core_1391.py').read_text())
-fn=next(x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name=='enrich_gamelogs_fairprob')
+names = {"enrich_gamelogs_fairprob", "_basket_binary_special", "_binary_history_identity"}
+functions = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in names]
+assert {node.name for node in functions} == names
 class Query:
     @property
     def not_(self):return self
@@ -41,7 +43,7 @@ class Query:
     def execute(self):return SimpleNamespace(data=active_rows)
 ns=dict(_sb_read=lambda:Query(),_GAMELOG_CACHE={},norm_name=lambda x:'fixture',
         log=logging.getLogger('form'),os=os,re=re,datetime=datetime,timezone=timezone)
-exec(compile(ast.Module(body=[fn],type_ignores=[]),'production-form','exec'),ns)
+exec(compile(ast.Module(body=functions,type_ignores=[]),'production-form','exec'),ns)
 def prop(sport='NBA',fair=None):
     return SimpleNamespace(player='Fixture',market='Rebounds',sport=sport,point=13.5,odds=12,
         direction='over',commence_time='2026-10-30T02:00Z',enrichment='src:fanduel',
