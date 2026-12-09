@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T03:37:46.793929+00:00",
+  "updated_at": "2026-12-09T03:51:52.507536+00:00",
   "window_hours": 36,
   "sports": {
     "MLB": {
@@ -16,15 +16,16 @@
       ]
     },
     "NBA": {
-      "rows": 1101,
+      "rows": 1562,
       "sources": [
         "betrivers_direct",
         "bovada_direct",
         "draftkings_direct",
-        "fanduel_direct"
+        "fanduel_direct",
+        "kambi"
       ],
-      "market_count": 13,
-      "latest": "2026-12-08T07:03:41.886734+00:00",
+      "market_count": 14,
+      "latest": "2026-12-08T07:03:43.059894+00:00",
       "missing_core": []
     },
     "WNBA": {
@@ -40,28 +41,30 @@
       ]
     },
     "NFL": {
-      "rows": 20,
-      "sources": [
-        "bovada_direct",
-        "fanduel_direct"
-      ],
-      "market_count": 5,
-      "latest": "2026-12-07T21:00:39.071837+00:00",
-      "missing_core": [
-        "touchdown",
-        "passing"
-      ]
-    },
-    "NHL": {
-      "rows": 175,
+      "rows": 499,
       "sources": [
         "22bet_linefeed",
         "betrivers_direct",
         "bovada_direct",
-        "fanduel_direct"
+        "draftkings_direct",
+        "fanduel_direct",
+        "kambi"
+      ],
+      "market_count": 12,
+      "latest": "2026-12-08T07:03:47.045928+00:00",
+      "missing_core": []
+    },
+    "NHL": {
+      "rows": 811,
+      "sources": [
+        "22bet_linefeed",
+        "betrivers_direct",
+        "draftkings_direct",
+        "fanduel_direct",
+        "kambi"
       ],
       "market_count": 5,
-      "latest": "2026-12-08T05:26:56.884973+00:00",
+      "latest": "2026-12-08T07:04:13.311980+00:00",
       "missing_core": [
         "saves"
       ]
@@ -99,15 +102,6 @@
         "rebounds",
         "assists",
         "threes"
-      ]
-    },
-    {
-      "sport": "NFL",
-      "severity": "low",
-      "issue": "market_gaps",
-      "markets": [
-        "touchdown",
-        "passing"
       ]
     },
     {
