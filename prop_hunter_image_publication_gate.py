@@ -227,10 +227,8 @@ def filter_verified_nba_images(picks, cards):
             # NBA's owner-original route is photo-only even when the
             # all-sports rollout flag is disabled. A formula candidate
             # without an approved renderer must not escape as legacy text.
-            if is_nba or strict_all:
-                blocked += 1
-            else:
-                accepted.append(pick)
+            blocked += 1
+            print("FORMULA_IMAGE_BLOCKED reason=no_approved_formula_renderer", flush=True)
             continue
         if strict_all or enabled:
             leg_leagues = [cards.league_of(_pick_value(leg, "sport")) for leg in details]

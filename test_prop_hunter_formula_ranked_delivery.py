@@ -39,7 +39,9 @@ def test_ranked_eligible_formula_not_hidden_by_earlier_invalid_candidate():
     namespace.update(formula_now=now, extras=[], same_game_candidates={("book","game"):[no_receipt, stale, thin, builder]},
                      candidates={"SAFE":[cross_bad,cross], "VALUE":[], "RISK":[], "LOTTERY":[]})
     gate = ModuleType("prop_hunter_image_publication_gate")
-    gate.formula_card_enabled = lambda league: league == "NBA"
-    with patch.dict(sys.modules,{gate.__name__:gate}):
+    cards = ModuleType("prop_hunter_image_cards")
+    cards.league_of = lambda sport: ("basketball", "nba") if sport == "NBA" else None
+    gate.formula_card_enabled = lambda league: bool(league and league[1] == "nba")
+    with patch.dict(sys.modules,{gate.__name__:gate, cards.__name__:cards}):
         exec(real_selection,namespace)
     assert namespace["extras"] == [builder,cross]

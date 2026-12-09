@@ -194,7 +194,8 @@ def _legacy_render_nfl_pick(pick, details, cards, *, formula_quote=None):
             text(f"GESAMTQUOTE {float(pick.odds):.2f}", (450, 980), 49)
             text(model(pick), (450, 1040), 28, color=ice)
         else:
-            text(f"BERECHNETE GESAMTQUOTE {formula_quote:.2f}", (450, 980), 41)
+            prefix = "≈ " if title == "BUILDER" else ""
+            text(f"FORMELQUOTE {prefix}{formula_quote:.2f}", (450, 980), 41)
             text("KEINE BUCHMACHERQUOTE", (450, 1040), 25, color=ice)
     text("@prophunter", (450, 1103), 20, color=ice)
     output = BytesIO()
@@ -262,5 +263,9 @@ def render_nfl_pick(pick, details, cards, *, formula_quote=None):
         rows.append(dict(name=name, label=cards._label(d), odds=d["odds"],
                          photo=portraits[key], form=cards._form_text(d.get("features") or {})))
     teams = team_pair(pick.game) if mk == "builder" else []
-    footer = f"Berechnet {formula_quote:.2f}" if formula_quote is not None else f"Quote {float(pick.odds):.2f}"
-    return S.render("nfl", mk, subtitle, teams, rows, footer, result)
+    prefix = "≈ " if mk == "builder" else ""
+    footer = (f"FORMELQUOTE {prefix}{formula_quote:.2f} · KEINE BUCHMACHERQUOTE"
+              if formula_quote is not None else f"Quote {float(pick.odds):.2f}")
+    return S.render("nfl", mk, subtitle, teams, rows, footer,
+                    "NUR RICHTWERT" if formula_quote is not None and mk == "builder" else
+                    "KEIN BUCHMACHER-TICKET" if formula_quote is not None else result)

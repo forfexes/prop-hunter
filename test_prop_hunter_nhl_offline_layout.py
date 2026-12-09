@@ -11,7 +11,7 @@ def test_layout(kind):
     assert root.attrib["height"]=="1350"
     assert "PROP HUNTER" in svg and "@prophunter" in svg
     assert "OFFLINE QA" in svg
-    assert ("BERECHNET 3.40" in svg)==(kind in ("kombi","cross","lottery"))
+    assert ("FORMELQUOTE 3.40" in svg)==(kind in ("kombi","cross","lottery"))
 
 def test_preview_files(tmp_path):
     previews(tmp_path)

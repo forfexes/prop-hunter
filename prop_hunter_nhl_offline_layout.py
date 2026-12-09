@@ -19,7 +19,7 @@ def render(kind, rows=(), player="", price="", l10="", l15="", model="", result=
     if calculated is None:
         calculated = kind in ("kombi", "cross", "lottery")
     if calculated and price:
-        price = "BERECHNET " + str(price)
+        price = ("FORMELQUOTE ≈ " if kind == "builder" else "FORMELQUOTE ") + str(price)
     assets = assets or {}
     extra = max(0, len(rows)-6)*100
     height = 1350+extra

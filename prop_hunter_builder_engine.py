@@ -835,13 +835,14 @@ def _first_publishable_ranked_formula(items, now):
     from prop_hunter_combo_prices import current_formula_quote, publishable_extra
     from prop_hunter_form_quality import filter_tickets
     from prop_hunter_image_publication_gate import formula_card_enabled
+    from prop_hunter_image_cards import league_of
 
     if publishable_extra(items[0]):
         return items[0]
     for item in items:
         if current_formula_quote(item, now) is None:
             continue
-        if formula_card_enabled(_sport(item)) and filter_tickets([item])[0]:
+        if formula_card_enabled(league_of(_sport(item))) and filter_tickets([item])[0]:
             return item
     return items[0]
 

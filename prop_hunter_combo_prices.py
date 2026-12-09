@@ -333,7 +333,8 @@ def _explicit_formula_legs(obj, *, now=None, rejection=None):
     declared = str(value(obj,"combo_scope") or f.get("combo_scope") or "").strip().lower()
     if not scope or (declared and declared != scope):
         return deny("scope_conflict")
-    if scope == "same_game" and (kind not in {"builder","betbuilder"} or leagues != {"nba"}):
+    if scope == "same_game" and (kind not in {"builder","betbuilder"}
+                                 or not leagues <= {"nba","wnba","nfl","nhl","mlb"}):
         return deny("unsupported_same_game")
     if scope == "cross_game" and (declared != "cross_game" and kind not in {"cross","cross_mix"}):
         return deny("cross_scope_missing")

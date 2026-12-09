@@ -59,7 +59,7 @@ def test_nhl_and_nfl_strict_production_preflight(monkeypatch):
     methods = [node for node in source.body if isinstance(node, ast.FunctionDef)
                and node.name == "_payload_card_image"]
     import os
-    ns = {"os": os, "log": Mock()}
+    ns = {"os": os, "log": Mock(), "datetime": datetime, "timezone": timezone}
     exec(compile(ast.Module(body=methods, type_ignores=[]), "<card-payload>", "exec"), ns)
 
     first = dict(player="Connor McDavid", sport="NHL", game=match, commence_time=when,
@@ -108,6 +108,43 @@ def test_nhl_and_nfl_strict_production_preflight(monkeypatch):
     monkeypatch.setattr(cards, "_get_image", lambda _: art)
     assert filter_verified_nba_images([nfl], cards) == ([nfl], 0)
     assert ns["_payload_card_image"]({"kind": "single", "single_indices": [0]}, [nfl]) == nfl._verified_owner_png
+
+    # Formula path: real legacy layout + preflight + exact photo payload, with
+    # synthetic source fixtures and no Telegram/Supabase calls.
+    from prop_hunter_combo_prices import current_formula_quote, publishable_extra
+    from unittest.mock import patch
+    names["SEA"] = ("Test", "Skater")
+    nhl._roster.cache_clear()
+    receipt = (datetime.now(timezone.utc) - timedelta(minutes=3)).isoformat()
+    source_quote = dict(bookmaker="QA BOOK", source="qa_provider", quote_observed_at=receipt)
+    a = dict(first, **source_quote)
+    related = dict(a, player="Test Skater", odds=2.15)
+    away = dict(second, **source_quote)
+    for pick_type, scope, rows in (("betbuilder", "same_game", [a,related]),
+                                   ("kombi2", "cross_game", [a,away])):
+        formula = SimpleNamespace(type=pick_type, sport="NHL", game=match,
+                                  player="Formula pair", odds=99.0, stake=17,
+                                  features={"combo_scope":scope}, leg_details=rows)
+        assert not publishable_extra(formula)
+        assert current_formula_quote(formula, datetime.now(timezone.utc)) == round(rows[0]["odds"]*rows[1]["odds"], 4)
+        with patch.object(nhl, "render", wraps=nhl.render) as render_mock:
+            assert filter_verified_nba_images([formula], cards) == ([formula], 0)
+            assert render_mock.call_args.kwargs["calculated"] is True
+            svg = nhl.render(*render_mock.call_args.args, **render_mock.call_args.kwargs)
+            assert "KEINE BUCHMACHERQUOTE" in svg and "FORMELQUOTE" in svg and "99.00" not in svg
+        payload = {"kind":"combo", "combo_indices":[0]}
+        assert ns["_payload_card_image"](payload, [formula]) == formula._verified_owner_png
+        assert payload["media_type"] == "photo"
+        formula.leg_details[0] = dict(formula.leg_details[0], quote_observed_at=None)
+        assert filter_verified_nba_images([formula], cards) == ([], 1)
+
+    with monkeypatch.context() as mp:
+        mp.setenv("PH_OWNER_APPROVED_ALL_SPORTS", "0")
+        unsupported = SimpleNamespace(type="betbuilder", sport="WNBA", game=match,
+            player="Formula pair", odds=99, features={"combo_scope": "same_game"},
+            leg_details=[dict(a, sport="WNBA"),dict(related, sport="WNBA")])
+        assert current_formula_quote(unsupported, datetime.now(timezone.utc)) is not None
+        assert filter_verified_nba_images([unsupported], cards) == ([], 1)
 
 
 def test_nhl_official_slate_exact_utc_identity():

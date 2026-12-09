@@ -88,7 +88,11 @@ def nhl(kind, rows_in, assets, price, calculated, result, l10, l15, away_home_na
         for i, r in enumerate(rows_in):
             rows.append(dict(name=r["player"], label=r["market"], odds=r["odds"], form=r.get("form", ""),
                              photo=img(assets[f"leg_{i}_player"])))
-    footer = "" if kind in ("single", "ladder") else (f"Berechnet {price}" if calculated else f"Quote {price}")
+    prefix = "≈ " if kind == "builder" else ""
+    footer = "" if kind in ("single", "ladder") else (
+        f"FORMELQUOTE {prefix}{price} · KEINE BUCHMACHERQUOTE" if calculated else f"Quote {price}")
+    if calculated:
+        result = "NUR RICHTWERT" if kind == "builder" else "KEIN BUCHMACHER-TICKET"
     if kind in ("single", "ladder") and stake:
         footer = f"Einsatz {float(stake):g}u"
     return render("nhl", kind, subtitle, teams_arg, rows, footer, result or "OFFEN",

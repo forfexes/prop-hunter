@@ -67,9 +67,9 @@ def test_nfl_cards_offline():
                 pick.features.update(combined_odds_observed=True, combined_quote_id=f"qa-{kind}-{n}")
             if kind in ("cross", "lottery"):
                 assert not publishable_extra(pick)
-                assert calculated_combo_quote(pick) == round(1.85 ** n, 4)
-                with patch.dict(details[-1], {"odds": None}):
-                    assert cards.build_for_pick(pick) is None
+                assert calculated_combo_quote(pick) is None  # missing exact quote receipt and kickoff
+                assert cards.build_for_pick(pick) is None
+                pick.features.update(combined_odds_observed=True, combined_quote_id=f"qa-{kind}-{n}")
             img = cards.build_for_pick(pick)
             with Image.open(BytesIO(img)) as rendered:
                 assert rendered.format == "PNG"
@@ -111,35 +111,35 @@ if __name__ == "__main__":
 
 
 def test_formula_publication_across_sports():
-    from datetime import datetime, timezone
-    from prop_hunter_combo_prices import publishable_tip
+    from datetime import datetime, timedelta, timezone
+    from prop_hunter_combo_prices import current_formula_quote, publishable_tip
     from prop_hunter_image_publication_gate import filter_verified_nba_images
 
     source = ast.parse(Path("prophunter_core_1391.py").read_text())
-    names = {"_combo_pro_title", "_render_combo_pro_tip", "_telegram_payloads", "_payload_card_image"}
+    names = {"_combo_pro_title", "_render_combo_pro_tip"}
     functions = [node for node in source.body if isinstance(node, ast.FunctionDef) and node.name in names]
     namespace = {"datetime": datetime, "timezone": timezone, "os": os, "log": Mock(),
                  "_fmt_leg": lambda leg, _: leg}
     exec(compile(ast.Module(body=functions, type_ignores=[]), "<telegram>", "exec"), namespace)
-    with patch.dict(os.environ, {"PH_NBA_OWNER_ORIGINALS": "1", "PH_OWNER_APPROVED_ALL_SPORTS": "1"}):
-        for sport in ("NBA", "WNBA", "NHL", "MLB", "NFL"):
-            for kind in ("kombi2", "lottery", "betbuilder"):
-                pick = Pick(type=kind, source_sport=sport, odds=99, edge_pct=12,
-                            features={"combo_scope": "cross_game"} if kind == "betbuilder" else {},
-                            leg_details=[{"sport": sport, "game": "A vs B", "odds": 1.5, "odds_observed": True},
-                                         {"sport": sport, "game": "C vs D", "odds": 2.0, "odds_observed": True}])
-                assert publishable_tip(pick)
-                assert not publishable_extra(pick)
+    now = datetime.now(timezone.utc)
+    for sport in ("NBA", "WNBA", "NHL", "MLB", "NFL"):
+        leg = {"sport": sport, "game": "A vs B", "odds": 1.5, "odds_observed": True,
+               "player":"A", "market":"points", "direction":"over", "point":2.5,
+               "bookmaker":"qa", "source":"fixture", "commence_time":now+timedelta(hours=1),
+               "quote_observed_at":now-timedelta(minutes=3)}
+        for typ, scope, second_game in (("kombi2", "cross_game", "C vs D"),
+                                        ("betbuilder", "same_game", "A vs B")):
+            pick = Pick(type=typ, sport=sport, odds=99, edge_pct=12, stake=17,
+                        features={"combo_scope":scope}, leg_details=[leg.copy(),
+                        dict(leg, player="B", game=second_game, odds=2.0)])
+            assert current_formula_quote(pick, now) == 3.0
+            assert publishable_tip(pick) and not publishable_extra(pick)
+            text = namespace["_render_combo_pro_tip"](pick)
+            assert "Berechnete Gesamtquote @3.00" in text and "keine Buchmacherquote" in text
+            assert "@99" not in text and "EV 12" not in text and "17u" not in text
+            assert ("Nur Richtwert" in text) == (scope == "same_game")
+            with patch.dict(os.environ, {"PH_NBA_OWNER_ORIGINALS":"0","PH_NHL_PREMIUM_CARDS":"0",
+                                        "PH_NFL_PREMIUM_CARDS":"0","PH_OWNER_APPROVED_ALL_SPORTS":"0"}):
                 assert filter_verified_nba_images([pick], cards) == ([], 1)
-                payload, = namespace["_telegram_payloads"]("", [pick])
-                assert "Berechnete Gesamtquote @3.00" in payload["text"]
-                assert "keine bestätigte Buchmacherquote" in payload["text"]
-                assert "@99" not in payload["text"] and "EV 12" not in payload["text"]
-                if sport != "NFL":
-                    assert namespace["_payload_card_image"](payload, [pick]) is None
-                    assert payload.get("premium_required")
-                pick.leg_details[0]["odds_observed"] = False
-                assert not publishable_tip(pick)
-                pick.leg_details[0]["odds_observed"] = True
-                pick.leg_details[0]["odds"] = None
-                assert not publishable_tip(pick)
+            pick.leg_details[0]["odds_observed"] = False
+            assert not publishable_tip(pick)

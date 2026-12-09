@@ -800,6 +800,10 @@ def build_for_pick(pick: Any, *, formula_preview=False) -> Optional[bytes]:
         from prop_hunter_image_publication_gate import sport_card_enabled, formula_card_enabled
         league_enabled = sport_card_enabled(league) and not formula_preview
         formula_quote = calculated_combo_quote(pick) if formula_card_enabled(league) and not formula_preview else None
+        if league_enabled and formula_quote is not None:
+            from datetime import datetime, timezone
+            from prop_hunter_combo_prices import current_formula_quote
+            formula_quote = current_formula_quote(pick, datetime.now(timezone.utc))
         if formula_preview:
             if not isolated_formula_qa() or formula_card_metadata(pick) is None:
                 return None
