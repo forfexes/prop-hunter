@@ -1,31 +1,10 @@
 {
-  "generated_at": "2026-12-09T03:51:17.021591+00:00",
-  "unresolved": 50,
+  "generated_at": "2026-12-09T17:09:49.884290+00:00",
+  "unresolved": 41,
   "counts": {
-    "awaiting_game_completion": 11,
-    "no_unique_official_game": 39
+    "no_unique_official_game": 41
   },
   "picks": [
-    {
-      "pick_id": "56fdbc18e38dd0a3dc7b6f539a79992c",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-08",
-      "league": "NHL",
-      "player": "Dylan Larkin",
-      "market": "points Under 1",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "d52d34cbd9b2732284f48b6622e7ef08",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-08",
-      "league": "NHL",
-      "player": "Alexis Lafrenière",
-      "market": "points Under 1",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
     {
       "pick_id": "02715ddc29ceecb445316208a3b3a69c",
       "source": "prop_hunter_picks",
@@ -33,28 +12,26 @@
       "league": "NHL",
       "player": "Porter Martone",
       "market": "points Under 1",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "0a4b71c6d211fdb87214b206f1838bab",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-08",
-      "league": "NHL",
-      "player": "Trevor Zegras",
-      "market": "points Under 1",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "78b2f709e9c7dd0ee633e1f487ef66ae",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-08",
-      "league": "NHL",
-      "player": "Nick Suzuki",
-      "market": "assists Under 1",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": "1028410000",
+        "quoted_kickoff": "2026-12-09T00:00:00+00:00",
+        "quoted_game": "Philadelphia Flyers @ Winnipeg Jets",
+        "loaded_player_rows": 11,
+        "loaded_game_dates": [
+          "2026-11-14",
+          "2026-11-15",
+          "2026-11-17",
+          "2026-11-19",
+          "2026-11-21",
+          "2026-11-25",
+          "2026-11-27",
+          "2026-11-28",
+          "2026-11-30",
+          "2026-12-03",
+          "2026-12-05"
+        ]
+      }
     },
     {
       "pick_id": "939a429a10aa155ed7a42d9e02aae904",
@@ -63,58 +40,25 @@
       "league": "NHL",
       "player": "Mavrik Bourque",
       "market": "shots_on_goal Over 1.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "9f78719c915b8e6e7730db19f7e6bd41",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-08",
-      "league": "NHL",
-      "player": "Jordan Staal",
-      "market": "points Under 1",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "c03fd3047b48bca477477036c139b8ff",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-08",
-      "league": "NHL",
-      "player": "Evgeni Malkin",
-      "market": "assists Over 0.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "ff7c76c86a03a2268b81b1fc9b6a0350",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-08",
-      "league": "NHL",
-      "player": "Steven Stamkos",
-      "market": "points Over 0.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "004bb37b2ae31cd0d6e61920f14198d5",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-08",
-      "league": "NHL",
-      "player": "Alexandre Texier",
-      "market": "points Under 1",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "a5dca710ebc962f597facf4f2f54e811",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-08",
-      "league": "NHL",
-      "player": "Jackson Blake",
-      "market": "points Under 2",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": "36400564",
+        "quoted_kickoff": "2026-12-09T01:00:00+00:00",
+        "quoted_game": "Nashville Predators @ Calgary Flames",
+        "loaded_player_rows": 10,
+        "loaded_game_dates": [
+          "2026-11-15",
+          "2026-11-17",
+          "2026-11-21",
+          "2026-11-25",
+          "2026-11-27",
+          "2026-11-28",
+          "2026-11-30",
+          "2026-12-03",
+          "2026-12-05",
+          "2026-12-06"
+        ]
+      }
     },
     {
       "pick_id": "89eb8210167a07bfcb873af64580afc6",
@@ -295,10 +239,11 @@
         "quoted_game_id": null,
         "quoted_kickoff": "2026-12-01T01:00:00+00:00",
         "quoted_game": "San Antonio Spurs @ Milwaukee Bucks",
-        "loaded_player_rows": 2,
+        "loaded_player_rows": 3,
         "loaded_game_dates": [
           "2026-11-25",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-08"
         ]
       }
     },
@@ -358,10 +303,12 @@
         "quoted_game_id": "34091830",
         "quoted_kickoff": "2026-12-01T01:00:00+00:00",
         "quoted_game": "Boston Celtics @ Dallas Mavericks",
-        "loaded_player_rows": 2,
+        "loaded_player_rows": 4,
         "loaded_game_dates": [
           "2026-11-16",
-          "2026-11-21"
+          "2026-11-21",
+          "2026-12-05",
+          "2026-12-08"
         ]
       }
     },
@@ -587,8 +534,10 @@
         "quoted_game_id": "36330627",
         "quoted_kickoff": "2026-11-20T01:10:00+00:00",
         "quoted_game": "Golden State Warriors @ Memphis Grizzlies",
-        "loaded_player_rows": 0,
-        "loaded_game_dates": []
+        "loaded_player_rows": 1,
+        "loaded_game_dates": [
+          "2026-12-05"
+        ]
       }
     },
     {
@@ -873,10 +822,11 @@
         "quoted_game_id": null,
         "quoted_kickoff": "2026-12-01 01:00:00+00:00",
         "quoted_game": "San Antonio Spurs @ Milwaukee Bucks",
-        "loaded_player_rows": 2,
+        "loaded_player_rows": 3,
         "loaded_game_dates": [
           "2026-11-25",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-08"
         ]
       }
     },
@@ -892,19 +842,20 @@
         "quoted_game_id": null,
         "quoted_kickoff": "2026-12-01 01:00:00+00:00",
         "quoted_game": "San Antonio Spurs @ Milwaukee Bucks",
-        "loaded_player_rows": 2,
+        "loaded_player_rows": 3,
         "loaded_game_dates": [
           "2026-11-25",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-08"
         ]
       }
     }
   ],
   "history_pending_counts": {
     "kombis": 4,
-    "picks": 37
+    "picks": 25
   },
-  "history_pending_total": 41,
+  "history_pending_total": 29,
   "history_pending": [
     {
       "group": "kombis",
@@ -1098,48 +1049,6 @@
     {
       "group": "picks",
       "date": "2026-12-08",
-      "player": "Jackson Blake",
-      "market": "points Under 2",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-08",
-      "player": "Mikael Backlund",
-      "market": "shots_on_goal Over 1.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-08",
-      "player": "Alexandre Texier",
-      "market": "points Under 1",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-08",
-      "player": "Steven Stamkos",
-      "market": "points Over 0.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-08",
-      "player": "Evgeni Malkin",
-      "market": "assists Over 0.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-08",
-      "player": "Jordan Staal",
-      "market": "points Under 1",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-08",
       "player": "Mavrik Bourque",
       "market": "shots_on_goal Over 1.5",
       "id": null
@@ -1147,49 +1056,7 @@
     {
       "group": "picks",
       "date": "2026-12-08",
-      "player": "Nick Suzuki",
-      "market": "assists Under 1",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-08",
-      "player": "Trevor Zegras",
-      "market": "points Under 1",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-08",
       "player": "Porter Martone",
-      "market": "points Under 1",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-08",
-      "player": "Alexis Lafrenière",
-      "market": "points Under 1",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-08",
-      "player": "Roman Kantserov",
-      "market": "shots_on_goal Over 1.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-08",
-      "player": "Sam Rinzel",
-      "market": "shots_on_goal Over 1.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-08",
-      "player": "Dylan Larkin",
       "market": "points Under 1",
       "id": null
     }
