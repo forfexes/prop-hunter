@@ -118,5 +118,34 @@ class OutdoorRuntime(TestCase):
         self.assertEqual(seen, ["110"])
 
 
+    def test_snapshot_hr_reuses_existing_mlb_source_once_and_dedupes_games(self):
+        full = ast.parse(Path(__file__).with_name("prophunter_core_1391.py").read_text())
+        funcs = [next(n for n in full.body if isinstance(n, ast.FunctionDef) and n.name == name)
+                 for name in ("fetch_mlb_lineups", "_attach_pregame_outdoor_context")]
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return NOW
+        feed = Mock()
+        feed.get.return_value = {"dates":[{"games":[fixture_game(),fixture_game(),
+            fixture_game(gamePk=124, gameDate="2026-07-01T22:00:00Z")]}]}
+        feed.boxscore_data.return_value = {"home":{"batters":[620],
+            "players":{"ID620":{"person":{"id":620,"fullName":"Exact Batter"}}}}, "away": {}}
+        from datetime import timedelta
+        env = {"os":os,"log":Mock(),"MLB_STATS":True,"statsapi":feed,"datetime":Clock,"timezone":timezone,
+               "timedelta":timedelta,"_MLB_PREGAME_OBSERVATIONS":[],"_MLB_PREGAME_SCHEDULE_ATTEMPTED":False}
+        exec(compile(ast.fix_missing_locations(ast.Module(body=funcs,type_ignores=[])), "<collector>", "exec"),env)
+        p,q = make_prop(),make_prop(market="Batter Home Runs Alternate")
+        with patch("prop_hunter_outdoor_runtime.datetime", wraps=datetime) as fake:
+            fake.now.return_value = NOW
+            env["_attach_pregame_outdoor_context"]([p,q])
+            env["_attach_pregame_outdoor_context"]([p,q])
+        self.assertEqual(feed.get.call_count,1)
+        feed.boxscore_data.assert_called_once_with(994)
+        self.assertEqual(p.features["pregame_outdoor_context"]["opposing_starter"]["player_id"],"110")
+        self.assertEqual(q.features["pregame_outdoor_context"]["opposing_starter"]["player_id"],"110")
+        self.assertIsNone(p.features["pregame_outdoor_context"]["wind"])
+
+
 if __name__ == "__main__":
     main()

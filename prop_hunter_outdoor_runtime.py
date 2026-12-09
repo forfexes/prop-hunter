@@ -44,6 +44,31 @@ def _market(raw):
     return _MARKETS.get(raw, raw.replace(" ", "_"))
 
 
+def mlb_target_keys(props, now):
+    """Lead bounded context-only reads by real HR candidates, not the full slate."""
+    keys = set()
+    for p in props:
+        if (str(getattr(p, "sport", "")).upper() != "MLB"
+                or _market(getattr(p, "market", "")) != "home_runs"):
+            continue
+        t = _timestamp(getattr(p, "commence_time", None))
+        home, away = _name(getattr(p, "home", "")), _name(getattr(p, "away", ""))
+        if t is not None and now < t <= now + timedelta(hours=36) and home and away and home != away:
+            keys.add(("MLB", home, away, t))
+    return keys
+
+
+def select_mlb_fixture_rows(rows, targets, now, cap=6):
+    """Do not fetch a boxscore until exact pair/time and one official game agree."""
+    by_key = defaultdict(dict)
+    for row in rows:
+        key = _fixture_identity(row, now)
+        if key in targets:
+            by_key[key][row["game_id"]] = row
+    eligible = [next(iter(games.values())) for games in by_key.values() if len(games) == 1]
+    return sorted(eligible, key=lambda r: (_timestamp(r["fixture"]["kickoff"]), r["game_id"]))[:cap]
+
+
 def mlb_schedule_rows(payload, observed_at):
     """Flatten a single Stats API schedule response used by existing lineup collection."""
     if _timestamp(observed_at) is None or not isinstance(payload, dict):

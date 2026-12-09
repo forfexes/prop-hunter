@@ -2451,16 +2451,34 @@ def fetch_mlb_pitchers():
         out[n]={"era":g("ERA"),"hr9":g("HR/9"),"k9":g("K/9"),"whip":g("WHIP"),"fip":g("FIP"),"xera":g("xERA")}
     log.info("MLB pitchers: %d",len(out)); return out
 _MLB_PREGAME_OBSERVATIONS = []
+_MLB_PREGAME_SCHEDULE_ATTEMPTED = False
 
 
-def fetch_mlb_lineups():
+def fetch_mlb_lineups(props_for_context=None):
+    global _MLB_PREGAME_SCHEDULE_ATTEMPTED
     if not MLB_STATS: return {}
-    today=datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    now = datetime.now(timezone.utc)
     try:
-        from prop_hunter_outdoor_runtime import mlb_schedule_rows
-        payload=statsapi.get("schedule", {"sportId": 1, "date": today, "hydrate": "probablePitcher"})
-        schedule=mlb_schedule_rows(payload, datetime.now(timezone.utc).isoformat())
-    except Exception as e: log.warning("schedule: %s",e); return {}
+        from prop_hunter_outdoor_runtime import mlb_schedule_rows, mlb_target_keys, select_mlb_fixture_rows
+        params = {"sportId": 1, "date": now.date().isoformat(), "hydrate": "probablePitcher"}
+        targets = None
+        if props_for_context is not None:
+            targets = mlb_target_keys(props_for_context, now)
+            if not targets or _MLB_PREGAME_SCHEDULE_ATTEMPTED:
+                return {}
+            # Schedule's local date can differ from the UTC kickoff date.
+            params.pop("date")
+            params["startDate"] = (min(key[3] for key in targets).date() - timedelta(days=1)).isoformat()
+            params["endDate"] = max(key[3] for key in targets).date().isoformat()
+        _MLB_PREGAME_SCHEDULE_ATTEMPTED = True
+        payload = statsapi.get("schedule", params)
+        observed_at = datetime.now(timezone.utc)
+        schedule = mlb_schedule_rows(payload, observed_at.isoformat())
+        if targets is not None:
+            schedule = select_mlb_fixture_rows(schedule, targets, observed_at, cap=6)
+    except Exception as e:
+        log.warning("schedule context unavailable: %s", type(e).__name__)
+        return {}
     out={}
     for game in schedule:
         gid=game.get("game_id")
@@ -4152,7 +4170,7 @@ def gather(sport_filter=None):
         active.append(f"{cfg.emoji}{cfg.name}({len(events)})")
         if sk=="baseball_mlb":
             if not mlb_b: mlb_b=fetch_mlb_batters()
-            if not mlb_lu: mlb_lu=fetch_mlb_lineups()
+            if not mlb_lu and not _MLB_PREGAME_SCHEDULE_ATTEMPTED: mlb_lu=fetch_mlb_lineups()
         if sk=="americanfootball_nfl" and not nfl_inj:
             nfl_inj=fetch_nfl_injuries()
         mkeys=[m.key for m in cfg.markets]
@@ -5669,6 +5687,9 @@ def build_jk_extras(picks):
 def _attach_pregame_outdoor_context(props):
     try:
         from prop_hunter_outdoor_runtime import attach_context, load_verified_context
+        # Keyless/snapshot HR candidates may bypass the legacy MLB gathering loop.
+        if not _MLB_PREGAME_SCHEDULE_ATTEMPTED and not _MLB_PREGAME_OBSERVATIONS:
+            fetch_mlb_lineups(props_for_context=props)
         records = _MLB_PREGAME_OBSERVATIONS + load_verified_context(os.getenv("PH_OUTDOOR_CONTEXT_FILE"))
         count = attach_context(props, records)
         if count:
@@ -5684,6 +5705,8 @@ def _attach_pregame_outdoor_context(props):
 
 
 def run(dry_run=False,sport_filter=None):
+    global _MLB_PREGAME_SCHEDULE_ATTEMPTED
+    _MLB_PREGAME_SCHEDULE_ATTEMPTED = False
     log.info("="*40)
     log.info("PROP HUNTER %s (dry=%s sport=%s)", PH_RUNTIME_VERSION, dry_run, sport_filter or "all")
     _MLB_PREGAME_OBSERVATIONS.clear()
