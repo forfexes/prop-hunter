@@ -124,6 +124,23 @@ def player_photo(name: str, league: Optional[Tuple[str, str]]) -> Optional["Imag
         }
     matches = matching_ids(data)
     if not matches:
+        # Feeds like the NHL boxscore give "C. Wolanin". Accept a result only when
+        # exactly one athlete of this league has that initial and surname.
+        m = re.match(r"^\s*([A-Za-z])\.\s+(.+?)\s*$", str(name))
+        if m:
+            initial, surname = m.group(1).lower(), _norm(m.group(2))
+            found = _get_json(endpoint, {"query": m.group(2), "limit": 20, "type": "player"})
+            cands = set()
+            for it in (found or {}).get("items") or []:
+                disp = str(it.get("displayName") or "")
+                parts = disp.split()
+                if (str(it.get("league") or "").lower() == league[1] and it.get("id")
+                        and parts and _norm(" ".join(parts[1:])) == surname
+                        and _norm(parts[0])[:1] == initial):
+                    cands.add(str(it["id"]))
+            if len(cands) == 1:
+                matches = cands
+    if not matches:
         # ESPN search sometimes indexes accented names without diacritics.
         # Keep exact normalized name + league matching after the fallback.
         ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
