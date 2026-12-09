@@ -7,6 +7,7 @@ from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 import json
 import os
+import math
 import re
 import unicodedata
 from urllib.parse import urlsplit
@@ -171,7 +172,7 @@ def _candidate_rows(session, today, stats):
                 row = dict(sport="NHL", league="NHL", season=season, source=SOURCE,
                            source_game_id=gid, game_id=gid, game_date=game_day.isoformat(), player_name=full_name,
                            normalized_name=_storage_key(full_name), team=team, opponent=opp, toi=goalie["toi"],
-                           goalie_saves=value, raw={**goalie, "player_id":int(pid),
+                           minutes=seconds / 60, goalie_saves=value, raw={**goalie, "player_id":int(pid),
                                                      "source_url":f"{NHL}/gamecenter/{gid}/boxscore"})
                 candidate = (row, short_key)
                 if pid in distinct and distinct[pid] != candidate:
@@ -186,7 +187,7 @@ def _candidate_rows(session, today, stats):
 def _read_rows(db, gids):
     for start in range(0, len(gids), 8):
         batch = gids[start:start+8]
-        rows = db.get(dict(select="id,game_id,game_date,team,toi,goalie_saves,normalized_name,raw",
+        rows = db.get(dict(select="id,game_id,game_date,team,toi,minutes,goalie_saves,normalized_name,raw",
                            league="eq.NHL",game_id="in.(" + ",".join(batch) + ")",limit=1000))
         if len(rows) >= 1000:
             raise RuntimeError("gamelog read hit page cap; no writes attempted")
@@ -298,9 +299,17 @@ def run(session, db, today, apply=False):
         readback = defaultdict(list)
         for record in _read_rows(db, gids):
             readback[record["game_id"]].append(record)
+        inserted_keys = {(row["game_id"], row["team"], _native(row)) for row in inserts}
         for row in inserts + [r for _, r in fills]:
             exact = [r for r in readback[row["game_id"]] if _strict_match(row, r)]
             if len(exact) == 1 and exact[0].get("goalie_saves") == row["goalie_saves"]:
+                if (row["game_id"], row["team"], _native(row)) in inserted_keys:
+                    minutes = exact[0].get("minutes")
+                    if (type(minutes) not in (int, float) or minutes <= 0 or
+                            not math.isclose(minutes * 60, _toi_seconds(row["toi"]),
+                                             rel_tol=0, abs_tol=1e-6)):
+                        stats["not_verified_after_write"] += 1
+                        continue
                 stats["verified_after_write"] += 1
             else:
                 stats["not_verified_after_write"] += 1

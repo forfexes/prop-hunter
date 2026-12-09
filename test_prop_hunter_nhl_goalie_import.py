@@ -132,6 +132,28 @@ class IsolatedTest(unittest.TestCase):
         self.assertEqual([call[0] for call in f.calls].count("NHL"),8)
         self.assertEqual(next(r for r in f.rows if r["game_id"]=="2026020452")["normalized_name"], "exact goalie")
 
+    def test_goalie_insert_persists_exact_fractional_minutes(self):
+        fixed = FakeSession([event(1, toi="58:29")])
+        code, stats = self.entry(fixed, ("--apply",))
+        self.assertEqual(code, 0)
+        self.assertEqual(stats["verified_after_write"], 1)
+        self.assertEqual(fixed.rows[0]["toi"], "58:29")
+        self.assertAlmostEqual(fixed.rows[0]["minutes"] * 60, 58 * 60 + 29)
+
+    def test_receipt_without_stored_minutes_does_not_count_as_verified(self):
+        class MinutesLostSession(FakeSession):
+            def request(self, method, url, headers, params, json, **kwargs):
+                response = super().request(method, url, headers, params, json, **kwargs)
+                if method == "GET":
+                    return Response([dict(row, minutes=None) for row in response.data])
+                return response
+
+        code, stats = self.entry(MinutesLostSession([event(1)]), ("--apply",))
+        self.assertEqual(code, 2)
+        self.assertEqual(stats["inserted"], 1)
+        self.assertEqual(stats.get("verified_after_write", 0), 0)
+        self.assertEqual(stats["not_verified_after_write"], 1)
+
     def test_never_overwrites_conflict_or_fills_wrong_toi(self):
         f=FakeSession([event(1,saves=26),event(2,saves=21)],
                       [existing(1,value=27),existing(2,toi="59:00")])
@@ -205,4 +227,3 @@ class IsolatedTest(unittest.TestCase):
         self.assertGreaterEqual(stats["source_errors_roster"],1)
         self.assertEqual(stats["source_errors"],
                          sum(v for k,v in stats.items() if k.startswith("source_errors_")))
-
