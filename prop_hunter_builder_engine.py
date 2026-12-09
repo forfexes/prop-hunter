@@ -830,6 +830,22 @@ def _make_builder(legs: Sequence[Any], label: str, PickCls: Any, pairs: Dict[str
     return built
 
 
+def _first_publishable_ranked_formula(items, now):
+    """Don't let a top-ranked, unpublishable estimate hide verified runners-up."""
+    from prop_hunter_combo_prices import current_formula_quote, publishable_extra
+    from prop_hunter_form_quality import filter_tickets
+    from prop_hunter_image_publication_gate import formula_card_enabled
+
+    if publishable_extra(items[0]):
+        return items[0]
+    for item in items:
+        if current_formula_quote(item, now) is None:
+            continue
+        if formula_card_enabled(_sport(item)) and filter_tickets([item])[0]:
+            return item
+    return items[0]
+
+
 def build_autonomous_extras(picks: Sequence[Any], props: Iterable[Any], PickCls: Any, LadderLegCls: Any) -> List[Any]:
     """Build HR singles and all risk buckets from the complete verified pool."""
     props=list(props or [])
@@ -970,13 +986,15 @@ def build_autonomous_extras(picks: Sequence[Any], props: Iterable[Any], PickCls:
 
     # Guarantee a dedicated same-game builder lane. The general risk buckets may
     # otherwise select a cross-game combo with slightly higher EV and hide a valid SGB.
+    from datetime import datetime, timezone
+    formula_now = datetime.now(timezone.utc)
     for (_book_key, _game_key), items in same_game_candidates.items():
         items.sort(key=lambda p: (
             getattr(p, "ev", 0) or 0,
             getattr(p, "probability", 0) or 0,
             len(getattr(p, "legs", None) or []),
         ), reverse=True)
-        best = items[0]
+        best = _first_publishable_ranked_formula(items, formula_now)
         sig = tuple(getattr(best, "legs", []) or [])
         if not any(tuple(getattr(x, "legs", []) or []) == sig for x in extras):
             extras.append(best)
@@ -994,7 +1012,7 @@ def build_autonomous_extras(picks: Sequence[Any], props: Iterable[Any], PickCls:
             # same_game_candidates (dedizierte Lane oben) als auch hier im
             # Label-Bucket. Ohne diesen Check landete er zweimal in extras und
             # damit doppelt auf Telegram.
-            _best = candidates[label][0]
+            _best = _first_publishable_ranked_formula(candidates[label], formula_now)
             _sig = tuple(getattr(_best, "legs", []) or [])
             if not _sig or not any(tuple(getattr(x, "legs", []) or []) == _sig for x in extras):
                 extras.append(_best)
