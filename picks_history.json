@@ -481860,8 +481860,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-09T22:48:01.394164+00:00",
@@ -481900,7 +481900,10 @@
           },
           "gamelog_n": 15,
           "venue": "Prudential Center|Newark"
-        }
+        },
+        "actual_value": 0,
+        "settled_at": "2026-12-10T07:24:04.283841+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-09",
@@ -481928,8 +481931,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-09T22:48:02.287793+00:00",
@@ -481968,7 +481971,10 @@
           },
           "gamelog_n": 15,
           "venue": "SAP Center at San Jose|San Jose"
-        }
+        },
+        "actual_value": 3,
+        "settled_at": "2026-12-10T07:24:04.283732+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-09",
@@ -481996,8 +482002,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "push",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-09T22:48:02.673240+00:00",
@@ -482036,7 +482042,10 @@
           },
           "gamelog_n": 15,
           "venue": "American Airlines Center|Dallas"
-        }
+        },
+        "actual_value": 1,
+        "settled_at": "2026-12-10T07:24:04.283621+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-09",
@@ -482064,8 +482073,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-09T22:48:03.019534+00:00",
@@ -482104,7 +482113,10 @@
           },
           "gamelog_n": 15,
           "venue": "SAP Center at San Jose|San Jose"
-        }
+        },
+        "actual_value": 3,
+        "settled_at": "2026-12-10T07:24:04.283506+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-09",
@@ -482132,8 +482144,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "push",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-09T22:48:03.385265+00:00",
@@ -482172,7 +482184,10 @@
           },
           "gamelog_n": 15,
           "venue": "SAP Center at San Jose|San Jose"
-        }
+        },
+        "actual_value": 1,
+        "settled_at": "2026-12-10T07:24:04.283374+00:00",
+        "settlement_source": "prop_hunter_results"
       }
     ],
     "kombis": [],
@@ -484225,7 +484240,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-10"
       },
       {
         "type": "ladder",
@@ -484454,7 +484470,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-10"
       },
       {
         "type": "ladder",
@@ -484620,7 +484637,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-10"
       }
     ],
     "cards": [
@@ -485433,13 +485451,13 @@
             "venue": "Barclays Center|Brooklyn"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-11T00:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-10",
           "team": "",
           "combo_scope": null,
           "probability": 0.7714,
@@ -485451,7 +485469,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 10.12.2026\n\n🏀 Julius Randle\n🏟 New Orleans Pelicans @ Brooklyn Nets\n\n• points Under 23.5 @1.77 → 1.0u\n📈 Prob 77% · Edge +20.6% · Confidence 94/100\n💡 src:bovada | DATA+: Basket Line vorhanden | Form L5 3/5 · L15(+9 Vorsaison) avg 17.1, 80% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-10T07:28:25.602121+00:00"
       },
       {
         "created_at": "2026-12-10T06:35:46.829844+00:00",
@@ -485556,13 +485577,13 @@
             "venue": "Barclays Center|Brooklyn"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-11T00:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-10",
           "team": "",
           "combo_scope": null,
           "probability": 0.7404,
@@ -485574,7 +485595,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 10.12.2026\n\n🏀 Zion Williamson\n🏟 New Orleans Pelicans @ Brooklyn Nets\n\n• assists Under 3.5 @1.80 → 1.0u\n📈 Prob 74% · Edge +18.5% · Confidence 90/100\n💡 src:bovada | DATA+: Basket Line vorhanden | Form L5 5/5 · L15(+6 Vorsaison) avg 1.9, 100% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-10T07:28:30.420316+00:00"
       },
       {
         "created_at": "2026-12-10T06:35:46.829848+00:00",
@@ -485678,13 +485702,13 @@
             "venue": "Kaseya Center|Miami"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-11T00:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-10",
           "team": "",
           "combo_scope": null,
           "probability": 0.7391,
@@ -485696,7 +485720,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 10.12.2026\n\n🏀 Peyton Watson\n🏟 Cleveland Cavaliers @ Miami Heat\n\n• rebounds Under 4.5 @1.77 → 1.0u\n📈 Prob 74% · Edge +17.4% · Confidence 89/100\n💡 src:bovada | DATA+: Basket Line vorhanden | Form L5 3/5 · L15(+7 Vorsaison) avg 4.3, 73% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-10T07:28:35.405306+00:00"
       },
       {
         "created_at": "2026-12-10T06:35:46.829852+00:00",
@@ -485801,13 +485828,13 @@
             "venue": "Kia Center|Orlando"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-11T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-10",
           "team": "",
           "combo_scope": null,
           "probability": 0.7117,
@@ -485819,7 +485846,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 10.12.2026\n\n🏀 Goga Bitadze\n🏟 Chicago Bulls @ Orlando Magic\n\n• assists Under 1.5 @1.74 → 1.0u\n📈 Prob 71% · Edge +13.7% · Confidence 84/100\n💡 src:bovada | DATA+: Basket Line vorhanden | Form L5 5/5 · L14(+11 Vorsaison) avg 0.5, 92% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-10T07:28:40.488227+00:00"
       },
       {
         "created_at": "2026-12-10T06:35:46.829855+00:00",
@@ -485923,13 +485953,13 @@
             "venue": "Spectrum Center|Charlotte"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
-          "commence_time": null,
+          "commence_time": "2026-12-11T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-10",
           "team": "",
           "combo_scope": null,
           "probability": 0.7056,
@@ -485941,7 +485971,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 10.12.2026\n\n🏀 Mikal Bridges\n🏟 New York Knicks @ Charlotte Hornets\n\n• points Under 12.5 @1.77 → 1.0u\n📈 Prob 71% · Edge +14.0% · Confidence 84/100\n💡 src:bovada | DATA+: Basket Line vorhanden | Form L5 2/5 · L15(+3 Vorsaison) avg 8.8, 73% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-10T07:28:45.768913+00:00"
       },
       {
         "created_at": "2026-12-10T06:35:46.829859+00:00",
@@ -486046,13 +486079,13 @@
             "venue": "Capital One Arena|Washington"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
-          "commence_time": null,
+          "commence_time": "2026-12-11T00:10:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-10",
           "team": "",
           "combo_scope": null,
           "probability": 0.6967,
@@ -486064,7 +486097,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 10.12.2026\n\n🏀 Andrew Nembhard\n🏟 IND Pacers @ WAS Wizards\n\n• rebounds Under 2.5 @1.91 → 1.0u\n📈 Prob 70% · Edge +17.3% · Confidence 87/100\n💡 src:draftkings | DATA+: Basket Line vorhanden | Form L5 5/5 · L15(+8 Vorsaison) avg 1.9, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-10T07:28:50.822007+00:00"
       },
       {
         "created_at": "2026-12-10T06:35:46.829863+00:00",
@@ -486168,13 +486204,13 @@
             "venue": "Barclays Center|Brooklyn"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-11T00:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-10",
           "team": "",
           "combo_scope": null,
           "probability": 0.683,
@@ -486186,7 +486222,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 10.12.2026\n\n🏀 Egor Demin\n🏟 New Orleans Pelicans @ Brooklyn Nets\n\n• points Under 9.5 @1.77 → 1.0u\n📈 Prob 68% · Edge +11.8% · Confidence 81/100\n💡 src:bovada | DATA+: Basket Line vorhanden | Form L5 4/5 · L15(+10 Vorsaison) avg 8.1, 66% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-10T07:28:55.644770+00:00"
       },
       {
         "created_at": "2026-12-10T06:35:46.829866+00:00",
@@ -486291,13 +486330,13 @@
             "venue": "Kia Center|Orlando"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-11T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-10",
           "team": "",
           "combo_scope": null,
           "probability": 0.6762,
@@ -486309,7 +486348,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 10.12.2026\n\n🏀 Tristan da Silva\n🏟 Chicago Bulls @ Orlando Magic\n\n• points Over 10.5 @1.79 → 1.0u\n📈 Prob 68% · Edge +11.8% · Confidence 81/100\n💡 src:kambi_ub | DATA+: Basket Line vorhanden | Form L5 5/5 · L15(+4 Vorsaison) avg 14.5, 80% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-10T07:29:00.441484+00:00"
       },
       {
         "created_at": "2026-12-10T06:35:46.829870+00:00",
@@ -486812,172 +486854,43 @@
           },
           "leg_details": [
             {
-              "player": "Zion Williamson",
-              "sport": "NBA",
               "market": "Assists Under 4.5",
-              "source_market": "assists",
-              "direction": "under",
+              "odds": 1.36,
+              "stake": 0.34,
               "point": 4.5,
-              "odds": 1.3571,
+              "direction": "under",
               "probability": 0.86,
               "edge_pct": 16.7,
-              "gamelog_l15_hits": 15,
-              "gamelog_l15_n": 15,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "bovada",
-              "game": "New Orleans Pelicans @ Brooklyn Nets",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-11",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-12-07",
-                "gamelog_l15_hits": 15,
-                "gamelog_l15_n": 15,
-                "gamelog_l15_line": 4.5,
-                "gamelog_l15_direction": "under",
-                "recent_form": {
-                  "version": 1,
-                  "line": 4.5,
-                  "direction": "under",
-                  "l5": {
-                    "n": 5,
-                    "hits": 5,
-                    "avg": 2.0
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 10,
-                    "avg": 2.0
-                  },
-                  "l15": {
-                    "n": 15,
-                    "hits": 15,
-                    "avg": 1.8667
-                  },
-                  "previous": {
-                    "n": 10,
-                    "hits": 10
-                  }
-                },
-                "gamelog_n": 15,
-                "venue": "Barclays Center|Brooklyn"
-              },
-              "commence_time": "2026-12-11 00:30:00+00:00"
+              "bookmaker": "bovada"
             },
             {
-              "player": "Zion Williamson",
-              "sport": "NBA",
               "market": "Assists Under 3.5",
-              "source_market": "assists",
-              "direction": "under",
-              "point": 3.5,
               "odds": 1.8,
+              "stake": 0.33,
+              "point": 3.5,
+              "direction": "under",
               "probability": 0.86,
               "edge_pct": 54.8,
-              "gamelog_l15_hits": 15,
-              "gamelog_l15_n": 15,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "bovada",
-              "game": "New Orleans Pelicans @ Brooklyn Nets",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-11",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-12-07",
-                "gamelog_l15_hits": 15,
-                "gamelog_l15_n": 15,
-                "gamelog_l15_line": 3.5,
-                "gamelog_l15_direction": "under",
-                "recent_form": {
-                  "version": 1,
-                  "line": 3.5,
-                  "direction": "under",
-                  "l5": {
-                    "n": 5,
-                    "hits": 5,
-                    "avg": 2.0
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 10,
-                    "avg": 2.0
-                  },
-                  "l15": {
-                    "n": 15,
-                    "hits": 15,
-                    "avg": 1.8667
-                  },
-                  "previous": {
-                    "n": 10,
-                    "hits": 10
-                  }
-                },
-                "gamelog_n": 15,
-                "venue": "Barclays Center|Brooklyn"
-              },
-              "commence_time": "2026-12-11 00:30:00+00:00"
+              "bookmaker": "bovada"
             },
             {
-              "player": "Zion Williamson",
-              "sport": "NBA",
               "market": "Assists Under 2.5",
-              "source_market": "assists",
-              "direction": "under",
-              "point": 2.5,
               "odds": 2.9,
+              "stake": 0.33,
+              "point": 2.5,
+              "direction": "under",
               "probability": 0.6413,
               "edge_pct": 86.0,
-              "gamelog_l15_hits": 12,
-              "gamelog_l15_n": 15,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "bovada",
-              "game": "New Orleans Pelicans @ Brooklyn Nets",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-11",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-12-07",
-                "gamelog_l15_hits": 12,
-                "gamelog_l15_n": 15,
-                "gamelog_l15_line": 2.5,
-                "gamelog_l15_direction": "under",
-                "recent_form": {
-                  "version": 1,
-                  "line": 2.5,
-                  "direction": "under",
-                  "l5": {
-                    "n": 5,
-                    "hits": 4,
-                    "avg": 2.0
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 8,
-                    "avg": 2.0
-                  },
-                  "l15": {
-                    "n": 15,
-                    "hits": 12,
-                    "avg": 1.8667
-                  },
-                  "previous": {
-                    "n": 10,
-                    "hits": 8
-                  }
-                },
-                "gamelog_n": 15,
-                "venue": "Barclays Center|Brooklyn"
-              },
-              "commence_time": "2026-12-11 00:30:00+00:00"
+              "bookmaker": "bovada"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-11T00:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-10",
           "team": "",
           "combo_scope": null,
           "probability": 0.86,
@@ -487016,9 +486929,44 @@
               "bookmaker": "bovada"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "Assists Under 4.5",
+              "odds": 1.36,
+              "stake": 0.34,
+              "point": 4.5,
+              "direction": "under",
+              "probability": 0.86,
+              "edge_pct": 16.7,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Assists Under 3.5",
+              "odds": 1.8,
+              "stake": 0.33,
+              "point": 3.5,
+              "direction": "under",
+              "probability": 0.86,
+              "edge_pct": 54.8,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Assists Under 2.5",
+              "odds": 2.9,
+              "stake": 0.33,
+              "point": 2.5,
+              "direction": "under",
+              "probability": 0.6413,
+              "edge_pct": 86.0,
+              "bookmaker": "bovada"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 10.12.2026\n\n🏀 Zion Williamson\n🏟 New Orleans Pelicans @ Brooklyn Nets\n\n• Assists Under 4.5 @1.36 → 0.34u\n  📈 Prob konservativ 86% · EV konservativ +16.7% · L15 15/15\n• Assists Under 3.5 @1.80 → 0.33u\n  📈 Prob konservativ 86% · EV konservativ +54.8% · L15 15/15\n• Assists Under 2.5 @2.90 → 0.33u\n  📈 Prob konservativ 64% · EV konservativ +86.0% · L15 12/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-10T07:29:04.885528+00:00"
       },
       {
         "created_at": "2026-12-10T06:35:46.829888+00:00",
@@ -487049,172 +486997,43 @@
           },
           "leg_details": [
             {
-              "player": "Goga Bitadze",
-              "sport": "NBA",
               "market": "Rebounds Under 8.5",
-              "source_market": "rebounds",
-              "direction": "under",
+              "odds": 1.36,
+              "stake": 0.34,
               "point": 8.5,
-              "odds": 1.3636,
+              "direction": "under",
               "probability": 0.7888,
               "edge_pct": 7.6,
-              "gamelog_l15_hits": 13,
-              "gamelog_l15_n": 14,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "bovada",
-              "game": "Chicago Bulls @ Orlando Magic",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-11",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-12-06",
-                "gamelog_l15_hits": 13,
-                "gamelog_l15_n": 14,
-                "gamelog_l15_line": 8.5,
-                "gamelog_l15_direction": "under",
-                "recent_form": {
-                  "version": 1,
-                  "line": 8.5,
-                  "direction": "under",
-                  "l5": {
-                    "n": 5,
-                    "hits": 4,
-                    "avg": 5.4
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 9,
-                    "avg": 4.2
-                  },
-                  "l15": {
-                    "n": 14,
-                    "hits": 13,
-                    "avg": 4.2143
-                  },
-                  "previous": {
-                    "n": 9,
-                    "hits": 9
-                  }
-                },
-                "gamelog_n": 14,
-                "venue": "Kia Center|Orlando"
-              },
-              "commence_time": "2026-12-11 00:00:00+00:00"
+              "bookmaker": "bovada"
             },
             {
-              "player": "Goga Bitadze",
-              "sport": "NBA",
               "market": "Rebounds Under 6.5",
-              "source_market": "rebounds",
-              "direction": "under",
-              "point": 6.5,
               "odds": 2.1,
+              "stake": 0.33,
+              "point": 6.5,
+              "direction": "under",
               "probability": 0.7888,
               "edge_pct": 65.6,
-              "gamelog_l15_hits": 13,
-              "gamelog_l15_n": 14,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "bovada",
-              "game": "Chicago Bulls @ Orlando Magic",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-11",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-12-06",
-                "gamelog_l15_hits": 13,
-                "gamelog_l15_n": 14,
-                "gamelog_l15_line": 6.5,
-                "gamelog_l15_direction": "under",
-                "recent_form": {
-                  "version": 1,
-                  "line": 6.5,
-                  "direction": "under",
-                  "l5": {
-                    "n": 5,
-                    "hits": 4,
-                    "avg": 5.4
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 9,
-                    "avg": 4.2
-                  },
-                  "l15": {
-                    "n": 14,
-                    "hits": 13,
-                    "avg": 4.2143
-                  },
-                  "previous": {
-                    "n": 9,
-                    "hits": 9
-                  }
-                },
-                "gamelog_n": 14,
-                "venue": "Kia Center|Orlando"
-              },
-              "commence_time": "2026-12-11 00:00:00+00:00"
+              "bookmaker": "bovada"
             },
             {
-              "player": "Goga Bitadze",
-              "sport": "NBA",
               "market": "Rebounds Under 5.5",
-              "source_market": "rebounds",
-              "direction": "under",
-              "point": 5.5,
               "odds": 3.0,
+              "stake": 0.33,
+              "point": 5.5,
+              "direction": "under",
               "probability": 0.4719,
               "edge_pct": 41.6,
-              "gamelog_l15_hits": 9,
-              "gamelog_l15_n": 14,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "bovada",
-              "game": "Chicago Bulls @ Orlando Magic",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-11",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-12-06",
-                "gamelog_l15_hits": 9,
-                "gamelog_l15_n": 14,
-                "gamelog_l15_line": 5.5,
-                "gamelog_l15_direction": "under",
-                "recent_form": {
-                  "version": 1,
-                  "line": 5.5,
-                  "direction": "under",
-                  "l5": {
-                    "n": 5,
-                    "hits": 2,
-                    "avg": 5.4
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 6,
-                    "avg": 4.2
-                  },
-                  "l15": {
-                    "n": 14,
-                    "hits": 9,
-                    "avg": 4.2143
-                  },
-                  "previous": {
-                    "n": 9,
-                    "hits": 7
-                  }
-                },
-                "gamelog_n": 14,
-                "venue": "Kia Center|Orlando"
-              },
-              "commence_time": "2026-12-11 00:00:00+00:00"
+              "bookmaker": "bovada"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-11T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-10",
           "team": "",
           "combo_scope": null,
           "probability": 0.7888,
@@ -487253,9 +487072,44 @@
               "bookmaker": "bovada"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "Rebounds Under 8.5",
+              "odds": 1.36,
+              "stake": 0.34,
+              "point": 8.5,
+              "direction": "under",
+              "probability": 0.7888,
+              "edge_pct": 7.6,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Rebounds Under 6.5",
+              "odds": 2.1,
+              "stake": 0.33,
+              "point": 6.5,
+              "direction": "under",
+              "probability": 0.7888,
+              "edge_pct": 65.6,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Rebounds Under 5.5",
+              "odds": 3.0,
+              "stake": 0.33,
+              "point": 5.5,
+              "direction": "under",
+              "probability": 0.4719,
+              "edge_pct": 41.6,
+              "bookmaker": "bovada"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 10.12.2026\n\n🏀 Goga Bitadze\n🏟 Chicago Bulls @ Orlando Magic\n\n• Rebounds Under 8.5 @1.36 → 0.34u\n  📈 Prob konservativ 79% · EV konservativ +7.6% · L15 13/14\n• Rebounds Under 6.5 @2.10 → 0.33u\n  📈 Prob konservativ 79% · EV konservativ +65.6% · L15 13/14\n• Rebounds Under 5.5 @3.00 → 0.33u\n  📈 Prob konservativ 47% · EV konservativ +41.6% · L15 9/14\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-10T07:29:09.467922+00:00"
       },
       {
         "created_at": "2026-12-10T06:35:46.829892+00:00",

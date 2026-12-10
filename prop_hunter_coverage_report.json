@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T20:30:23.784119+00:00",
+  "updated_at": "2026-12-10T07:29:50.199572+00:00",
   "window_hours": 36,
   "sports": {
     "MLB": {
@@ -16,16 +16,16 @@
       ]
     },
     "NBA": {
-      "rows": 0,
-      "sources": [],
-      "market_count": 0,
-      "latest": null,
-      "missing_core": [
-        "points",
-        "rebounds",
-        "assists",
-        "threes"
-      ]
+      "rows": 2137,
+      "sources": [
+        "betrivers_direct",
+        "bovada_direct",
+        "draftkings_direct",
+        "fanduel_direct"
+      ],
+      "market_count": 11,
+      "latest": "2026-12-10T06:27:48.881092+00:00",
+      "missing_core": []
     },
     "WNBA": {
       "rows": 0,
@@ -40,24 +40,28 @@
       ]
     },
     "NFL": {
-      "rows": 83,
+      "rows": 515,
       "sources": [
+        "22bet_linefeed",
         "betrivers_direct",
+        "bovada_direct",
+        "draftkings_direct",
+        "fanduel_direct",
         "kambi"
       ],
-      "market_count": 15,
-      "latest": "2026-12-09T05:26:37.852017+00:00",
+      "market_count": 17,
+      "latest": "2026-12-10T06:28:16.103485+00:00",
       "missing_core": []
     },
     "NHL": {
-      "rows": 476,
+      "rows": 809,
       "sources": [
-        "betrivers_direct",
         "draftkings_direct",
-        "fanduel_direct"
+        "fanduel_direct",
+        "kambi"
       ],
       "market_count": 5,
-      "latest": "2026-12-09T05:26:23.875724+00:00",
+      "latest": "2026-12-10T06:28:24.586434+00:00",
       "missing_core": [
         "saves"
       ]
@@ -79,22 +83,6 @@
         "total bases",
         "rbi",
         "pitcher strikeouts"
-      ]
-    },
-    {
-      "sport": "NBA",
-      "severity": "high",
-      "issue": "no_recent_rows"
-    },
-    {
-      "sport": "NBA",
-      "severity": "low",
-      "issue": "market_gaps",
-      "markets": [
-        "points",
-        "rebounds",
-        "assists",
-        "threes"
       ]
     },
     {
