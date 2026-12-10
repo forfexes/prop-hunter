@@ -24,4 +24,14 @@ jobs:
           python-version: "3.11"
       - run: pip install pyarrow
       - run: python prop_hunter_nba_usage_mirror_probe_test.py
-      - run: python prop_hunter_nba_usage_mirror_probe.py
+      - name: Verify and import NBA mirror game usage on scheduled runs
+        env:
+          IMPORT_SUPABASE: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
+        run: |
+          if [ "$IMPORT_SUPABASE" = "true" ]; then
+            python prop_hunter_nba_usage_mirror_probe.py --import-supabase
+          else
+            python prop_hunter_nba_usage_mirror_probe.py
+          fi

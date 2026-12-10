@@ -1,21 +1,24 @@
-"""Read-only verification of independently hosted NBA advanced game logs.
+"""Verify and optionally store independently hosted NBA advanced game logs.
 
 Upstream: https://github.com/llimllib/nba_data (NBA PlayerGameLogs Advanced).
 Source has its own provenance; never relabel it as BoxScoreUsageV3.
-No database writes, credentials, or Telegram. Report only counts/freshness.
+The default reports counts and freshness without database credentials.
 """
+import argparse
 import collections
 import datetime as dt
 import json
 import math
+import os
 import re
 import tempfile
 from urllib.request import Request, urlopen
 
 BASE = "https://basketball-data.billmill.org/nba/stats/player_game_logs"
 LIMIT = 24 * 1024 * 1024
+SOURCE = "billmill_nba_playergamelogs_advanced"
 
-def validate(rows, today, days=45):
+def validated_games(rows, today, days=45):
     earliest=today-dt.timedelta(days=days)
     games=collections.defaultdict(list)
     seen=set()
@@ -53,8 +56,12 @@ def validate(rows, today, days=45):
         if sorted(outcomes.values()) != [False,True]:
             continue
         accepted.extend((gid,*x) for x in items)
+    return accepted
+
+
+def summarize(accepted):
     counts=collections.Counter(x[2] for x in accepted)
-    return {"source":"billmill_nba_playergamelogs_advanced",
+    return {"source":SOURCE,
             "games":len({x[0] for x in accepted}),"players":len(counts),
             "observations":len(accepted),
             "newest":max((str(x[1]) for x in accepted),default=None),
@@ -62,7 +69,11 @@ def validate(rows, today, days=45):
             "players_l10":sum(n>=10 for n in counts.values()),
             "players_l15":sum(n>=15 for n in counts.values())}
 
-def main():
+def validate(rows, today, days=45):
+    return summarize(validated_games(rows, today, days))
+
+
+def fetch_observations(today):
     import pyarrow.parquet as pq
     today=dt.datetime.now(dt.timezone.utc).date()
     season=today.year+int(today.month>=10)
@@ -82,12 +93,47 @@ def main():
         if not set(cols)<=set(pf.schema_arrow.names):
             raise ValueError("Required documented mirror columns missing")
         if pf.metadata.num_rows>200000: raise ValueError("Unexpected mirror row count")
-        report=validate(pf.read(columns=cols).to_pylist(),today)
+        return validated_games(pf.read(columns=cols).to_pylist(), today)
+
+
+def upsert_observations(observations, *, url, key, open_request=urlopen):
+    from urllib.parse import urlsplit
+
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or not key:
+        raise ValueError("Secure Supabase credentials required")
+    endpoint = url.rstrip("/") + "/rest/v1/prop_hunter_nba_mirror_usage?on_conflict=nba_player_id,nba_game_id"
+    headers = {"apikey": key, "Authorization": "Bearer " + key, "Content-Type": "application/json",
+               "Prefer": "resolution=merge-duplicates,return=minimal"}
+    for offset in range(0, len(observations), 500):
+        payload = [
+            {"nba_game_id": gid, "nba_player_id": int(pid), "game_date": day.isoformat(),
+             "usage_pct": round(rate * 100, 4), "source": SOURCE}
+            for gid, day, pid, _, _, rate in observations[offset:offset + 500]
+        ]
+        request = Request(endpoint, data=json.dumps(payload).encode(), headers=headers, method="POST")
+        with open_request(request, timeout=20) as response:
+            if response.status not in (200, 201, 204):
+                raise RuntimeError("NBA mirror usage upsert failed")
+    return len(observations)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--import-supabase", action="store_true")
+    args = parser.parse_args()
+    today = dt.datetime.now(dt.timezone.utc).date()
+    observations = fetch_observations(today)
+    report = summarize(observations)
     print(json.dumps(report,sort_keys=True))
     if not report["observations"]:
         raise SystemExit("No valid game usage observations")
     if dt.date.fromisoformat(report["newest"]) < today-dt.timedelta(days=4):
         raise SystemExit("Mirror stale; do not use for current NBA form")
+    if args.import_supabase:
+        count = upsert_observations(observations, url=os.getenv("SUPABASE_URL", ""),
+                                    key=os.getenv("SUPABASE_SERVICE_ROLE_KEY", ""))
+        print(f"NBA mirror game usage: {count} verified observations upserted")
 
 if __name__=="__main__":
     main()
