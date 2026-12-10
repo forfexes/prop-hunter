@@ -23,21 +23,21 @@ def fetch_meta() -> List[Dict]:
     if sb is None:
         raise RuntimeError("Supabase missing")
     rows: List[Dict] = []
-    start = 0
+    last_id = None
     while True:
-        end = start + PAGE - 1
-        res = (
+        query = (
             sb.table(TABLE)
             .select("id,sport,league,normalized_name,game_date,created_at")
             .order("id", desc=False)
-            .range(start, end)
-            .execute()
+            .limit(PAGE)
         )
-        batch = res.data or []
-        rows.extend(batch)
-        if len(batch) < PAGE:
+        if last_id is not None:
+            query = query.gt("id", last_id)
+        batch = query.execute().data or []
+        if not batch:
             break
-        start = end + 1
+        rows.extend(batch)
+        last_id = batch[-1]["id"]
     return rows
 
 
