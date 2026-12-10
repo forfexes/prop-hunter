@@ -274,9 +274,8 @@ jobs:
           python prop_hunter_settler.py
           python prop_hunter_settler_extras.py
           python prop_hunter_team_settler.py
-          # Preserve freshly backfilled historical games until both settlers finish.
+          # Recent feature windows do not justify deleting season history.
           if [ "$PH_SETTLEMENT_REPLAY" != "1" ] || [ "$PH_WNBA_REFRESH" = "1" ]; then
-            PH_GAMELOG_KEEP_PER_PLAYER=15 python prop_hunter_gamelog_retention.py --apply
             python prop_hunter_feature_builder.py
           fi
           python -u prophunter_results.py

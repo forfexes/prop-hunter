@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Keep only the newest N player games per sport/league/player.
+"""Read-only report for the legacy newest-N retention ranking.
 
-This preserves L5/L10/L15 feature history while preventing the gamelog
-table from growing without bound. Picks, results, CLV and prop snapshots are
-not touched.
+L5/L10/L15 are feature windows, not deletion policies. Do not delete historical
+gamelogs without a separate, explicitly approved archive/restore workflow.
 """
 from __future__ import annotations
 
@@ -17,7 +16,6 @@ from prop_hunter_shared_utils import log, supabase_client
 TABLE = "prop_hunter_player_gamelogs"
 KEEP = max(15, int(os.getenv("PH_GAMELOG_KEEP_PER_PLAYER", "15")))
 PAGE = 1000
-DELETE_BATCH = max(100, min(1000, int(os.getenv("PH_GAMELOG_DELETE_BATCH", "500"))))
 
 
 def fetch_meta() -> List[Dict]:
@@ -70,32 +68,20 @@ def rank_delete_ids(rows: List[Dict]) -> List[int]:
     return delete_ids
 
 
-def apply_delete(ids: List[int]) -> None:
-    if not ids:
-        return
-    sb = supabase_client()
-    if sb is None:
-        raise RuntimeError("Supabase missing")
-    total = len(ids)
-    for start in range(0, total, DELETE_BATCH):
-        batch = ids[start:start + DELETE_BATCH]
-        sb.table(TABLE).delete().in_("id", batch).execute()
-        log(f"gamelog retention deleted {min(start + len(batch), total)}/{total}")
-
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--apply", action="store_true", help="delete rows instead of dry-run")
+    parser.add_argument("--apply", action="store_true", help="legacy compatibility; deletions are disabled")
     args = parser.parse_args()
+
+    if args.apply:
+        log("gamelog retention skipped: automatic history deletion disabled; no database access")
+        return
 
     rows = fetch_meta()
     ids = rank_delete_ids(rows)
     log(f"gamelog retention keep_per_player={KEEP} scanned={len(rows)} delete={len(ids)}")
-    if args.apply:
-        apply_delete(ids)
-        log(f"gamelog retention applied deleted={len(ids)}")
-    else:
-        log("gamelog retention dry-run; pass --apply to delete")
+    log("gamelog retention report only; no rows deleted")
 
 
 if __name__ == "__main__":

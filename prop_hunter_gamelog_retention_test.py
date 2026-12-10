@@ -24,3 +24,11 @@ assert len(ids)==30, ids
 assert all(i <= 45 for i in ids)
 assert not any(i > 45 for i in ids)
 print("RETENTION TEST PASSED")
+
+# A scheduled legacy --apply must skip before it can open Supabase.
+from unittest.mock import patch
+with patch("sys.argv", ["prop_hunter_gamelog_retention.py", "--apply"]), \
+     patch.object(_ret, "supabase_client", side_effect=AssertionError("unexpected Supabase access")), \
+     patch.object(_ret, "fetch_meta", side_effect=AssertionError("unexpected full table scan")):
+    _ret.main()
+print("RETENTION LEGACY APPLY IS READ/WRITE-FREE")
