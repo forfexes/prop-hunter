@@ -209,7 +209,14 @@ def _snapshot_temporal_fields(row: Dict[str, Any]) -> Dict[str, Any]:
     return out
 
 
-def upsert_rows(table: str, rows: List[Dict[str, Any]], conflict: Optional[str] = None):
+def upsert_rows(
+    table: str,
+    rows: List[Dict[str, Any]],
+    conflict: Optional[str] = None,
+    *,
+    strict: bool = False,
+):
+    """Write rows, optionally failing the caller on an unsuccessful batch."""
     if not rows:
         return
     clean_rows = [_json_clean(dict(r)) for r in rows if isinstance(r, dict)]
@@ -231,7 +238,7 @@ def upsert_rows(table: str, rows: List[Dict[str, Any]], conflict: Optional[str] 
     write_batch = max(50, min(500, int(os.getenv("PH_SUPABASE_WRITE_BATCH", "200"))))
     if len(clean_rows) > write_batch:
         for start in range(0, len(clean_rows), write_batch):
-            upsert_rows(table, clean_rows[start:start + write_batch], conflict)
+            upsert_rows(table, clean_rows[start:start + write_batch], conflict, strict=strict)
         return
 
     # PostgreSQL rejects one UPSERT statement when the same conflict key occurs
@@ -249,6 +256,8 @@ def upsert_rows(table: str, rows: List[Dict[str, Any]], conflict: Optional[str] 
 
     sb = table_supabase_client(table)
     if sb is None:
+        if strict:
+            raise RuntimeError(f"Supabase missing for {table}")
         warn(f"Supabase missing; skip {table}: {len(clean_rows)} rows")
         return
 
@@ -269,6 +278,8 @@ def upsert_rows(table: str, rows: List[Dict[str, Any]], conflict: Optional[str] 
         except Exception as e:
             msg = str(e)
             m = re.search(r"Could not find the '([^']+)' column", msg)
+            if strict:
+                raise
             if m:
                 missing = m.group(1)
                 if missing in stripped:

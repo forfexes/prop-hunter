@@ -18,7 +18,12 @@ BATCH=max(100,int(os.getenv("PH_BACKFILL_FLUSH_ROWS","1500")))
 
 def flush(rows):
     if rows:
-        upsert_rows("prop_hunter_player_gamelogs",rows,"sport,league,season,game_id,normalized_name")
+        upsert_rows(
+            "prop_hunter_player_gamelogs",
+            rows,
+            "sport,league,season,game_id,normalized_name",
+            strict=True,
+        )
         log(f"backfill flush rows={len(rows)}")
         rows.clear()
 
