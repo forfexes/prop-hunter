@@ -203,6 +203,7 @@ class SourceOriginalQA(unittest.TestCase):
         values={"date":"23.11.2026","time":"01:00","stake":"1u",
                 "odds":"@1.74","settlement":"OFFEN"}
         with patch.dict(os.environ,{
+                "PH_MASTER_CARDS":"0",
                 "PH_NBA_USER_SINGLE_20261122":"1",
                 "PH_NBA_NO_SILHOUETTE_VISUAL_APPROVED":"1",
                 "PH_NBA_OWNER_ORIGINALS":"1",
@@ -211,7 +212,8 @@ class SourceOriginalQA(unittest.TestCase):
                 "PH_REQUIRE_TELEGRAM_SAFE_MARGIN":"1"
              }), patch("prop_hunter_original_compositor.original_card",
                        side_effect=AssertionError("Never render old 691px Single")):
-            picture=render_owner(pick,"single_assists",[self.fields["row"]],
+            row = {**self.fields["row"], "usage": "USG%  L5 28.3% · L10 29.0% · L15 26.1%"}
+            picture=render_owner(pick,"single_assists",[row],
                                  self.fields["teams"],values,[])
             approved,why=owner_pixel_provenance(pick,picture)
         self.assertEqual((approved,why),(True,"source_original_pixels_verified"))
@@ -230,6 +232,7 @@ class SourceOriginalQA(unittest.TestCase):
         values={"date":"23.11.2026","time":"01:00","stake":"1u",
                 "odds":"@1.74","settlement":"OFFEN"}
         with patch.dict(os.environ,{
+                "PH_MASTER_CARDS":"0",
                 "PH_NBA_USER_SINGLE_20261122":"1",
                 "PH_NBA_NO_SILHOUETTE_VISUAL_APPROVED":"0",
                 "PH_NBA_OWNER_ORIGINALS":"1",
@@ -242,6 +245,7 @@ class SourceOriginalQA(unittest.TestCase):
         # The guard must apply to previously pinned cards too.
         pick._owner_single_master_20261122=True
         with patch.dict(os.environ,{
+                "PH_MASTER_CARDS":"0",
                 "PH_NBA_USER_SINGLE_20261122":"0",
                 "PH_NBA_NO_SILHOUETTE_VISUAL_APPROVED":"0",
                 "PH_NBA_OWNER_ORIGINALS":"1",
