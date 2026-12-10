@@ -787,6 +787,11 @@ def _same_visible_team_crest(teams: List[Tuple[str, Optional["Image.Image"]]]) -
     return normalized[0] == normalized[1]
 
 
+def _usage_single_enabled(pick):
+    pinned = getattr(pick, "_nba_usage_single_v1", None)
+    return pinned if type(pinned) is bool else os.getenv("PH_NBA_USAGE_SINGLE_DISPLAY", "0") == "1"
+
+
 def build_for_pick(pick: Any, *, formula_preview=False) -> Optional[bytes]:
     """PNG-Bytes fuer einen Pick (single/ladder/betbuilder/kombi) oder None."""
     if not ON:
@@ -918,10 +923,15 @@ def build_for_pick(pick: Any, *, formula_preview=False) -> Optional[bytes]:
             # Longshot is a one-player market with its own single-selection
             # master, not an empty multi-leg Builder/Lottery ticket.
             name = str(getattr(pick, "player", "") or "")
+            usage_label = ""
+            if league and league[1] == "nba" and _usage_single_enabled(pick):
+                from prop_hunter_nba_usage_features import nba_usage_card_label
+                usage_label = nba_usage_card_label(feats)
             rows.append({"name": name, "photo": player_photo(name, league),
                          "label": _label({"market":getattr(pick,"market","") or "","direction":getattr(pick,"direction","over"),"point":getattr(pick,"point",None)}),
                          "form": _form_text(feats), "result":_result_text(vars(pick)),
                          "model": _display_model_evidence(pick),
+                         "usage": usage_label,
                          "odds": f"@{float(getattr(pick, 'odds', 0) or 0):.2f}"})
             title, subtitle = "SINGLE", game[:60] or "Pro Tip"
         else:
@@ -977,12 +987,15 @@ def snapshot(pick):
     from types import SimpleNamespace
     data = {key: getattr(pick,key,None) for key in ("type","player","market","direction","point","odds","game","source_sport","sport","features","leg_details","result","actual_value","profit","stake","commence_time","game_date","date","team","combo_scope","probability","edge_pct","confidence_score","model_confidence")}
     data["picks"]=[vars(x) if isinstance(x,SimpleNamespace) else (x.model_dump() if hasattr(x,"model_dump") else dict(x) if isinstance(x,dict) else {"market":getattr(x,"market", ""),"odds":getattr(x,"odds",None)}) for x in (getattr(pick,"picks",None) or [])]
+    if data["type"] in ("single", "longshot"):
+        data["_nba_usage_single_v1"] = _usage_single_enabled(pick)
     return json.loads(json.dumps(data,default=str))
 
 
 def settled_image(data, text):
     from types import SimpleNamespace
     obj=dict(data)
+    obj.setdefault("_nba_usage_single_v1", False)
     # The persistent Telegram card snapshot, not today's global flag,
     # determines which owner Single master may be used for its in-place
     # settlement. Old photos without an explicit version stay on their

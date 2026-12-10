@@ -422,6 +422,8 @@ def render_single(title, subtitle, teams, row, footer="", settlement="OFFEN"):
     _text(ImageDraw.Draw(im), (667, 891), label, 245, 40)
     _plate(im, (834, 840, 1050, 946), GOLD, fill=(50, 33, 9, 235))
     _text(ImageDraw.Draw(im), (942, 891), odds, 171, 49, GOLD)
+    if row.get("usage"):
+        _text(ImageDraw.Draw(im), (785, 1005), row["usage"], 480, 25, WHITE)
     # Statistic panels: only real windows / metrics / stake.
     panels = []
     form = _windows(row.get("form"))

@@ -8,13 +8,19 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from prop_hunter_nba_context_engine import index_position_defense, matchup_position_evidence
-from prop_hunter_nba_usage_features import attach_nba_usage_form, load_nba_usage_form
+from prop_hunter_nba_usage_features import (
+    enrich_nba_usage, load_nba_usage_form, player_key, unique_nba_player_ids,
+)
 
 
 def attach_verified_nba_context(props, *, cache_path="output/nba_dvp_observed.json", sb_client=None, now=None):
     now=now or datetime.now(timezone.utc).date()
     dvp={}
     usage={}
+    mirror={}
+    roster={}
+    if not any(str(getattr(p,"sport","")).upper()=="NBA" for p in props or ()):
+        return props
     try:
         doc=json.loads(Path(cache_path).read_text(encoding="utf-8"))
         if doc.get("season") and isinstance(doc.get("rows"),list):
@@ -26,14 +32,31 @@ def attach_verified_nba_context(props, *, cache_path="output/nba_dvp_observed.js
             usage=load_nba_usage_form(sb_client)
         except Exception:
             usage={}
+        try:
+            mirror=load_nba_usage_form(sb_client, mirror=True)
+        except Exception:
+            mirror={}
+    if usage or mirror:
+        try:
+            from nba_api.stats.static.players import get_players
+            roster=unique_nba_player_ids(get_players())
+        except ImportError:
+            pass
     attached=0
     for p in props or ():
         if str(getattr(p,"sport","")).upper()!="NBA":continue
         features=dict(getattr(p,"features",{}) or {})
-        # No name matching: only canonical NBA IDs from an upstream observed feed.
-        player_id=features.get("nba_player_id") or features.get("official_nba_player_id")
-        if player_id is not None and usage:
-            features=attach_nba_usage_form(features,player_id,usage)
+        official_id=features.get("official_nba_player_id") or features.get("nba_player_id")
+        roster_id=roster.get(player_key(getattr(p,"player",None)))
+        player_id=None
+        if official_id is not None:
+            if type(official_id) is int or isinstance(official_id,str) and official_id.isdecimal():
+                if roster_id is None or roster_id==int(official_id):
+                    player_id=int(official_id)
+        else:
+            player_id=roster_id
+        if player_id:
+            features=enrich_nba_usage(features,player_id,usage,mirror,today=now)
         # Position and team must be explicit; never guess an NBA position.
         position=str(features.get("verified_position") or features.get("position") or "").upper().strip()
         own_team=str(features.get("player_team") or features.get("roster_team") or "").strip()

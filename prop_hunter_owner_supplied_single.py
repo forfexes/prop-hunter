@@ -247,6 +247,7 @@ def render(*, title, subtitle, teams, row, footer, settlement, centered_qa=None)
         _write(d,(328,y),val or '—',60,12,GREEN if val else GOLD)
     stake=re.search(r'\bEinsatz\s+([\d.,]+u)\b',str(footer or ''),re.I)
     _write(d,(434,386),stake.group(1) if stake else '—',87,22,GOLD)
+    _write(d,(256,438),row.get('usage'),380,12,WHITE)
     state,color=_status(settlement)
     # Keep the longer GEWONNEN text separated from the baked owner label
     # AUSWERTUNG: – one baseline, no overlap, no runtime sticker.

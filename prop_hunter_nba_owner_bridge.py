@@ -202,6 +202,7 @@ def render_owner(pick, key: str, rows: list, teams: list,
             # the clean original renderer gets a blank result for every rung.
             "result": str(row.get("result") or "").strip(),
             "model": row.get("model") or {},
+            "usage": row.get("usage") or "",
             "game": values.get(f"leg_{i+1}_game") if family == "lottery" else "",
         })
     if family == "ladder":

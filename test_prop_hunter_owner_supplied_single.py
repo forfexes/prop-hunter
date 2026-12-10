@@ -37,6 +37,16 @@ class SourceOriginalQA(unittest.TestCase):
     def render(self,**kwargs):
         return owner.render(**(self.fields|kwargs))
 
+    def test_usage_line_respects_owner_card_geometry(self):
+        row = {**self.fields["row"], "usage": "USG%  L5 28.3% · L10 29.0% · L15 26.1%"}
+        old = Image.open(BytesIO(self.render())).convert("RGB")
+        new = Image.open(BytesIO(self.render(row=row))).convert("RGB")
+        left, top, right, bottom = ImageChops.difference(old, new).getbbox()
+        self.assertGreater(left, 130)
+        self.assertGreater(top, 895)
+        self.assertLess(right, 950)
+        self.assertLess(bottom, 950)
+
     def test_exact_source_hash_and_only_one_time_footer_cleanup(self):
         original=Image.open(owner.SOURCE).convert('RGB')
         editable=Image.open(owner.EDITABLE).convert('RGB')

@@ -8,6 +8,10 @@ name: NBA Independent Usage Mirror Validation
       - ".github/workflows/prop_hunter_nba_usage_mirror_qa.yml"
       - "prop_hunter_nba_usage_mirror_probe.py"
       - "prop_hunter_nba_usage_mirror_probe_test.py"
+      - "prop_hunter_nba_usage_features.py"
+      - "prop_hunter_nba_usage_features_test.py"
+      - "prop_hunter_nba_live_context.py"
+      - "sql/prop_hunter_nba_mirror_usage_form.sql"
 permissions:
   contents: read
 concurrency:
@@ -24,6 +28,7 @@ jobs:
           python-version: "3.11"
       - run: pip install pyarrow
       - run: python prop_hunter_nba_usage_mirror_probe_test.py
+      - run: python prop_hunter_nba_usage_features_test.py
       - name: Verify and import NBA mirror game usage on scheduled runs
         env:
           IMPORT_SUPABASE: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
