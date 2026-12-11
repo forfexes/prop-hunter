@@ -28,6 +28,33 @@ def season_floor(league,reference):
         return date(day.year,1,1)
     return None
 
+def dedupe_ahl_hockeytech_rows(rows):
+    """One HockeyTech game per athlete; a season alias is not another game."""
+    unique = []
+    seen = {}
+    for row in rows:
+        raw = row.get("raw")
+        if row.get("source") != "ahl_hockeytech_profile" or not isinstance(raw, dict):
+            unique.append(row)
+            continue
+        game_id = str(row.get("game_id") or "").strip()
+        player_id = str(raw.get("player_id") or "").strip()
+        if not (game_id.isascii() and game_id.isdigit() and player_id.isascii() and player_id.isdigit()):
+            unique.append(row)
+            continue
+        key = (game_id, player_id)
+        payload = {k: v for k, v in row.items() if k not in ("season", "raw", "id", "row_id", "created_at", "updated_at")}
+        payload["raw"] = {k: v for k, v in raw.items() if k != "hockeytech_season_id"}
+        if key in seen:
+            if payload != seen[key]:
+                # Conflicting values for one game cannot support a verified window.
+                return []
+            continue
+        seen[key] = payload
+        unique.append(row)
+    return unique
+
+
 def select_form_rows(rows,league,reference=None,limit=15):
     ref=reference_date(reference)
     floor=season_floor(league,ref)
@@ -38,6 +65,8 @@ def select_form_rows(rows,league,reference=None,limit=15):
         except ValueError:continue
         if floor is None or not floor<=day<=ref:continue
         selected.append(row)
+    if str(league).upper() == 'AHL':
+        selected = dedupe_ahl_hockeytech_rows(selected)
     if str(league).upper() in {'NBA','WNBA'}:
         by_day={}
         for row in selected:by_day.setdefault(str(row.get('game_date'))[:10],[]).append(row)
