@@ -177,14 +177,26 @@ def nhl():
                 if not gid or gid in seen or str(g.get("gameState") or "") not in ("OFF","FINAL"): continue
                 seen.add(gid)
                 box=http_json(f"https://api-web.nhle.com/v1/gamecenter/{gid}/boxscore",retries=1) or {}
+                if not box.get("playerByGameStats"):
+                    continue
+                play_by_play = http_json(f"https://api-web.nhle.com/v1/gamecenter/{gid}/play-by-play", retries=1) or {}
+                if str(play_by_play.get("id")) != gid:
+                    warn(f"NHL game {gid}: official roster could not be verified")
+                    continue
+                names = {}
+                for player in play_by_play.get("rosterSpots") or []:
+                    first = (player.get("firstName") or {}).get("default")
+                    last = (player.get("lastName") or {}).get("default")
+                    if player.get("playerId") and first and last:
+                        names[player["playerId"]] = f"{first} {last}"
                 gd=str(box.get("gameDate") or g.get("gameDate") or d.isoformat())[:10]
                 for side in ("awayTeam","homeTeam"):
                     team=box.get(side) or {}; tab=team.get("abbrev") or team.get("commonName")
                     for bucket in ("forwards","defense","goalies"):
                         for p in ((box.get("playerByGameStats") or {}).get(side) or {}).get(bucket,[]) or []:
-                            name=p.get("name")
-                            if isinstance(name,dict): name=name.get("default")
-                            if not name: continue
+                            name = names.get(p.get("playerId"))
+                            if not name or p.get("toi") in (None, "00:00", "0:00"):
+                                continue
                             goals=to_float(p.get("goals"),0) or 0; assists=to_float(p.get("assists"),0) or 0
                             rows.append({"sport":"NHL","league":"NHL","season":str(box.get("season") or ""),
                               "source":"nhl_official_boxscore_backfill","source_game_id":gid,"game_id":gid,"game_date":gd,
