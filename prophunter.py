@@ -182,8 +182,10 @@ def fetch_snapshot_props(sport_filter=None):
         for r in best.values():
             sport=str(r.get('sport') or r.get('league') or '').upper();book=str(r.get('bookmaker') or r.get('source') or '').lower();raw=r.get('raw') if isinstance(r.get('raw'),dict) else {};cons=raw.get('consensus') if isinstance(raw.get('consensus'),dict) else {};fair=_fair(r);odds=float(r.get('odds_decimal'))
             feats={'odds_observed':True,'price_type':'bookmaker','bookmaker':book,'source':r.get('source') or book,'sport':sport,'league':sport,'source_event_id':r.get('source_event_id'),'commence_time':r.get('commence_time'),'home_team':r.get('home_team'),'away_team':r.get('away_team'),'event_market':bool(raw.get('event_market')),'confirmed_builder_quotes':raw.get('confirmed_builder_quotes') or [],'consensus_sources':cons.get('source_count') or consensus_count(r,rows),'consensus_books':cons.get('book_count') or 1,'paired_book_count':cons.get('paired_book_count') or 0,'consensus_fair_method':cons.get('fair_method'),**(_movement.get(_mi_key(r),{}) or {})}
-            from prop_hunter_combo_prices import captured_22bet_quote
-            observed=captured_22bet_quote(r)
+            from prop_hunter_combo_prices import captured_22bet_quote, captured_direct_snapshot_quote
+            observed=captured_22bet_quote(r) or captured_direct_snapshot_quote(r)
+            if r.get('cache_fallback') is True:
+                feats['cache_fallback'] = True
             if observed:
                 feats["quote_observed_at"] = observed
             if fair is not None and probability_sane(fair,odds):feats['fair_prob']=round(float(fair),6);feats['fair_prob_source']='market_no_vig_consensus'
