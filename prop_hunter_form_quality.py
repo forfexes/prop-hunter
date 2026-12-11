@@ -56,8 +56,9 @@ def publication_rejection(features,line,direction):
         return 'incomplete_l15'
     reason=rejection(f,line,direction)
     if reason:return reason
-    hits=numeric(f.get('gamelog_l15_hits'))
-    if hits is None or not hits.is_integer() or not 0<=hits<=15:
+    raw_hits=f.get('gamelog_l15_hits')
+    hits=numeric(raw_hits)
+    if isinstance(raw_hits,bool) or hits is None or not hits.is_integer() or not 0<=hits<=15:
         return 'invalid_l15_hits'
     recent=f.get('recent_form')
     if recent:

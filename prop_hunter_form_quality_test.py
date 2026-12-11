@@ -54,4 +54,5 @@ for league in ('NBA','WNBA','MLB','NHL','NFL'):
   assert filter_tickets([mixed])==([],{'incomplete_l15':1})
 binary_valid=feat([1]*10+[0]*5,line=.5);binary_valid['gamelog_dd_rate']=2/3
 assert publication_rejection(binary_valid,None,'yes') is None
+assert publication_rejection(dict(good,gamelog_l15_hits=True),9.5,'over')=='invalid_l15_hits'
 print('EXACT 15/15 REQUIRED FOR ALL FIVE LEAGUES AND EVERY PLAYER LEG')
