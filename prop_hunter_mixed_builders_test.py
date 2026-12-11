@@ -4,10 +4,11 @@ from datetime import datetime,timedelta,timezone
 from types import SimpleNamespace as N
 from prop_hunter_mixed_builders import build,team_leg_valid
 from prop_hunter_team_settler import match_final_score
-from prop_hunter_form_quality import filter_tickets
+from prop_hunter_form_quality import filter_tickets,profile
 from prop_hunter_combo_prices import publishable_extra
 now=datetime(2026,11,5,12,tzinfo=timezone.utc);start=(now+timedelta(hours=8)).isoformat()
-f={'gamelog_n':15,'gamelog_l15_line':20.5,'gamelog_l15_direction':'over','bookmaker':'book'}
+f={'gamelog_n':15,'gamelog_l15_n':15,'gamelog_l15_hits':10,'gamelog_l15_line':20.5,'gamelog_l15_direction':'over',
+   'recent_form':profile([22]*10+[19]*5,20.5,'over'),'bookmaker':'book'}
 prop=N(player='A Player',market='Points',point=20.5,direction='over',odds=1.9,game='Lakers @ Celtics',sport='NBA',event_id='event',commence_time=start,features=f)
 team={'kind':'team','selection_id':'team','player':'Lakers','market':'Moneyline','point':.5,'direction':'over','odds':1.8,'raw':{'team_builder_market':'moneyline','tie_rule':'push','scope':'full_game_including_ot'}}
 pl={'kind':'player','selection_id':'player','player':'A Player','market':'Points','point':20.5,'direction':'over','odds':1.9}
@@ -16,6 +17,9 @@ f['confirmed_builder_quotes']=[q]
 picks=build([prop],N,now);assert len(picks)==1
 assert picks[0].odds==3 and picks[0].probability is None and picks[0].ev is None
 assert publishable_extra(picks[0]) and filter_tickets(picks)[0]==picks
+# A legitimate combined quote and verified team leg do not substitute for the player's L15.
+thin=deepcopy(picks[0]); thin.leg_details[1]['features'].pop('gamelog_l15_n')
+assert filter_tickets([thin])==([],{'incomplete_l15':1})
 for key,value in [('odds_observed',False),('bookmaker','wrong'),('expires_at',now.isoformat()),('odds',float('nan')),('observed_at',(now-timedelta(hours=2)).isoformat())]:
  wrong=deepcopy(q);wrong[key]=value;f['confirmed_builder_quotes']=[wrong];assert not build([prop],N,now),(key,value)
 for change in ({'player':'Wrong Player'},{'point':21.5},{'selection_id':'team'}):

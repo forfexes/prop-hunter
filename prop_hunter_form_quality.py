@@ -49,12 +49,31 @@ def price_sample_rejection(features,odds):
     return None
 
 
+def publication_rejection(features,line,direction):
+    """Delivery requires a full, exact-line L15, never a generic sample size."""
+    f=features or {}
+    if numeric(f.get('gamelog_l15_n')) != 15:
+        return 'incomplete_l15'
+    reason=rejection(f,line,direction)
+    if reason:return reason
+    raw_hits=f.get('gamelog_l15_hits')
+    hits=numeric(raw_hits)
+    if isinstance(raw_hits,bool) or hits is None or not hits.is_integer() or not 0<=hits<=15:
+        return 'invalid_l15_hits'
+    recent=f.get('recent_form')
+    if recent:
+        l15=recent.get('l15') or {}
+        if numeric(l15.get('n')) != 15 or numeric(l15.get('hits')) != hits:
+            return 'mismatched_l15_profile'
+    return None
+
+
 def filter_singles(picks):
     kept=[];rejected={}
     for pick in picks:
         if getattr(pick,'type',None)!='single':kept.append(pick);continue
         f=getattr(pick,'features',{}) or {}
-        reason=price_sample_rejection(f,getattr(pick,'odds',None)) or rejection(f,getattr(pick,'point',None),str(getattr(pick,'direction','') or '').lower())
+        reason=price_sample_rejection(f,getattr(pick,'odds',None)) or publication_rejection(f,getattr(pick,'point',None),str(getattr(pick,'direction','') or '').lower())
         if reason:rejected[reason]=rejected.get(reason,0)+1
         else:kept.append(pick)
     return kept,rejected
@@ -80,7 +99,7 @@ def filter_tickets(picks):
                 from prop_hunter_mixed_builders import team_leg_valid
                 reason=None if team_leg_valid(leg) else 'unverified_team_leg'
             else:
-                reason=price_sample_rejection(leg.get('features'),leg.get('odds')) or rejection(leg.get('features'),leg.get('point'),str(leg.get('direction') or '').lower())
+                reason=price_sample_rejection(leg.get('features'),leg.get('odds')) or publication_rejection(leg.get('features'),leg.get('point'),str(leg.get('direction') or '').lower())
         if reason:counts[reason]=counts.get(reason,0)+1
         else:kept.append(p)
     return kept,counts
