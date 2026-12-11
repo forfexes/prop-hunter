@@ -1314,7 +1314,8 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                 "strikeouts_batter,pitcher_strikeouts,total_bases,rbi,walks_batter,"
                 "steals,blocks,stolen_bases,hits,runs,receptions,receiving_yards,targets,"
                 "rushing_yards,rushing_attempts,passing_yards,passing_touchdowns,rushing_touchdowns,"
-                "receiving_touchdowns,touchdowns,shots_on_goal,goalie_saves,goals,"
+                "receiving_touchdowns,touchdowns,tackles,field_goals_made,kicking_points,"
+                "shots_on_goal,goalie_saves,goals,"
                 "assists_hockey,hockey_points")
         chunk_size = max(10, min(int(os.getenv("PH_GAMELOG_PREFETCH_NAMES", "40")), 60))
         for pos in range(0, len(wanted_names), chunk_size):
@@ -1465,6 +1466,7 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                 feats["gamelog_l15_line"] = 0.5
                 feats["gamelog_l15_direction"] = dd_side
                 feats["recent_form"] = profile(vals, 0.5, dd_side)
+                feats["gamelog_l15_hits"] = feats["recent_form"]["l15"]["hits"]
                 feats["gamelog_n"] = n
                 p.features = feats
                 p.enrichment = ((getattr(p, "enrichment", "") or "") + f" | DB {stat} {int(dd_rate*100)}% ({n}g)")[:240]

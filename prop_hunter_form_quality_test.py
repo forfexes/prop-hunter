@@ -36,3 +36,22 @@ binary=feat([0]*5+[1]*10,line=.5);binary['gamelog_dd_rate']=2/3
 assert rejection(binary,None,'yes')=='recent_form_deterioration'
 print('BINARY DD/TD FORM GUARD PASSED')
 
+
+# A pricing candidate's generic sample does not prove the exact-line L15.
+from prop_hunter_form_quality import publication_rejection
+for league in ('NBA','WNBA','MLB','NHL','NFL'):
+ full=Obj(type='single',sport=league,odds=2.2,point=9.5,direction='over',features=good)
+ partial=deepcopy(full);partial.features=feat([20]*14)
+ generic=deepcopy(full);generic.features.pop('gamelog_l15_n')
+ bad_hits=deepcopy(full);bad_hits.features['gamelog_l15_hits']=8.5
+ stale=deepcopy(full);stale.features['recent_form']['l15']['n']=14
+ good_leg=dict(odds=2.2,point=9.5,direction='over',features=good)
+ bad_leg=dict(good_leg,features=partial.features)
+ assert filter_tickets([full,partial,generic,bad_hits,stale])==(
+   [full],{'incomplete_l15':2,'invalid_l15_hits':1,'mismatched_l15_profile':1})
+ for kind in ('ladder','builder','cross','lottery'):
+  mixed=Obj(type=kind,leg_details=[good_leg,bad_leg])
+  assert filter_tickets([mixed])==([],{'incomplete_l15':1})
+binary_valid=feat([1]*10+[0]*5,line=.5);binary_valid['gamelog_dd_rate']=2/3
+assert publication_rejection(binary_valid,None,'yes') is None
+print('EXACT 15/15 REQUIRED FOR ALL FIVE LEAGUES AND EVERY PLAYER LEG')
