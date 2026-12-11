@@ -49,6 +49,21 @@ def _get(url,params=None):
             if r.status_code==200:data=r.json()
         except Exception:pass
     CACHE[key]=(time.time(),data); return data
+def _get_observed(url, params=None):
+    """Bind parsing to the original HTTP response clock, even on an in-process cache hit."""
+    payload = _get(url, params)
+    key = f"{url}|{sorted((params or {}).items())}"
+    entry = CACHE.get(key)
+    stamp = (datetime.fromtimestamp(entry[0], tz=timezone.utc)
+             if entry and payload is not None and entry[1] is payload else None)
+    return payload, stamp
+
+
+def _with_observation(rows, stamp):
+    from prop_hunter_combo_prices import mark_direct_snapshot_quote
+    return [mark_direct_snapshot_quote(row, stamp) for row in rows] if stamp else rows
+
+
 def _norm(v):return re.sub(r"[^a-z0-9]+"," ",str(v or "").lower()).strip()
 def _mk(v):
     s=_norm(v); rules=[
@@ -126,7 +141,8 @@ def fetch_draftkings_props(sport):
     out=[]
     for cid,sid in list(dict.fromkeys(candidates))[:MAX_CATEGORIES]:
         if time.monotonic()-started>SOURCE_BUDGET:break
-        out+=parse_draftkings_payload(_get(f"{DK_BASE}/leagues/{lid}/categories/{cid}/subcategories/{sid}"),sport)
+        payload, observed = _get_observed(f"{DK_BASE}/leagues/{lid}/categories/{cid}/subcategories/{sid}")
+        out += _with_observation(parse_draftkings_payload(payload, sport), observed)
     return out
 
 FD_IDS={"MLB":"mlb","NBA":"nba","WNBA":"wnba","NFL":"nfl","NHL":"nhl"}; FD_AK="FhMFpcPWXMeyZxOx"
@@ -172,7 +188,9 @@ def fetch_fanduel_props(sport):
     out=[]
     for eid,ev in [(str(k),v) for k,v in evs.items() if isinstance(v,dict) and " @ " in str(v.get("name") or "")][:MAX_EVENTS]:
         if time.monotonic()-started>SOURCE_BUDGET:break
-        e=dict(ev);e.setdefault("eventId",eid);out+=parse_fanduel_event_page(_get(FD_EVENT,{"eventId":eid,"tab":"popular","_ak":FD_AK}),sport,e)
+        e=dict(ev);e.setdefault("eventId",eid)
+        payload, observed = _get_observed(FD_EVENT, {"eventId":eid,"tab":"popular","_ak":FD_AK})
+        out += _with_observation(parse_fanduel_event_page(payload, sport, e), observed)
     return out
 
 BOV_PATH={"MLB":"baseball/mlb","NBA":"basketball/nba","WNBA":"basketball/wnba","NFL":"football/nfl","NHL":"hockey/nhl","NCAAF":"football/college-football","NCAAB":"basketball/college-basketball"}
@@ -203,8 +221,9 @@ def parse_bovada_events(events,sport):
 def fetch_bovada_props(sport):
     sport=str(sport or "").upper();path=BOV_PATH.get(sport)
     if not ENABLED or "bovada" not in BOOKS or not path:return []
-    p=_get(BOV_URL.format(path=path),{"lang":"en","preMatchOnly":"true"}); events=(p[0].get("events") or []) if isinstance(p,list) and p and isinstance(p[0],dict) else (p.get("events") or []) if isinstance(p,dict) else []
-    return parse_bovada_events(events,sport)
+    p, observed = _get_observed(BOV_URL.format(path=path), {"lang":"en","preMatchOnly":"true"})
+    events=(p[0].get("events") or []) if isinstance(p,list) and p and isinstance(p[0],dict) else (p.get("events") or []) if isinstance(p,dict) else []
+    return _with_observation(parse_bovada_events(events, sport), observed)
 
 BR_PATH={"MLB":"baseball/mlb","NBA":"basketball/nba","WNBA":"basketball/wnba","NFL":"american_football/nfl","NHL":"ice_hockey/nhl","NCAAF":"american_football/ncaaf","NCAAB":"basketball/ncaab"};BR_BASE="https://eu-offering-api.kambicdn.com/offering/v2018/rsiusnj"
 def fetch_betrivers_props(sport):
@@ -218,10 +237,12 @@ def fetch_betrivers_props(sport):
         if time.monotonic()-started>SOURCE_BUDGET:break
         e=(wrap.get("event") if isinstance(wrap,dict) else None) or wrap
         if not isinstance(e,dict) or not e.get("id"):continue
-        eid=str(e["id"]); rows=parse_offer(_get(f"{BR_BASE}/betoffer/event/{eid}.json",{"lang":"en_US","market":"US"}),sport,eid,str(e.get("homeName") or ""),str(e.get("awayName") or ""),str(e.get("start") or e.get("startTime") or ""),"betrivers")
+        eid=str(e["id"])
+        payload, observed = _get_observed(f"{BR_BASE}/betoffer/event/{eid}.json", {"lang":"en_US","market":"US"})
+        rows=parse_offer(payload,sport,eid,str(e.get("homeName") or ""),str(e.get("awayName") or ""),str(e.get("start") or e.get("startTime") or ""),"betrivers")
         for row in rows:
             row=dict(row);row["source"]="betrivers_direct";row["bookmaker"]="betrivers";safe=_safe(row)
-            if safe:out.append(safe)
+            if safe:out.extend(_with_observation([safe], observed))
     return out
 
 def fetch_all_keyless(sport):

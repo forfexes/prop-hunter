@@ -246,6 +246,61 @@ def captured_22bet_quote(row, *, direct_payload=False):
     return captured.isoformat() if captured else None
 
 
+_DIRECT_SNAPSHOT_BOOKS = {f"{book}_direct": book
+                          for book in ("draftkings", "fanduel", "bovada", "betrivers")}
+
+
+def _direct_quote_identity(row):
+    """Complete selection identity, not a timestamp shared by different offers."""
+    from decimal import Decimal, InvalidOperation
+    source = value(row, "source")
+    book = _DIRECT_SNAPSHOT_BOOKS.get(source)
+    if not book or value(row, "bookmaker") != book or value(row, "odds_observed") is not True:
+        return None
+    keys = ("sport", "source_event_id", "home_team", "away_team", "player_name",
+            "market_key", "direction")
+    labels = [str(value(row, key) or "").strip() for key in keys]
+    if not all(labels) or labels[2].casefold() == labels[3].casefold() or labels[-1] not in {"over", "under"}:
+        return None
+    kickoff = _formula_datetime(value(row, "commence_time"))
+    if not kickoff or value(row, "is_live") is True or value(row, "cache_fallback") is True:
+        return None
+    try:
+        line = Decimal(str(value(row, "line")))
+        price = Decimal(str(value(row, "odds_decimal")))
+        if not line.is_finite() or not price.is_finite() or not Decimal(1) < price < Decimal(75):
+            return None
+    except (InvalidOperation, ValueError):
+        return None
+    return [source, book, *labels, kickoff.isoformat(), str(line.normalize()), str(price.normalize())]
+
+
+def mark_direct_snapshot_quote(row, observed_at):
+    """Record the actual observation clock of a returned response, never DB insertion."""
+    captured = dict(row, odds_observed=True)
+    ident = _direct_quote_identity(captured)
+    observed = _formula_datetime(observed_at)
+    if ident is None or observed is None or observed >= _formula_datetime(value(row, "commence_time")):
+        return row
+    raw = value(row, "raw")
+    raw = dict(raw) if isinstance(raw, dict) else {}
+    raw["direct_response_receipt_v1"] = {"selection": ident, "observed_at": observed.isoformat()}
+    return dict(captured, raw=raw, snapshot_ts=observed.isoformat())
+
+
+def captured_direct_snapshot_quote(row):
+    ident = _direct_quote_identity(row)
+    raw = value(row, "raw")
+    proof = raw.get("direct_response_receipt_v1") if isinstance(raw, dict) else None
+    if ident is None or not isinstance(proof, dict) or proof.get("selection") != ident:
+        return None
+    observed = _formula_datetime(proof.get("observed_at"))
+    if (observed is None or observed != _formula_datetime(value(row, "snapshot_ts"))
+            or observed >= _formula_datetime(value(row, "commence_time"))):
+        return None
+    return observed.isoformat()
+
+
 def _explicit_formula_legs(obj, *, now=None, rejection=None):
     """Recheck exact per-leg identities, quote and clock; never inherit parent price."""
     def deny(reason):
