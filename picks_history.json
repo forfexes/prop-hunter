@@ -484095,8 +484095,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.57,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-10T09:27:19.936330+00:00",
@@ -484135,7 +484135,10 @@
           },
           "gamelog_n": 11,
           "venue": "Gillette Stadium|Foxborough"
-        }
+        },
+        "actual_value": 43,
+        "settled_at": "2026-12-11T07:17:31.697873+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-10",
@@ -484163,8 +484166,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-10T09:27:21.241754+00:00",
@@ -484203,7 +484206,10 @@
           },
           "gamelog_n": 15,
           "venue": "Golden 1 Center|Sacramento"
-        }
+        },
+        "actual_value": 11,
+        "settled_at": "2026-12-11T06:04:32.452432+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-10",
@@ -484373,8 +484379,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-10T09:27:23.321655+00:00",
@@ -484413,7 +484419,10 @@
           },
           "gamelog_n": 15,
           "venue": "crypto.com Arena|Los Angeles"
-        }
+        },
+        "actual_value": 34,
+        "settled_at": "2026-12-11T06:04:31.014976+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-10",
@@ -484441,8 +484450,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.87,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-10T09:27:23.807110+00:00",
@@ -484481,7 +484490,10 @@
           },
           "gamelog_n": 12,
           "venue": "Gillette Stadium|Foxborough"
-        }
+        },
+        "actual_value": 266,
+        "settled_at": "2026-12-11T06:04:29.552813+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-10",
@@ -484651,8 +484663,8 @@
           "bookmaker": "betrivers",
           "source": "betrivers_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.76,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-10T09:27:25.216216+00:00",
@@ -484691,7 +484703,10 @@
           },
           "gamelog_n": 6,
           "venue": "Gillette Stadium|Foxborough"
-        }
+        },
+        "actual_value": 54,
+        "settled_at": "2026-12-11T07:17:31.6978+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-10",
@@ -484719,8 +484734,8 @@
           "bookmaker": "draftkings",
           "source": "draftkings_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-10T09:27:25.700235+00:00",
@@ -484759,7 +484774,10 @@
           },
           "gamelog_n": 15,
           "venue": "crypto.com Arena|Los Angeles"
-        }
+        },
+        "actual_value": 24,
+        "settled_at": "2026-12-11T06:04:29.187474+00:00",
+        "settlement_source": "prop_hunter_results"
       }
     ],
     "kombis": [
@@ -485918,7 +485936,7 @@
             "source_market": "assists",
             "direction": "under",
             "point": 5.5,
-            "odds": 1.4545,
+            "odds": 1.45,
             "probability": 0.86,
             "edge_pct": 25.1,
             "gamelog_l15_hits": 15,
@@ -485962,7 +485980,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-11 03:00:00+00:00"
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-10",
+            "created_at": "2026-12-10T09:27:26.174575+00:00",
+            "result": "win",
+            "actual_value": 1
           },
           {
             "player": "Bones Hyland",
@@ -485971,7 +485994,7 @@
             "source_market": "assists",
             "direction": "under",
             "point": 4.5,
-            "odds": 1.9091,
+            "odds": 1.91,
             "probability": 0.86,
             "edge_pct": 64.2,
             "gamelog_l15_hits": 15,
@@ -486015,7 +486038,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-11 03:00:00+00:00"
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-10",
+            "created_at": "2026-12-10T09:27:26.174575+00:00",
+            "result": "win",
+            "actual_value": 1
           },
           {
             "player": "Bones Hyland",
@@ -486068,7 +486096,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-11 03:00:00+00:00"
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-10",
+            "created_at": "2026-12-10T09:27:26.174575+00:00",
+            "result": "win",
+            "actual_value": 1
           }
         ],
         "odds": 1.45,
@@ -486083,7 +486116,7 @@
         "commence_time": "2026-12-11T03:00:00+00:00",
         "event_id": null,
         "probability": 0.86,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-10T09:27:26.174575+00:00",
         "ladder_legs": [
           {
@@ -486131,7 +486164,184 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-10"
+        "date": "2026-12-10",
+        "profit": 1.08,
+        "settlement_legs": [
+          {
+            "player": "Bones Hyland",
+            "sport": "NBA",
+            "market": "Assists Under 5.5",
+            "source_market": "assists",
+            "direction": "under",
+            "point": 5.5,
+            "odds": 1.45,
+            "probability": 0.86,
+            "edge_pct": 25.1,
+            "gamelog_l15_hits": 15,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Sacramento Kings",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 15,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 5.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 5.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 2.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 10,
+                  "avg": 2.3
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 15,
+                  "avg": 1.9333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 10
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-10",
+            "created_at": "2026-12-10T09:27:26.174575+00:00",
+            "result": "win",
+            "actual_value": 1
+          },
+          {
+            "player": "Bones Hyland",
+            "sport": "NBA",
+            "market": "Assists Under 4.5",
+            "source_market": "assists",
+            "direction": "under",
+            "point": 4.5,
+            "odds": 1.91,
+            "probability": 0.86,
+            "edge_pct": 64.2,
+            "gamelog_l15_hits": 15,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Sacramento Kings",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 15,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 4.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 4.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 2.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 10,
+                  "avg": 2.3
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 15,
+                  "avg": 1.9333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 10
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-10",
+            "created_at": "2026-12-10T09:27:26.174575+00:00",
+            "result": "win",
+            "actual_value": 1
+          },
+          {
+            "player": "Bones Hyland",
+            "sport": "NBA",
+            "market": "Assists Under 3.5",
+            "source_market": "assists",
+            "direction": "under",
+            "point": 3.5,
+            "odds": 2.9,
+            "probability": 0.6413,
+            "edge_pct": 86.0,
+            "gamelog_l15_hits": 12,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Sacramento Kings",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 3.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 3.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 2.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 2.3
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 1.9333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-10",
+            "created_at": "2026-12-10T09:27:26.174575+00:00",
+            "result": "win",
+            "actual_value": 1
+          }
+        ]
       },
       {
         "type": "ladder",
@@ -486488,7 +486698,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-11 03:00:00+00:00"
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-10",
+            "created_at": "2026-12-10T09:27:27.187926+00:00",
+            "result": "loss",
+            "actual_value": 21
           },
           {
             "player": "Bones Hyland",
@@ -486497,7 +486712,7 @@
             "source_market": "points",
             "direction": "under",
             "point": 15.5,
-            "odds": 1.8333,
+            "odds": 1.83,
             "probability": 0.6413,
             "edge_pct": 17.6,
             "gamelog_l15_hits": 12,
@@ -486541,7 +486756,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-11 03:00:00+00:00"
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-10",
+            "created_at": "2026-12-10T09:27:27.187926+00:00",
+            "result": "loss",
+            "actual_value": 21
           },
           {
             "player": "Bones Hyland",
@@ -486594,7 +486814,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-11 03:00:00+00:00"
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-10",
+            "created_at": "2026-12-10T09:27:27.187926+00:00",
+            "result": "loss",
+            "actual_value": 21
           }
         ],
         "odds": 2.85,
@@ -486609,7 +486834,7 @@
         "commence_time": "2026-12-11T03:00:00+00:00",
         "event_id": null,
         "probability": 0.5695,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-10T09:27:27.187926+00:00",
         "ladder_legs": [
           {
@@ -486657,7 +486882,184 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-10"
+        "date": "2026-12-10",
+        "profit": -1.0,
+        "settlement_legs": [
+          {
+            "player": "Bones Hyland",
+            "sport": "NBA",
+            "market": "Points Under 12.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 12.5,
+            "odds": 2.85,
+            "probability": 0.5695,
+            "edge_pct": 62.3,
+            "gamelog_l15_hits": 11,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Sacramento Kings",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 12.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 12.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 14.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 11.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 7.8
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-10",
+            "created_at": "2026-12-10T09:27:27.187926+00:00",
+            "result": "loss",
+            "actual_value": 21
+          },
+          {
+            "player": "Bones Hyland",
+            "sport": "NBA",
+            "market": "Points Under 15.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 15.5,
+            "odds": 1.83,
+            "probability": 0.6413,
+            "edge_pct": 17.6,
+            "gamelog_l15_hits": 12,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Sacramento Kings",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 15.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 15.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 14.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 11.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 7.8
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-10",
+            "created_at": "2026-12-10T09:27:27.187926+00:00",
+            "result": "loss",
+            "actual_value": 21
+          },
+          {
+            "player": "Bones Hyland",
+            "sport": "NBA",
+            "market": "Points Under 17.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 17.5,
+            "odds": 1.5,
+            "probability": 0.7177,
+            "edge_pct": 7.7,
+            "gamelog_l15_hits": 13,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Sacramento Kings",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 13,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 17.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 17.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 14.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 11.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 13,
+                  "avg": 7.8
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-10",
+            "created_at": "2026-12-10T09:27:27.187926+00:00",
+            "result": "loss",
+            "actual_value": 21
+          }
+        ]
       }
     ],
     "cards": [
@@ -489811,9 +490213,9 @@
             "venue": "Golden 1 Center|Sacramento"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 11,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-11T03:00:00+00:00",
           "game_date": null,
@@ -489831,8 +490233,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 10.12.2026\n\n🏀 Rudy Gobert\n🏟 Minnesota Timberwolves @ Sacramento Kings\n\n• points Under 10.5 @1.77 → 1.0u\n📈 Prob 86% · Edge +29.1% · Confidence 98/100\n💡 src:bovada | Form L5 4/5 · L15(+3 Vorsaison) avg 7.5, 86% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-10T22:21:53.780983+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 10.12.2026\n\n🏀 Rudy Gobert\n🏟 Minnesota Timberwolves @ Sacramento Kings\n\n   ❌ • points Under 10.5 @1.77 → 1.0u · Ergebnis 11 · -1.00u\n📈 Prob 86% · Edge +29.1% · Confidence 98/100\n💡 src:bovada | Form L5 4/5 · L15(+3 Vorsaison) avg 7.5, 86% unter Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-11T07:24:14.681767+00:00"
       },
       {
         "created_at": "2026-12-10T09:27:27.502414+00:00",
@@ -490175,9 +490577,9 @@
             "venue": "crypto.com Arena|Los Angeles"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 34,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-11T03:00:00+00:00",
           "game_date": null,
@@ -490195,8 +490597,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 10.12.2026\n\n🏀 Austin Reaves\n🏟 Utah Jazz @ Los Angeles Lakers\n\n• points Under 30.5 @1.83 → 1.0u\n📈 Prob 74% · Edge +19.2% · Confidence 91/100\n💡 src:bovada | Form L5 5/5 · L15(+9 Vorsaison) avg 21.1, 93% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-10T22:22:12.212147+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 10.12.2026\n\n🏀 Austin Reaves\n🏟 Utah Jazz @ Los Angeles Lakers\n\n   ❌ • points Under 30.5 @1.83 → 1.0u · Ergebnis 34 · -1.00u\n📈 Prob 74% · Edge +19.2% · Confidence 91/100\n💡 src:bovada | Form L5 5/5 · L15(+9 Vorsaison) avg 21.1, 93% unter Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-11T07:24:19.800537+00:00"
       },
       {
         "created_at": "2026-12-10T09:27:27.502430+00:00",
@@ -490776,9 +491178,9 @@
             "venue": "crypto.com Arena|Los Angeles"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 24,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-11T03:10:00+00:00",
           "game_date": null,
@@ -490796,8 +491198,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 10.12.2026\n\n🏀 Quentin Grimes\n🏟 UTA Jazz @ LA Lakers\n\n• points Under 14.5 @1.81 → 1.0u\n📈 Prob 68% · Edge +13.0% · Confidence 82/100\n💡 src:draftkings | Form L5 4/5 · L15(+4 Vorsaison) avg 12.5, 86% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-10T22:22:41.739584+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 10.12.2026\n\n🏀 Quentin Grimes\n🏟 UTA Jazz @ LA Lakers\n\n   ❌ • points Under 14.5 @1.81 → 1.0u · Ergebnis 24 · -1.00u\n📈 Prob 68% · Edge +13.0% · Confidence 82/100\n💡 src:draftkings | Form L5 4/5 · L15(+4 Vorsaison) avg 12.5, 86% unter Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-11T07:24:24.921191+00:00"
       },
       {
         "created_at": "2026-12-10T09:27:27.502452+00:00",
@@ -490828,39 +491230,183 @@
           },
           "leg_details": [
             {
+              "player": "Bones Hyland",
+              "sport": "NBA",
               "market": "Assists Under 5.5",
-              "odds": 1.45,
-              "stake": 0.34,
-              "point": 5.5,
+              "source_market": "assists",
               "direction": "under",
+              "point": 5.5,
+              "odds": 1.45,
               "probability": 0.86,
               "edge_pct": 25.1,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 15,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Sacramento Kings",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-11",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 15,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 5.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 5.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 5,
+                    "avg": 2.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 10,
+                    "avg": 2.3
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 15,
+                    "avg": 1.9333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 10
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Golden 1 Center|Sacramento"
+              },
+              "commence_time": "2026-12-11 03:00:00+00:00",
+              "stake": 0.34,
+              "date": "2026-12-10",
+              "created_at": "2026-12-10T09:27:26.174575+00:00",
+              "result": "win",
+              "actual_value": 1
             },
             {
+              "player": "Bones Hyland",
+              "sport": "NBA",
               "market": "Assists Under 4.5",
-              "odds": 1.91,
-              "stake": 0.33,
-              "point": 4.5,
+              "source_market": "assists",
               "direction": "under",
+              "point": 4.5,
+              "odds": 1.91,
               "probability": 0.86,
               "edge_pct": 64.2,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 15,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Sacramento Kings",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-11",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 15,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 4.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 4.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 5,
+                    "avg": 2.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 10,
+                    "avg": 2.3
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 15,
+                    "avg": 1.9333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 10
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Golden 1 Center|Sacramento"
+              },
+              "commence_time": "2026-12-11 03:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-10",
+              "created_at": "2026-12-10T09:27:26.174575+00:00",
+              "result": "win",
+              "actual_value": 1
             },
             {
+              "player": "Bones Hyland",
+              "sport": "NBA",
               "market": "Assists Under 3.5",
-              "odds": 2.9,
-              "stake": 0.33,
-              "point": 3.5,
+              "source_market": "assists",
               "direction": "under",
+              "point": 3.5,
+              "odds": 2.9,
               "probability": 0.6413,
               "edge_pct": 86.0,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Sacramento Kings",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-11",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 3.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 3.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 2.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 2.3
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 12,
+                    "avg": 1.9333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 9
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Golden 1 Center|Sacramento"
+              },
+              "commence_time": "2026-12-11 03:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-10",
+              "created_at": "2026-12-10T09:27:26.174575+00:00",
+              "result": "win",
+              "actual_value": 1
             }
           ],
-          "result": "pending",
+          "result": "win",
           "actual_value": null,
-          "profit": null,
+          "profit": 1.08,
           "stake": 1.0,
           "commence_time": "2026-12-11T03:00:00+00:00",
           "game_date": null,
@@ -490939,8 +491485,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 10.12.2026\n\n🏀 Bones Hyland\n🏟 Minnesota Timberwolves @ Sacramento Kings\n\n• Assists Under 5.5 @1.45 → 0.34u\n  📈 Prob konservativ 86% · EV konservativ +25.1% · L15 15/15\n• Assists Under 4.5 @1.91 → 0.33u\n  📈 Prob konservativ 86% · EV konservativ +64.2% · L15 15/15\n• Assists Under 3.5 @2.90 → 0.33u\n  📈 Prob konservativ 64% · EV konservativ +86.0% · L15 12/15\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-10T22:22:46.348882+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 10.12.2026\n\n🏀 Bones Hyland\n🏟 Minnesota Timberwolves @ Sacramento Kings\n\n✅ Assists Under 5.5 @1.45 → 0.34u · Ergebnis 1 · +0.15u\n  📈 Prob konservativ 86% · EV konservativ +25.1% · L15 15/15\n✅ Assists Under 4.5 @1.91 → 0.33u · Ergebnis 1 · +0.30u\n  📈 Prob konservativ 86% · EV konservativ +64.2% · L15 15/15\n✅ Assists Under 3.5 @2.90 → 0.33u · Ergebnis 1 · +0.63u\n  📈 Prob konservativ 64% · EV konservativ +86.0% · L15 12/15\n\n\n🏁 Auswertung: 1✅ 0❌ · +1.08u\n@prophunter",
+        "settlement_updated_at": "2026-12-11T07:24:29.902659+00:00",
+        "ladder_rung_version": 3
       },
       {
         "created_at": "2026-12-10T09:27:27.502456+00:00",
@@ -491181,39 +491728,183 @@
           },
           "leg_details": [
             {
+              "player": "Bones Hyland",
+              "sport": "NBA",
               "market": "Points Under 12.5",
-              "odds": 2.85,
-              "stake": 0.34,
-              "point": 12.5,
+              "source_market": "points",
               "direction": "under",
+              "point": 12.5,
+              "odds": 2.85,
               "probability": 0.5695,
               "edge_pct": 62.3,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Sacramento Kings",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-11",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 11,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 12.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 12.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 2,
+                    "avg": 14.0
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 6,
+                    "avg": 11.4
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 11,
+                    "avg": 7.8
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 9
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Golden 1 Center|Sacramento"
+              },
+              "commence_time": "2026-12-11 03:00:00+00:00",
+              "stake": 0.34,
+              "date": "2026-12-10",
+              "created_at": "2026-12-10T09:27:27.187926+00:00",
+              "result": "loss",
+              "actual_value": 21
             },
             {
+              "player": "Bones Hyland",
+              "sport": "NBA",
               "market": "Points Under 15.5",
-              "odds": 1.83,
-              "stake": 0.33,
-              "point": 15.5,
+              "source_market": "points",
               "direction": "under",
+              "point": 15.5,
+              "odds": 1.83,
               "probability": 0.6413,
               "edge_pct": 17.6,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Sacramento Kings",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-11",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 15.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 15.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 14.0
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 11.4
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 12,
+                    "avg": 7.8
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 9
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Golden 1 Center|Sacramento"
+              },
+              "commence_time": "2026-12-11 03:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-10",
+              "created_at": "2026-12-10T09:27:27.187926+00:00",
+              "result": "loss",
+              "actual_value": 21
             },
             {
+              "player": "Bones Hyland",
+              "sport": "NBA",
               "market": "Points Under 17.5",
-              "odds": 1.5,
-              "stake": 0.33,
-              "point": 17.5,
+              "source_market": "points",
               "direction": "under",
+              "point": 17.5,
+              "odds": 1.5,
               "probability": 0.7177,
               "edge_pct": 7.7,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 13,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Sacramento Kings",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-11",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 13,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 17.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 17.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 4,
+                    "avg": 14.0
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 8,
+                    "avg": 11.4
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 13,
+                    "avg": 7.8
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 9
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Golden 1 Center|Sacramento"
+              },
+              "commence_time": "2026-12-11 03:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-10",
+              "created_at": "2026-12-10T09:27:27.187926+00:00",
+              "result": "loss",
+              "actual_value": 21
             }
           ],
-          "result": "pending",
+          "result": "loss",
           "actual_value": null,
-          "profit": null,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-11T03:00:00+00:00",
           "game_date": null,
@@ -491292,8 +491983,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 10.12.2026\n\n🏀 Bones Hyland\n🏟 Minnesota Timberwolves @ Sacramento Kings\n\n• Points Under 12.5 @2.85 → 0.34u\n  📈 Prob konservativ 57% · EV konservativ +62.3% · L15 11/15\n• Points Under 15.5 @1.83 → 0.33u\n  📈 Prob konservativ 64% · EV konservativ +17.6% · L15 12/15\n• Points Under 17.5 @1.50 → 0.33u\n  📈 Prob konservativ 72% · EV konservativ +7.7% · L15 13/15\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-10T22:22:55.229499+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 10.12.2026\n\n🏀 Bones Hyland\n🏟 Minnesota Timberwolves @ Sacramento Kings\n\n❌ Points Under 12.5 @2.85 → 0.34u · Ergebnis 21 · -0.34u\n  📈 Prob konservativ 57% · EV konservativ +62.3% · L15 11/15\n❌ Points Under 15.5 @1.83 → 0.33u · Ergebnis 21 · -0.33u\n  📈 Prob konservativ 64% · EV konservativ +17.6% · L15 12/15\n❌ Points Under 17.5 @1.50 → 0.33u · Ergebnis 21 · -0.33u\n  📈 Prob konservativ 72% · EV konservativ +7.7% · L15 13/15\n\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-11T07:24:37.736310+00:00",
+        "ladder_rung_version": 3
       }
     ]
   },
@@ -491326,8 +492018,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.72,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-11T00:42:19.646723+00:00",
@@ -491366,7 +492058,10 @@
           },
           "gamelog_n": 13,
           "venue": "Gillette Stadium|Foxborough"
-        }
+        },
+        "actual_value": 43,
+        "settled_at": "2026-12-11T07:17:31.697736+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-11",
@@ -491394,8 +492089,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-11T00:42:20.572468+00:00",
@@ -491434,7 +492129,10 @@
           },
           "gamelog_n": 15,
           "venue": "Chase Center|San Francisco"
-        }
+        },
+        "actual_value": 3,
+        "settled_at": "2026-12-11T07:17:31.69764+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-11",
@@ -491462,8 +492160,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.91,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-11T00:42:21.081360+00:00",
@@ -491502,7 +492200,10 @@
           },
           "gamelog_n": 15,
           "venue": "Golden 1 Center|Sacramento"
-        }
+        },
+        "actual_value": 1,
+        "settled_at": "2026-12-11T07:17:31.697476+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-11",
@@ -491530,8 +492231,8 @@
           "bookmaker": "betrivers",
           "source": "betrivers_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.76,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-11T00:42:21.763607+00:00",
@@ -491570,7 +492271,10 @@
           },
           "gamelog_n": 7,
           "venue": "Gillette Stadium|Foxborough"
-        }
+        },
+        "actual_value": 54,
+        "settled_at": "2026-12-11T07:17:31.697352+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-11",
@@ -491598,8 +492302,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-11T00:42:22.232531+00:00",
@@ -491638,7 +492342,10 @@
           },
           "gamelog_n": 15,
           "venue": "crypto.com Arena|Los Angeles"
-        }
+        },
+        "actual_value": 34,
+        "settled_at": "2026-12-11T07:17:31.697272+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-11",
@@ -491666,8 +492373,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.87,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-11T00:42:22.768616+00:00",
@@ -491706,7 +492413,10 @@
           },
           "gamelog_n": 13,
           "venue": "Gillette Stadium|Foxborough"
-        }
+        },
+        "actual_value": 266,
+        "settled_at": "2026-12-11T07:17:31.697122+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-11",
@@ -491947,8 +492657,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-11T00:42:24.305644+00:00",
@@ -491987,7 +492697,10 @@
           },
           "gamelog_n": 15,
           "venue": "Golden 1 Center|Sacramento"
-        }
+        },
+        "actual_value": 11,
+        "settled_at": "2026-12-11T07:17:31.697002+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-11",
@@ -492015,8 +492728,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-11T00:42:24.845999+00:00",
@@ -492055,7 +492768,10 @@
           },
           "gamelog_n": 15,
           "venue": "crypto.com Arena|Los Angeles"
-        }
+        },
+        "actual_value": 24,
+        "settled_at": "2026-12-11T07:17:31.696829+00:00",
+        "settlement_source": "prop_hunter_results"
       }
     ],
     "kombis": [
@@ -492496,7 +493212,7 @@
             "source_market": "assists",
             "direction": "under",
             "point": 5.5,
-            "odds": 1.4545,
+            "odds": 1.45,
             "probability": 0.86,
             "edge_pct": 25.1,
             "gamelog_l15_hits": 15,
@@ -492540,7 +493256,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-11 03:00:00+00:00"
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:25.845430+00:00",
+            "result": "win",
+            "actual_value": 1
           },
           {
             "player": "Bones Hyland",
@@ -492549,7 +493270,7 @@
             "source_market": "assists",
             "direction": "under",
             "point": 4.5,
-            "odds": 1.9091,
+            "odds": 1.91,
             "probability": 0.86,
             "edge_pct": 64.2,
             "gamelog_l15_hits": 15,
@@ -492593,7 +493314,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-11 03:00:00+00:00"
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:25.845430+00:00",
+            "result": "win",
+            "actual_value": 1
           },
           {
             "player": "Bones Hyland",
@@ -492646,7 +493372,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-11 03:00:00+00:00"
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:25.845430+00:00",
+            "result": "win",
+            "actual_value": 1
           }
         ],
         "odds": 1.45,
@@ -492661,7 +493392,7 @@
         "commence_time": "2026-12-11T03:00:00+00:00",
         "event_id": null,
         "probability": 0.86,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-11T00:42:25.845430+00:00",
         "ladder_legs": [
           {
@@ -492709,7 +493440,184 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-11"
+        "date": "2026-12-11",
+        "profit": 1.08,
+        "settlement_legs": [
+          {
+            "player": "Bones Hyland",
+            "sport": "NBA",
+            "market": "Assists Under 5.5",
+            "source_market": "assists",
+            "direction": "under",
+            "point": 5.5,
+            "odds": 1.45,
+            "probability": 0.86,
+            "edge_pct": 25.1,
+            "gamelog_l15_hits": 15,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Sacramento Kings",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 15,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 5.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 5.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 2.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 10,
+                  "avg": 2.3
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 15,
+                  "avg": 1.9333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 10
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:25.845430+00:00",
+            "result": "win",
+            "actual_value": 1
+          },
+          {
+            "player": "Bones Hyland",
+            "sport": "NBA",
+            "market": "Assists Under 4.5",
+            "source_market": "assists",
+            "direction": "under",
+            "point": 4.5,
+            "odds": 1.91,
+            "probability": 0.86,
+            "edge_pct": 64.2,
+            "gamelog_l15_hits": 15,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Sacramento Kings",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 15,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 4.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 4.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 2.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 10,
+                  "avg": 2.3
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 15,
+                  "avg": 1.9333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 10
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:25.845430+00:00",
+            "result": "win",
+            "actual_value": 1
+          },
+          {
+            "player": "Bones Hyland",
+            "sport": "NBA",
+            "market": "Assists Under 3.5",
+            "source_market": "assists",
+            "direction": "under",
+            "point": 3.5,
+            "odds": 2.9,
+            "probability": 0.6413,
+            "edge_pct": 86.0,
+            "gamelog_l15_hits": 12,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Sacramento Kings",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 3.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 3.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 2.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 2.3
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 1.9333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:25.845430+00:00",
+            "result": "win",
+            "actual_value": 1
+          }
+        ]
       },
       {
         "type": "ladder",
@@ -492770,7 +493678,12 @@
               "gamelog_n": 15,
               "venue": "Intuit Dome|Inglewood"
             },
-            "commence_time": "2026-12-11 03:30:00+00:00"
+            "commence_time": "2026-12-11 03:30:00+00:00",
+            "stake": 0.25,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.120608+00:00",
+            "result": "win",
+            "actual_value": 14
           },
           {
             "player": "Reed Sheppard",
@@ -492823,7 +493736,12 @@
               "gamelog_n": 15,
               "venue": "Intuit Dome|Inglewood"
             },
-            "commence_time": "2026-12-11 03:30:00+00:00"
+            "commence_time": "2026-12-11 03:30:00+00:00",
+            "stake": 0.25,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.120608+00:00",
+            "result": "win",
+            "actual_value": 14
           },
           {
             "player": "Reed Sheppard",
@@ -492876,7 +493794,12 @@
               "gamelog_n": 15,
               "venue": "Intuit Dome|Inglewood"
             },
-            "commence_time": "2026-12-11 03:30:00+00:00"
+            "commence_time": "2026-12-11 03:30:00+00:00",
+            "stake": 0.25,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.120608+00:00",
+            "result": "win",
+            "actual_value": 14
           },
           {
             "player": "Reed Sheppard",
@@ -492929,7 +493852,12 @@
               "gamelog_n": 15,
               "venue": "Intuit Dome|Inglewood"
             },
-            "commence_time": "2026-12-11 03:30:00+00:00"
+            "commence_time": "2026-12-11 03:30:00+00:00",
+            "stake": 0.25,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.120608+00:00",
+            "result": "win",
+            "actual_value": 14
           }
         ],
         "odds": 1.8,
@@ -492944,7 +493872,7 @@
         "commence_time": "2026-12-11T03:30:00+00:00",
         "event_id": null,
         "probability": 0.6413,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-11T00:42:26.120608+00:00",
         "ladder_legs": [
           {
@@ -493002,7 +493930,242 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-11"
+        "date": "2026-12-11",
+        "profit": 1.6,
+        "settlement_legs": [
+          {
+            "player": "Reed Sheppard",
+            "sport": "NBA",
+            "market": "8+ Points",
+            "source_market": "points",
+            "direction": "over",
+            "point": 7.5,
+            "odds": 1.8,
+            "probability": 0.6413,
+            "edge_pct": 15.4,
+            "gamelog_l15_hits": 12,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Houston Rockets @ Los Angeles Clippers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 7.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 7.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 13.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 14.0
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 12.9333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Intuit Dome|Inglewood"
+            },
+            "commence_time": "2026-12-11 03:30:00+00:00",
+            "stake": 0.25,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.120608+00:00",
+            "result": "win",
+            "actual_value": 14
+          },
+          {
+            "player": "Reed Sheppard",
+            "sport": "NBA",
+            "market": "10+ Points",
+            "source_market": "points",
+            "direction": "over",
+            "point": 9.5,
+            "odds": 2.5,
+            "probability": 0.6413,
+            "edge_pct": 60.3,
+            "gamelog_l15_hits": 12,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Houston Rockets @ Los Angeles Clippers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 9.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 9.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 13.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 14.0
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 12.9333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Intuit Dome|Inglewood"
+            },
+            "commence_time": "2026-12-11 03:30:00+00:00",
+            "stake": 0.25,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.120608+00:00",
+            "result": "win",
+            "actual_value": 14
+          },
+          {
+            "player": "Reed Sheppard",
+            "sport": "NBA",
+            "market": "11+ Points",
+            "source_market": "points",
+            "direction": "over",
+            "point": 10.5,
+            "odds": 3.05,
+            "probability": 0.5695,
+            "edge_pct": 73.7,
+            "gamelog_l15_hits": 11,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Houston Rockets @ Los Angeles Clippers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 10.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 10.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 13.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 14.0
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 12.9333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Intuit Dome|Inglewood"
+            },
+            "commence_time": "2026-12-11 03:30:00+00:00",
+            "stake": 0.25,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.120608+00:00",
+            "result": "win",
+            "actual_value": 14
+          },
+          {
+            "player": "Reed Sheppard",
+            "sport": "NBA",
+            "market": "12+ Points",
+            "source_market": "points",
+            "direction": "over",
+            "point": 11.5,
+            "odds": 3.05,
+            "probability": 0.5012,
+            "edge_pct": 52.9,
+            "gamelog_l15_hits": 10,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Houston Rockets @ Los Angeles Clippers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 11.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 11.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 13.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 14.0
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 12.9333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Intuit Dome|Inglewood"
+            },
+            "commence_time": "2026-12-11 03:30:00+00:00",
+            "stake": 0.25,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.120608+00:00",
+            "result": "win",
+            "actual_value": 14
+          }
+        ]
       },
       {
         "type": "ladder",
@@ -493019,7 +494182,7 @@
             "source_market": "rebounds",
             "direction": "under",
             "point": 4.5,
-            "odds": 1.4545,
+            "odds": 1.45,
             "probability": 0.8013,
             "edge_pct": 16.5,
             "gamelog_l15_hits": 14,
@@ -493063,7 +494226,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-11 03:00:00+00:00"
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.434925+00:00",
+            "result": "win",
+            "actual_value": 0
           },
           {
             "player": "Terrence Shannon Jr.",
@@ -493072,7 +494240,7 @@
             "source_market": "rebounds",
             "direction": "under",
             "point": 3.5,
-            "odds": 1.9524,
+            "odds": 1.95,
             "probability": 0.5695,
             "edge_pct": 11.2,
             "gamelog_l15_hits": 11,
@@ -493116,7 +494284,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-11 03:00:00+00:00"
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.434925+00:00",
+            "result": "win",
+            "actual_value": 0
           },
           {
             "player": "Terrence Shannon Jr.",
@@ -493169,7 +494342,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-11 03:00:00+00:00"
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.434925+00:00",
+            "result": "win",
+            "actual_value": 0
           }
         ],
         "odds": 1.45,
@@ -493184,7 +494362,7 @@
         "commence_time": "2026-12-11T03:00:00+00:00",
         "event_id": null,
         "probability": 0.8013,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-11T00:42:26.434925+00:00",
         "ladder_legs": [
           {
@@ -493232,7 +494410,184 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-11"
+        "date": "2026-12-11",
+        "profit": 1.14,
+        "settlement_legs": [
+          {
+            "player": "Terrence Shannon Jr.",
+            "sport": "NBA",
+            "market": "Rebounds Under 4.5",
+            "source_market": "rebounds",
+            "direction": "under",
+            "point": 4.5,
+            "odds": 1.45,
+            "probability": 0.8013,
+            "edge_pct": 16.5,
+            "gamelog_l15_hits": 14,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Sacramento Kings",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 14,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 4.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 4.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 3.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 2.5
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 14,
+                  "avg": 2.1333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.434925+00:00",
+            "result": "win",
+            "actual_value": 0
+          },
+          {
+            "player": "Terrence Shannon Jr.",
+            "sport": "NBA",
+            "market": "Rebounds Under 3.5",
+            "source_market": "rebounds",
+            "direction": "under",
+            "point": 3.5,
+            "odds": 1.95,
+            "probability": 0.5695,
+            "edge_pct": 11.2,
+            "gamelog_l15_hits": 11,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Sacramento Kings",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 3.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 3.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 3.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 2.5
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 2.1333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.434925+00:00",
+            "result": "win",
+            "actual_value": 0
+          },
+          {
+            "player": "Terrence Shannon Jr.",
+            "sport": "NBA",
+            "market": "Rebounds Under 2.5",
+            "source_market": "rebounds",
+            "direction": "under",
+            "point": 2.5,
+            "odds": 3.05,
+            "probability": 0.5695,
+            "edge_pct": 73.7,
+            "gamelog_l15_hits": 11,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Sacramento Kings",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 2.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 2.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 3.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 2.5
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 2.1333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.434925+00:00",
+            "result": "win",
+            "actual_value": 0
+          }
+        ]
       },
       {
         "type": "ladder",
@@ -493293,7 +494648,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-11 03:00:00+00:00"
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.718799+00:00",
+            "result": "loss",
+            "actual_value": 21
           },
           {
             "player": "Bones Hyland",
@@ -493302,7 +494662,7 @@
             "source_market": "points",
             "direction": "under",
             "point": 15.5,
-            "odds": 1.9091,
+            "odds": 1.91,
             "probability": 0.6413,
             "edge_pct": 22.4,
             "gamelog_l15_hits": 12,
@@ -493346,7 +494706,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-11 03:00:00+00:00"
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.718799+00:00",
+            "result": "loss",
+            "actual_value": 21
           },
           {
             "player": "Bones Hyland",
@@ -493355,7 +494720,7 @@
             "source_market": "points",
             "direction": "under",
             "point": 17.5,
-            "odds": 1.5556,
+            "odds": 1.56,
             "probability": 0.7177,
             "edge_pct": 11.7,
             "gamelog_l15_hits": 13,
@@ -493399,7 +494764,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-11 03:00:00+00:00"
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.718799+00:00",
+            "result": "loss",
+            "actual_value": 21
           }
         ],
         "odds": 3.0,
@@ -493414,7 +494784,7 @@
         "commence_time": "2026-12-11T03:00:00+00:00",
         "event_id": null,
         "probability": 0.5695,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-11T00:42:26.718799+00:00",
         "ladder_legs": [
           {
@@ -493462,7 +494832,184 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-11"
+        "date": "2026-12-11",
+        "profit": -1.0,
+        "settlement_legs": [
+          {
+            "player": "Bones Hyland",
+            "sport": "NBA",
+            "market": "Points Under 12.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 12.5,
+            "odds": 3.0,
+            "probability": 0.5695,
+            "edge_pct": 70.8,
+            "gamelog_l15_hits": 11,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Sacramento Kings",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 12.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 12.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 14.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 11.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 7.8
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.718799+00:00",
+            "result": "loss",
+            "actual_value": 21
+          },
+          {
+            "player": "Bones Hyland",
+            "sport": "NBA",
+            "market": "Points Under 15.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 15.5,
+            "odds": 1.91,
+            "probability": 0.6413,
+            "edge_pct": 22.4,
+            "gamelog_l15_hits": 12,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Sacramento Kings",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 15.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 15.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 14.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 11.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 7.8
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.718799+00:00",
+            "result": "loss",
+            "actual_value": 21
+          },
+          {
+            "player": "Bones Hyland",
+            "sport": "NBA",
+            "market": "Points Under 17.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 17.5,
+            "odds": 1.56,
+            "probability": 0.7177,
+            "edge_pct": 11.7,
+            "gamelog_l15_hits": 13,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Timberwolves @ Sacramento Kings",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 13,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 17.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 17.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 14.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 11.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 13,
+                  "avg": 7.8
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-11 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:26.718799+00:00",
+            "result": "loss",
+            "actual_value": 21
+          }
+        ]
       },
       {
         "type": "ladder",
@@ -493479,7 +495026,7 @@
             "source_market": "receiving_yards",
             "direction": "over",
             "point": 0.5,
-            "odds": 1.8696,
+            "odds": 1.87,
             "probability": 0.86,
             "edge_pct": 60.8,
             "gamelog_l15_hits": 13,
@@ -493523,7 +495070,12 @@
               "gamelog_n": 13,
               "venue": "Gillette Stadium|Foxborough"
             },
-            "commence_time": "2026-12-11 01:15:00+00:00"
+            "commence_time": "2026-12-11 01:15:00+00:00",
+            "stake": 0.5,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:27.202926+00:00",
+            "result": "win",
+            "actual_value": 43
           },
           {
             "player": "Hunter Henry",
@@ -493532,7 +495084,7 @@
             "source_market": "receiving_yards",
             "direction": "over",
             "point": 22.5,
-            "odds": 1.8333,
+            "odds": 1.83,
             "probability": 0.5947,
             "edge_pct": 9.0,
             "gamelog_l15_hits": 10,
@@ -493576,7 +495128,12 @@
               "gamelog_n": 13,
               "venue": "Gillette Stadium|Foxborough"
             },
-            "commence_time": "2026-12-11 01:15:00+00:00"
+            "commence_time": "2026-12-11 01:15:00+00:00",
+            "stake": 0.5,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:27.202926+00:00",
+            "result": "win",
+            "actual_value": 43
           }
         ],
         "odds": 1.87,
@@ -493591,7 +495148,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.86,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-11T00:42:27.202926+00:00",
         "ladder_legs": [
           {
@@ -493629,7 +495186,126 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-11"
+        "date": "2026-12-11",
+        "profit": 0.86,
+        "settlement_legs": [
+          {
+            "player": "Hunter Henry",
+            "sport": "NFL",
+            "market": "1+ Receiving Yards",
+            "source_market": "receiving_yards",
+            "direction": "over",
+            "point": 0.5,
+            "odds": 1.87,
+            "probability": 0.86,
+            "edge_pct": 60.8,
+            "gamelog_l15_hits": 13,
+            "gamelog_l15_n": 13,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Vikings @ New England Patriots",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-07-01",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 13,
+              "gamelog_l15_n": 13,
+              "gamelog_l15_line": 0.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 0.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 30.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 10,
+                  "avg": 40.5
+                },
+                "l15": {
+                  "n": 13,
+                  "hits": 13,
+                  "avg": 36.6154
+                },
+                "previous": {
+                  "n": 8,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 13,
+              "venue": "Gillette Stadium|Foxborough"
+            },
+            "commence_time": "2026-12-11 01:15:00+00:00",
+            "stake": 0.5,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:27.202926+00:00",
+            "result": "win",
+            "actual_value": 43
+          },
+          {
+            "player": "Hunter Henry",
+            "sport": "NFL",
+            "market": "23+ Receiving Yards",
+            "source_market": "receiving_yards",
+            "direction": "over",
+            "point": 22.5,
+            "odds": 1.83,
+            "probability": 0.5947,
+            "edge_pct": 9.0,
+            "gamelog_l15_hits": 10,
+            "gamelog_l15_n": 13,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Minnesota Vikings @ New England Patriots",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-11",
+              "form_season_start": "2026-07-01",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 13,
+              "gamelog_l15_line": 22.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 22.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 30.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 40.5
+                },
+                "l15": {
+                  "n": 13,
+                  "hits": 10,
+                  "avg": 36.6154
+                },
+                "previous": {
+                  "n": 8,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 13,
+              "venue": "Gillette Stadium|Foxborough"
+            },
+            "commence_time": "2026-12-11 01:15:00+00:00",
+            "stake": 0.5,
+            "date": "2026-12-11",
+            "created_at": "2026-12-11T00:42:27.202926+00:00",
+            "result": "win",
+            "actual_value": 43
+          }
+        ]
       }
     ],
     "cards": [
@@ -493857,9 +495533,9 @@
             "venue": "Chase Center|San Francisco"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 3,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-11T03:00:00+00:00",
           "game_date": null,
@@ -493878,8 +495554,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 11.12.2026\n\n🏀 Aaron Gordon\n🏟 Denver Nuggets @ Golden State Warriors\n\n• rebounds Over 4.5 @1.77 → 1.0u\n📈 Prob 75% · Edge +18.4% · Confidence 91/100\n💡 src:bovada | Form L5 5/5 · L15(+12 Vorsaison) avg 5.4, 73% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-11T06:08:41.399605+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 11.12.2026\n\n🏀 Aaron Gordon\n🏟 Denver Nuggets @ Golden State Warriors\n\n   ❌ • rebounds Over 4.5 @1.77 → 1.0u · Ergebnis 3 · -1.00u\n📈 Prob 75% · Edge +18.4% · Confidence 91/100\n💡 src:bovada | Form L5 5/5 · L15(+12 Vorsaison) avg 5.4, 73% über Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-11T07:23:23.627368+00:00"
       },
       {
         "created_at": "2026-12-11T00:42:27.689807+00:00",
@@ -493986,9 +495662,9 @@
             "venue": "Golden 1 Center|Sacramento"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 1,
+          "profit": 0.91,
           "stake": 1.0,
           "commence_time": "2026-12-11T03:00:00+00:00",
           "game_date": null,
@@ -494007,8 +495683,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 11.12.2026\n\n🏀 Bones Hyland\n🏟 Minnesota Timberwolves @ Sacramento Kings\n\n• assists Under 4.5 @1.91 → 1.0u\n📈 Prob 74% · Edge +21.8% · Confidence 92/100\n💡 src:bovada | Form L5 5/5 · L15(+9 Vorsaison) avg 1.9, 100% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-11T06:08:46.821519+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 11.12.2026\n\n🏀 Bones Hyland\n🏟 Minnesota Timberwolves @ Sacramento Kings\n\n   ✅ • assists Under 4.5 @1.91 → 1.0u · Ergebnis 1 · +0.91u\n📈 Prob 74% · Edge +21.8% · Confidence 92/100\n💡 src:bovada | Form L5 5/5 · L15(+9 Vorsaison) avg 1.9, 100% unter Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.91u\n@prophunter",
+        "settlement_updated_at": "2026-12-11T07:23:29.035359+00:00"
       },
       {
         "created_at": "2026-12-11T00:42:27.689816+00:00",
@@ -494229,9 +495905,9 @@
             "venue": "crypto.com Arena|Los Angeles"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 34,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-11T03:00:00+00:00",
           "game_date": null,
@@ -494250,8 +495926,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 11.12.2026\n\n🏀 Austin Reaves\n🏟 Utah Jazz @ Los Angeles Lakers\n\n• points Under 30.5 @1.83 → 1.0u\n📈 Prob 74% · Edge +18.9% · Confidence 91/100\n💡 src:bovada | Form L5 5/5 · L15(+9 Vorsaison) avg 21.1, 93% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-11T06:08:52.261767+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 11.12.2026\n\n🏀 Austin Reaves\n🏟 Utah Jazz @ Los Angeles Lakers\n\n   ❌ • points Under 30.5 @1.83 → 1.0u · Ergebnis 34 · -1.00u\n📈 Prob 74% · Edge +18.9% · Confidence 91/100\n💡 src:bovada | Form L5 5/5 · L15(+9 Vorsaison) avg 21.1, 93% unter Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-11T07:23:34.429573+00:00"
       },
       {
         "created_at": "2026-12-11T00:42:27.689831+00:00",
@@ -494860,9 +496536,9 @@
             "venue": "Golden 1 Center|Sacramento"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 11,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-11T03:00:00+00:00",
           "game_date": null,
@@ -494881,8 +496557,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 11.12.2026\n\n🏀 Rudy Gobert\n🏟 Minnesota Timberwolves @ Sacramento Kings\n\n• points Under 10.5 @1.87 → 1.0u\n📈 Prob 68% · Edge +14.3% · Confidence 83/100\n💡 src:bovada | Form L5 4/5 · L15(+3 Vorsaison) avg 7.5, 86% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-11T06:09:14.344468+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 11.12.2026\n\n🏀 Rudy Gobert\n🏟 Minnesota Timberwolves @ Sacramento Kings\n\n   ❌ • points Under 10.5 @1.87 → 1.0u · Ergebnis 11 · -1.00u\n📈 Prob 68% · Edge +14.3% · Confidence 83/100\n💡 src:bovada | Form L5 4/5 · L15(+3 Vorsaison) avg 7.5, 86% unter Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-11T07:23:39.717278+00:00"
       },
       {
         "created_at": "2026-12-11T00:42:27.689865+00:00",
@@ -494989,9 +496665,9 @@
             "venue": "crypto.com Arena|Los Angeles"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 24,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-11T03:00:00+00:00",
           "game_date": null,
@@ -495010,8 +496686,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 11.12.2026\n\n🏀 Quentin Grimes\n🏟 Utah Jazz @ Los Angeles Lakers\n\n• points Under 14.5 @1.95 → 1.0u\n📈 Prob 67% · Edge +15.9% · Confidence 84/100\n💡 src:bovada | Form L5 4/5 · L15(+4 Vorsaison) avg 12.5, 86% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-11T06:09:19.589066+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 11.12.2026\n\n🏀 Quentin Grimes\n🏟 Utah Jazz @ Los Angeles Lakers\n\n   ❌ • points Under 14.5 @1.95 → 1.0u · Ergebnis 24 · -1.00u\n📈 Prob 67% · Edge +15.9% · Confidence 84/100\n💡 src:bovada | Form L5 4/5 · L15(+4 Vorsaison) avg 12.5, 86% unter Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-11T07:23:44.885525+00:00"
       },
       {
         "created_at": "2026-12-11T00:42:27.689872+00:00",
@@ -495330,39 +497006,183 @@
           },
           "leg_details": [
             {
+              "player": "Bones Hyland",
+              "sport": "NBA",
               "market": "Assists Under 5.5",
-              "odds": 1.45,
-              "stake": 0.34,
-              "point": 5.5,
+              "source_market": "assists",
               "direction": "under",
+              "point": 5.5,
+              "odds": 1.45,
               "probability": 0.86,
               "edge_pct": 25.1,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 15,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Sacramento Kings",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-11",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 15,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 5.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 5.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 5,
+                    "avg": 2.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 10,
+                    "avg": 2.3
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 15,
+                    "avg": 1.9333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 10
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Golden 1 Center|Sacramento"
+              },
+              "commence_time": "2026-12-11 03:00:00+00:00",
+              "stake": 0.34,
+              "date": "2026-12-11",
+              "created_at": "2026-12-11T00:42:25.845430+00:00",
+              "result": "win",
+              "actual_value": 1
             },
             {
+              "player": "Bones Hyland",
+              "sport": "NBA",
               "market": "Assists Under 4.5",
-              "odds": 1.91,
-              "stake": 0.33,
-              "point": 4.5,
+              "source_market": "assists",
               "direction": "under",
+              "point": 4.5,
+              "odds": 1.91,
               "probability": 0.86,
               "edge_pct": 64.2,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 15,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Sacramento Kings",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-11",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 15,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 4.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 4.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 5,
+                    "avg": 2.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 10,
+                    "avg": 2.3
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 15,
+                    "avg": 1.9333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 10
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Golden 1 Center|Sacramento"
+              },
+              "commence_time": "2026-12-11 03:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-11",
+              "created_at": "2026-12-11T00:42:25.845430+00:00",
+              "result": "win",
+              "actual_value": 1
             },
             {
+              "player": "Bones Hyland",
+              "sport": "NBA",
               "market": "Assists Under 3.5",
-              "odds": 2.9,
-              "stake": 0.33,
-              "point": 3.5,
+              "source_market": "assists",
               "direction": "under",
+              "point": 3.5,
+              "odds": 2.9,
               "probability": 0.6413,
               "edge_pct": 86.0,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Sacramento Kings",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-11",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 3.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 3.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 2.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 2.3
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 12,
+                    "avg": 1.9333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 9
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Golden 1 Center|Sacramento"
+              },
+              "commence_time": "2026-12-11 03:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-11",
+              "created_at": "2026-12-11T00:42:25.845430+00:00",
+              "result": "win",
+              "actual_value": 1
             }
           ],
-          "result": "pending",
+          "result": "win",
           "actual_value": null,
-          "profit": null,
+          "profit": 1.08,
           "stake": 1.0,
           "commence_time": "2026-12-11T03:00:00+00:00",
           "game_date": null,
@@ -495441,8 +497261,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 11.12.2026\n\n🏀 Bones Hyland\n🏟 Minnesota Timberwolves @ Sacramento Kings\n\n• Assists Under 5.5 @1.45 → 0.34u\n  📈 Prob konservativ 86% · EV konservativ +25.1% · L15 15/15\n• Assists Under 4.5 @1.91 → 0.33u\n  📈 Prob konservativ 86% · EV konservativ +64.2% · L15 15/15\n• Assists Under 3.5 @2.90 → 0.33u\n  📈 Prob konservativ 64% · EV konservativ +86.0% · L15 12/15\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-11T06:09:29.317022+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 11.12.2026\n\n🏀 Bones Hyland\n🏟 Minnesota Timberwolves @ Sacramento Kings\n\n✅ Assists Under 5.5 @1.45 → 0.34u · Ergebnis 1 · +0.15u\n  📈 Prob konservativ 86% · EV konservativ +25.1% · L15 15/15\n✅ Assists Under 4.5 @1.91 → 0.33u · Ergebnis 1 · +0.30u\n  📈 Prob konservativ 86% · EV konservativ +64.2% · L15 15/15\n✅ Assists Under 3.5 @2.90 → 0.33u · Ergebnis 1 · +0.63u\n  📈 Prob konservativ 64% · EV konservativ +86.0% · L15 12/15\n\n\n🏁 Auswertung: 1✅ 0❌ · +1.08u\n@prophunter",
+        "settlement_updated_at": "2026-12-11T07:23:49.907196+00:00",
+        "ladder_rung_version": 3
       },
       {
         "created_at": "2026-12-11T00:42:27.689918+00:00",
@@ -495473,49 +497294,241 @@
           },
           "leg_details": [
             {
+              "player": "Reed Sheppard",
+              "sport": "NBA",
               "market": "8+ Points",
-              "odds": 1.8,
-              "stake": 0.25,
-              "point": 7.5,
+              "source_market": "points",
               "direction": "over",
+              "point": 7.5,
+              "odds": 1.8,
               "probability": 0.6413,
               "edge_pct": 15.4,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Houston Rockets @ Los Angeles Clippers",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-11",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 7.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 7.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 4,
+                    "avg": 13.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 9,
+                    "avg": 14.0
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 12,
+                    "avg": 12.9333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 8
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Intuit Dome|Inglewood"
+              },
+              "commence_time": "2026-12-11 03:30:00+00:00",
+              "stake": 0.25,
+              "date": "2026-12-11",
+              "created_at": "2026-12-11T00:42:26.120608+00:00",
+              "result": "win",
+              "actual_value": 14
             },
             {
+              "player": "Reed Sheppard",
+              "sport": "NBA",
               "market": "10+ Points",
-              "odds": 2.5,
-              "stake": 0.25,
-              "point": 9.5,
+              "source_market": "points",
               "direction": "over",
+              "point": 9.5,
+              "odds": 2.5,
               "probability": 0.6413,
               "edge_pct": 60.3,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Houston Rockets @ Los Angeles Clippers",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-11",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 9.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 9.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 4,
+                    "avg": 13.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 9,
+                    "avg": 14.0
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 12,
+                    "avg": 12.9333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 8
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Intuit Dome|Inglewood"
+              },
+              "commence_time": "2026-12-11 03:30:00+00:00",
+              "stake": 0.25,
+              "date": "2026-12-11",
+              "created_at": "2026-12-11T00:42:26.120608+00:00",
+              "result": "win",
+              "actual_value": 14
             },
             {
+              "player": "Reed Sheppard",
+              "sport": "NBA",
               "market": "11+ Points",
-              "odds": 3.05,
-              "stake": 0.25,
-              "point": 10.5,
+              "source_market": "points",
               "direction": "over",
+              "point": 10.5,
+              "odds": 3.05,
               "probability": 0.5695,
               "edge_pct": 73.7,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Houston Rockets @ Los Angeles Clippers",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-11",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 11,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 10.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 10.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 4,
+                    "avg": 13.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 8,
+                    "avg": 14.0
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 11,
+                    "avg": 12.9333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 7
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Intuit Dome|Inglewood"
+              },
+              "commence_time": "2026-12-11 03:30:00+00:00",
+              "stake": 0.25,
+              "date": "2026-12-11",
+              "created_at": "2026-12-11T00:42:26.120608+00:00",
+              "result": "win",
+              "actual_value": 14
             },
             {
+              "player": "Reed Sheppard",
+              "sport": "NBA",
               "market": "12+ Points",
-              "odds": 3.05,
-              "stake": 0.25,
-              "point": 11.5,
+              "source_market": "points",
               "direction": "over",
+              "point": 11.5,
+              "odds": 3.05,
               "probability": 0.5012,
               "edge_pct": 52.9,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Houston Rockets @ Los Angeles Clippers",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-11",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 10,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 11.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 11.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 13.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 14.0
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 10,
+                    "avg": 12.9333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 7
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Intuit Dome|Inglewood"
+              },
+              "commence_time": "2026-12-11 03:30:00+00:00",
+              "stake": 0.25,
+              "date": "2026-12-11",
+              "created_at": "2026-12-11T00:42:26.120608+00:00",
+              "result": "win",
+              "actual_value": 14
             }
           ],
-          "result": "pending",
+          "result": "win",
           "actual_value": null,
-          "profit": null,
+          "profit": 1.6,
           "stake": 1.0,
           "commence_time": "2026-12-11T03:30:00+00:00",
           "game_date": null,
@@ -495614,8 +497627,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 11.12.2026\n\n🏀 Reed Sheppard\n🏟 Houston Rockets @ Los Angeles Clippers\n\n• 8+ Points @1.80 → 0.25u\n  📈 Prob konservativ 64% · EV konservativ +15.4% · L15 12/15\n• 10+ Points @2.50 → 0.25u\n  📈 Prob konservativ 64% · EV konservativ +60.3% · L15 12/15\n• 11+ Points @3.05 → 0.25u\n  📈 Prob konservativ 57% · EV konservativ +73.7% · L15 11/15\n• 12+ Points @3.05 → 0.25u\n  📈 Prob konservativ 50% · EV konservativ +52.9% · L15 10/15\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-11T06:09:34.786418+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 11.12.2026\n\n🏀 Reed Sheppard\n🏟 Houston Rockets @ Los Angeles Clippers\n\n✅ 8+ Points @1.80 → 0.25u · Ergebnis 14 · +0.20u\n  📈 Prob konservativ 64% · EV konservativ +15.4% · L15 12/15\n✅ 10+ Points @2.50 → 0.25u · Ergebnis 14 · +0.38u\n  📈 Prob konservativ 64% · EV konservativ +60.3% · L15 12/15\n✅ 11+ Points @3.05 → 0.25u · Ergebnis 14 · +0.51u\n  📈 Prob konservativ 57% · EV konservativ +73.7% · L15 11/15\n✅ 12+ Points @3.05 → 0.25u · Ergebnis 14 · +0.51u\n  📈 Prob konservativ 50% · EV konservativ +52.9% · L15 10/15\n\n\n🏁 Auswertung: 1✅ 0❌ · +1.60u\n@prophunter",
+        "settlement_updated_at": "2026-12-11T07:23:55.209533+00:00",
+        "ladder_rung_version": 3
       },
       {
         "created_at": "2026-12-11T00:42:27.689925+00:00",
@@ -495646,39 +497660,183 @@
           },
           "leg_details": [
             {
+              "player": "Terrence Shannon Jr.",
+              "sport": "NBA",
               "market": "Rebounds Under 4.5",
-              "odds": 1.45,
-              "stake": 0.34,
-              "point": 4.5,
+              "source_market": "rebounds",
               "direction": "under",
+              "point": 4.5,
+              "odds": 1.45,
               "probability": 0.8013,
               "edge_pct": 16.5,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 14,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Sacramento Kings",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-11",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 14,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 4.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 4.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 5,
+                    "avg": 3.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 9,
+                    "avg": 2.5
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 14,
+                    "avg": 2.1333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 9
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Golden 1 Center|Sacramento"
+              },
+              "commence_time": "2026-12-11 03:00:00+00:00",
+              "stake": 0.34,
+              "date": "2026-12-11",
+              "created_at": "2026-12-11T00:42:26.434925+00:00",
+              "result": "win",
+              "actual_value": 0
             },
             {
+              "player": "Terrence Shannon Jr.",
+              "sport": "NBA",
               "market": "Rebounds Under 3.5",
-              "odds": 1.95,
-              "stake": 0.33,
-              "point": 3.5,
+              "source_market": "rebounds",
               "direction": "under",
+              "point": 3.5,
+              "odds": 1.95,
               "probability": 0.5695,
               "edge_pct": 11.2,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Sacramento Kings",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-11",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 11,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 3.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 3.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 2,
+                    "avg": 3.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 6,
+                    "avg": 2.5
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 11,
+                    "avg": 2.1333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 9
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Golden 1 Center|Sacramento"
+              },
+              "commence_time": "2026-12-11 03:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-11",
+              "created_at": "2026-12-11T00:42:26.434925+00:00",
+              "result": "win",
+              "actual_value": 0
             },
             {
+              "player": "Terrence Shannon Jr.",
+              "sport": "NBA",
               "market": "Rebounds Under 2.5",
-              "odds": 3.05,
-              "stake": 0.33,
-              "point": 2.5,
+              "source_market": "rebounds",
               "direction": "under",
+              "point": 2.5,
+              "odds": 3.05,
               "probability": 0.5695,
               "edge_pct": 73.7,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Sacramento Kings",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-11",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 11,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 2.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 2.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 2,
+                    "avg": 3.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 6,
+                    "avg": 2.5
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 11,
+                    "avg": 2.1333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 9
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Golden 1 Center|Sacramento"
+              },
+              "commence_time": "2026-12-11 03:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-11",
+              "created_at": "2026-12-11T00:42:26.434925+00:00",
+              "result": "win",
+              "actual_value": 0
             }
           ],
-          "result": "pending",
+          "result": "win",
           "actual_value": null,
-          "profit": null,
+          "profit": 1.14,
           "stake": 1.0,
           "commence_time": "2026-12-11T03:00:00+00:00",
           "game_date": null,
@@ -495757,8 +497915,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 11.12.2026\n\n🏀 Terrence Shannon Jr.\n🏟 Minnesota Timberwolves @ Sacramento Kings\n\n• Rebounds Under 4.5 @1.45 → 0.34u\n  📈 Prob konservativ 80% · EV konservativ +16.5% · L15 14/15\n• Rebounds Under 3.5 @1.95 → 0.33u\n  📈 Prob konservativ 57% · EV konservativ +11.2% · L15 11/15\n• Rebounds Under 2.5 @3.05 → 0.33u\n  📈 Prob konservativ 57% · EV konservativ +73.7% · L15 11/15\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-11T06:09:40.088968+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 11.12.2026\n\n🏀 Terrence Shannon Jr.\n🏟 Minnesota Timberwolves @ Sacramento Kings\n\n✅ Rebounds Under 4.5 @1.45 → 0.34u · Ergebnis 0 · +0.15u\n  📈 Prob konservativ 80% · EV konservativ +16.5% · L15 14/15\n✅ Rebounds Under 3.5 @1.95 → 0.33u · Ergebnis 0 · +0.31u\n  📈 Prob konservativ 57% · EV konservativ +11.2% · L15 11/15\n✅ Rebounds Under 2.5 @3.05 → 0.33u · Ergebnis 0 · +0.68u\n  📈 Prob konservativ 57% · EV konservativ +73.7% · L15 11/15\n\n\n🏁 Auswertung: 1✅ 0❌ · +1.14u\n@prophunter",
+        "settlement_updated_at": "2026-12-11T07:24:00.353232+00:00",
+        "ladder_rung_version": 3
       },
       {
         "created_at": "2026-12-11T00:42:27.689931+00:00",
@@ -495789,39 +497948,183 @@
           },
           "leg_details": [
             {
+              "player": "Bones Hyland",
+              "sport": "NBA",
               "market": "Points Under 12.5",
-              "odds": 3.0,
-              "stake": 0.34,
-              "point": 12.5,
+              "source_market": "points",
               "direction": "under",
+              "point": 12.5,
+              "odds": 3.0,
               "probability": 0.5695,
               "edge_pct": 70.8,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Sacramento Kings",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-11",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 11,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 12.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 12.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 2,
+                    "avg": 14.0
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 6,
+                    "avg": 11.4
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 11,
+                    "avg": 7.8
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 9
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Golden 1 Center|Sacramento"
+              },
+              "commence_time": "2026-12-11 03:00:00+00:00",
+              "stake": 0.34,
+              "date": "2026-12-11",
+              "created_at": "2026-12-11T00:42:26.718799+00:00",
+              "result": "loss",
+              "actual_value": 21
             },
             {
+              "player": "Bones Hyland",
+              "sport": "NBA",
               "market": "Points Under 15.5",
-              "odds": 1.91,
-              "stake": 0.33,
-              "point": 15.5,
+              "source_market": "points",
               "direction": "under",
+              "point": 15.5,
+              "odds": 1.91,
               "probability": 0.6413,
               "edge_pct": 22.4,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Sacramento Kings",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-11",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 15.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 15.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 14.0
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 11.4
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 12,
+                    "avg": 7.8
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 9
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Golden 1 Center|Sacramento"
+              },
+              "commence_time": "2026-12-11 03:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-11",
+              "created_at": "2026-12-11T00:42:26.718799+00:00",
+              "result": "loss",
+              "actual_value": 21
             },
             {
+              "player": "Bones Hyland",
+              "sport": "NBA",
               "market": "Points Under 17.5",
-              "odds": 1.56,
-              "stake": 0.33,
-              "point": 17.5,
+              "source_market": "points",
               "direction": "under",
+              "point": 17.5,
+              "odds": 1.56,
               "probability": 0.7177,
               "edge_pct": 11.7,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 13,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Minnesota Timberwolves @ Sacramento Kings",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-11",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 13,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 17.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 17.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 4,
+                    "avg": 14.0
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 8,
+                    "avg": 11.4
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 13,
+                    "avg": 7.8
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 9
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Golden 1 Center|Sacramento"
+              },
+              "commence_time": "2026-12-11 03:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-11",
+              "created_at": "2026-12-11T00:42:26.718799+00:00",
+              "result": "loss",
+              "actual_value": 21
             }
           ],
-          "result": "pending",
+          "result": "loss",
           "actual_value": null,
-          "profit": null,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-11T03:00:00+00:00",
           "game_date": null,
@@ -495900,8 +498203,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 11.12.2026\n\n🏀 Bones Hyland\n🏟 Minnesota Timberwolves @ Sacramento Kings\n\n• Points Under 12.5 @3.00 → 0.34u\n  📈 Prob konservativ 57% · EV konservativ +70.8% · L15 11/15\n• Points Under 15.5 @1.91 → 0.33u\n  📈 Prob konservativ 64% · EV konservativ +22.4% · L15 12/15\n• Points Under 17.5 @1.56 → 0.33u\n  📈 Prob konservativ 72% · EV konservativ +11.7% · L15 13/15\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-11T06:09:45.257655+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 11.12.2026\n\n🏀 Bones Hyland\n🏟 Minnesota Timberwolves @ Sacramento Kings\n\n❌ Points Under 12.5 @3.00 → 0.34u · Ergebnis 21 · -0.34u\n  📈 Prob konservativ 57% · EV konservativ +70.8% · L15 11/15\n❌ Points Under 15.5 @1.91 → 0.33u · Ergebnis 21 · -0.33u\n  📈 Prob konservativ 64% · EV konservativ +22.4% · L15 12/15\n❌ Points Under 17.5 @1.56 → 0.33u · Ergebnis 21 · -0.33u\n  📈 Prob konservativ 72% · EV konservativ +11.7% · L15 13/15\n\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-11T07:24:05.446039+00:00",
+        "ladder_rung_version": 3
       },
       {
         "created_at": "2026-12-11T00:42:27.689937+00:00",

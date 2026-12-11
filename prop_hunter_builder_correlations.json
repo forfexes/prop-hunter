@@ -707,19 +707,19 @@
     },
     "NBA:points:under|NBA:points:under": {
       "factor": 0.85,
-      "n": 570,
+      "n": 576,
       "both_wins": 194,
-      "observed_joint": 0.34035,
-      "expected_joint": 0.40202,
-      "raw_ratio": 0.8466
+      "observed_joint": 0.33681,
+      "expected_joint": 0.40212,
+      "raw_ratio": 0.8376
     },
     "NBA:rebounds:under|NBA:rebounds:under": {
       "factor": 1.12,
-      "n": 199,
-      "both_wins": 101,
-      "observed_joint": 0.50754,
-      "expected_joint": 0.44903,
-      "raw_ratio": 1.1303
+      "n": 202,
+      "both_wins": 104,
+      "observed_joint": 0.51485,
+      "expected_joint": 0.44848,
+      "raw_ratio": 1.148
     },
     "NBA:blocks:under|NBA:blocks:under": {
       "factor": 1.0146,
@@ -794,12 +794,12 @@
       "raw_ratio": 0.6
     },
     "NBA:assists:under|NBA:assists:under": {
-      "factor": 0.9985,
-      "n": 74,
-      "both_wins": 32,
-      "observed_joint": 0.43243,
-      "expected_joint": 0.43315,
-      "raw_ratio": 0.9983
+      "factor": 1.0633,
+      "n": 80,
+      "both_wins": 38,
+      "observed_joint": 0.475,
+      "expected_joint": 0.44673,
+      "raw_ratio": 1.0633
     },
     "NBA:10+_rebounds:over|NBA:9+_rebounds:over": {
       "factor": 1.0,
@@ -1322,12 +1322,12 @@
       "raw_ratio": 1.1003
     },
     "NBA:11+_points:over|NBA:12+_points:over": {
-      "factor": 1.0,
-      "n": 8,
-      "both_wins": 2,
-      "observed_joint": 0.25,
-      "expected_joint": 0.31372,
-      "raw_ratio": 0.7969
+      "factor": 1.001,
+      "n": 9,
+      "both_wins": 3,
+      "observed_joint": 0.33333,
+      "expected_joint": 0.31058,
+      "raw_ratio": 1.0733
     },
     "NBA:7+_points:over|NBA:8+_points:over": {
       "factor": 1.0,
@@ -1355,11 +1355,11 @@
     },
     "NBA:10+_points:over|NBA:8+_points:over": {
       "factor": 1.0,
-      "n": 4,
-      "both_wins": 0,
-      "observed_joint": 0.0,
-      "expected_joint": 0.28619,
-      "raw_ratio": 0.6
+      "n": 5,
+      "both_wins": 1,
+      "observed_joint": 0.2,
+      "expected_joint": 0.3112,
+      "raw_ratio": 0.6427
     },
     "NBA:10+_points:over|NBA:9+_points:over": {
       "factor": 1.0049,
@@ -1411,18 +1411,18 @@
     },
     "NBA:11+_points:over|NBA:8+_points:over": {
       "factor": 1.0,
-      "n": 4,
-      "both_wins": 0,
-      "observed_joint": 0.0,
-      "expected_joint": 0.51921,
+      "n": 5,
+      "both_wins": 1,
+      "observed_joint": 0.2,
+      "expected_joint": 0.48841,
       "raw_ratio": 0.6
     },
     "NBA:12+_points:over|NBA:8+_points:over": {
       "factor": 1.0,
-      "n": 3,
-      "both_wins": 0,
-      "observed_joint": 0.0,
-      "expected_joint": 0.51144,
+      "n": 4,
+      "both_wins": 1,
+      "observed_joint": 0.25,
+      "expected_joint": 0.46394,
       "raw_ratio": 0.6
     },
     "NBA:11+_points:over|NBA:9+_points:over": {
@@ -1514,11 +1514,11 @@
       "raw_ratio": 1.35
     },
     "NBA:10+_points:over|NBA:11+_points:over": {
-      "factor": 1.0097,
-      "n": 10,
-      "both_wins": 7,
-      "observed_joint": 0.7,
-      "expected_joint": 0.33426,
+      "factor": 1.0146,
+      "n": 11,
+      "both_wins": 8,
+      "observed_joint": 0.72727,
+      "expected_joint": 0.33707,
       "raw_ratio": 1.35
     },
     "NBA:10+_points:over|NBA:6+_points:over": {
@@ -1531,11 +1531,11 @@
     },
     "NBA:10+_points:over|NBA:12+_points:over": {
       "factor": 1.0,
-      "n": 3,
-      "both_wins": 1,
-      "observed_joint": 0.33333,
-      "expected_joint": 0.30643,
-      "raw_ratio": 1.0878
+      "n": 4,
+      "both_wins": 2,
+      "observed_joint": 0.5,
+      "expected_joint": 0.31018,
+      "raw_ratio": 1.35
     },
     "NBA:15+_points:over|NBA:6+_points:over": {
       "factor": 1.0,
@@ -1624,8 +1624,16 @@
       "observed_joint": 0.0,
       "expected_joint": 0.51387,
       "raw_ratio": 0.6
+    },
+    "NFL:1+_receiving_yards:over|NFL:23+_receiving_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 1,
+      "observed_joint": 1.0,
+      "expected_joint": 0.51144,
+      "raw_ratio": 1.35
     }
   },
   "profiles": {},
-  "updated_at": "2026-12-11T06:11:11.405792+00:00"
+  "updated_at": "2026-12-11T07:25:04.102490+00:00"
 }
