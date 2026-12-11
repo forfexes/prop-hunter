@@ -54,13 +54,16 @@ def _roster(code, day, get_json):
 def _fixture_portrait(player, teams, cards):
     day = datetime.now(timezone.utc).date()
     name = cards._norm(player)
-    matches = [
-        row for code in teams for row in _roster(code, day, cards._get_json)
+    matches = {
+        (code, str(row.get("id") or ""))
+        for code in teams for row in _roster(code, day, cards._get_json)
         if name in {cards._norm(row.get("fullName")), cards._norm(row.get("displayName"))}
-    ]
-    if len(matches) != 1 or not str(matches[0].get("id") or "").isdigit():
+    }
+    if len(matches) != 1:
         raise ValueError("NFL athlete is not unique across the two fixture rosters")
-    player_id = matches[0]["id"]
+    (_, player_id), = matches
+    if not player_id.isdigit():
+        raise ValueError("NFL athlete is not unique across the two fixture rosters")
     portrait = cards._get_image(f"https://a.espncdn.com/i/headshots/nfl/players/full/{player_id}.png")
     if portrait is None:
         raise ValueError("Verified NFL cutout unavailable")

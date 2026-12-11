@@ -27,6 +27,25 @@ def test_transient_photo_errors_are_retryable():
         assert get.call_count == 2
 
 
+def test_fixture_portrait_deduplicates_only_the_same_team_and_espn_id():
+    import pytest
+    from prop_hunter_nfl_cards import _fixture_portrait
+
+    player = {"fullName": "QA Athlete", "id": "1234"}
+    portrait = Image.new("RGBA", (4, 4))
+    portrait.putpixel((1, 1), (255, 255, 255, 255))
+    rosters = {"min": [player, dict(player, id=1234)], "chi": []}
+    with patch("prop_hunter_nfl_cards._roster", side_effect=lambda code, *_: rosters[code]), \
+         patch.object(cards, "_get_image", return_value=portrait) as fetch:
+        assert _fixture_portrait("QA Athlete", ("min", "chi"), cards) is portrait
+        fetch.assert_called_once_with("https://a.espncdn.com/i/headshots/nfl/players/full/1234.png")
+        for conflicting in ([player], [dict(player, id="5678")]):
+            rosters["chi"] = conflicting
+            with pytest.raises(ValueError, match="not unique"):
+                _fixture_portrait("QA Athlete", ("min", "chi"), cards)
+        fetch.assert_called_once()
+
+
 def test_nfl_cards_offline():
     tree = ast.parse(Path("prophunter_core_1391.py").read_text())
     names = {"_payload_card_image", "send_telegram"}
