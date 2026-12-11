@@ -96,6 +96,8 @@ assert saved[0]['games_total']==7
 assert saved[0]['features']['retained_games_total']==15
 assert saved[0]['features']['last_15']['rebounds_avg']==round(sum(x['rebounds'] for x in current)/7,4)
 assert 'historical_last_15' in saved[0]['features']
+assert saved[0]['features']['last_30_games_available'] == 7
+assert 'last_30' not in saved[0]['features']
 print('CURRENT SEASON FORM / NO FABRICATED EDGE REGRESSIONS PASSED')
 
 saved=[]
@@ -104,6 +106,21 @@ with patch.object(fw,'datetime',Clock),patch.dict(os.environ,{'PH_FEATURE_LEAGUE
 read.assert_called_once_with('NBA')
 assert len(saved)==1 and saved[0]['league']=='NBA'
 print('LEAGUE-SCOPED FEATURE WRITE GUARD PASSED')
+
+class DecemberClock(datetime):
+    @classmethod
+    def now(cls, tz=None):
+        return datetime(2026, 12, 11, tzinfo=timezone.utc)
+
+saved = []
+l30_rows = [dict(current[0], game_id=f'full{i}', game_date=(date(2026, 12, 10) - timedelta(days=i)).isoformat(), rebounds=i) for i in range(30)]
+with patch.object(fw, 'datetime', DecemberClock), patch.object(fb, 'load_feature_logs', return_value=l30_rows), patch.object(fb, 'safe_json_write'), patch.object(fb, 'upsert_rows', side_effect=lambda table, batch, key: saved.extend(batch)):
+    fb.main()
+assert saved[0]['games_total'] == 15
+assert saved[0]['features']['last_15']['rebounds_avg'] == 7
+assert saved[0]['features']['last_30_games_available'] == 30
+assert saved[0]['features']['last_30']['rebounds_avg'] == 14.5
+print('L30 FULL CURRENT-SEASON WINDOW REGRESSION PASSED')
 
 # A row deleted behind the reader must not shift the next page and lose id 3.
 state={'rows':[{'id':i,'league':'NBA'} for i in range(1,6)],'calls':0}
@@ -116,14 +133,14 @@ class Page:
     def eq(self,k,v):self.scope=v;return self
     def gt(self,k,v):self.last=v;return self
     def execute(self):
-        batch=[r for r in state['rows'] if (self.last is None or r['id']>self.last) and (not self.scope or r['league']==self.scope)][:self.size]
+        batch=[r for r in state['rows'] if (self.last is None or r['id']>self.last) and (not self.scope or r['league']==self.scope)][:min(self.size, 2)]
         state['calls']+=1
         if state['calls']==1:state['rows']=state['rows'][1:]
         return SimpleNamespace(data=batch)
 class Client:
     def table(self,*a):return Page()
 with patch.object(fb,'supabase_client',return_value=Client()):
-    got=fb.load_feature_logs('NBA',page_size=2)
+    got=fb.load_feature_logs('NBA',page_size=3)
 assert [r['id'] for r in got]==[1,2,3,4,5],got
 with patch.object(fb,'supabase_client',return_value=None):
     try:fb.load_feature_logs()
