@@ -150,13 +150,12 @@ def load_feature_logs(scope="", page_size=1000):
             raise RuntimeError("Feature pagination did not advance")
         rows.extend(batch)
         last_id=next_id
-        if len(batch)<page_size:break
     return rows
 
 
 def main():
-    # Read the full retained history with deterministic paging. The retention job
-    # caps each sport/league/player at 15 games, so L5/L10/L15 stay complete.
+    # Read the full retained history. Keep the existing short-window sample
+    # and report an L30 profile only when 30 current-season games are observed.
     scope = str(__import__("os").getenv("PH_FEATURE_LEAGUE", "")).strip().upper()
     logs=load_feature_logs(scope)
     g=defaultdict(list)
@@ -169,7 +168,8 @@ def main():
     for (sport,league,nk),items in g.items():
         items.sort(key=lambda x:str(x.get("game_date") or x.get("created_at") or ""), reverse=True)
         historical = items[:15]
-        items = select_form_rows(items, league)
+        current = select_form_rows(items, league, limit=30)
+        items = current[:15]
         feat={"games_total":len(items),"retained_games_total":len(historical),
               "last_game_date":items[0].get("game_date") if items else None,
               **form_context(historical,league)}
@@ -180,8 +180,16 @@ def main():
             shot_context = observed_nba_shot_context(items)
             if shot_context:
                 feat["nba_shot_zones"] = shot_context
-        for n in [5,10,15]:
-            sub=items[:n]; feat[f"last_{n}"]={}
+        windows = {n: items[:n] for n in (5, 10, 15)}
+        # Without a shared game ID, two feeds can describe the same match.
+        # Withhold L30 if distinct games cannot be established. MLB game IDs
+        # distinguish the two games of a doubleheader.
+        game_keys = [row.get("game_id") if league == "MLB" else row.get("game_date") for row in current]
+        feat["last_30_games_available"] = len({key for key in game_keys if key})
+        if feat["last_30_games_available"] == 30:
+            windows[30] = current
+        for n, sub in windows.items():
+            feat[f"last_{n}"]={}
             for st in STATS:
                 a=avg(sub,st)
                 if a is not None: feat[f"last_{n}"][f"{st}_avg"]=a
