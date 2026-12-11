@@ -4122,6 +4122,28 @@ def gather(sport_filter=None):
                         }.get(sk, "?")
                     dec = raw.get("decimal_odds") or raw.get("odds_decimal") or 0
                     if not dec or dec<=1: continue
+                    feats = {"odds_observed": True, "price_type": "sportsbook_observed",
+                             "source": "oddspapi", "bookmaker": raw.get("bookmaker")}
+                    commence = None
+                    # OddsPapi attaches changedAt to this individual player/outcome
+                    # price. Never substitute fixture or ingestion timestamps.
+                    if (raw.get("source") == "oddspapi"
+                            and raw.get("source_payload_observed") is True
+                            and raw.get("active") is True
+                            and raw.get("cache_fallback") is not True
+                            and raw.get("source_event_id")
+                            and str(raw.get("odds_payload_fixture_id") or "") == str(raw["source_event_id"])
+                            and raw.get("player_id") and raw.get("market_id") and raw.get("outcome_id")
+                            and raw.get("direction") in {"over", "under"}
+                            and raw.get("line") is not None):
+                        from prop_hunter_combo_prices import _formula_datetime
+                        receipt = _formula_datetime(raw.get("changed_at"))
+                        kickoff = _formula_datetime(raw.get("commence_time"))
+                        payload_kickoff = _formula_datetime(raw.get("odds_payload_start_time"))
+                        if receipt and kickoff and kickoff == payload_kickoff and receipt < kickoff:
+                            commence = kickoff
+                            feats.update(quote_observed_at=receipt.isoformat(),
+                                         source_event_id=str(raw["source_event_id"]))
                     p = Prop(
                         player=raw.get("player_name",""),
                         market=raw.get("market") or raw.get("market_key", ""),
@@ -4130,7 +4152,8 @@ def gather(sport_filter=None):
                         sport=sport_label,
                         game=f"{raw.get('away_team','')} @ {raw.get('home_team','')}",
                         direction=(raw.get("direction") or ("over" if "over" in (raw.get("selection","")).lower() or "+" in (raw.get("selection","")).lower() else "under" if "under" in (raw.get("selection","")).lower() else "yes")), 
-                        features={"odds_observed": True, "price_type": "sportsbook_observed", "source": "oddspapi", "bookmaker": raw.get("bookmaker")},
+                        commence_time=commence,
+                        features=feats,
                         emoji=SPORTS.get(sk,SPORTS["baseball_mlb"]).emoji,
                     )
                     all_props.append(p)

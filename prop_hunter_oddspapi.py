@@ -480,6 +480,8 @@ def parse_odds_payload(
                         "source_payload_observed": True,
                         "active": True,
                         "changed_at": pdata.get("changedAt"),
+                        "odds_payload_fixture_id": data.get("fixtureId"),
+                        "odds_payload_start_time": data.get("startTime"),
                         "raw": {
                             "market_id": mid,
                             "outcome_id": oid,
