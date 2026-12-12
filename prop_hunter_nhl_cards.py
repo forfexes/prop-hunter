@@ -13,6 +13,15 @@ from prop_hunter_nhl_offline_layout import render
 
 API = "https://api-web.nhle.com/v1"
 
+# Exact, league-scoped source labels seen in DraftKings/BetRivers.
+# The code still has to exist in NHL standings and the ordered pair and kickoff
+# must still match exactly one official schedule row.
+_NHL_SOURCE_ALIASES = {
+    "ny rangers": "NYR", "ny islanders": "NYI", "det red wings": "DET",
+    "car hurricanes": "CAR", "phi flyers": "PHI", "cgy flames": "CGY",
+    "sj sharks": "SJS", "la kings": "LAK",
+}
+
 
 @lru_cache(maxsize=32)
 def _official_crest(code, league):
@@ -103,11 +112,20 @@ def _legacy_render_nhl_pick(pick, details, cards, *, formula_quote=None):
         # and full names take precedence over the cross-sport alias table.
         code = raw.upper() if raw.upper() in teams else aliases.get(name_key(raw))
         if code is None:
-            canonical, _ = normalized_team(raw, "nhl")
+            exact = _NHL_SOURCE_ALIASES.get(" ".join(raw.casefold().split()))
+            if exact in teams:
+                code = exact
+        if code is None:
+            canonical, reason = normalized_team(raw, "nhl")
             key = str(canonical or "").upper()
             code = key if key in teams else aliases.get(name_key(canonical))
         if code is None:
-            raise ValueError("Unknown NHL fixture team")
+            label = " ".join(raw.casefold().split())
+            if not label or label in {"unknown", "n/a", "tbd", "home", "away", "team 1", "team 2"}:
+                raise ValueError("NHL_TEAM_IDENTITY_BLOCKED reason=placeholder")
+            if reason.startswith("team_league_conflict:"):
+                raise ValueError("NHL_TEAM_IDENTITY_BLOCKED reason=wrong_league")
+            raise ValueError("NHL_TEAM_IDENTITY_BLOCKED reason=noncanonical")
         return code
 
     if kind == "single":
