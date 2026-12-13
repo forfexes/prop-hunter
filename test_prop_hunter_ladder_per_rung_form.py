@@ -52,7 +52,7 @@ class PerRungFormQA(unittest.TestCase):
     def test_different_thresholds_different_visible_l5_l10_l15(self):
         seen = self.run_card(4)
         per_rung = [(xy, text) for xy, text, kw in seen
-                    if xy[0] == 378 and "L5" in text]
+                    if xy[0] == ladder.FORM_X and "L5" in text]
         self.assertEqual(len(per_rung),4)
         self.assertEqual([text for _, text in per_rung], [
             "L5 1/5 · L10 3/10 · L15 5/15",
@@ -66,13 +66,18 @@ class PerRungFormQA(unittest.TestCase):
     def test_six_rungs_keep_unknown_values_unknown(self):
         seen = self.run_card(6)
         value_lines = [(xy, text, kw) for xy, text, kw in seen
-                       if xy[0]==378 and "L5" in text]
+                       if xy[0]==ladder.FORM_X and "L5" in text]
         self.assertEqual(len(value_lines),6)
         self.assertEqual(value_lines[-1][1], "L5 — · L10 — · L15 —")
         self.assertEqual(len({xy[1] for xy,_,_ in value_lines}),6)
         for xy,_,kw in value_lines:
-            self.assertEqual(kw["max_width"],205)
-            self.assertEqual(kw["size"],12)
+            self.assertEqual(kw["max_width"],238)
+            self.assertEqual(kw["size"],15)
+        from prop_hunter_owner_clean_single import _font
+        widest = "L5 5/5 · L10 10/10 · L15 15/15"
+        draw = ImageDraw.Draw(Image.new("RGB", (691, 60)))
+        self.assertLessEqual(draw.textlength(widest, font=_font(15)), 238)
+        self.assertLess(ladder.FORM_X + ladder.FORM_MAX_WIDTH / 2, 562 - 112 / 2)
         results = [(xy,text) for xy,text,_ in seen if xy[0]==562]
         self.assertEqual(len(results),6)
         self.assertTrue(all(text=="OFFEN" for _,text in results))

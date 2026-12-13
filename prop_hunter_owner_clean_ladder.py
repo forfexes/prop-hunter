@@ -15,6 +15,11 @@ from prop_hunter_owner_clean_single import (
 )
 
 
+FORM_X = 383
+FORM_MAX_WIDTH = 238
+FORM_FONT_SIZE = 15
+
+
 def _observed_form_windows(form):
     """Always print L5/L10/L15, without inventing missing gamelog samples."""
     raw = str(form or "")
@@ -76,6 +81,10 @@ def render(plate: Image.Image, *, subtitle: str, teams: list,
         y = top + i * 60
         p.rounded_rectangle((257, y, 673, y + 53), radius=10,
                             outline=(55, 208, 241, 220), width=2)
+        # Keep the small type readable after Telegram scales the image.
+        # Stay inside the left evidence slot, clear of result and quote.
+        p.rounded_rectangle((265, y + 33, 510, y + 51), radius=4,
+                            fill=(3, 16, 31, 235))
     im = Image.alpha_composite(im, tint)
     d = ImageDraw.Draw(im)
 
@@ -88,8 +97,8 @@ def render(plate: Image.Image, *, subtitle: str, teams: list,
         # Every line has its OWN verified hit counts. Showing only the
         # first threshold's form in the footer wrongly implies that all
         # priced ladder lines have identical L5/L10/L15 performance.
-        _text(d, (378, y + 43), _observed_form_windows(row.get("form")),
-              size=12, max_width=205, color=GREEN)
+        _text(d, (FORM_X, y + 42), _observed_form_windows(row.get("form")),
+              size=FORM_FONT_SIZE, max_width=FORM_MAX_WIDTH, color=GREEN)
         result = str(row.get("result") or "")
         if result:
             # Each rung has an independent, observed result. Support English
