@@ -37,8 +37,19 @@ def test_offline_basketball_source_adapters():
     ss=deepcopy(s); ss["header"]["competitions"][0]["status"]["type"]["completed"]=False
     assert not espn_summary_usage(ss,league="WNBA",game_id="123",game_date="2026-05-08")
 
+    data = deepcopy(s)
+    game = data["header"]["competitions"][0]
+    del game["status"]["period"]
+    game["competitors"] = [
+        {"id": "5", "linescores": [{"displayValue": "10"}] * 5},
+        {"id": "4", "linescores": [{"displayValue": "10"}] * 5},
+    ]
+    out = espn_summary_usage(data, league="WNBA", game_id="123", game_date="2026-05-08")
+    assert len(out) == 1 and abs(out[0]["usage_pct"] - good["usage_pct"]) < 1e-9
+    game["competitors"][1]["linescores"].pop()
+    assert not espn_summary_usage(data, league="WNBA", game_id="123", game_date="2026-05-08")
 
 
 if __name__ == "__main__":
     test_offline_basketball_source_adapters()
-    print("18 offline basketball source checks passed")
+    print("20 offline basketball source checks passed")

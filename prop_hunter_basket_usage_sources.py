@@ -172,8 +172,23 @@ def espn_summary_usage(payload, *, league, game_id, game_date):
     if not g or len(comps) != 1 or ids(comps[0].get("id")) != g:
         return []
     status = obj(comps[0].get("status"))
+    if obj(status.get("type")).get("completed") is not True:
+        return []
     period = status.get("period")
-    if obj(status.get("type")).get("completed") is not True or type(period) is not int or period < 4:
+    competitors = comps[0].get("competitors")
+    # ESPN final summary responses can omit status.period. Both official
+    # linescores must agree before falling back to their period count.
+    if isinstance(competitors, list) and len(competitors) == 2:
+        lines = [c.get("linescores") for c in competitors]
+        if all(isinstance(line, list) and line for line in lines):
+            ids_in_header = {ids(c.get("id")) for c in competitors}
+            if len(ids_in_header) != 2 or None in ids_in_header or len(lines[0]) != len(lines[1]):
+                return []
+            if period is None:
+                period = len(lines[0])
+            elif period != len(lines[0]):
+                return []
+    if type(period) is not int or period < 4:
         return []
     boxscore = obj(payload.get("boxscore"))
     teams = {}
