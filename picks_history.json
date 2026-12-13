@@ -502998,8 +502998,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.44,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-12T08:34:34.204493+00:00",
@@ -503038,7 +503038,10 @@
           },
           "gamelog_n": 15,
           "venue": "Nationwide Arena|Columbus"
-        }
+        },
+        "actual_value": 0,
+        "settled_at": "2026-12-13T02:07:33.656892+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-12",
@@ -503066,8 +503069,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.48,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-12T08:34:35.325633+00:00",
@@ -503106,7 +503109,10 @@
           },
           "gamelog_n": 15,
           "venue": "Nationwide Arena|Columbus"
-        }
+        },
+        "actual_value": 0,
+        "settled_at": "2026-12-13T02:07:33.656674+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-12",
@@ -503134,8 +503140,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.47,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-12T08:34:36.024335+00:00",
@@ -503174,7 +503180,10 @@
           },
           "gamelog_n": 15,
           "venue": "TD Garden|Boston"
-        }
+        },
+        "actual_value": 0,
+        "settled_at": "2026-12-13T02:07:33.656464+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-12",
@@ -503270,8 +503279,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "push",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-12T08:34:37.369507+00:00",
@@ -503310,7 +503319,10 @@
           },
           "gamelog_n": 15,
           "venue": "Nationwide Arena|Columbus"
-        }
+        },
+        "actual_value": 1,
+        "settled_at": "2026-12-13T02:07:33.622328+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-12",
@@ -504189,7 +504201,12 @@
               "gamelog_n": 15,
               "venue": "FedExForum|Memphis"
             },
-            "commence_time": "2026-12-12 22:00:00+00:00"
+            "commence_time": "2026-12-12 22:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T08:34:37.857304+00:00",
+            "result": "win",
+            "actual_value": 5
           },
           {
             "player": "Ousmane Dieng",
@@ -504242,7 +504259,12 @@
               "gamelog_n": 15,
               "venue": "FedExForum|Memphis"
             },
-            "commence_time": "2026-12-12 22:00:00+00:00"
+            "commence_time": "2026-12-12 22:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T08:34:37.857304+00:00",
+            "result": "win",
+            "actual_value": 5
           },
           {
             "player": "Ousmane Dieng",
@@ -504295,7 +504317,12 @@
               "gamelog_n": 15,
               "venue": "FedExForum|Memphis"
             },
-            "commence_time": "2026-12-12 22:00:00+00:00"
+            "commence_time": "2026-12-12 22:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T08:34:37.857304+00:00",
+            "result": "loss",
+            "actual_value": 5
           }
         ],
         "odds": 3.05,
@@ -504310,7 +504337,7 @@
         "commence_time": "2026-12-12T22:00:00+00:00",
         "event_id": null,
         "probability": 0.5012,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-12T08:34:37.857304+00:00",
         "ladder_legs": [
           {
@@ -504358,7 +504385,184 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-12"
+        "date": "2026-12-12",
+        "profit": 1.69,
+        "settlement_legs": [
+          {
+            "player": "Ousmane Dieng",
+            "sport": "NBA",
+            "market": "4+ Assists",
+            "source_market": "assists",
+            "direction": "over",
+            "point": 3.5,
+            "odds": 3.05,
+            "probability": 0.5012,
+            "edge_pct": 52.9,
+            "gamelog_l15_hits": 10,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "kambi_ub",
+            "game": "Milwaukee Bucks @ Memphis Grizzlies",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-12",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 3.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 3.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 5.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 5,
+                  "avg": 3.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 4.7333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "FedExForum|Memphis"
+            },
+            "commence_time": "2026-12-12 22:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T08:34:37.857304+00:00",
+            "result": "win",
+            "actual_value": 5
+          },
+          {
+            "player": "Ousmane Dieng",
+            "sport": "NBA",
+            "market": "5+ Assists",
+            "source_market": "assists",
+            "direction": "over",
+            "point": 4.5,
+            "odds": 5.0,
+            "probability": 0.2557,
+            "edge_pct": 27.8,
+            "gamelog_l15_hits": 6,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "kambi_ub",
+            "game": "Milwaukee Bucks @ Memphis Grizzlies",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-12",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 6,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 4.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 4.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 5.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 3,
+                  "avg": 3.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 6,
+                  "avg": 4.7333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 3
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "FedExForum|Memphis"
+            },
+            "commence_time": "2026-12-12 22:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T08:34:37.857304+00:00",
+            "result": "win",
+            "actual_value": 5
+          },
+          {
+            "player": "Ousmane Dieng",
+            "sport": "NBA",
+            "market": "6+ Assists",
+            "source_market": "assists",
+            "direction": "over",
+            "point": 5.5,
+            "odds": 6.25,
+            "probability": 0.2557,
+            "edge_pct": 59.8,
+            "gamelog_l15_hits": 6,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "kambi_ub",
+            "game": "Milwaukee Bucks @ Memphis Grizzlies",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-12",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 6,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 5.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 5.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 5.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 3,
+                  "avg": 3.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 6,
+                  "avg": 4.7333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 3
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "FedExForum|Memphis"
+            },
+            "commence_time": "2026-12-12 22:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T08:34:37.857304+00:00",
+            "result": "loss",
+            "actual_value": 5
+          }
+        ]
       },
       {
         "type": "ladder",
@@ -504375,7 +504579,7 @@
             "source_market": "points",
             "direction": "under",
             "point": 12.5,
-            "odds": 1.4167,
+            "odds": 1.42,
             "probability": 0.8013,
             "edge_pct": 13.5,
             "gamelog_l15_hits": 14,
@@ -504419,7 +504623,12 @@
               "gamelog_n": 15,
               "venue": "FedExForum|Memphis"
             },
-            "commence_time": "2026-12-12 22:00:00+00:00"
+            "commence_time": "2026-12-12 22:00:00+00:00",
+            "stake": 0.25,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T08:34:38.589547+00:00",
+            "result": "loss",
+            "actual_value": 19
           },
           {
             "player": "Zach Edey",
@@ -504472,7 +504681,12 @@
               "gamelog_n": 15,
               "venue": "FedExForum|Memphis"
             },
-            "commence_time": "2026-12-12 22:00:00+00:00"
+            "commence_time": "2026-12-12 22:00:00+00:00",
+            "stake": 0.25,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T08:34:38.589547+00:00",
+            "result": "loss",
+            "actual_value": 19
           },
           {
             "player": "Zach Edey",
@@ -504525,7 +504739,12 @@
               "gamelog_n": 15,
               "venue": "FedExForum|Memphis"
             },
-            "commence_time": "2026-12-12 22:00:00+00:00"
+            "commence_time": "2026-12-12 22:00:00+00:00",
+            "stake": 0.25,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T08:34:38.589547+00:00",
+            "result": "loss",
+            "actual_value": 19
           },
           {
             "player": "Zach Edey",
@@ -504578,7 +504797,12 @@
               "gamelog_n": 15,
               "venue": "FedExForum|Memphis"
             },
-            "commence_time": "2026-12-12 22:00:00+00:00"
+            "commence_time": "2026-12-12 22:00:00+00:00",
+            "stake": 0.25,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T08:34:38.589547+00:00",
+            "result": "loss",
+            "actual_value": 19
           }
         ],
         "odds": 1.42,
@@ -504593,7 +504817,7 @@
         "commence_time": "2026-12-12T22:00:00+00:00",
         "event_id": null,
         "probability": 0.8013,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-12T08:34:38.589547+00:00",
         "ladder_legs": [
           {
@@ -504651,7 +504875,242 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-12"
+        "date": "2026-12-12",
+        "profit": -1.0,
+        "settlement_legs": [
+          {
+            "player": "Zach Edey",
+            "sport": "NBA",
+            "market": "Points Under 12.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 12.5,
+            "odds": 1.42,
+            "probability": 0.8013,
+            "edge_pct": 13.5,
+            "gamelog_l15_hits": 14,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Milwaukee Bucks @ Memphis Grizzlies",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-12",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-08",
+              "gamelog_l15_hits": 14,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 12.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 12.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 6.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 8.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 14,
+                  "avg": 7.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "FedExForum|Memphis"
+            },
+            "commence_time": "2026-12-12 22:00:00+00:00",
+            "stake": 0.25,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T08:34:38.589547+00:00",
+            "result": "loss",
+            "actual_value": 19
+          },
+          {
+            "player": "Zach Edey",
+            "sport": "NBA",
+            "market": "Points Under 9.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 9.5,
+            "odds": 2.05,
+            "probability": 0.7177,
+            "edge_pct": 47.1,
+            "gamelog_l15_hits": 13,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Milwaukee Bucks @ Memphis Grizzlies",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-12",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-08",
+              "gamelog_l15_hits": 13,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 9.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 9.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 6.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 8.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 13,
+                  "avg": 7.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "FedExForum|Memphis"
+            },
+            "commence_time": "2026-12-12 22:00:00+00:00",
+            "stake": 0.25,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T08:34:38.589547+00:00",
+            "result": "loss",
+            "actual_value": 19
+          },
+          {
+            "player": "Zach Edey",
+            "sport": "NBA",
+            "market": "Points Under 8.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 8.5,
+            "odds": 2.45,
+            "probability": 0.6413,
+            "edge_pct": 57.1,
+            "gamelog_l15_hits": 12,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Milwaukee Bucks @ Memphis Grizzlies",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-12",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-08",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 8.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 8.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 6.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 8.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 7.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "FedExForum|Memphis"
+            },
+            "commence_time": "2026-12-12 22:00:00+00:00",
+            "stake": 0.25,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T08:34:38.589547+00:00",
+            "result": "loss",
+            "actual_value": 19
+          },
+          {
+            "player": "Zach Edey",
+            "sport": "NBA",
+            "market": "Points Under 7.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 7.5,
+            "odds": 3.05,
+            "probability": 0.3733,
+            "edge_pct": 13.9,
+            "gamelog_l15_hits": 8,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Milwaukee Bucks @ Memphis Grizzlies",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-12",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-08",
+              "gamelog_l15_hits": 8,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 7.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 7.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 6.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 4,
+                  "avg": 8.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 8,
+                  "avg": 7.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "FedExForum|Memphis"
+            },
+            "commence_time": "2026-12-12 22:00:00+00:00",
+            "stake": 0.25,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T08:34:38.589547+00:00",
+            "result": "loss",
+            "actual_value": 19
+          }
+        ]
       },
       {
         "type": "ladder",
@@ -504880,7 +505339,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-12"
       }
     ],
     "cards": [
@@ -506253,39 +506713,183 @@
           },
           "leg_details": [
             {
+              "player": "Ousmane Dieng",
+              "sport": "NBA",
               "market": "4+ Assists",
-              "odds": 3.05,
-              "stake": 0.34,
-              "point": 3.5,
+              "source_market": "assists",
               "direction": "over",
+              "point": 3.5,
+              "odds": 3.05,
               "probability": 0.5012,
               "edge_pct": 52.9,
-              "bookmaker": "kambi_ub"
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "kambi_ub",
+              "game": "Milwaukee Bucks @ Memphis Grizzlies",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-12",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-10",
+                "gamelog_l15_hits": 10,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 3.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 3.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 4,
+                    "avg": 5.4
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 5,
+                    "avg": 3.6
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 10,
+                    "avg": 4.7333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 6
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "FedExForum|Memphis"
+              },
+              "commence_time": "2026-12-12 22:00:00+00:00",
+              "stake": 0.34,
+              "date": "2026-12-12",
+              "created_at": "2026-12-12T08:34:37.857304+00:00",
+              "result": "win",
+              "actual_value": 5
             },
             {
+              "player": "Ousmane Dieng",
+              "sport": "NBA",
               "market": "5+ Assists",
-              "odds": 5.0,
-              "stake": 0.33,
-              "point": 4.5,
+              "source_market": "assists",
               "direction": "over",
+              "point": 4.5,
+              "odds": 5.0,
               "probability": 0.2557,
               "edge_pct": 27.8,
-              "bookmaker": "kambi_ub"
+              "gamelog_l15_hits": 6,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "kambi_ub",
+              "game": "Milwaukee Bucks @ Memphis Grizzlies",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-12",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-10",
+                "gamelog_l15_hits": 6,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 4.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 4.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 5.4
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 3,
+                    "avg": 3.6
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 6,
+                    "avg": 4.7333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 3
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "FedExForum|Memphis"
+              },
+              "commence_time": "2026-12-12 22:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-12",
+              "created_at": "2026-12-12T08:34:37.857304+00:00",
+              "result": "win",
+              "actual_value": 5
             },
             {
+              "player": "Ousmane Dieng",
+              "sport": "NBA",
               "market": "6+ Assists",
-              "odds": 6.25,
-              "stake": 0.33,
-              "point": 5.5,
+              "source_market": "assists",
               "direction": "over",
+              "point": 5.5,
+              "odds": 6.25,
               "probability": 0.2557,
               "edge_pct": 59.8,
-              "bookmaker": "kambi_ub"
+              "gamelog_l15_hits": 6,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "kambi_ub",
+              "game": "Milwaukee Bucks @ Memphis Grizzlies",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-12",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-10",
+                "gamelog_l15_hits": 6,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 5.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 5.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 5.4
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 3,
+                    "avg": 3.6
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 6,
+                    "avg": 4.7333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 3
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "FedExForum|Memphis"
+              },
+              "commence_time": "2026-12-12 22:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-12",
+              "created_at": "2026-12-12T08:34:37.857304+00:00",
+              "result": "loss",
+              "actual_value": 5
             }
           ],
-          "result": "pending",
+          "result": "win",
           "actual_value": null,
-          "profit": null,
+          "profit": 1.69,
           "stake": 1.0,
           "commence_time": "2026-12-12T22:00:00+00:00",
           "game_date": null,
@@ -506364,8 +506968,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 12.12.2026\n\n🏀 Ousmane Dieng\n🏟 Milwaukee Bucks @ Memphis Grizzlies\n\n• 4+ Assists @3.05 → 0.34u\n  📈 Prob konservativ 50% · EV konservativ +52.9% · L15 10/15\n• 5+ Assists @5.00 → 0.33u\n  📈 Prob konservativ 26% · EV konservativ +27.8% · L15 6/15\n• 6+ Assists @6.25 → 0.33u\n  📈 Prob konservativ 26% · EV konservativ +59.8% · L15 6/15\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-12T22:02:38.125273+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 12.12.2026\n\n🏀 Ousmane Dieng\n🏟 Milwaukee Bucks @ Memphis Grizzlies\n\n✅ 4+ Assists @3.05 → 0.34u · Ergebnis 5 · +0.70u\n  📈 Prob konservativ 50% · EV konservativ +52.9% · L15 10/15\n✅ 5+ Assists @5.00 → 0.33u · Ergebnis 5 · +1.32u\n  📈 Prob konservativ 26% · EV konservativ +27.8% · L15 6/15\n❌ 6+ Assists @6.25 → 0.33u · Ergebnis 5 · -0.33u\n  📈 Prob konservativ 26% · EV konservativ +59.8% · L15 6/15\n\n\n🏁 Auswertung: 1✅ 0❌ · +1.69u\n@prophunter",
+        "settlement_updated_at": "2026-12-13T02:12:04.445649+00:00",
+        "ladder_rung_version": 3
       },
       {
         "created_at": "2026-12-12T08:34:39.092773+00:00",
@@ -506396,49 +507001,241 @@
           },
           "leg_details": [
             {
+              "player": "Zach Edey",
+              "sport": "NBA",
               "market": "Points Under 12.5",
-              "odds": 1.42,
-              "stake": 0.25,
-              "point": 12.5,
+              "source_market": "points",
               "direction": "under",
+              "point": 12.5,
+              "odds": 1.42,
               "probability": 0.8013,
               "edge_pct": 13.5,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 14,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Milwaukee Bucks @ Memphis Grizzlies",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-12",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-08",
+                "gamelog_l15_hits": 14,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 12.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 12.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 5,
+                    "avg": 6.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 9,
+                    "avg": 8.6
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 14,
+                    "avg": 7.6
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 9
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "FedExForum|Memphis"
+              },
+              "commence_time": "2026-12-12 22:00:00+00:00",
+              "stake": 0.25,
+              "date": "2026-12-12",
+              "created_at": "2026-12-12T08:34:38.589547+00:00",
+              "result": "loss",
+              "actual_value": 19
             },
             {
+              "player": "Zach Edey",
+              "sport": "NBA",
               "market": "Points Under 9.5",
-              "odds": 2.05,
-              "stake": 0.25,
-              "point": 9.5,
+              "source_market": "points",
               "direction": "under",
+              "point": 9.5,
+              "odds": 2.05,
               "probability": 0.7177,
               "edge_pct": 47.1,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 13,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Milwaukee Bucks @ Memphis Grizzlies",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-12",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-08",
+                "gamelog_l15_hits": 13,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 9.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 9.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 5,
+                    "avg": 6.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 8,
+                    "avg": 8.6
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 13,
+                    "avg": 7.6
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 8
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "FedExForum|Memphis"
+              },
+              "commence_time": "2026-12-12 22:00:00+00:00",
+              "stake": 0.25,
+              "date": "2026-12-12",
+              "created_at": "2026-12-12T08:34:38.589547+00:00",
+              "result": "loss",
+              "actual_value": 19
             },
             {
+              "player": "Zach Edey",
+              "sport": "NBA",
               "market": "Points Under 8.5",
-              "odds": 2.45,
-              "stake": 0.25,
-              "point": 8.5,
+              "source_market": "points",
               "direction": "under",
+              "point": 8.5,
+              "odds": 2.45,
               "probability": 0.6413,
               "edge_pct": 57.1,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Milwaukee Bucks @ Memphis Grizzlies",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-12",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-08",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 8.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 8.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 4,
+                    "avg": 6.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 8.6
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 12,
+                    "avg": 7.6
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 8
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "FedExForum|Memphis"
+              },
+              "commence_time": "2026-12-12 22:00:00+00:00",
+              "stake": 0.25,
+              "date": "2026-12-12",
+              "created_at": "2026-12-12T08:34:38.589547+00:00",
+              "result": "loss",
+              "actual_value": 19
             },
             {
+              "player": "Zach Edey",
+              "sport": "NBA",
               "market": "Points Under 7.5",
-              "odds": 3.05,
-              "stake": 0.25,
-              "point": 7.5,
+              "source_market": "points",
               "direction": "under",
+              "point": 7.5,
+              "odds": 3.05,
               "probability": 0.3733,
               "edge_pct": 13.9,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 8,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Milwaukee Bucks @ Memphis Grizzlies",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-12",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-08",
+                "gamelog_l15_hits": 8,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 7.5,
+                "gamelog_l15_direction": "under",
+                "recent_form": {
+                  "version": 1,
+                  "line": 7.5,
+                  "direction": "under",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 6.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 4,
+                    "avg": 8.6
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 8,
+                    "avg": 7.6
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 5
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "FedExForum|Memphis"
+              },
+              "commence_time": "2026-12-12 22:00:00+00:00",
+              "stake": 0.25,
+              "date": "2026-12-12",
+              "created_at": "2026-12-12T08:34:38.589547+00:00",
+              "result": "loss",
+              "actual_value": 19
             }
           ],
-          "result": "pending",
+          "result": "loss",
           "actual_value": null,
-          "profit": null,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-12T22:00:00+00:00",
           "game_date": null,
@@ -506537,8 +507334,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 12.12.2026\n\n🏀 Zach Edey\n🏟 Milwaukee Bucks @ Memphis Grizzlies\n\n• Points Under 12.5 @1.42 → 0.25u\n  📈 Prob konservativ 80% · EV konservativ +13.5% · L15 14/15\n• Points Under 9.5 @2.05 → 0.25u\n  📈 Prob konservativ 72% · EV konservativ +47.1% · L15 13/15\n• Points Under 8.5 @2.45 → 0.25u\n  📈 Prob konservativ 64% · EV konservativ +57.1% · L15 12/15\n• Points Under 7.5 @3.05 → 0.25u\n  📈 Prob konservativ 37% · EV konservativ +13.9% · L15 8/15\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-12T22:02:44.159954+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 12.12.2026\n\n🏀 Zach Edey\n🏟 Milwaukee Bucks @ Memphis Grizzlies\n\n❌ Points Under 12.5 @1.42 → 0.25u · Ergebnis 19 · -0.25u\n  📈 Prob konservativ 80% · EV konservativ +13.5% · L15 14/15\n❌ Points Under 9.5 @2.05 → 0.25u · Ergebnis 19 · -0.25u\n  📈 Prob konservativ 72% · EV konservativ +47.1% · L15 13/15\n❌ Points Under 8.5 @2.45 → 0.25u · Ergebnis 19 · -0.25u\n  📈 Prob konservativ 64% · EV konservativ +57.1% · L15 12/15\n❌ Points Under 7.5 @3.05 → 0.25u · Ergebnis 19 · -0.25u\n  📈 Prob konservativ 37% · EV konservativ +13.9% · L15 8/15\n\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-13T02:12:10.105053+00:00",
+        "ladder_rung_version": 3
       },
       {
         "created_at": "2026-12-12T23:27:27.459447+00:00",
@@ -506644,13 +507442,13 @@
             "venue": "Xfinity Mobile Arena|Philadelphia"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
-          "commence_time": null,
+          "commence_time": "2026-12-13T00:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-12",
           "team": "",
           "combo_scope": null,
           "probability": 0.8577,
@@ -506663,7 +507461,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 12.12.2026\n\n🏀 LeBron James\n🏟 Orlando Magic @ Philadelphia 76ers\n\n• blocks Under 1.5 @1.82 → 1.0u\n📈 Prob 86% · Edge +30.8% · Confidence 98/100\n💡 src:kambi_ub | Form L5 5/5 · L15 avg 0.6, 93% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-13T02:12:15.755553+00:00"
       },
       {
         "created_at": "2026-12-12T23:27:27.459468+00:00",
@@ -506769,13 +507570,13 @@
             "venue": "Capital One Arena|Washington"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
-          "commence_time": null,
+          "commence_time": "2026-12-13T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-12",
           "team": "",
           "combo_scope": null,
           "probability": 0.8177,
@@ -506788,7 +507589,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 12.12.2026\n\n🏀 Brandon Miller\n🏟 Charlotte Hornets @ Washington Wizards\n\n• blocks Under 1.5 @1.83 → 1.0u\n📈 Prob 82% · Edge +27.1% · Confidence 96/100\n💡 src:kambi_ub | Form L5 5/5 · L15 avg 0.7, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-13T02:12:21.570220+00:00"
       },
       {
         "created_at": "2026-12-12T23:27:27.459474+00:00",
@@ -506894,13 +507698,13 @@
             "venue": "Capital One Arena|Washington"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
-          "commence_time": null,
+          "commence_time": "2026-12-13T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-12",
           "team": "",
           "combo_scope": null,
           "probability": 0.7943,
@@ -506913,7 +507717,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 12.12.2026\n\n🏀 Naz Reid\n🏟 Charlotte Hornets @ Washington Wizards\n\n• blocks Under 1.5 @1.85 → 1.0u\n📈 Prob 79% · Edge +25.4% · Confidence 95/100\n💡 src:kambi_ub | Form L5 5/5 · L15 avg 0.5, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-13T02:12:27.422019+00:00"
       },
       {
         "created_at": "2026-12-12T23:27:27.459480+00:00",
@@ -507135,13 +507942,13 @@
             "venue": "Xfinity Mobile Arena|Philadelphia"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
-          "commence_time": null,
+          "commence_time": "2026-12-13T00:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-12",
           "team": "",
           "combo_scope": null,
           "probability": 0.7369,
@@ -507154,7 +507961,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 12.12.2026\n\n🏀 Wendell Carter Jr.\n🏟 ORL Magic @ PHI 76ers\n\n• blocks Over 0.5 @1.93 → 1.0u\n📈 Prob 74% · Edge +21.9% · Confidence 92/100\n💡 src:betrivers | Form L5 4/5 · L15 avg 1.1, 73% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-13T02:12:33.117372+00:00"
       },
       {
         "created_at": "2026-12-12T23:27:27.459490+00:00",
@@ -507376,13 +508186,13 @@
             "venue": "Xfinity Mobile Arena|Philadelphia"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
-          "commence_time": null,
+          "commence_time": "2026-12-13T00:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-12",
           "team": "",
           "combo_scope": null,
           "probability": 0.7288,
@@ -507395,7 +508205,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 12.12.2026\n\n🏀 Tristan da Silva\n🏟 ORL Magic @ PHI 76ers\n\n• points Over 9.5 @1.70 → 1.0u\n📈 Prob 73% · Edge +14.1% · Confidence 86/100\n💡 src:betrivers | Form L5 3/5 · L15 avg 13.9, 73% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-13T02:12:38.856760+00:00"
       },
       {
         "created_at": "2026-12-12T23:27:27.459498+00:00",
@@ -507500,13 +508313,13 @@
             "venue": "Xfinity Mobile Arena|Philadelphia"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
-          "commence_time": null,
+          "commence_time": "2026-12-13T00:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-12",
           "team": "",
           "combo_scope": null,
           "probability": 0.7071,
@@ -507519,7 +508332,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 12.12.2026\n\n🏀 Jalen Suggs\n🏟 Orlando Magic @ Philadelphia 76ers\n\n• blocks Under 1.5 @1.95 → 1.0u\n📈 Prob 71% · Edge +19.4% · Confidence 90/100\n💡 src:kambi_ub | Form L5 5/5 · L15(+1 Vorsaison) avg 0.3, 93% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-13T02:12:44.601932+00:00"
       },
       {
         "created_at": "2026-12-12T23:27:27.459502+00:00",
@@ -507737,13 +508553,13 @@
             "venue": "Capital One Arena|Washington"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-13T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-12",
           "team": "",
           "combo_scope": null,
           "probability": 0.6986,
@@ -507756,7 +508572,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 12.12.2026\n\n🏀 Moussa Diabate\n🏟 Charlotte Hornets @ Washington Wizards\n\n• blocks Under 1.5 @2.18 → 1.0u\n📈 Prob 70% · Edge +24.0% · Confidence 89/100\n💡 src:kambi_ub | Form L5 5/5 · L15(+2 Vorsaison) avg 0.9, 73% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-13T02:12:50.467785+00:00"
       },
       {
         "created_at": "2026-12-12T23:27:27.459510+00:00",
@@ -507978,13 +508797,13 @@
             "venue": "Capital One Arena|Washington"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
-          "commence_time": null,
+          "commence_time": "2026-12-13T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-12",
           "team": "",
           "combo_scope": null,
           "probability": 0.676,
@@ -507997,7 +508816,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 12.12.2026\n\n🏀 Bilal Coulibaly\n🏟 CHA Hornets @ WAS Wizards\n\n• blocks Over 0.5 @1.93 → 1.0u\n📈 Prob 68% · Edge +15.8% · Confidence 85/100\n💡 src:betrivers | Form L5 3/5 · L15 avg 0.9, 66% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-13T02:12:56.360803+00:00"
       },
       {
         "created_at": "2026-12-12T23:27:27.459519+00:00",
@@ -508028,172 +508850,43 @@
           },
           "leg_details": [
             {
-              "player": "Julian Strawther",
-              "sport": "NBA",
               "market": "9+ Points",
-              "source_market": "points",
-              "direction": "over",
-              "point": 8.5,
               "odds": 2.1,
+              "stake": 0.34,
+              "point": 8.5,
+              "direction": "over",
               "probability": 0.5012,
               "edge_pct": 5.3,
-              "gamelog_l15_hits": 10,
-              "gamelog_l15_n": 15,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "bovada",
-              "game": "Denver Nuggets @ Utah Jazz",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-13",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-12-06",
-                "gamelog_l15_hits": 10,
-                "gamelog_l15_n": 15,
-                "gamelog_l15_line": 8.5,
-                "gamelog_l15_direction": "over",
-                "recent_form": {
-                  "version": 1,
-                  "line": 8.5,
-                  "direction": "over",
-                  "l5": {
-                    "n": 5,
-                    "hits": 2,
-                    "avg": 8.8
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 6,
-                    "avg": 9.7
-                  },
-                  "l15": {
-                    "n": 15,
-                    "hits": 10,
-                    "avg": 11.4
-                  },
-                  "previous": {
-                    "n": 10,
-                    "hits": 8
-                  }
-                },
-                "gamelog_n": 15,
-                "venue": "Delta Center|Salt Lake City"
-              },
-              "commence_time": "2026-12-13 02:30:00+00:00"
+              "bookmaker": "bovada"
             },
             {
-              "player": "Julian Strawther",
-              "sport": "NBA",
               "market": "10+ Points",
-              "source_market": "points",
-              "direction": "over",
-              "point": 9.5,
               "odds": 2.5,
+              "stake": 0.33,
+              "point": 9.5,
+              "direction": "over",
               "probability": 0.5012,
               "edge_pct": 25.3,
-              "gamelog_l15_hits": 10,
-              "gamelog_l15_n": 15,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "bovada",
-              "game": "Denver Nuggets @ Utah Jazz",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-13",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-12-06",
-                "gamelog_l15_hits": 10,
-                "gamelog_l15_n": 15,
-                "gamelog_l15_line": 9.5,
-                "gamelog_l15_direction": "over",
-                "recent_form": {
-                  "version": 1,
-                  "line": 9.5,
-                  "direction": "over",
-                  "l5": {
-                    "n": 5,
-                    "hits": 2,
-                    "avg": 8.8
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 6,
-                    "avg": 9.7
-                  },
-                  "l15": {
-                    "n": 15,
-                    "hits": 10,
-                    "avg": 11.4
-                  },
-                  "previous": {
-                    "n": 10,
-                    "hits": 8
-                  }
-                },
-                "gamelog_n": 15,
-                "venue": "Delta Center|Salt Lake City"
-              },
-              "commence_time": "2026-12-13 02:30:00+00:00"
+              "bookmaker": "bovada"
             },
             {
-              "player": "Julian Strawther",
-              "sport": "NBA",
               "market": "11+ Points",
-              "source_market": "points",
-              "direction": "over",
-              "point": 10.5,
               "odds": 3.05,
+              "stake": 0.33,
+              "point": 10.5,
+              "direction": "over",
               "probability": 0.4359,
               "edge_pct": 33.0,
-              "gamelog_l15_hits": 9,
-              "gamelog_l15_n": 15,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "bovada",
-              "game": "Denver Nuggets @ Utah Jazz",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-13",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-12-06",
-                "gamelog_l15_hits": 9,
-                "gamelog_l15_n": 15,
-                "gamelog_l15_line": 10.5,
-                "gamelog_l15_direction": "over",
-                "recent_form": {
-                  "version": 1,
-                  "line": 10.5,
-                  "direction": "over",
-                  "l5": {
-                    "n": 5,
-                    "hits": 2,
-                    "avg": 8.8
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 6,
-                    "avg": 9.7
-                  },
-                  "l15": {
-                    "n": 15,
-                    "hits": 9,
-                    "avg": 11.4
-                  },
-                  "previous": {
-                    "n": 10,
-                    "hits": 7
-                  }
-                },
-                "gamelog_n": 15,
-                "venue": "Delta Center|Salt Lake City"
-              },
-              "commence_time": "2026-12-13 02:30:00+00:00"
+              "bookmaker": "bovada"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-13T02:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-12",
           "team": "",
           "combo_scope": null,
           "probability": 0.5012,
@@ -508232,9 +508925,44 @@
               "bookmaker": "bovada"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "9+ Points",
+              "odds": 2.1,
+              "stake": 0.34,
+              "point": 8.5,
+              "direction": "over",
+              "probability": 0.5012,
+              "edge_pct": 5.3,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "10+ Points",
+              "odds": 2.5,
+              "stake": 0.33,
+              "point": 9.5,
+              "direction": "over",
+              "probability": 0.5012,
+              "edge_pct": 25.3,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "11+ Points",
+              "odds": 3.05,
+              "stake": 0.33,
+              "point": 10.5,
+              "direction": "over",
+              "probability": 0.4359,
+              "edge_pct": 33.0,
+              "bookmaker": "bovada"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 12.12.2026\n\n🏀 Julian Strawther\n🏟 Denver Nuggets @ Utah Jazz\n\n• 9+ Points @2.10 → 0.34u\n  📈 Prob konservativ 50% · EV konservativ +5.3% · L15 10/15\n• 10+ Points @2.50 → 0.33u\n  📈 Prob konservativ 50% · EV konservativ +25.3% · L15 10/15\n• 11+ Points @3.05 → 0.33u\n  📈 Prob konservativ 44% · EV konservativ +33.0% · L15 9/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-13T02:13:02.021592+00:00"
       }
     ]
   }
