@@ -55665,13 +55665,13 @@
           "void_reason": "nonplayer_market",
           "auto_void_local": true
         },
-        "result": "void",
-        "profit": 0.0,
+        "result": "loss",
+        "profit": -0.35,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-10-29T21:29:54.317607+00:00",
-        "actual_value": null,
-        "settled_at": "2026-11-03T01:34:03.379835+00:00",
+        "actual_value": 103,
+        "settled_at": "2026-12-13T04:06:07.988202+00:00",
         "settlement_source": "prop_hunter_results"
       },
       {
@@ -68853,7 +68853,8 @@
           "both teams total|points over 110.5|110.5|over"
         ],
         "combo_ids": [],
-        "card_kind": "single"
+        "card_kind": "single",
+        "tg_gone": true
       },
       {
         "created_at": "2026-10-29T21:30:01.389742+00:00",
@@ -69242,13 +69243,13 @@
           "void_reason": "nonplayer_market",
           "auto_void_local": true
         },
-        "result": "void",
-        "profit": 0.0,
+        "result": "loss",
+        "profit": -0.35,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-10-30T00:44:55.995107+00:00",
-        "actual_value": null,
-        "settled_at": "2026-11-03T01:34:03.379812+00:00",
+        "actual_value": 103,
+        "settled_at": "2026-12-13T04:06:07.988202+00:00",
         "settlement_source": "prop_hunter_results"
       },
       {
@@ -71933,7 +71934,8 @@
           "both teams total|points over 110.5|110.5|over"
         ],
         "combo_ids": [],
-        "card_kind": "single"
+        "card_kind": "single",
+        "tg_gone": true
       },
       {
         "created_at": "2026-10-30T00:45:03.315892+00:00",
@@ -72597,14 +72599,14 @@
           "bookmaker": "betrivers",
           "source": "betrivers_direct"
         },
-        "result": "void",
-        "profit": 0.0,
+        "result": "loss",
+        "profit": -0.39,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-11-01T05:37:28.094471+00:00",
         "settle_note": "void: Spiel nicht eindeutig im Web auflösbar (Datum/Jahr-Kollision)",
-        "actual_value": null,
-        "settled_at": "2026-11-04T14:04:12.132895+00:00",
+        "actual_value": 0,
+        "settled_at": "2026-12-13T04:02:37.856635+00:00",
         "settlement_source": "prop_hunter_results"
       },
       {
@@ -74899,7 +74901,8 @@
           "jake ferguson|receptions over 1.5|1.5|over"
         ],
         "combo_ids": [],
-        "card_kind": "single"
+        "card_kind": "single",
+        "tg_gone": true
       },
       {
         "created_at": "2026-11-01T05:37:33.252525+00:00",
@@ -79885,14 +79888,14 @@
           "bookmaker": "draftkings",
           "source": "draftkings_direct"
         },
-        "result": "void",
-        "profit": 0.0,
+        "result": "loss",
+        "profit": -0.36,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-11-04T15:43:47.973694+00:00",
         "settle_note": "void: Spiel nicht eindeutig im Web auflösbar (Datum/Jahr-Kollision)",
-        "actual_value": null,
-        "settled_at": "2026-11-13T03:16:02.264053+00:00",
+        "actual_value": 103,
+        "settled_at": "2026-12-13T04:06:07.988202+00:00",
         "settlement_source": "prop_hunter_results"
       },
       {
@@ -80797,7 +80800,9 @@
             "created_at": "2026-11-04T15:43:52.308506+00:00",
             "commence_time": "2026-11-05T03:10:00+00:00",
             "event_id": "34936999",
-            "game_id": "34936999"
+            "game_id": "34936999",
+            "result": "loss",
+            "actual_value": 103
           },
           {
             "player": "Joel Farabee",
@@ -80873,7 +80878,9 @@
             "created_at": "2026-11-04T15:43:52.308506+00:00",
             "commence_time": "2026-11-05T03:10:00+00:00",
             "event_id": "34936999",
-            "game_id": "34936999"
+            "game_id": "34936999",
+            "result": "loss",
+            "actual_value": 103
           },
           {
             "player": "Joel Farabee",
@@ -80911,11 +80918,11 @@
           }
         ],
         "settlement_decisive_leg": {
-          "player": "Ivica Zubac",
-          "market": "rebounds Over 10.5",
-          "actual_value": 4,
-          "result_id": "39b6eff2f6810d1254bd4f24ceac8e0b",
-          "official_game_id": "401909927"
+          "player": "Both Teams Total",
+          "market": "points Over 112.5",
+          "actual_value": 103,
+          "result_id": "8ebfb1d50646c6c526afc99903f821d7",
+          "official_game_id": "34936999"
         }
       },
       {
@@ -82806,7 +82813,8 @@
           "both teams total|points over 112.5|112.5|over"
         ],
         "combo_ids": [],
-        "card_kind": "single"
+        "card_kind": "single",
+        "tg_gone": true
       },
       {
         "created_at": "2026-11-04T15:43:52.669749+00:00",
@@ -127862,8 +127870,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "void",
-        "profit": 0.0,
+        "result": "win",
+        "profit": 0.15,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-11-08T04:25:23.391115+00:00",
@@ -127903,8 +127911,8 @@
           "gamelog_n": 7
         },
         "settle_note": "void: Spiel nicht eindeutig im Web auflösbar (Datum/Jahr-Kollision)",
-        "actual_value": null,
-        "settled_at": "2026-11-15T09:43:28.247606+00:00",
+        "actual_value": 29,
+        "settled_at": "2026-12-13T04:02:37.856635+00:00",
         "settlement_source": "prop_hunter_results"
       },
       {
@@ -212702,7 +212710,7 @@
           "gamelog_n": 15
         },
         "actual_value": 4,
-        "settled_at": "2026-11-11T06:28:24.404869+00:00",
+        "settled_at": "2026-11-11T13:27:41.430434+00:00",
         "settlement_source": "prop_hunter_results"
       },
       {
@@ -319379,8 +319387,8 @@
           "bookmaker": "draftkings",
           "source": "draftkings_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-11-16T07:00:38.702656+00:00",
@@ -319418,7 +319426,10 @@
             }
           },
           "gamelog_n": 15
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:04:42.525764+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-11-16",
@@ -350132,8 +350143,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-11-18T11:48:33.352513+00:00",
@@ -350171,7 +350182,10 @@
             }
           },
           "gamelog_n": 15
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:04:42.525764+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-11-18",
@@ -351389,8 +351403,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-11-18T18:52:33.742990+00:00",
@@ -351428,7 +351442,10 @@
             }
           },
           "gamelog_n": 15
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:04:42.525764+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-11-18",
@@ -364023,8 +364040,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-11-20T22:54:06.433524+00:00",
@@ -364063,7 +364080,10 @@
           },
           "gamelog_n": 15,
           "venue": "United Center|Chicago"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:04:42.525764+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-11-20",
@@ -399546,8 +399566,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-11-24T22:58:35.090303+00:00",
@@ -399586,7 +399606,10 @@
           },
           "gamelog_n": 14,
           "venue": "Kia Center|Orlando"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:04:42.525764+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-11-24",
@@ -401637,8 +401660,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-11-25T18:17:10.700513+00:00",
@@ -401677,7 +401700,10 @@
           },
           "gamelog_n": 15,
           "venue": "Spectrum Center|Charlotte"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:04:42.525764+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-11-25",
@@ -401705,8 +401731,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-11-25T18:17:11.073147+00:00",
@@ -401745,7 +401771,10 @@
           },
           "gamelog_n": 14,
           "venue": "Chase Center|San Francisco"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:04:42.525764+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-11-25",
@@ -404878,8 +404907,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-11-26T00:53:54.245427+00:00",
@@ -404918,7 +404947,10 @@
           },
           "gamelog_n": 14,
           "venue": "Chase Center|San Francisco"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:04:42.525764+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-11-26",
@@ -407523,8 +407555,8 @@
           "bookmaker": "betrivers",
           "source": "betrivers_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-11-27T03:40:36.903878+00:00",
@@ -407563,7 +407595,10 @@
           },
           "gamelog_n": 9,
           "venue": "Acrisure Stadium|Pittsburgh"
-        }
+        },
+        "actual_value": 0,
+        "settled_at": "2026-12-13T04:02:37.856635+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-11-27",
@@ -414880,8 +414915,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-11-28T00:24:25.401741+00:00",
@@ -414920,7 +414955,10 @@
           },
           "gamelog_n": 8,
           "venue": "Moda Center|Portland"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:04:42.525764+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-11-28",
@@ -421787,8 +421825,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-11-29T02:07:01.220653+00:00",
@@ -421827,7 +421865,10 @@
           },
           "gamelog_n": 10,
           "venue": "Paycor Stadium|Cincinnati"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:02:37.856635+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-11-29",
@@ -423346,8 +423387,8 @@
           "bookmaker": "betrivers",
           "source": "betrivers_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-11-29T16:38:41.295686+00:00",
@@ -423386,7 +423427,10 @@
           },
           "gamelog_n": 6,
           "venue": "Reliant Stadium|Houston"
-        }
+        },
+        "actual_value": 0,
+        "settled_at": "2026-12-13T04:02:37.856635+00:00",
+        "settlement_source": "prop_hunter_results"
       }
     ],
     "kombis": [
@@ -432066,8 +432110,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-11-30T13:34:26.575469+00:00",
@@ -432106,7 +432150,10 @@
           },
           "gamelog_n": 15,
           "venue": "Frost Bank Center|San Antonio"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:04:42.525764+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-11-30",
@@ -432631,8 +432678,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-11-30T13:34:29.862389+00:00",
@@ -432671,7 +432718,10 @@
           },
           "gamelog_n": 15,
           "venue": "Scotiabank Arena|Toronto"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:04:42.525764+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-11-30",
@@ -449842,8 +449892,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-02T14:13:59.309396+00:00",
@@ -449882,7 +449932,10 @@
           },
           "gamelog_n": 15,
           "venue": "Toyota Center (Houston)|Houston"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:04:42.525764+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-02",
@@ -450194,8 +450247,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-02T14:14:02.858432+00:00",
@@ -450234,7 +450287,10 @@
           },
           "gamelog_n": 15,
           "venue": "Moda Center|Portland"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:05:32.04838+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-02",
@@ -450688,8 +450744,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-02T14:14:06.811204+00:00",
@@ -450728,7 +450784,10 @@
           },
           "gamelog_n": 14,
           "venue": "Xfinity Mobile Arena|Philadelphia"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:04:42.525764+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-02",
@@ -450969,8 +451028,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-02T16:48:49.797247+00:00",
@@ -451009,7 +451068,10 @@
           },
           "gamelog_n": 14,
           "venue": "Xfinity Mobile Arena|Philadelphia"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:04:42.525764+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-02",
@@ -464172,8 +464234,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-04T16:24:10.052067+00:00",
@@ -464212,7 +464274,10 @@
           },
           "gamelog_n": 15,
           "venue": "Bridgestone Arena|Nashville"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:00:18.909403+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-04",
@@ -471601,8 +471666,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-06T16:43:34.551522+00:00",
@@ -471641,7 +471706,10 @@
           },
           "gamelog_n": 15,
           "venue": "Target Center|Minneapolis"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:04:42.525764+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-06",
@@ -476361,8 +476429,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-07T21:10:34.602564+00:00",
@@ -476401,7 +476469,10 @@
           },
           "gamelog_n": 15,
           "venue": "United Center|Chicago"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:05:32.04838+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-07",
@@ -476571,8 +476642,8 @@
           "bookmaker": "betrivers",
           "source": "betrivers_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-07T21:10:35.654685+00:00",
@@ -476611,7 +476682,10 @@
           },
           "gamelog_n": 15,
           "venue": "Scotiabank Arena|Toronto"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:05:32.04838+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-07",
@@ -479270,8 +479344,8 @@
           "bookmaker": "fanduel",
           "source": "fanduel_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-08T07:10:19.089983+00:00",
@@ -479310,7 +479384,10 @@
           },
           "gamelog_n": 15,
           "venue": "Scotiabank Saddledome|Calgary"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:00:18.909403+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-08",
@@ -479480,8 +479557,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-08T07:10:20.050848+00:00",
@@ -479520,7 +479597,10 @@
           },
           "gamelog_n": 15,
           "venue": "Canada Life Centre|Winnipeg"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:00:18.909403+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-08",
@@ -493225,8 +493305,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-11T08:20:04.131244+00:00",
@@ -493265,7 +493345,10 @@
           },
           "gamelog_n": 15,
           "venue": "UBS Arena|Elmont"
-        }
+        },
+        "actual_value": null,
+        "settled_at": "2026-12-13T04:00:18.909403+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-11",
@@ -503211,8 +503294,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.76,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-12T08:34:36.710742+00:00",
@@ -503251,7 +503334,10 @@
           },
           "gamelog_n": 15,
           "venue": "Xfinity Mobile Arena|Philadelphia"
-        }
+        },
+        "actual_value": 6,
+        "settled_at": "2026-12-13T03:38:03.957854+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-12",
@@ -503350,8 +503436,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.82,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-12T23:27:23.012340+00:00",
@@ -503390,7 +503476,10 @@
           },
           "gamelog_n": 15,
           "venue": "Xfinity Mobile Arena|Philadelphia"
-        }
+        },
+        "actual_value": 1,
+        "settled_at": "2026-12-13T03:38:03.723701+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-12",
@@ -503560,8 +503649,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "push",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-12T23:27:24.175072+00:00",
@@ -503600,7 +503689,10 @@
           },
           "gamelog_n": 15,
           "venue": "Little Caesars Arena|Detroit"
-        }
+        },
+        "actual_value": 1,
+        "settled_at": "2026-12-13T04:00:11.989239+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-12",
@@ -503628,8 +503720,8 @@
           "bookmaker": "betrivers",
           "source": "betrivers_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.93,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-12T23:27:24.491928+00:00",
@@ -503668,7 +503760,10 @@
           },
           "gamelog_n": 15,
           "venue": "Xfinity Mobile Arena|Philadelphia"
-        }
+        },
+        "actual_value": 1,
+        "settled_at": "2026-12-13T03:38:02.130733+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-12",
@@ -503696,8 +503791,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "push",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-12T23:27:24.822935+00:00",
@@ -503736,7 +503831,10 @@
           },
           "gamelog_n": 15,
           "venue": "Little Caesars Arena|Detroit"
-        }
+        },
+        "actual_value": 1,
+        "settled_at": "2026-12-13T04:00:11.989239+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-12",
@@ -503764,8 +503862,8 @@
           "bookmaker": "betrivers",
           "source": "betrivers_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.7,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-12T23:27:25.151052+00:00",
@@ -503804,7 +503902,10 @@
           },
           "gamelog_n": 15,
           "venue": "Xfinity Mobile Arena|Philadelphia"
-        }
+        },
+        "actual_value": 15,
+        "settled_at": "2026-12-13T03:38:01.036371+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-12",
@@ -503832,8 +503933,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.95,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-12T23:27:25.496588+00:00",
@@ -503872,7 +503973,10 @@
           },
           "gamelog_n": 15,
           "venue": "Xfinity Mobile Arena|Philadelphia"
-        }
+        },
+        "actual_value": 1,
+        "settled_at": "2026-12-13T03:38:00.796223+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-12",
@@ -503900,8 +504004,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-12T23:27:25.822994+00:00",
@@ -503940,7 +504044,10 @@
           },
           "gamelog_n": 15,
           "venue": "Little Caesars Arena|Detroit"
-        }
+        },
+        "actual_value": 2,
+        "settled_at": "2026-12-13T04:00:11.989239+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-12",
@@ -504039,8 +504146,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.81,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-12T23:27:26.499785+00:00",
@@ -504079,7 +504186,10 @@
           },
           "gamelog_n": 15,
           "venue": "United Center|Chicago"
-        }
+        },
+        "actual_value": 0,
+        "settled_at": "2026-12-13T04:00:11.989239+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-12",
@@ -505183,7 +505293,12 @@
               "gamelog_n": 15,
               "venue": "Delta Center|Salt Lake City"
             },
-            "commence_time": "2026-12-13 02:30:00+00:00"
+            "commence_time": "2026-12-13 02:30:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T23:27:27.143009+00:00",
+            "result": "win",
+            "actual_value": 17
           },
           {
             "player": "Julian Strawther",
@@ -505236,7 +505351,12 @@
               "gamelog_n": 15,
               "venue": "Delta Center|Salt Lake City"
             },
-            "commence_time": "2026-12-13 02:30:00+00:00"
+            "commence_time": "2026-12-13 02:30:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T23:27:27.143009+00:00",
+            "result": "win",
+            "actual_value": 17
           },
           {
             "player": "Julian Strawther",
@@ -505289,7 +505409,12 @@
               "gamelog_n": 15,
               "venue": "Delta Center|Salt Lake City"
             },
-            "commence_time": "2026-12-13 02:30:00+00:00"
+            "commence_time": "2026-12-13 02:30:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T23:27:27.143009+00:00",
+            "result": "win",
+            "actual_value": 17
           }
         ],
         "odds": 2.1,
@@ -505304,7 +505429,7 @@
         "commence_time": "2026-12-13T02:30:00+00:00",
         "event_id": null,
         "probability": 0.5012,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-12T23:27:27.143009+00:00",
         "ladder_legs": [
           {
@@ -505352,7 +505477,184 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-12"
+        "date": "2026-12-12",
+        "profit": 1.54,
+        "settlement_legs": [
+          {
+            "player": "Julian Strawther",
+            "sport": "NBA",
+            "market": "9+ Points",
+            "source_market": "points",
+            "direction": "over",
+            "point": 8.5,
+            "odds": 2.1,
+            "probability": 0.5012,
+            "edge_pct": 5.3,
+            "gamelog_l15_hits": 10,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Denver Nuggets @ Utah Jazz",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-13",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 8.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 8.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 8.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 9.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 11.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Delta Center|Salt Lake City"
+            },
+            "commence_time": "2026-12-13 02:30:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T23:27:27.143009+00:00",
+            "result": "win",
+            "actual_value": 17
+          },
+          {
+            "player": "Julian Strawther",
+            "sport": "NBA",
+            "market": "10+ Points",
+            "source_market": "points",
+            "direction": "over",
+            "point": 9.5,
+            "odds": 2.5,
+            "probability": 0.5012,
+            "edge_pct": 25.3,
+            "gamelog_l15_hits": 10,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Denver Nuggets @ Utah Jazz",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-13",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 9.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 9.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 8.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 9.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 11.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Delta Center|Salt Lake City"
+            },
+            "commence_time": "2026-12-13 02:30:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T23:27:27.143009+00:00",
+            "result": "win",
+            "actual_value": 17
+          },
+          {
+            "player": "Julian Strawther",
+            "sport": "NBA",
+            "market": "11+ Points",
+            "source_market": "points",
+            "direction": "over",
+            "point": 10.5,
+            "odds": 3.05,
+            "probability": 0.4359,
+            "edge_pct": 33.0,
+            "gamelog_l15_hits": 9,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Denver Nuggets @ Utah Jazz",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-13",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 10.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 10.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 8.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 9.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 11.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Delta Center|Salt Lake City"
+            },
+            "commence_time": "2026-12-13 02:30:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-12",
+            "created_at": "2026-12-12T23:27:27.143009+00:00",
+            "result": "win",
+            "actual_value": 17
+          }
+        ]
       }
     ],
     "cards": [
@@ -506555,9 +506857,9 @@
             "venue": "Xfinity Mobile Arena|Philadelphia"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 6,
+          "profit": 0.76,
           "stake": 1.0,
           "commence_time": "2026-12-13T00:30:00+00:00",
           "game_date": null,
@@ -506576,8 +506878,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 12.12.2026\n\n🏀 VJ Edgecombe\n🏟 Orlando Magic @ Philadelphia 76ers\n\n• assists Over 3.5 @1.76 → 1.0u\n📈 Prob 71% · Edge +13.7% · Confidence 84/100\n💡 src:kambi_ub | Form L5 4/5 · L15 avg 5.5, 86% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-12T22:02:32.058951+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 12.12.2026\n\n🏀 VJ Edgecombe\n🏟 Orlando Magic @ Philadelphia 76ers\n\n   ✅ • assists Over 3.5 @1.76 → 1.0u · Ergebnis 6 · +0.76u\n📈 Prob 71% · Edge +13.7% · Confidence 84/100\n💡 src:kambi_ub | Form L5 4/5 · L15 avg 5.5, 86% über Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.76u\n@prophunter",
+        "settlement_updated_at": "2026-12-13T07:26:42.747928+00:00"
       },
       {
         "created_at": "2026-12-12T08:34:39.092761+00:00",
@@ -507454,9 +507756,9 @@
             "venue": "Xfinity Mobile Arena|Philadelphia"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 1,
+          "profit": 0.82,
           "stake": 1.0,
           "commence_time": "2026-12-13T00:30:00+00:00",
           "game_date": null,
@@ -507475,8 +507777,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 12.12.2026\n\n🏀 LeBron James\n🏟 Orlando Magic @ Philadelphia 76ers\n\n• blocks Under 1.5 @1.82 → 1.0u\n📈 Prob 86% · Edge +30.8% · Confidence 98/100\n💡 src:kambi_ub | Form L5 5/5 · L15 avg 0.6, 93% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-13T03:43:56.553376+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 12.12.2026\n\n🏀 LeBron James\n🏟 Orlando Magic @ Philadelphia 76ers\n\n   ✅ • blocks Under 1.5 @1.82 → 1.0u · Ergebnis 1 · +0.82u\n📈 Prob 86% · Edge +30.8% · Confidence 98/100\n💡 src:kambi_ub | Form L5 5/5 · L15 avg 0.6, 93% unter Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.82u\n@prophunter",
+        "settlement_updated_at": "2026-12-13T07:26:48.093445+00:00"
       },
       {
         "created_at": "2026-12-12T23:27:27.459468+00:00",
@@ -507954,9 +508256,9 @@
             "venue": "Xfinity Mobile Arena|Philadelphia"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 1,
+          "profit": 0.93,
           "stake": 1.0,
           "commence_time": "2026-12-13T00:30:00+00:00",
           "game_date": null,
@@ -507975,8 +508277,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 12.12.2026\n\n🏀 Wendell Carter Jr.\n🏟 ORL Magic @ PHI 76ers\n\n• blocks Over 0.5 @1.93 → 1.0u\n📈 Prob 74% · Edge +21.9% · Confidence 92/100\n💡 src:betrivers | Form L5 4/5 · L15 avg 1.1, 73% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-13T03:44:12.299832+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 12.12.2026\n\n🏀 Wendell Carter Jr.\n🏟 ORL Magic @ PHI 76ers\n\n   ✅ • blocks Over 0.5 @1.93 → 1.0u · Ergebnis 1 · +0.93u\n📈 Prob 74% · Edge +21.9% · Confidence 92/100\n💡 src:betrivers | Form L5 4/5 · L15 avg 1.1, 73% über Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.93u\n@prophunter",
+        "settlement_updated_at": "2026-12-13T07:26:53.644938+00:00"
       },
       {
         "created_at": "2026-12-12T23:27:27.459490+00:00",
@@ -508198,9 +508500,9 @@
             "venue": "Xfinity Mobile Arena|Philadelphia"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 15,
+          "profit": 0.7,
           "stake": 1.0,
           "commence_time": "2026-12-13T00:30:00+00:00",
           "game_date": null,
@@ -508219,8 +508521,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 12.12.2026\n\n🏀 Tristan da Silva\n🏟 ORL Magic @ PHI 76ers\n\n• points Over 9.5 @1.70 → 1.0u\n📈 Prob 73% · Edge +14.1% · Confidence 86/100\n💡 src:betrivers | Form L5 3/5 · L15 avg 13.9, 73% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-13T03:44:17.500671+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 12.12.2026\n\n🏀 Tristan da Silva\n🏟 ORL Magic @ PHI 76ers\n\n   ✅ • points Over 9.5 @1.70 → 1.0u · Ergebnis 15 · +0.70u\n📈 Prob 73% · Edge +14.1% · Confidence 86/100\n💡 src:betrivers | Form L5 3/5 · L15 avg 13.9, 73% über Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.70u\n@prophunter",
+        "settlement_updated_at": "2026-12-13T07:26:58.882382+00:00"
       },
       {
         "created_at": "2026-12-12T23:27:27.459498+00:00",
@@ -508325,9 +508627,9 @@
             "venue": "Xfinity Mobile Arena|Philadelphia"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 1,
+          "profit": 0.95,
           "stake": 1.0,
           "commence_time": "2026-12-13T00:30:00+00:00",
           "game_date": null,
@@ -508346,8 +508648,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 12.12.2026\n\n🏀 Jalen Suggs\n🏟 Orlando Magic @ Philadelphia 76ers\n\n• blocks Under 1.5 @1.95 → 1.0u\n📈 Prob 71% · Edge +19.4% · Confidence 90/100\n💡 src:kambi_ub | Form L5 5/5 · L15(+1 Vorsaison) avg 0.3, 93% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-13T03:44:22.682706+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 12.12.2026\n\n🏀 Jalen Suggs\n🏟 Orlando Magic @ Philadelphia 76ers\n\n   ✅ • blocks Under 1.5 @1.95 → 1.0u · Ergebnis 1 · +0.95u\n📈 Prob 71% · Edge +19.4% · Confidence 90/100\n💡 src:kambi_ub | Form L5 5/5 · L15(+1 Vorsaison) avg 0.3, 93% unter Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.95u\n@prophunter",
+        "settlement_updated_at": "2026-12-13T07:27:04.008138+00:00"
       },
       {
         "created_at": "2026-12-12T23:27:27.459502+00:00",
@@ -508862,39 +509164,183 @@
           },
           "leg_details": [
             {
+              "player": "Julian Strawther",
+              "sport": "NBA",
               "market": "9+ Points",
-              "odds": 2.1,
-              "stake": 0.34,
-              "point": 8.5,
+              "source_market": "points",
               "direction": "over",
+              "point": 8.5,
+              "odds": 2.1,
               "probability": 0.5012,
               "edge_pct": 5.3,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Denver Nuggets @ Utah Jazz",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-13",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 10,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 8.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 8.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 2,
+                    "avg": 8.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 6,
+                    "avg": 9.7
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 10,
+                    "avg": 11.4
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 8
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Delta Center|Salt Lake City"
+              },
+              "commence_time": "2026-12-13 02:30:00+00:00",
+              "stake": 0.34,
+              "date": "2026-12-12",
+              "created_at": "2026-12-12T23:27:27.143009+00:00",
+              "result": "win",
+              "actual_value": 17
             },
             {
+              "player": "Julian Strawther",
+              "sport": "NBA",
               "market": "10+ Points",
-              "odds": 2.5,
-              "stake": 0.33,
-              "point": 9.5,
+              "source_market": "points",
               "direction": "over",
+              "point": 9.5,
+              "odds": 2.5,
               "probability": 0.5012,
               "edge_pct": 25.3,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Denver Nuggets @ Utah Jazz",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-13",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 10,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 9.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 9.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 2,
+                    "avg": 8.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 6,
+                    "avg": 9.7
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 10,
+                    "avg": 11.4
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 8
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Delta Center|Salt Lake City"
+              },
+              "commence_time": "2026-12-13 02:30:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-12",
+              "created_at": "2026-12-12T23:27:27.143009+00:00",
+              "result": "win",
+              "actual_value": 17
             },
             {
+              "player": "Julian Strawther",
+              "sport": "NBA",
               "market": "11+ Points",
-              "odds": 3.05,
-              "stake": 0.33,
-              "point": 10.5,
+              "source_market": "points",
               "direction": "over",
+              "point": 10.5,
+              "odds": 3.05,
               "probability": 0.4359,
               "edge_pct": 33.0,
-              "bookmaker": "bovada"
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "bovada",
+              "game": "Denver Nuggets @ Utah Jazz",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-13",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-06",
+                "gamelog_l15_hits": 9,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 10.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 10.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 2,
+                    "avg": 8.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 6,
+                    "avg": 9.7
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 9,
+                    "avg": 11.4
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 7
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Delta Center|Salt Lake City"
+              },
+              "commence_time": "2026-12-13 02:30:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-12",
+              "created_at": "2026-12-12T23:27:27.143009+00:00",
+              "result": "win",
+              "actual_value": 17
             }
           ],
-          "result": "pending",
+          "result": "win",
           "actual_value": null,
-          "profit": null,
+          "profit": 1.54,
           "stake": 1.0,
           "commence_time": "2026-12-13T02:30:00+00:00",
           "game_date": null,
@@ -508973,8 +509419,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 12.12.2026\n\n🏀 Julian Strawther\n🏟 Denver Nuggets @ Utah Jazz\n\n• 9+ Points @2.10 → 0.34u\n  📈 Prob konservativ 50% · EV konservativ +5.3% · L15 10/15\n• 10+ Points @2.50 → 0.33u\n  📈 Prob konservativ 50% · EV konservativ +25.3% · L15 10/15\n• 11+ Points @3.05 → 0.33u\n  📈 Prob konservativ 44% · EV konservativ +33.0% · L15 9/15\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-13T03:44:38.415712+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 12.12.2026\n\n🏀 Julian Strawther\n🏟 Denver Nuggets @ Utah Jazz\n\n✅ 9+ Points @2.10 → 0.34u · Ergebnis 17 · +0.37u\n  📈 Prob konservativ 50% · EV konservativ +5.3% · L15 10/15\n✅ 10+ Points @2.50 → 0.33u · Ergebnis 17 · +0.49u\n  📈 Prob konservativ 50% · EV konservativ +25.3% · L15 10/15\n✅ 11+ Points @3.05 → 0.33u · Ergebnis 17 · +0.68u\n  📈 Prob konservativ 44% · EV konservativ +33.0% · L15 9/15\n\n\n🏁 Auswertung: 1✅ 0❌ · +1.54u\n@prophunter",
+        "settlement_updated_at": "2026-12-13T07:27:09.244501+00:00",
+        "ladder_rung_version": 3
       }
     ]
   },
@@ -509283,7 +509730,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-13"
       }
     ],
     "cards": [
@@ -509389,13 +509837,13 @@
             "venue": "Paycom Center|Oklahoma City"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-13T20:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-13",
           "team": "",
           "combo_scope": null,
           "probability": 0.7954,
@@ -509408,7 +509856,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 13.12.2026\n\n🏀 RJ Barrett\n🏟 Toronto Raptors @ Oklahoma City Thunder\n\n• points Over 15.5 @1.73 → 1.0u\n📈 Prob 80% · Edge +21.7% · Confidence 95/100\n💡 src:kambi_ub | Form L5 3/5 · L15(+4 Vorsaison) avg 20.5, 80% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-13T07:26:28.000888+00:00"
       },
       {
         "created_at": "2026-12-13T06:44:55.205163+00:00",
@@ -509556,119 +510007,33 @@
           },
           "leg_details": [
             {
-              "player": "Kenrich Williams",
-              "sport": "NBA",
               "market": "6+ Points",
-              "source_market": "points",
-              "direction": "over",
-              "point": 5.5,
               "odds": 1.46,
+              "stake": 0.5,
+              "point": 5.5,
+              "direction": "over",
               "probability": 0.86,
               "edge_pct": 25.6,
-              "gamelog_l15_hits": 15,
-              "gamelog_l15_n": 15,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "kambi_ub",
-              "game": "Toronto Raptors @ Oklahoma City Thunder",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-13",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-12-10",
-                "gamelog_l15_hits": 15,
-                "gamelog_l15_n": 15,
-                "gamelog_l15_line": 5.5,
-                "gamelog_l15_direction": "over",
-                "recent_form": {
-                  "version": 1,
-                  "line": 5.5,
-                  "direction": "over",
-                  "l5": {
-                    "n": 5,
-                    "hits": 5,
-                    "avg": 8.8
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 10,
-                    "avg": 10.5
-                  },
-                  "l15": {
-                    "n": 15,
-                    "hits": 15,
-                    "avg": 10.2
-                  },
-                  "previous": {
-                    "n": 10,
-                    "hits": 10
-                  }
-                },
-                "gamelog_n": 15,
-                "venue": "Paycom Center|Oklahoma City"
-              },
-              "commence_time": "2026-12-13 20:30:00+00:00"
+              "bookmaker": "kambi_ub"
             },
             {
-              "player": "Kenrich Williams",
-              "sport": "NBA",
               "market": "8+ Points",
-              "source_market": "points",
-              "direction": "over",
-              "point": 7.5,
               "odds": 1.88,
+              "stake": 0.5,
+              "point": 7.5,
+              "direction": "over",
               "probability": 0.7177,
               "edge_pct": 34.9,
-              "gamelog_l15_hits": 13,
-              "gamelog_l15_n": 15,
-              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-              "bookmaker": "kambi_ub",
-              "game": "Toronto Raptors @ Oklahoma City Thunder",
-              "features": {
-                "form_window_policy": "current_season",
-                "form_reference_date": "2026-12-13",
-                "form_season_start": "2026-10-20",
-                "form_last_game_date": "2026-12-10",
-                "gamelog_l15_hits": 13,
-                "gamelog_l15_n": 15,
-                "gamelog_l15_line": 7.5,
-                "gamelog_l15_direction": "over",
-                "recent_form": {
-                  "version": 1,
-                  "line": 7.5,
-                  "direction": "over",
-                  "l5": {
-                    "n": 5,
-                    "hits": 5,
-                    "avg": 8.8
-                  },
-                  "l10": {
-                    "n": 10,
-                    "hits": 9,
-                    "avg": 10.5
-                  },
-                  "l15": {
-                    "n": 15,
-                    "hits": 13,
-                    "avg": 10.2
-                  },
-                  "previous": {
-                    "n": 10,
-                    "hits": 8
-                  }
-                },
-                "gamelog_n": 15,
-                "venue": "Paycom Center|Oklahoma City"
-              },
-              "commence_time": "2026-12-13 20:30:00+00:00"
+              "bookmaker": "kambi_ub"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-13T20:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-13",
           "team": "",
           "combo_scope": null,
           "probability": 0.86,
@@ -509697,9 +510062,34 @@
               "bookmaker": "kambi_ub"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "6+ Points",
+              "odds": 1.46,
+              "stake": 0.5,
+              "point": 5.5,
+              "direction": "over",
+              "probability": 0.86,
+              "edge_pct": 25.6,
+              "bookmaker": "kambi_ub"
+            },
+            {
+              "market": "8+ Points",
+              "odds": 1.88,
+              "stake": 0.5,
+              "point": 7.5,
+              "direction": "over",
+              "probability": 0.7177,
+              "edge_pct": 34.9,
+              "bookmaker": "kambi_ub"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 13.12.2026\n\n🏀 Kenrich Williams\n🏟 Toronto Raptors @ Oklahoma City Thunder\n\n• 6+ Points @1.46 → 0.5u\n  📈 Prob konservativ 86% · EV konservativ +25.6% · L15 15/15\n• 8+ Points @1.88 → 0.5u\n  📈 Prob konservativ 72% · EV konservativ +34.9% · L15 13/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-13T07:26:33.140136+00:00"
       }
     ]
   }
