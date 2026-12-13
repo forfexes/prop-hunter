@@ -1,0 +1,27 @@
+name: Prop Hunter provider sample read-only
+"on":
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/prop_hunter_provider_sample_readonly.yml'
+permissions:
+  contents: read
+concurrency:
+  group: prop-hunter-provider-sample-read-only
+  cancel-in-progress: false
+jobs:
+  sample:
+    if: github.ref == 'refs/heads/main' && github.repository == 'forfexes/prop-hunter'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline source validation
+        run: python3 -m unittest -q test_prop_hunter_provider_game_preview test_prop_hunter_provider_sample_readonly
+      - name: Verify read-only individual-game provider samples
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: python3 prop_hunter_provider_sample_readonly.py
