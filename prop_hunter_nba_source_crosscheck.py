@@ -12,7 +12,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from prop_hunter_ball_exclusives_sandbox import FINISHED, parse_player, read_rows
-from prop_hunter_sportsdataverse_preview import audit, instant, integer
+from prop_hunter_sportsdataverse_preview import audit, final_games, instant, integer
 
 
 def clock_seconds(clock):
@@ -31,6 +31,7 @@ def clock_seconds(clock):
 
 def compare(slate, players, schedule, boxes, season, ball_season):
     accepted, _ = audit(schedule, boxes, season)
+    valid_games = final_games(schedule, season)
     games = {g.get("game_id"): g for g in schedule}
     repeats = Counter(g.get("event_id") for g in slate)
     by_line = defaultdict(list)
@@ -49,9 +50,8 @@ def compare(slate, players, schedule, boxes, season, ball_season):
             continue
         stamp = instant(b.get("start_utc"))
         if (repeats[gid] == 1 and stamp and stamp == instant(g.get("game_date_time"))
-                and g.get("season") == season and g.get("season_type") == "2"
-                and g.get("status_type_completed") == "true" and g.get("status_type_state") == "post"
-                and (g.get("status_type_name") or "").startswith("STATUS_FINAL")
+                and gid in valid_games and g.get("season_type") == "2"
+                and b.get("home_abbr") != b.get("away_abbr")
                 and all(b.get(side + "_abbr") and b.get(side + "_abbr") == g.get(side + "_abbreviation")
                         and integer(b.get(side + "_score")) is not None
                         and integer(b.get(side + "_score")) == integer(g.get(side + "_score"))
@@ -82,6 +82,10 @@ def compare(slate, players, schedule, boxes, season, ball_season):
             counts["no_unique_exact_identity"] += 1
             continue
         r = candidates[0]
+        side = r["home_away"]
+        if team != g[side + "_abbr"]:
+            counts["player_fixture_conflict"] += 1
+            continue
         espn_line = (clock_seconds(r.get("minutes")), integer(r.get("points")),
                      integer(r.get("field_goals_made")), integer(r.get("field_goals_attempted")))
         if line != espn_line:

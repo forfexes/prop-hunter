@@ -27,6 +27,25 @@ class OfflineSourceCrosscheck(unittest.TestCase):
         return compare([self.game], [self.player] if players is None else players, [self.schedule],
                        [self.box] if boxes is None else boxes, "2027", "2026-27")
 
+    def test_schedule_must_be_unique(self):
+        result = compare([self.game], [self.player], [self.schedule] * 2,
+                         [self.box], "2027", "2026-27")
+        self.assertEqual(result["verified_fixtures"], 0)
+
+    def test_box_abbreviations_must_agree_with_team_ids(self):
+        self.box.update(team_id="10", opponent_team_id="12", home_away="away")
+        self.assertEqual(self.report()["counts"]["matched_appearances"], 0)
+
+    def test_valid_away_player(self):
+        self.box.update(team_id="10", opponent_team_id="12", home_away="away",
+                        team_abbreviation="HOU", opponent_team_abbreviation="LAC")
+        self.player.update(team_abbr="HOU", opponent_abbr="LAC")
+        self.assertEqual(self.report()["counts"]["matched_appearances"], 1)
+
+    def test_tied_final_rejected_even_when_sources_agree(self):
+        self.schedule["away_score"] = self.game["away_score"] = "100"
+        self.assertEqual(self.report()["verified_fixtures"], 0)
+
     def test_observed_zero_in_short_appearance(self):
         report = self.report()
         self.assertEqual(report["counts"]["matched_appearances"], 1)

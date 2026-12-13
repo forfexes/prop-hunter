@@ -45,7 +45,7 @@ def positive_minutes(value):
         return False
 
 
-def audit(schedule, boxes, season):
+def final_games(schedule, season):
     games = {}
     seen = Counter(g.get("game_id") for g in schedule)
     for g in schedule:
@@ -59,6 +59,11 @@ def audit(schedule, boxes, season):
                 and integer(g.get("home_score")) is not None and integer(g.get("away_score")) is not None
                 and integer(g.get("home_score")) != integer(g.get("away_score"))):
             games[gid] = (home, away, kickoff, g.get("season_type"))
+    return games
+
+
+def audit(schedule, boxes, season):
+    games = final_games(schedule, season)
     counts = Counter()
     visits = Counter((r.get("game_id"), r.get("athlete_id")) for r in boxes)
     validated = {}
