@@ -509960,7 +509960,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-13"
       }
     ],
     "cards": [
@@ -510087,8 +510088,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 13.12.2026\n\n🏀 RJ Barrett\n🏟 Toronto Raptors @ Oklahoma City Thunder\n\n• points Over 15.5 @1.73 → 1.0u\n📈 Prob 80% · Edge +21.7% · Confidence 95/100\n💡 src:kambi_ub | Form L5 3/5 · L15(+4 Vorsaison) avg 20.5, 80% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-13T07:26:28.000888+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 13.12.2026\n\n🏀 RJ Barrett\n🏟 Toronto Raptors @ Oklahoma City Thunder\n\n• points Over 15.5 @1.73 → 1.0u\n📈 Prob 80% · Edge +21.7% · Confidence 95/100\n💡 src:kambi_ub | Form L5 3/5 · L15(+4 Vorsaison) avg 20.5, 80% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-13T21:16:24.854256+00:00"
       },
       {
         "created_at": "2026-12-13T06:44:55.205163+00:00",
@@ -510236,24 +510237,110 @@
           },
           "leg_details": [
             {
+              "player": "Kenrich Williams",
+              "sport": "NBA",
               "market": "6+ Points",
-              "odds": 1.46,
-              "stake": 0.5,
-              "point": 5.5,
+              "source_market": "points",
               "direction": "over",
+              "point": 5.5,
+              "odds": 1.46,
               "probability": 0.86,
               "edge_pct": 25.6,
-              "bookmaker": "kambi_ub"
+              "gamelog_l15_hits": 15,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "kambi_ub",
+              "game": "Toronto Raptors @ Oklahoma City Thunder",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-13",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-10",
+                "gamelog_l15_hits": 15,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 5.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 5.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 5,
+                    "avg": 8.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 10,
+                    "avg": 10.5
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 15,
+                    "avg": 10.2
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 10
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Paycom Center|Oklahoma City"
+              },
+              "commence_time": "2026-12-13 20:30:00+00:00"
             },
             {
+              "player": "Kenrich Williams",
+              "sport": "NBA",
               "market": "8+ Points",
-              "odds": 1.88,
-              "stake": 0.5,
-              "point": 7.5,
+              "source_market": "points",
               "direction": "over",
+              "point": 7.5,
+              "odds": 1.88,
               "probability": 0.7177,
               "edge_pct": 34.9,
-              "bookmaker": "kambi_ub"
+              "gamelog_l15_hits": 13,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "kambi_ub",
+              "game": "Toronto Raptors @ Oklahoma City Thunder",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-13",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-10",
+                "gamelog_l15_hits": 13,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 7.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 7.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 5,
+                    "avg": 8.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 9,
+                    "avg": 10.5
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 13,
+                    "avg": 10.2
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 8
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Paycom Center|Oklahoma City"
+              },
+              "commence_time": "2026-12-13 20:30:00+00:00"
             }
           ],
           "result": "pending",
@@ -510317,8 +510404,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 13.12.2026\n\n🏀 Kenrich Williams\n🏟 Toronto Raptors @ Oklahoma City Thunder\n\n• 6+ Points @1.46 → 0.5u\n  📈 Prob konservativ 86% · EV konservativ +25.6% · L15 15/15\n• 8+ Points @1.88 → 0.5u\n  📈 Prob konservativ 72% · EV konservativ +34.9% · L15 13/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-13T07:26:33.140136+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 13.12.2026\n\n🏀 Kenrich Williams\n🏟 Toronto Raptors @ Oklahoma City Thunder\n\n• 6+ Points @1.46 → 0.5u\n  📈 Prob konservativ 86% · EV konservativ +25.6% · L15 15/15\n• 8+ Points @1.88 → 0.5u\n  📈 Prob konservativ 72% · EV konservativ +34.9% · L15 13/15\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-13T21:16:31.132133+00:00"
       },
       {
         "created_at": "2026-12-13T09:15:21.040006+00:00",
@@ -510508,13 +510595,13 @@
               "commence_time": "2026-12-14 00:00:00+00:00"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-14T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-13",
           "team": "",
           "combo_scope": null,
           "probability": 0.5012,
@@ -510553,9 +510640,44 @@
               "bookmaker": "bovada"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "11+ Points",
+              "odds": 2.1,
+              "stake": 0.34,
+              "point": 10.5,
+              "direction": "over",
+              "probability": 0.5012,
+              "edge_pct": 5.3,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "12+ Points",
+              "odds": 2.45,
+              "stake": 0.33,
+              "point": 11.5,
+              "direction": "over",
+              "probability": 0.5012,
+              "edge_pct": 22.8,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "13+ Points",
+              "odds": 2.9,
+              "stake": 0.33,
+              "point": 12.5,
+              "direction": "over",
+              "probability": 0.5012,
+              "edge_pct": 45.4,
+              "bookmaker": "bovada"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 13.12.2026\n\n🏀 Brook Lopez\n🏟 Los Angeles Clippers @ San Antonio Spurs\n\n• 11+ Points @2.10 → 0.34u\n  📈 Prob konservativ 50% · EV konservativ +5.3% · L15 10/15\n• 12+ Points @2.45 → 0.33u\n  📈 Prob konservativ 50% · EV konservativ +22.8% · L15 10/15\n• 13+ Points @2.90 → 0.33u\n  📈 Prob konservativ 50% · EV konservativ +45.4% · L15 10/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-13T21:16:36.815369+00:00"
       }
     ]
   }
