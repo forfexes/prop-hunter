@@ -121,6 +121,14 @@ def fetch_snapshot_props(sport_filter=None):
             from prop_hunter_quote_guard import sanitize_row,probability_sane
             rows=[safe for r in rows if (safe:=sanitize_row(r)) is not None]
         except Exception:probability_sane=lambda p,o:True
+        # A higher quote tied to the wrong NHL start must never displace an
+        # independently schedule-verified offer or enter market consensus.
+        if not sport_filter or str(sport_filter).strip().lower() == 'nhl':
+            from prop_hunter_image_cards import _get_json
+            from prop_hunter_nhl_cards import verified_snapshot_fixtures
+            rows, nhl_unverified = verified_snapshot_fixtures(rows, _get_json)
+            if nhl_unverified:
+                log.info('NHL snapshot fixture gate: excluded %d unverified receipts', nhl_unverified)
         try:
             from prop_hunter_market_consensus import enrich as _enrich,fair_prob_for as _fair
             rows=_enrich(rows)
