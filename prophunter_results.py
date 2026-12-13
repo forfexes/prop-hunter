@@ -765,6 +765,21 @@ def _card_pick(card,picks,combos):
     return obj
 
 
+def _card_visual_with_history(image_pick: dict, linked: dict) -> dict:
+    """Keep the original layout and use the linked, evidence-bearing legs."""
+    visual = dict(image_pick)
+    for key in ("result", "actual_value", "profit", "leg_details", "ladder_legs"):
+        if key in linked:
+            visual[key] = linked[key]
+    for key in ("commence_time", "game_date", "date"):
+        if not visual.get(key) and linked.get(key):
+            visual[key] = linked[key]
+    if visual.get("type") == "ladder" and not visual.get("leg_details"):
+        if linked.get("ladder_legs"):
+            visual["leg_details"] = linked["ladder_legs"]
+    return visual
+
+
 _EDIT_STATE = {"gone": False, "reason": "", "gateway_unavailable": False, "unchanged": False}
 
 
@@ -1539,26 +1554,7 @@ def main() -> int:
                 # Visual-only refresh (time or design) counts against migration limit.
                 image_migrations += 1
             if card.get("image_pick") and legacy_source:
-                # Keep original presentation, overlay official settled values.
-                visual=dict(card["image_pick"])
-                for key in ("result","actual_value","profit","leg_details","ladder_legs"):
-                    if key in legacy_source:visual[key]=legacy_source[key]
-                # Kickoff-Zeit nachtragen, falls die Alt-Karte sie nicht gespeichert
-                # hat (snapshot() fuehrte commence_time frueher nicht mit).
-                for key in ("commence_time","game_date","date"):
-                    if not visual.get(key) and legacy_source.get(key):
-                        visual[key]=legacy_source[key]
-                # Fuer die Stufen-Auswertung ZAEHLEN die leg_details — dort stehen
-                # nach dem Settlement result+actual_value pro Stufe. ladder_legs sind
-                # oft leer (result=None); sie nur als Fallback nehmen, NIEMALS die
-                # gefuellten leg_details damit ueberschreiben.
-                if visual.get("type")=="ladder":
-                    graded_legs=[l for l in (legacy_source.get("leg_details") or []) if l.get("result") is not None]
-                    if graded_legs:
-                        visual["leg_details"]=legacy_source["leg_details"]
-                    elif legacy_source.get("ladder_legs"):
-                        visual["leg_details"]=legacy_source["ladder_legs"]
-                card["image_pick"]=visual
+                card["image_pick"] = _card_visual_with_history(card["image_pick"], legacy_source)
             # Text messages cannot be converted by editMessageMedia. For recent
             # bot-owned cards only, replace text atomically: send new image, then
             # delete original, with rollback if deletion fails.
