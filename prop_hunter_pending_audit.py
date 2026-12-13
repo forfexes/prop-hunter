@@ -4,6 +4,8 @@ from collections import Counter
 import re
 from datetime import datetime, timezone, timedelta
 import os
+import json
+from urllib.parse import urlsplit
 from prop_hunter_shared_utils import select_settlement_picks, select_rows, pick_id, safe_json_write, safe_json_load, now_iso, hash_key, norm_name
 from prop_hunter_settler import persist_settlements
 from prop_hunter_settler import (
@@ -38,7 +40,42 @@ def evidence_context(pick, index):
             'loaded_player_rows': len(candidates),
             'loaded_game_dates': dates}
 
-def classify(pick, logs, index):
+def verified_nonparticipation(pick, index, reviews):
+    """Use explicit, independently reviewed evidence; absence from logs proves nothing."""
+    if not isinstance(reviews, dict):
+        return None
+    review = reviews.get(pick_id(pick))
+    if not isinstance(review, dict) or review.get('status') != 'did_not_play':
+        return None
+    context = evidence_context(pick, index)
+    league = str(pick.get('league') or pick.get('sport') or '').upper()
+    for key, actual in {
+        'league': league,
+        'player': pick.get('player_name') or pick.get('player'),
+        'quoted_game_id': context['quoted_game_id'],
+        'quoted_kickoff': context['quoted_kickoff'],
+        'quoted_game': context['quoted_game'],
+    }.items():
+        if not actual or review.get(key) != actual:
+            return None
+    official_game_id = review.get('official_game_id')
+    source_url = review.get('source_url')
+    if not isinstance(official_game_id, str) or not official_game_id.strip() or not isinstance(source_url, str):
+        return None
+    try:
+        url = urlsplit(source_url)
+        hosts = {'NBA': {'www.nba.com', 'statsdmz.nba.com'},
+                 'NHL': {'www.nhl.com', 'api-web.nhle.com'}}
+        if (url.scheme != 'https' or url.netloc not in hosts.get(league, set())
+                or not url.path.strip('/')):
+            return None
+    except ValueError:
+        return None
+    return {'official_game_id': official_game_id, 'source_url': source_url,
+            'bookmaker_settlement': 'unverified'}
+
+
+def classify(pick, logs, index, reviews=None):
     market = str(pick.get('market') or pick.get('prop_type') or '')
     if len(re.findall(r"\b(?:over|under)\s+\d", market.lower())) > 1:
         return 'ambiguous_market_line'
@@ -57,6 +94,8 @@ def classify(pick, logs, index):
         return 'unmapped_market'
     gl = find_gamelog(pick, logs, aliases={}, log_index=index)
     if not gl:
+        if verified_nonparticipation(pick, index, reviews):
+            return 'confirmed_did_not_play'
         return 'no_unique_official_game'
     value = stat_value(gl, stat) if stat else extra_stat_value(gl, extra)
     line = line_of_pick(pick) if stat else extra_line_of_pick(pick, extra)
@@ -74,16 +113,22 @@ def main():
     picks = [p for p in picks if pick_id(p) not in closed]
     logs = _load_relevant_gamelogs(picks)
     index = build_log_index(logs)
+    # Optional input for a local review. Never infer evidence from a missing stats row.
+    try:
+        reviews = json.loads(os.getenv('PH_REVIEWED_PARTICIPATION_JSON', '{}'))
+    except ValueError:
+        reviews = {}
     details = []
     counts = Counter()
     for p in picks:
-        reason = classify(p, logs, index)
+        reason = classify(p, logs, index, reviews)
         counts[reason] += 1
         details.append({'pick_id': pick_id(p), 'source': p.get('_source_table'),
                         'date': p.get('date'), 'league': p.get('league') or p.get('sport'),
                         'player': p.get('player') or p.get('player_name'),
                         'market': p.get('market'), 'reason': reason,
-                        'evidence': evidence_context(p, index) if reason == 'no_unique_official_game' else None})
+                        'evidence': (verified_nonparticipation(p, index, reviews) if reason == 'confirmed_did_not_play'
+                                     else evidence_context(p, index) if reason == 'no_unique_official_game' else None)})
     # ─── AUTO-VOID: terminale Altlasten aufräumen ───────────────────────────
     # Picks mit einem endgültigen (nicht-wartenden) Grund, deren Spiel lange vorbei
     # ist, werden nie gradebar (DNP/verletzt, Fantasy/Season-Futures, Team-Märkte,
