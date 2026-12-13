@@ -508977,5 +508977,730 @@
         "settlement_updated_at": "2026-12-13T03:44:38.415712+00:00"
       }
     ]
+  },
+  {
+    "date": "2026-12-13",
+    "picks": [
+      {
+        "date": "2026-12-13",
+        "player": "RJ Barrett",
+        "team": "",
+        "market": "points Over 15.5",
+        "sport": "NBA",
+        "odds": 1.73,
+        "stake": 1.0,
+        "direction": "over",
+        "probability": 0.7954,
+        "dedup_key": "rj barrett|points over 15.5|15.5|over",
+        "point": 15.5,
+        "line": 15.5,
+        "game": "Toronto Raptors @ Oklahoma City Thunder",
+        "game_id": "1028754363",
+        "event_id": "1028754363",
+        "commence_time": "2026-12-13T20:30:00+00:00",
+        "bookmaker": "kambi_ub",
+        "source": "kambi",
+        "raw": {
+          "game": "Toronto Raptors @ Oklahoma City Thunder",
+          "commence_time": "2026-12-13T20:30:00+00:00",
+          "source_event_id": "1028754363",
+          "bookmaker": "kambi_ub",
+          "source": "kambi"
+        },
+        "result": "pending",
+        "profit": null,
+        "closing_odds": null,
+        "clv_pct": null,
+        "created_at": "2026-12-13T06:44:53.184585+00:00",
+        "features": {
+          "form_window_policy": "current_season",
+          "form_reference_date": "2026-12-13",
+          "form_season_start": "2026-10-20",
+          "form_last_game_date": "2026-12-10",
+          "gamelog_l15_hits": 12,
+          "gamelog_l15_n": 15,
+          "gamelog_l15_line": 15.5,
+          "gamelog_l15_direction": "over",
+          "recent_form": {
+            "version": 1,
+            "line": 15.5,
+            "direction": "over",
+            "l5": {
+              "n": 5,
+              "hits": 3,
+              "avg": 19.2
+            },
+            "l10": {
+              "n": 10,
+              "hits": 8,
+              "avg": 21.4
+            },
+            "l15": {
+              "n": 15,
+              "hits": 12,
+              "avg": 20.4667
+            },
+            "previous": {
+              "n": 10,
+              "hits": 9
+            }
+          },
+          "gamelog_n": 15,
+          "venue": "Paycom Center|Oklahoma City"
+        }
+      },
+      {
+        "date": "2026-12-13",
+        "player": "Alexis Lafrenière",
+        "team": "",
+        "market": "points Under 1",
+        "sport": "NHL",
+        "odds": 2.2,
+        "stake": 1.0,
+        "direction": "under",
+        "probability": 0.585,
+        "dedup_key": "alexis lafrenière|points under 1|1|under",
+        "point": 1.0,
+        "line": 1.0,
+        "game": "Columbus Blue Jackets @ New York Rangers",
+        "game_id": "1028409983",
+        "event_id": "1028409983",
+        "commence_time": "2026-12-13T23:00:00+00:00",
+        "bookmaker": "kambi_ub",
+        "source": "kambi",
+        "raw": {
+          "game": "Columbus Blue Jackets @ New York Rangers",
+          "commence_time": "2026-12-13T23:00:00+00:00",
+          "source_event_id": "1028409983",
+          "bookmaker": "kambi_ub",
+          "source": "kambi"
+        },
+        "result": "pending",
+        "profit": null,
+        "closing_odds": null,
+        "clv_pct": null,
+        "created_at": "2026-12-13T06:44:54.410820+00:00",
+        "features": {
+          "form_window_policy": "current_season",
+          "form_reference_date": "2026-12-13",
+          "form_season_start": "2026-09-01",
+          "form_last_game_date": "2026-12-08",
+          "gamelog_l15_hits": 11,
+          "gamelog_l15_n": 15,
+          "gamelog_l15_line": 1.0,
+          "gamelog_l15_direction": "under",
+          "recent_form": {
+            "version": 1,
+            "line": 1.0,
+            "direction": "under",
+            "l5": {
+              "n": 5,
+              "hits": 4,
+              "avg": 1.0
+            },
+            "l10": {
+              "n": 10,
+              "hits": 9,
+              "avg": 0.5
+            },
+            "l15": {
+              "n": 15,
+              "hits": 11,
+              "avg": 0.7333
+            },
+            "previous": {
+              "n": 10,
+              "hits": 7
+            }
+          },
+          "gamelog_n": 15,
+          "venue": "Nationwide Arena|Columbus"
+        }
+      }
+    ],
+    "kombis": [
+      {
+        "type": "ladder",
+        "category": "ladder",
+        "player": "Kenrich Williams",
+        "market": "Points Ladder",
+        "sport": "NBA",
+        "legs": [],
+        "leg_details": [
+          {
+            "player": "Kenrich Williams",
+            "sport": "NBA",
+            "market": "6+ Points",
+            "source_market": "points",
+            "direction": "over",
+            "point": 5.5,
+            "odds": 1.46,
+            "probability": 0.86,
+            "edge_pct": 25.6,
+            "gamelog_l15_hits": 15,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "kambi_ub",
+            "game": "Toronto Raptors @ Oklahoma City Thunder",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-13",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 15,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 5.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 5.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 8.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 10,
+                  "avg": 10.5
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 15,
+                  "avg": 10.2
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 10
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Paycom Center|Oklahoma City"
+            },
+            "commence_time": "2026-12-13 20:30:00+00:00"
+          },
+          {
+            "player": "Kenrich Williams",
+            "sport": "NBA",
+            "market": "8+ Points",
+            "source_market": "points",
+            "direction": "over",
+            "point": 7.5,
+            "odds": 1.88,
+            "probability": 0.7177,
+            "edge_pct": 34.9,
+            "gamelog_l15_hits": 13,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "kambi_ub",
+            "game": "Toronto Raptors @ Oklahoma City Thunder",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-13",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 13,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 7.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 7.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 8.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 10.5
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 13,
+                  "avg": 10.2
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Paycom Center|Oklahoma City"
+            },
+            "commence_time": "2026-12-13 20:30:00+00:00"
+          }
+        ],
+        "odds": 1.46,
+        "stake": 1.0,
+        "features": {
+          "odds_observed": true,
+          "price_type": "bookmaker",
+          "bookmaker": "kambi_ub",
+          "ladder_rungs": 2
+        },
+        "game": "Toronto Raptors @ Oklahoma City Thunder",
+        "commence_time": "2026-12-13T20:30:00+00:00",
+        "event_id": null,
+        "probability": 0.86,
+        "result": "pending",
+        "created_at": "2026-12-13T06:44:54.807286+00:00",
+        "ladder_legs": [
+          {
+            "market": "6+ Points",
+            "odds": 1.46,
+            "stake": 0.5,
+            "point": 5.5,
+            "direction": "over",
+            "probability": 0.86,
+            "edge_pct": 25.6,
+            "bookmaker": "kambi_ub"
+          },
+          {
+            "market": "8+ Points",
+            "odds": 1.88,
+            "stake": 0.5,
+            "point": 7.5,
+            "direction": "over",
+            "probability": 0.7177,
+            "edge_pct": 34.9,
+            "bookmaker": "kambi_ub"
+          }
+        ],
+        "direction": "over",
+        "point": 5.5,
+        "dedup_key": "be010e5208fe6297be4ec5098ede72c7a666547c",
+        "combo_id": "4f55e82203463fef",
+        "edge_pct": 25.6,
+        "ev": 0.2556,
+        "analysis": "2 echte +EV Alt-Linien bei kambi_ub; jede Stufe separat geprueft.",
+        "bookmaker": "kambi_ub",
+        "source": null,
+        "builder_profile": null,
+        "builder_odds_estimated_from_legs": false,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": null,
+        "same_player_multistat": false
+      }
+    ],
+    "cards": [
+      {
+        "created_at": "2026-12-13T06:44:55.205151+00:00",
+        "message_id": 3129,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — SINGLE — 13.12.2026\n\n🏀 RJ Barrett\n🏟 Toronto Raptors @ Oklahoma City Thunder\n\n• points Over 15.5 @1.73 → 1.0u\n📈 Prob 80% · Edge +21.7% · Confidence 95/100\n💡 src:kambi_ub | Form L5 3/5 · L15(+4 Vorsaison) avg 20.5, 80% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "pick_keys": [
+          "rj barrett|points over 15.5|15.5|over"
+        ],
+        "combo_ids": [],
+        "card_kind": "single",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "single",
+          "player": "RJ Barrett",
+          "market": "points Over 15.5",
+          "direction": "over",
+          "point": 15.5,
+          "odds": 1.73,
+          "game": "Toronto Raptors @ Oklahoma City Thunder",
+          "source_sport": "NBA",
+          "sport": "NBA",
+          "features": {
+            "odds_observed": true,
+            "price_type": "bookmaker",
+            "bookmaker": "kambi_ub",
+            "source": "kambi",
+            "sport": "NBA",
+            "league": "NBA",
+            "source_event_id": "1028754363",
+            "commence_time": "2026-12-13T20:30:00+00:00",
+            "home_team": "Oklahoma City Thunder",
+            "away_team": "Toronto Raptors",
+            "event_market": false,
+            "confirmed_builder_quotes": [],
+            "consensus_sources": 1,
+            "consensus_books": 1,
+            "paired_book_count": 0,
+            "consensus_fair_method": "unpaired",
+            "opening_line": 21.5,
+            "current_line": 19.5,
+            "opening_odds": 3.5,
+            "current_odds": 2.7,
+            "line_move": -2.0,
+            "price_move_prob": 0.084656,
+            "snapshots": 6,
+            "window_minutes": 0.0,
+            "steam": true,
+            "movement_strength": 1.74,
+            "form_window_policy": "current_season",
+            "form_reference_date": "2026-12-13",
+            "form_season_start": "2026-10-20",
+            "form_games_available": 11,
+            "form_first_game_date": "2026-10-21",
+            "form_last_game_date": "2026-12-10",
+            "form_current_games": 11,
+            "form_prev_season_games": 4,
+            "gamelog_l15_hits": 12,
+            "gamelog_l15_n": 15,
+            "gamelog_l15_empirical_rate": 0.8,
+            "gamelog_l15_line": 15.5,
+            "gamelog_l15_direction": "over",
+            "recent_form": {
+              "version": 1,
+              "line": 15.5,
+              "direction": "over",
+              "l5": {
+                "n": 5,
+                "hits": 3,
+                "avg": 19.2
+              },
+              "l10": {
+                "n": 10,
+                "hits": 8,
+                "avg": 21.4
+              },
+              "l15": {
+                "n": 15,
+                "hits": 12,
+                "avg": 20.4667
+              },
+              "previous": {
+                "n": 10,
+                "hits": 9
+              }
+            },
+            "monte_carlo_prob": 0.7869,
+            "monte_carlo_n": 15,
+            "fair_prob": 0.7954,
+            "gamelog_model_rate": 0.795415,
+            "gamelog_l15_rate": 0.8,
+            "gamelog_l10_n": 10,
+            "gamelog_l10_hits": 8,
+            "gamelog_l10_rate": 0.8,
+            "gamelog_n": 15,
+            "gamelog_prev_season_n": 4,
+            "nba_usage_l5": 25.96,
+            "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+            "nba_usage_l10": 26.75,
+            "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+            "venue": "Paycom Center|Oklahoma City"
+          },
+          "leg_details": null,
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 1.0,
+          "commence_time": "2026-12-13T20:30:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.7954,
+          "edge_pct": 21.74,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_nba_usage_single_v1": false,
+          "_owner_layered_original_v1": true,
+          "_owner_single_master_20261122": true,
+          "_owner_single_centered_20261125": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-13T06:44:55.205163+00:00",
+        "message_id": 3130,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — SINGLE — 13.12.2026\n\n🏒 Alexis Lafrenière\n🏟 Columbus Blue Jackets @ New York Rangers\n\n• points Under 1 @2.20 → 1.0u\n📈 Prob 58% · Edge +13.1% · Confidence 77/100\n💡 src:kambi_ub | Form L5 4/5 · L15 avg 0.7, 73% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "pick_keys": [
+          "alexis lafrenière|points under 1|1|under"
+        ],
+        "combo_ids": [],
+        "card_kind": "single",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "single",
+          "player": "Alexis Lafrenière",
+          "market": "points Under 1",
+          "direction": "under",
+          "point": 1.0,
+          "odds": 2.2,
+          "game": "Columbus Blue Jackets @ New York Rangers",
+          "source_sport": "NHL",
+          "sport": "NHL",
+          "features": {
+            "odds_observed": true,
+            "price_type": "bookmaker",
+            "bookmaker": "kambi_ub",
+            "source": "kambi",
+            "sport": "NHL",
+            "league": "NHL",
+            "source_event_id": "1028409983",
+            "commence_time": "2026-12-13T23:00:00+00:00",
+            "home_team": "New York Rangers",
+            "away_team": "Columbus Blue Jackets",
+            "event_market": false,
+            "confirmed_builder_quotes": [],
+            "consensus_sources": 1,
+            "consensus_books": 1,
+            "paired_book_count": 1,
+            "consensus_fair_method": "paired_books",
+            "opening_line": 3.0,
+            "current_line": 2.0,
+            "opening_odds": 1.02,
+            "current_odds": 1.23,
+            "line_move": 1.0,
+            "price_move_prob": -0.167384,
+            "snapshots": 3,
+            "window_minutes": 0.0,
+            "steam": true,
+            "movement_strength": 1.19,
+            "fair_prob": 0.585,
+            "fair_prob_source": "market_no_vig_consensus",
+            "form_window_policy": "current_season",
+            "form_reference_date": "2026-12-13",
+            "form_season_start": "2026-09-01",
+            "form_games_available": 15,
+            "form_first_game_date": "2026-11-05",
+            "form_last_game_date": "2026-12-08",
+            "form_current_games": 15,
+            "form_prev_season_games": 0,
+            "gamelog_l15_hits": 11,
+            "gamelog_l15_n": 15,
+            "gamelog_l15_empirical_rate": 0.733333,
+            "gamelog_l15_line": 1.0,
+            "gamelog_l15_direction": "under",
+            "recent_form": {
+              "version": 1,
+              "line": 1.0,
+              "direction": "under",
+              "l5": {
+                "n": 5,
+                "hits": 4,
+                "avg": 1.0
+              },
+              "l10": {
+                "n": 10,
+                "hits": 9,
+                "avg": 0.5
+              },
+              "l15": {
+                "n": 15,
+                "hits": 11,
+                "avg": 0.7333
+              },
+              "previous": {
+                "n": 10,
+                "hits": 7
+              }
+            },
+            "monte_carlo_prob": 0.7865,
+            "monte_carlo_n": 15,
+            "gamelog_model_rate": 0.751942,
+            "gamelog_l15_rate": 0.733,
+            "gamelog_l10_n": 10,
+            "gamelog_l10_hits": 9,
+            "gamelog_l10_rate": 0.9,
+            "gamelog_n": 15,
+            "venue": "Nationwide Arena|Columbus"
+          },
+          "leg_details": null,
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 1.0,
+          "commence_time": "2026-12-13 23:00:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.585,
+          "edge_pct": 13.05,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_nba_usage_single_v1": false,
+          "_verified_nfl_nhl_master_photo_v1": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-13T06:44:55.205168+00:00",
+        "message_id": 3131,
+        "chat_id": "-1003861013124",
+        "text": "🪜 PROP HUNTER PRO TIP — LADDER — 13.12.2026\n\n🏀 Kenrich Williams\n🏟 Toronto Raptors @ Oklahoma City Thunder\n\n• 6+ Points @1.46 → 0.5u\n  📈 Prob konservativ 86% · EV konservativ +25.6% · L15 15/15\n• 8+ Points @1.88 → 0.5u\n  📈 Prob konservativ 72% · EV konservativ +34.9% · L15 13/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "4f55e82203463fef"
+        ],
+        "card_kind": "ladder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "ladder",
+          "player": "Kenrich Williams",
+          "market": "Points Ladder",
+          "direction": "over",
+          "point": 5.5,
+          "odds": 1.46,
+          "game": "Toronto Raptors @ Oklahoma City Thunder",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": true,
+            "price_type": "bookmaker",
+            "bookmaker": "kambi_ub",
+            "ladder_rungs": 2
+          },
+          "leg_details": [
+            {
+              "player": "Kenrich Williams",
+              "sport": "NBA",
+              "market": "6+ Points",
+              "source_market": "points",
+              "direction": "over",
+              "point": 5.5,
+              "odds": 1.46,
+              "probability": 0.86,
+              "edge_pct": 25.6,
+              "gamelog_l15_hits": 15,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "kambi_ub",
+              "game": "Toronto Raptors @ Oklahoma City Thunder",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-13",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-10",
+                "gamelog_l15_hits": 15,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 5.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 5.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 5,
+                    "avg": 8.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 10,
+                    "avg": 10.5
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 15,
+                    "avg": 10.2
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 10
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Paycom Center|Oklahoma City"
+              },
+              "commence_time": "2026-12-13 20:30:00+00:00"
+            },
+            {
+              "player": "Kenrich Williams",
+              "sport": "NBA",
+              "market": "8+ Points",
+              "source_market": "points",
+              "direction": "over",
+              "point": 7.5,
+              "odds": 1.88,
+              "probability": 0.7177,
+              "edge_pct": 34.9,
+              "gamelog_l15_hits": 13,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "kambi_ub",
+              "game": "Toronto Raptors @ Oklahoma City Thunder",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-13",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-10",
+                "gamelog_l15_hits": 13,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 7.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 7.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 5,
+                    "avg": 8.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 9,
+                    "avg": 10.5
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 13,
+                    "avg": 10.2
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 8
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Paycom Center|Oklahoma City"
+              },
+              "commence_time": "2026-12-13 20:30:00+00:00"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 1.0,
+          "commence_time": "2026-12-13T20:30:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.86,
+          "edge_pct": 25.6,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [
+            {
+              "market": "6+ Points",
+              "odds": 1.46,
+              "stake": 0.5,
+              "point": 5.5,
+              "direction": "over",
+              "probability": 0.86,
+              "edge_pct": 25.6,
+              "bookmaker": "kambi_ub"
+            },
+            {
+              "market": "8+ Points",
+              "odds": 1.88,
+              "stake": 0.5,
+              "point": 7.5,
+              "direction": "over",
+              "probability": 0.7177,
+              "edge_pct": 34.9,
+              "bookmaker": "kambi_ub"
+            }
+          ],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
+      }
+    ]
   }
 ]
