@@ -201,3 +201,60 @@ _b=dict(league='NBA',rebounds=5);_prev=[dict(_b,game_id='p1',game_date='2026-04-
 _got=[r['game_id'] for r in select_prev_season_rows(_prev,'NBA','2026-10-30')]
 assert _got==['p1','p3'],_got
 print('PREV SEASON PADDING TEST PASSED')
+
+
+from datetime import date, timedelta
+
+REFERENCE = date(2026, 12, 7)
+
+
+def game(offset, season=94, player_id="8654", league="AHL", source="ahl_hockeytech_profile"):
+    return {
+        "game_id": str(1029467 - offset),
+        "game_date": (REFERENCE - timedelta(days=offset)).isoformat(),
+        "league": league,
+        "source": source,
+        "season": str(season),
+        "shots_on_goal": offset % 2 + 1,
+        "raw": {
+            "hockeytech_season_id": season,
+            "player_id": player_id,
+            "game": "BAK @ HSK",
+        },
+    }
+
+
+def test_ahl_alias_copies_do_not_turn_eight_games_into_l15():
+    rows = [
+        {**game(i, s), "id": i * 100 + s, "row_id": f"{i}-{s}", "updated_at": str(s)}
+        for i in range(8) for s in (90, 94)
+    ]
+    assert [r["game_id"] for r in select_form_rows(rows, "AHL", REFERENCE)] == [
+        game(i)["game_id"] for i in range(8)
+    ]
+    assert form_context(rows, "AHL", REFERENCE)["form_games_available"] == 8
+
+
+def test_ahl_alias_duplicates_are_removed_before_limit():
+    rows = [game(i) for i in range(15)] + [game(0, 90)]
+    assert [r["game_id"] for r in select_form_rows(rows, "AHL", REFERENCE)] == [
+        game(i)["game_id"] for i in range(15)
+    ]
+
+
+def test_ahl_conflicting_observations_do_not_yield_a_verified_window():
+    other = {**game(0, 90), "shots_on_goal": 9}
+    assert select_form_rows([game(0), other], "AHL", REFERENCE) == []
+
+
+def test_deduplication_is_scoped_to_exact_provider_and_athlete():
+    assert len(select_form_rows([game(0), game(0, 90, "9999")], "AHL", REFERENCE)) == 2
+    assert len(select_form_rows([game(0), game(0, 90, source="other")], "AHL", REFERENCE)) == 2
+    assert len(select_form_rows([game(0, league="NHL"), game(0, 90, league="NHL")], "NHL", REFERENCE)) == 2
+
+
+# Keep the direct Python smoke-test entry point used in Actions.
+test_ahl_alias_copies_do_not_turn_eight_games_into_l15()
+test_ahl_alias_duplicates_are_removed_before_limit()
+test_ahl_conflicting_observations_do_not_yield_a_verified_window()
+test_deduplication_is_scoped_to_exact_provider_and_athlete()
