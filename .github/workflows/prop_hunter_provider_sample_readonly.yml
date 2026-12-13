@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
       - name: Offline source validation
         run: python3 -m unittest -q test_prop_hunter_provider_game_preview test_prop_hunter_provider_sample_readonly
-      - name: Verify read-only individual-game provider samples
+      - name: Verify individual-game samples and report safe failure category
         env:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
         run: python3 prop_hunter_provider_sample_readonly.py

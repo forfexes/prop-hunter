@@ -89,9 +89,12 @@ def main():
             if error.code == 429:
                 print("Provider rate limit; no further requests made.")
                 return 1
-            results[league] = "not_verified"
-        except (URLError, OSError, ValueError, TypeError, KeyError, AttributeError):
-            results[league] = "not_verified"
+            results[league] = {400: "request_rejected", 401: "access_denied", 403: "access_denied",
+                               404: "endpoint_or_game_unavailable"}.get(error.code, "provider_http_error")
+        except (URLError, OSError):
+            results[league] = "network_error"
+        except (ValueError, TypeError, KeyError, AttributeError):
+            results[league] = "unexpected_response"
     print(json.dumps(results, sort_keys=True))
     return 0 if all(v == "confirmed" for v in results.values()) else 1
 
