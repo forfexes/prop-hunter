@@ -73,8 +73,11 @@ def _json_get(session, path):
     return response.json()
 
 
-def _candidate_rows(session, today, stats):
-    since = today - timedelta(days=2)
+def _candidate_rows(session, today, stats, game_date=None):
+    if game_date is not None and game_date >= today:
+        raise ValueError("Target date must be a completed past calendar day")
+    since = game_date if game_date is not None else today - timedelta(days=2)
+    through = game_date if game_date is not None else today
     schedule = _json_get(session, f"/schedule/{since}")
     games = {}
     for day in schedule.get("gameWeek") or []:
@@ -82,7 +85,7 @@ def _candidate_rows(session, today, stats):
             game_day = date.fromisoformat(str(day.get("date")))
         except ValueError:
             continue
-        if not since <= game_day <= today:
+        if not since <= game_day <= through:
             continue
         for game in day.get("games") or []:
             gid = _digits(game.get("id"), 10)
@@ -91,7 +94,12 @@ def _candidate_rows(session, today, stats):
                 if away != home and all(isinstance(t, str) and re.fullmatch(r"[A-Z]{2,3}", t) for t in (away, home)):
                     games[gid] = (game_day, away, home)
     rosters, landing = {}, {}
-    for gid, (game_day, away, home) in sorted(games.items(), reverse=True)[:MAX_GAMES]:
+    game_limit = 16 if game_date is not None else MAX_GAMES
+    stats["scheduled_final_games"] = len(games)
+    if game_date is not None and len(games) > game_limit:
+        raise RuntimeError("Target day exceeds NHL fixture budget; no writes attempted")
+    stats["games_deferred"] = max(0, len(games) - game_limit)
+    for gid, (game_day, away, home) in sorted(games.items(), reverse=True)[:game_limit]:
         try:
             box = _json_get(session, f"/gamecenter/{gid}/boxscore")
         except (RuntimeError, ValueError, requests.RequestException):
@@ -274,9 +282,9 @@ class PostgREST:
                             {"goalie_saves":candidate["goalie_saves"]}, "return=representation")
 
 
-def run(session, db, today, apply=False):
+def run(session, db, today, apply=False, game_date=None):
     stats = Counter()
-    candidates = list(_candidate_rows(session, today, stats))
+    candidates = list(_candidate_rows(session, today, stats, game_date=game_date))
     stats["observed"] = len(candidates)
     if not candidates:
         stats["no_observations"] = 1
@@ -310,11 +318,15 @@ def run(session, db, today, apply=False):
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--apply", action="store_true", help="insert and fill verified goalie saves; otherwise read-only")
+    cli.add_argument("--game-date", type=date.fromisoformat, help="one completed NHL schedule day (YYYY-MM-DD)")
     args = cli.parse_args(argv)
+    today = datetime.now(timezone.utc).date()
+    if args.game_date is not None and args.game_date >= today:
+        cli.error("--game-date must be before the current UTC date")
     with requests.Session() as session:
         db = PostgREST(os.getenv("SUPABASE_URL", ""), os.getenv("SUPABASE_KEY", ""),session)
-        result = run(session, db, datetime.now(timezone.utc).date(),args.apply)
-    print(json.dumps({"apply":args.apply, **dict(result)}, sort_keys=True))
+        result = run(session, db, today,args.apply,game_date=args.game_date)
+    print(json.dumps({"apply":args.apply, "game_date":args.game_date.isoformat() if args.game_date else None, **dict(result)}, sort_keys=True))
     return 2 if result["not_verified_after_write"] or (result["source_errors"] and result["no_observations"]) else 0
 
 
