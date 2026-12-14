@@ -72,18 +72,42 @@ jobs:
 
               print(label, "schema", sorted(common, key=common.get, reverse=True)[:40], flush=True)
 
-          for label,sport,league,date in (
-              ("NBA","basketball","nba","2026-12-12"),
-              ("WNBA","basketball","wnba","2026-07-15"),
-              ("NHL","hockey","nhl","2026-12-12"),
-              ("NFL","american_football","nfl","2026-12-13"),
-              ("MLB","baseball","mlb","2026-08-15"),
-              ("EPL","football","epl","2026-12-12"),
-          ):
-              data = get(label, f"/v1/matches?sport={sport}&league={league}&date={date}&limit=3")
-              if isinstance(data,dict):
-                  rows = data.get("data")
-                  if isinstance(rows,dict):
-                      rows=rows.get("matches",rows.get("games"))
-                  print(f"{label} schedule rows={len(rows) if isinstance(rows,list) else 0}", flush=True)
+          def fields_seen(obj):
+              found = set()
+              for d in objects(obj):
+                  for k,v in d.items():
+                      if v is not None and not isinstance(v,(dict,list)):
+                          found.add(norm(k))
+                  for k in ("label","field","name","stat","key"):
+                      if isinstance(d.get(k),str) and any(d.get(a) is not None for a in ("value","display_value","home","away","home_value","away_value")):
+                          found.add(norm(d[k]))
+              return found
+          tests = [
+              ("NBA","basketball","nba","2026-12-12",{"minutes","points","rebounds","assists","fga","fta","turnovers","usg","usagepercentage"}),
+              ("WNBA","basketball","wnba","2026-07-15",{"minutes","points","rebounds","assists","fga","fta","turnovers","usg","usagepercentage"}),
+              ("NHL","hockey","nhl","2026-12-12",{"blockedshots","blocks","powerplaygoals","powerplaypoints","saves","timeonice","toi","shotsongoal","assists","points"}),
+              ("NFL","american_football","nfl","2026-12-13",{"rushtd","rushingtouchdowns","rectd","receivingtouchdowns","passingtd","passingyards","rushingyards","receivingyards","receptions","targets"}),
+              ("MLB","baseball","mlb","2026-08-15",{"plateappearances","pa","atbats","ab","hits","homeruns","hr","strikeouts","inningspitched"}),
+              ("EPL","football","epl","2026-12-12",{"goals","shots","shotsontarget","tackles","fouls","corners","cornerkicks","possession","expectedgoals","xg"}),
+          ]
+          for label,sport,league,date,wanted in tests:
+              data = get(label, f"/v1/matches?sport={sport}&league={league}&date={date}&limit=10")
+              matched = []
+              for row in objects(data):
+                  mid = row.get("id",row.get("match_id"))
+                  status = row.get("status",row.get("state"))
+                  if isinstance(status,dict):
+                      status = status.get("name",status.get("state"))
+                  if isinstance(mid,str) and re.fullmatch(r"[a-fA-F0-9-]{36}",mid) and str(status).lower() in {"finished","final","completed","complete","ft","aet","pen","full_time","post","status_final","ended"}:
+                      matched.append(mid)
+              if not matched:
+                  print(f"{label}: no completed match found in sample",flush=True)
+                  continue
+              match = matched[0]
+              for detail,path in (("player",f"/v1/stored/matches/{match}/stats"),("team",f"/v1/matches/{match}/statistics")):
+                  obj = get(label+" "+detail,path)
+                  d = obj.get("data",{}) if isinstance(obj,dict) else {}
+                  size = len(d.get("players",[])) if isinstance(d,dict) and isinstance(d.get("players"),list) else None
+                  meta = obj.get("meta",{}) if isinstance(obj,dict) else {}
+                  print(f"{label} {detail}: tracked={sorted(wanted & fields_seen(d))} players={size} available={meta.get('available') if isinstance(meta,dict) else None}",flush=True)
           PY
