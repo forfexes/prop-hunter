@@ -131,7 +131,7 @@ jobs:
                       continue
                   if pos not in {"C","L","R","LW","RW","F","D","LD","RD","CENTRE","CENTER","LEFT WING","RIGHT WING","FORWARD","DEFENSE","DEFENSEMAN","DEFENCEMAN"}:continue
                   val=stats.get("blocked_shots")
-                  if isinstance(val,str) and re.fullmatch(r"[0-9]{1,2}",val):val=int(val)
+                  if isinstance(val,str) and re.fullmatch(r"[0-9]{1,2}(?:[.]0+)?",val.strip()):val=float(val.strip())
                   if type(val) not in (float,int) or val<0 or val>100 or int(val)!=val:continue
                   count+=1
                   if any(re.fullmatch(r"\d{7}",str(p.get(k,""))) for k in ("native_id","league_player_id","nhl_player_id","player_id")):
