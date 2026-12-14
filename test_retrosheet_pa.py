@@ -59,3 +59,12 @@ class RetrosheetPA(TestCase):
         self.players.append(dict(player_id="555", retro_id="match001"))
         with self.assertRaisesRegex(ValueError, "non-unique"):
             self.run_audit(self.target)
+
+    def test_current_division_series_label_is_eligible(self):
+        with ZipFile(self.archive) as z:
+            gameinfo = z.read("2026gameinfo.csv").replace(b",regular,", b",divisionseries,")
+            batting = z.read("2026batting.csv")
+        with ZipFile(self.archive, "w") as z:
+            z.writestr("2026gameinfo.csv", gameinfo)
+            z.writestr("2026batting.csv", batting)
+        self.assertEqual(self.run_audit(self.target)["eligible"][0]["pa"], 3)
