@@ -54,15 +54,23 @@ jobs:
 
           fields = dict(minutes={"min","minutes","minplayed","minutesplayed","secplayed"}, fga={"fga","fieldgoalsattempted"}, fta={"fta","freethrowsattempted"}, turnovers={"tov","to","turnovers","turnover","totalturnovers"})
           def report(label, obj):
+              if obj is None:
+                  return
               n = 0
               keys = set()
+              common = {}
               for row in objects(obj):
                   got = {norm(k) for k,v in row.items() if v is not None and not isinstance(v, (list,dict))}
                   if isinstance(row.get("label"), str) and any(row.get(k) is not None for k in ("value","home","away","home_value","away_value")):
                       got.add(norm(row["label"]))
                   keys |= got
+                  for k in row:
+                      if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,35}", k):
+                          common[k] = common.get(k, 0)+1
                   n += all(got & vals for vals in fields.values())
               print(label, "fields", {f: bool(keys & a) for f,a in fields.items()}, "complete_rows", n, "exact_seconds", "secplayed" in keys, flush=True)
+
+              print(label, "schema", sorted(common, key=common.get, reverse=True)[:40], flush=True)
 
           schedule = get("NBA schedule", "/v1/matches?sport=basketball&league=nba&date=2026-12-12")
           final = []
@@ -80,4 +88,11 @@ jobs:
           print("One completed NBA match selected", flush=True)
           report("Player box", get("Player box", f"/v1/stored/matches/{mid}/stats"))
           report("Team stats", get("Team stats", f"/v1/matches/{mid}/statistics"))
+          for field in ("league_game_id","external_id","source_event_id","nba_game_id","provider_game_id"):
+              native = game.get(field)
+              if re.fullmatch(r"\\d{5,12}", str(native or "")):
+                  report("NBA native box", get("NBA native box", f"/v1/nba/games/{native}/box"))
+                  break
+          else:
+              print("NBA native game ID unavailable in matched schedule row", flush=True)
           PY
