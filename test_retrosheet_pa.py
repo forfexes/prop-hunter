@@ -68,3 +68,19 @@ class RetrosheetPA(TestCase):
             z.writestr("2026gameinfo.csv", gameinfo)
             z.writestr("2026batting.csv", batting)
         self.assertEqual(self.run_audit(self.target)["eligible"][0]["pa"], 3)
+
+    def test_missing_appearance_requires_verified_game_and_positive_pa(self):
+        r = audit(self.archive, 2026, self.games, self.players, [], find_missing_appearances=True)
+        self.assertEqual([(v["game_id"], v["player_id"], v["pa"]) for v in r["missing_appearances"]],
+                         [("123", "456", 3)])
+        self.assertEqual(r["counts"], {"missing_appearances": 1})
+
+    def test_missing_appearance_never_duplicates_existing_other_source(self):
+        r = audit(self.archive, 2026, self.games, self.players, [dict(self.target, team="ATL")],
+                  find_missing_appearances=True)
+        self.assertEqual(r["missing_appearances"], [])
+
+    def test_missing_appearance_rejects_fixture_mismatch(self):
+        self.games[0]["home_runs"] = 4
+        r = audit(self.archive, 2026, self.games, self.players, [], find_missing_appearances=True)
+        self.assertEqual(r["missing_appearances"], [])
