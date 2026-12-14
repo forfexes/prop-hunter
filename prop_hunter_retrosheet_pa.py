@@ -19,12 +19,12 @@ from pathlib import Path
 import re
 from zipfile import ZipFile
 
-CREDIT = "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at www.retrosheet.org."
+CREDIT = "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711."
 TEAMS = dict(ANA="LAA", CHA="CWS", CHN="CHC", KCA="KC", LAN="LAD",
              NYA="NYY", NYN="NYM", SDN="SD", SFN="SF", SLN="STL", TBA="TB",
              WAS="WSH", OAK="ATH", AZ="ARI", CHW="CWS", SDP="SD", SFG="SF",
              WSN="WSH", TBR="TB", KCR="KC")
-GAME_TYPES = {"regular", "wildcard", "division", "lcs", "worldseries", "postseason"}
+GAME_TYPES = {"regular", "wildcard", "division", "divisionseries", "lcs", "worldseries", "postseason"}
 
 
 def team(value):
