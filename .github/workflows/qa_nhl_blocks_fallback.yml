@@ -1,0 +1,15 @@
+name: NHL blocks fallback QA
+on:
+  push:
+    branches: [dot/nhl-blocks-fallback]
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m py_compile prop_hunter_nhl_blocks_job.py prop_hunter_results_nhl.py
+      - run: python3 -m unittest -v test_prop_hunter_nhl_blocks_fallback
