@@ -46,3 +46,32 @@ assert unique_nba_player_ids([
     {"full_name": "  shared name ", "id": 3},
 ]) == {"nikola jokić": 1}
 print("NBA USAGE CANONICAL FEATURE BRIDGE PASSED")
+
+# L20 is optional evidence, not a card-layout or scoring change.
+l20_row = {**row, "l10_observed": 10, "latest_game_date": "2026-12-13",
+           "l20_observed": 20, "usage_l20": 25.2}
+f = enrich_nba_usage({}, 123, {}, {123: l20_row}, today=date(2026, 12, 14))
+assert f["nba_usage_l20"] == 25.2
+assert f["nba_usage_l20_source"] == MIRROR_SOURCE
+assert nba_usage_card_label(f) == "USG%  L5 28.3% · L10 29.0% · L15 26.1%"
+for count in (0, 19, None):
+    assert "nba_usage_l20" not in attach_nba_usage_form(
+        {}, 123, {123: {**l20_row, "l20_observed": count}})
+for value in (None, -1, 101, float("nan"), float("inf")):
+    assert "nba_usage_l20" not in attach_nba_usage_form(
+        {}, 123, {123: {**l20_row, "usage_l20": value}})
+for day in (date(2026, 12, 13), date(2026, 12, 28)):
+    assert enrich_nba_usage({}, 123, {}, {123: l20_row}, today=day) == {}
+assert enrich_nba_usage({}, 999, {}, {123: l20_row}, today=date(2026, 12, 14)) == {}
+
+class ShortPageQuery(Query):
+    def execute(self):
+        return Response([r for r in self.rows if r["nba_player_id"] > self.lower][:1])
+
+class ShortPageClient:
+    def table(self, name):
+        assert name == "prop_hunter_nba_mirror_usage_form"
+        return ShortPageQuery([{"nba_player_id": i} for i in (123, 456, 789)])
+
+assert set(load_nba_usage_form(ShortPageClient(), page_size=1000, mirror=True)) == {123, 456, 789}
+print("NBA USAGE L20 AND SHORT-PAGE REGRESSION PASSED")
