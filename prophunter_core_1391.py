@@ -5857,6 +5857,11 @@ def run(dry_run=False,sport_filter=None):
     picks, form_rejected = filter_tickets(picks)
     log.info("final form evidence filter: %s", form_rejected)
     formula_after_form = sum(id(p) in formula_reentered for p in picks)
+    # Both the ledger and Telegram must receive the same eligible tickets.
+    from prop_hunter_stake_policy import regular_single_quote_allowed
+    before_quote_gate = len(picks)
+    picks = [ticket for ticket in picks if regular_single_quote_allowed(ticket)]
+    log.info("Final Single quote range 1.70-3.00: blocked=%d", before_quote_gate-len(picks))
     # Builder/Ladder/Kombi entstehen nach dem ersten Dedup -> hier gegen heute bereits Gepostetes pruefen.
     picks = filter_picks(picks)
     if formula_deferred:
@@ -5876,9 +5881,7 @@ def run(dry_run=False,sport_filter=None):
     confirmed_starts=enrich_verified_tipoffs(picks,props)
     log.info("verified NBA ticket kickoffs recovered=%d from exact source game/player keys",
              confirmed_starts)
-    # Global flat stake applies to every published ticket, including ladders,
-    # builders and lotteries.  Apply before rendering AND persistence so that
-    # settlement profit uses the same stake shown in Telegram.
+    # Apply unit policy before rendering and persistence (1u per Ladder rung).
     _flat_all = os.getenv("PH_FLAT_ALL_STAKE", "1.0").strip()
     if _flat_all:
         try:
@@ -5887,10 +5890,7 @@ def run(dry_run=False,sport_filter=None):
                 raise ValueError("flat stake outside 0..5")
             from prop_hunter_stake_policy import apply_flat_ticket_stake
             for _ticket in picks:
-                # One published 1u ticket -> ALL its rung stakes must add up to
-                # the same unit displayed in the Telegram premium card and
-                # settled in the bankroll. Previously legs still said 0.05u.
-                if calculated_combo_quote(_ticket) is None:
+                if _ticket.type == "ladder" or calculated_combo_quote(_ticket) is None:
                     apply_flat_ticket_stake(_ticket, _stake_all)
                 else:
                     _ticket.stake=0.0
