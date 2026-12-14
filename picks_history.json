@@ -509525,8 +509525,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "push",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-13T06:44:54.410820+00:00",
@@ -509565,7 +509565,10 @@
           },
           "gamelog_n": 15,
           "venue": "Nationwide Arena|Columbus"
-        }
+        },
+        "actual_value": 1,
+        "settled_at": "2026-12-14T07:28:05.139111+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-13",
@@ -509593,8 +509596,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-13T23:09:57.923013+00:00",
@@ -509633,7 +509636,10 @@
           },
           "gamelog_n": 15,
           "venue": "Golden 1 Center|Sacramento"
-        }
+        },
+        "actual_value": 7,
+        "settled_at": "2026-12-14T07:28:05.138785+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-13",
@@ -509661,8 +509667,8 @@
           "bookmaker": "draftkings",
           "source": "draftkings_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 1.06,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-13T23:09:58.531892+00:00",
@@ -509701,7 +509707,10 @@
           },
           "gamelog_n": 15,
           "venue": "Frost Bank Center|San Antonio"
-        }
+        },
+        "actual_value": 0,
+        "settled_at": "2026-12-14T07:28:05.138648+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-13",
@@ -509729,8 +509738,8 @@
           "bookmaker": "draftkings",
           "source": "draftkings_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-13T23:09:59.226269+00:00",
@@ -509769,7 +509778,10 @@
           },
           "gamelog_n": 15,
           "venue": "Golden 1 Center|Sacramento"
-        }
+        },
+        "actual_value": 3,
+        "settled_at": "2026-12-14T07:28:05.138514+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-13",
@@ -509797,8 +509809,8 @@
           "bookmaker": "draftkings",
           "source": "draftkings_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.72,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-13T23:09:59.697096+00:00",
@@ -509837,7 +509849,10 @@
           },
           "gamelog_n": 15,
           "venue": "Frost Bank Center|San Antonio"
-        }
+        },
+        "actual_value": 7,
+        "settled_at": "2026-12-14T07:28:05.138345+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-13",
@@ -509865,8 +509880,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.86,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-13T23:10:00.211211+00:00",
@@ -509905,7 +509920,10 @@
           },
           "gamelog_n": 15,
           "venue": "KeyBank Center|Buffalo"
-        }
+        },
+        "actual_value": 1,
+        "settled_at": "2026-12-14T07:28:05.138178+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-13",
@@ -509933,8 +509951,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 1.18,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-13T23:10:00.898133+00:00",
@@ -509973,7 +509991,10 @@
           },
           "gamelog_n": 15,
           "venue": "KeyBank Center|Buffalo"
-        }
+        },
+        "actual_value": 0,
+        "settled_at": "2026-12-14T07:28:05.138053+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-13",
@@ -510001,8 +510022,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-13T23:10:01.428923+00:00",
@@ -510041,7 +510062,10 @@
           },
           "gamelog_n": 15,
           "venue": "KeyBank Center|Buffalo"
-        }
+        },
+        "actual_value": 3,
+        "settled_at": "2026-12-14T07:28:05.137887+00:00",
+        "settlement_source": "prop_hunter_results"
       }
     ],
     "kombis": [
@@ -510400,7 +510424,12 @@
               "gamelog_n": 15,
               "venue": "Frost Bank Center|San Antonio"
             },
-            "commence_time": "2026-12-14 00:00:00+00:00"
+            "commence_time": "2026-12-14 00:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T09:15:20.446419+00:00",
+            "result": "loss",
+            "actual_value": 0
           },
           {
             "player": "Brook Lopez",
@@ -510453,7 +510482,12 @@
               "gamelog_n": 15,
               "venue": "Frost Bank Center|San Antonio"
             },
-            "commence_time": "2026-12-14 00:00:00+00:00"
+            "commence_time": "2026-12-14 00:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T09:15:20.446419+00:00",
+            "result": "loss",
+            "actual_value": 0
           },
           {
             "player": "Brook Lopez",
@@ -510506,7 +510540,12 @@
               "gamelog_n": 15,
               "venue": "Frost Bank Center|San Antonio"
             },
-            "commence_time": "2026-12-14 00:00:00+00:00"
+            "commence_time": "2026-12-14 00:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T09:15:20.446419+00:00",
+            "result": "loss",
+            "actual_value": 0
           }
         ],
         "odds": 2.1,
@@ -510521,7 +510560,7 @@
         "commence_time": "2026-12-14T00:00:00+00:00",
         "event_id": null,
         "probability": 0.5012,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-13T09:15:20.446419+00:00",
         "ladder_legs": [
           {
@@ -510569,7 +510608,184 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-13"
+        "date": "2026-12-13",
+        "profit": -1.0,
+        "settlement_legs": [
+          {
+            "player": "Brook Lopez",
+            "sport": "NBA",
+            "market": "11+ Points",
+            "source_market": "points",
+            "direction": "over",
+            "point": 10.5,
+            "odds": 2.1,
+            "probability": 0.5012,
+            "edge_pct": 5.3,
+            "gamelog_l15_hits": 10,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Los Angeles Clippers @ San Antonio Spurs",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-14",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 10.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 10.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 12.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 14.0
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 15.1333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Frost Bank Center|San Antonio"
+            },
+            "commence_time": "2026-12-14 00:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T09:15:20.446419+00:00",
+            "result": "loss",
+            "actual_value": 0
+          },
+          {
+            "player": "Brook Lopez",
+            "sport": "NBA",
+            "market": "12+ Points",
+            "source_market": "points",
+            "direction": "over",
+            "point": 11.5,
+            "odds": 2.45,
+            "probability": 0.5012,
+            "edge_pct": 22.8,
+            "gamelog_l15_hits": 10,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Los Angeles Clippers @ San Antonio Spurs",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-14",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 11.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 11.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 12.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 14.0
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 15.1333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Frost Bank Center|San Antonio"
+            },
+            "commence_time": "2026-12-14 00:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T09:15:20.446419+00:00",
+            "result": "loss",
+            "actual_value": 0
+          },
+          {
+            "player": "Brook Lopez",
+            "sport": "NBA",
+            "market": "13+ Points",
+            "source_market": "points",
+            "direction": "over",
+            "point": 12.5,
+            "odds": 2.9,
+            "probability": 0.5012,
+            "edge_pct": 45.4,
+            "gamelog_l15_hits": 10,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Los Angeles Clippers @ San Antonio Spurs",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-14",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 12.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 12.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 12.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 14.0
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 15.1333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Frost Bank Center|San Antonio"
+            },
+            "commence_time": "2026-12-14 00:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T09:15:20.446419+00:00",
+            "result": "loss",
+            "actual_value": 0
+          }
+        ]
       },
       {
         "type": "ladder",
@@ -510586,7 +510802,7 @@
             "source_market": "rebounds",
             "direction": "under",
             "point": 7.5,
-            "odds": 1.5263,
+            "odds": 1.53,
             "probability": 0.8013,
             "edge_pct": 22.3,
             "gamelog_l15_hits": 14,
@@ -510630,7 +510846,12 @@
               "gamelog_n": 15,
               "venue": "Frost Bank Center|San Antonio"
             },
-            "commence_time": "2026-12-14 00:00:00+00:00"
+            "commence_time": "2026-12-14 00:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T23:10:01.987153+00:00",
+            "result": "win",
+            "actual_value": 0
           },
           {
             "player": "Luke Kornet",
@@ -510639,7 +510860,7 @@
             "source_market": "rebounds",
             "direction": "under",
             "point": 6.5,
-            "odds": 1.9091,
+            "odds": 1.91,
             "probability": 0.7177,
             "edge_pct": 37.0,
             "gamelog_l15_hits": 13,
@@ -510683,7 +510904,12 @@
               "gamelog_n": 15,
               "venue": "Frost Bank Center|San Antonio"
             },
-            "commence_time": "2026-12-14 00:00:00+00:00"
+            "commence_time": "2026-12-14 00:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T23:10:01.987153+00:00",
+            "result": "win",
+            "actual_value": 0
           },
           {
             "player": "Luke Kornet",
@@ -510736,7 +510962,12 @@
               "gamelog_n": 15,
               "venue": "Frost Bank Center|San Antonio"
             },
-            "commence_time": "2026-12-14 00:00:00+00:00"
+            "commence_time": "2026-12-14 00:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T23:10:01.987153+00:00",
+            "result": "win",
+            "actual_value": 0
           }
         ],
         "odds": 1.53,
@@ -510751,7 +510982,7 @@
         "commence_time": "2026-12-14T00:00:00+00:00",
         "event_id": null,
         "probability": 0.8013,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-13T23:10:01.987153+00:00",
         "ladder_legs": [
           {
@@ -510799,7 +511030,184 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-13"
+        "date": "2026-12-13",
+        "profit": 1.02,
+        "settlement_legs": [
+          {
+            "player": "Luke Kornet",
+            "sport": "NBA",
+            "market": "Rebounds Under 7.5",
+            "source_market": "rebounds",
+            "direction": "under",
+            "point": 7.5,
+            "odds": 1.53,
+            "probability": 0.8013,
+            "edge_pct": 22.3,
+            "gamelog_l15_hits": 14,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Los Angeles Clippers @ San Antonio Spurs",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-14",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-04",
+              "gamelog_l15_hits": 14,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 7.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 7.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 2.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 3.1
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 14,
+                  "avg": 3.4667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Frost Bank Center|San Antonio"
+            },
+            "commence_time": "2026-12-14 00:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T23:10:01.987153+00:00",
+            "result": "win",
+            "actual_value": 0
+          },
+          {
+            "player": "Luke Kornet",
+            "sport": "NBA",
+            "market": "Rebounds Under 6.5",
+            "source_market": "rebounds",
+            "direction": "under",
+            "point": 6.5,
+            "odds": 1.91,
+            "probability": 0.7177,
+            "edge_pct": 37.0,
+            "gamelog_l15_hits": 13,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Los Angeles Clippers @ San Antonio Spurs",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-14",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-04",
+              "gamelog_l15_hits": 13,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 6.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 6.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 2.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 3.1
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 13,
+                  "avg": 3.4667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Frost Bank Center|San Antonio"
+            },
+            "commence_time": "2026-12-14 00:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T23:10:01.987153+00:00",
+            "result": "win",
+            "actual_value": 0
+          },
+          {
+            "player": "Luke Kornet",
+            "sport": "NBA",
+            "market": "Rebounds Under 5.5",
+            "source_market": "rebounds",
+            "direction": "under",
+            "point": 5.5,
+            "odds": 2.65,
+            "probability": 0.7177,
+            "edge_pct": 90.2,
+            "gamelog_l15_hits": 13,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Los Angeles Clippers @ San Antonio Spurs",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-14",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-04",
+              "gamelog_l15_hits": 13,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 5.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 5.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 2.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 3.1
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 13,
+                  "avg": 3.4667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Frost Bank Center|San Antonio"
+            },
+            "commence_time": "2026-12-14 00:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T23:10:01.987153+00:00",
+            "result": "win",
+            "actual_value": 0
+          }
+        ]
       },
       {
         "type": "ladder",
@@ -510816,7 +511224,7 @@
             "source_market": "points",
             "direction": "under",
             "point": 22.5,
-            "odds": 1.9091,
+            "odds": 1.91,
             "probability": 0.5695,
             "edge_pct": 8.7,
             "gamelog_l15_hits": 11,
@@ -510860,7 +511268,12 @@
               "gamelog_n": 15,
               "venue": "Frost Bank Center|San Antonio"
             },
-            "commence_time": "2026-12-14 00:00:00+00:00"
+            "commence_time": "2026-12-14 00:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T23:10:02.481085+00:00",
+            "result": "win",
+            "actual_value": 17
           },
           {
             "player": "Stephon Castle",
@@ -510913,7 +511326,12 @@
               "gamelog_n": 15,
               "venue": "Frost Bank Center|San Antonio"
             },
-            "commence_time": "2026-12-14 00:00:00+00:00"
+            "commence_time": "2026-12-14 00:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T23:10:02.481085+00:00",
+            "result": "win",
+            "actual_value": 17
           },
           {
             "player": "Stephon Castle",
@@ -510966,7 +511384,12 @@
               "gamelog_n": 15,
               "venue": "Frost Bank Center|San Antonio"
             },
-            "commence_time": "2026-12-14 00:00:00+00:00"
+            "commence_time": "2026-12-14 00:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T23:10:02.481085+00:00",
+            "result": "win",
+            "actual_value": 17
           }
         ],
         "odds": 1.91,
@@ -510981,7 +511404,7 @@
         "commence_time": "2026-12-14T00:00:00+00:00",
         "event_id": null,
         "probability": 0.5695,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-13T23:10:02.481085+00:00",
         "ladder_legs": [
           {
@@ -511029,7 +511452,184 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-13"
+        "date": "2026-12-13",
+        "profit": 1.15,
+        "settlement_legs": [
+          {
+            "player": "Stephon Castle",
+            "sport": "NBA",
+            "market": "Points Under 22.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 22.5,
+            "odds": 1.91,
+            "probability": 0.5695,
+            "edge_pct": 8.7,
+            "gamelog_l15_hits": 11,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Los Angeles Clippers @ San Antonio Spurs",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-14",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-11",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 22.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 22.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 18.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 20.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 19.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Frost Bank Center|San Antonio"
+            },
+            "commence_time": "2026-12-14 00:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T23:10:02.481085+00:00",
+            "result": "win",
+            "actual_value": 17
+          },
+          {
+            "player": "Stephon Castle",
+            "sport": "NBA",
+            "market": "Points Under 21.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 21.5,
+            "odds": 2.15,
+            "probability": 0.5695,
+            "edge_pct": 22.4,
+            "gamelog_l15_hits": 11,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Los Angeles Clippers @ San Antonio Spurs",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-14",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-11",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 21.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 21.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 18.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 20.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 19.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Frost Bank Center|San Antonio"
+            },
+            "commence_time": "2026-12-14 00:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T23:10:02.481085+00:00",
+            "result": "win",
+            "actual_value": 17
+          },
+          {
+            "player": "Stephon Castle",
+            "sport": "NBA",
+            "market": "Points Under 20.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 20.5,
+            "odds": 2.4,
+            "probability": 0.5012,
+            "edge_pct": 20.3,
+            "gamelog_l15_hits": 10,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Los Angeles Clippers @ San Antonio Spurs",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-14",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-11",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 20.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 20.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 18.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 20.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 19.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Frost Bank Center|San Antonio"
+            },
+            "commence_time": "2026-12-14 00:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T23:10:02.481085+00:00",
+            "result": "win",
+            "actual_value": 17
+          }
+        ]
       },
       {
         "type": "ladder",
@@ -511046,7 +511646,7 @@
             "source_market": "rebounds",
             "direction": "over",
             "point": 4.5,
-            "odds": 1.3636,
+            "odds": 1.36,
             "probability": 0.8013,
             "edge_pct": 9.3,
             "gamelog_l15_hits": 14,
@@ -511090,7 +511690,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-14 02:00:00+00:00"
+            "commence_time": "2026-12-14 02:00:00+00:00",
+            "stake": 0.5,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T23:10:03.198545+00:00",
+            "result": "win",
+            "actual_value": 10
           },
           {
             "player": "Yves Missi",
@@ -511143,7 +511748,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-14 02:00:00+00:00"
+            "commence_time": "2026-12-14 02:00:00+00:00",
+            "stake": 0.5,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T23:10:03.198545+00:00",
+            "result": "win",
+            "actual_value": 10
           }
         ],
         "odds": 1.36,
@@ -511158,7 +511768,7 @@
         "commence_time": "2026-12-14T02:00:00+00:00",
         "event_id": null,
         "probability": 0.8013,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-13T23:10:03.198545+00:00",
         "ladder_legs": [
           {
@@ -511196,7 +511806,126 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-13"
+        "date": "2026-12-13",
+        "profit": 0.83,
+        "settlement_legs": [
+          {
+            "player": "Yves Missi",
+            "sport": "NBA",
+            "market": "5+ Rebounds",
+            "source_market": "rebounds",
+            "direction": "over",
+            "point": 4.5,
+            "odds": 1.36,
+            "probability": 0.8013,
+            "edge_pct": 9.3,
+            "gamelog_l15_hits": 14,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "New Orleans Pelicans @ Sacramento Kings",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-14",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 14,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 4.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 4.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 7.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 10,
+                  "avg": 8.5
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 14,
+                  "avg": 8.2667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-14 02:00:00+00:00",
+            "stake": 0.5,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T23:10:03.198545+00:00",
+            "result": "win",
+            "actual_value": 10
+          },
+          {
+            "player": "Yves Missi",
+            "sport": "NBA",
+            "market": "7+ Rebounds",
+            "source_market": "rebounds",
+            "direction": "over",
+            "point": 6.5,
+            "odds": 2.3,
+            "probability": 0.5012,
+            "edge_pct": 15.3,
+            "gamelog_l15_hits": 10,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "New Orleans Pelicans @ Sacramento Kings",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-14",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 6.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 6.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 7.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 8.5
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 8.2667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-14 02:00:00+00:00",
+            "stake": 0.5,
+            "date": "2026-12-13",
+            "created_at": "2026-12-13T23:10:03.198545+00:00",
+            "result": "win",
+            "actual_value": 10
+          }
+        ]
       }
     ],
     "cards": [
@@ -511732,7 +512461,12 @@
                 "gamelog_n": 15,
                 "venue": "Frost Bank Center|San Antonio"
               },
-              "commence_time": "2026-12-14 00:00:00+00:00"
+              "commence_time": "2026-12-14 00:00:00+00:00",
+              "stake": 0.34,
+              "date": "2026-12-13",
+              "created_at": "2026-12-13T09:15:20.446419+00:00",
+              "result": "loss",
+              "actual_value": 0
             },
             {
               "player": "Brook Lopez",
@@ -511785,7 +512519,12 @@
                 "gamelog_n": 15,
                 "venue": "Frost Bank Center|San Antonio"
               },
-              "commence_time": "2026-12-14 00:00:00+00:00"
+              "commence_time": "2026-12-14 00:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-13",
+              "created_at": "2026-12-13T09:15:20.446419+00:00",
+              "result": "loss",
+              "actual_value": 0
             },
             {
               "player": "Brook Lopez",
@@ -511838,12 +512577,17 @@
                 "gamelog_n": 15,
                 "venue": "Frost Bank Center|San Antonio"
               },
-              "commence_time": "2026-12-14 00:00:00+00:00"
+              "commence_time": "2026-12-14 00:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-13",
+              "created_at": "2026-12-13T09:15:20.446419+00:00",
+              "result": "loss",
+              "actual_value": 0
             }
           ],
-          "result": "pending",
+          "result": "loss",
           "actual_value": null,
-          "profit": null,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-14T00:00:00+00:00",
           "game_date": null,
@@ -511922,8 +512666,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 13.12.2026\n\n🏀 Brook Lopez\n🏟 Los Angeles Clippers @ San Antonio Spurs\n\n• 11+ Points @2.10 → 0.34u\n  📈 Prob konservativ 50% · EV konservativ +5.3% · L15 10/15\n• 12+ Points @2.45 → 0.33u\n  📈 Prob konservativ 50% · EV konservativ +22.8% · L15 10/15\n• 13+ Points @2.90 → 0.33u\n  📈 Prob konservativ 50% · EV konservativ +45.4% · L15 10/15\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-14T02:04:36.974962+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 13.12.2026\n\n🏀 Brook Lopez\n🏟 Los Angeles Clippers @ San Antonio Spurs\n\n❌ 11+ Points @2.10 → 0.34u · Ergebnis 0 · -0.34u\n  📈 Prob konservativ 50% · EV konservativ +5.3% · L15 10/15\n❌ 12+ Points @2.45 → 0.33u · Ergebnis 0 · -0.33u\n  📈 Prob konservativ 50% · EV konservativ +22.8% · L15 10/15\n❌ 13+ Points @2.90 → 0.33u · Ergebnis 0 · -0.33u\n  📈 Prob konservativ 50% · EV konservativ +45.4% · L15 10/15\n\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-14T07:32:11.482033+00:00",
+        "ladder_rung_version": 3
       },
       {
         "created_at": "2026-12-13T23:10:04.048767+00:00",
@@ -512030,9 +512775,9 @@
             "venue": "Golden 1 Center|Sacramento"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 7,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-14T02:00:00+00:00",
           "game_date": null,
@@ -512051,8 +512796,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 13.12.2026\n\n🏀 Domantas Sabonis\n🏟 New Orleans Pelicans @ Sacramento Kings\n\n• rebounds Over 11.5 @1.77 → 1.0u\n📈 Prob 72% · Edge +15.3% · Confidence 86/100\n💡 src:bovada | Form L5 2/5 · L15(+1 Vorsaison) avg 13.7, 73% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-14T02:04:43.044952+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 13.12.2026\n\n🏀 Domantas Sabonis\n🏟 New Orleans Pelicans @ Sacramento Kings\n\n   ❌ • rebounds Over 11.5 @1.77 → 1.0u · Ergebnis 7 · -1.00u\n📈 Prob 72% · Edge +15.3% · Confidence 86/100\n💡 src:bovada | Form L5 2/5 · L15(+1 Vorsaison) avg 13.7, 73% über Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-14T07:32:17.273559+00:00"
       },
       {
         "created_at": "2026-12-13T23:10:04.048786+00:00",
@@ -512159,9 +512904,9 @@
             "venue": "Frost Bank Center|San Antonio"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 0,
+          "profit": 1.06,
           "stake": 1.0,
           "commence_time": "2026-12-14T00:10:00+00:00",
           "game_date": null,
@@ -512180,8 +512925,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 13.12.2026\n\n🏀 Luke Kornet\n🏟 LA Clippers @ SA Spurs\n\n• rebounds Under 6.5 @2.06 → 1.0u\n📈 Prob 68% · Edge +19.5% · Confidence 88/100\n💡 src:draftkings | Form L5 5/5 · L15 avg 3.5, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-14T02:04:48.949770+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 13.12.2026\n\n🏀 Luke Kornet\n🏟 LA Clippers @ SA Spurs\n\n   ✅ • rebounds Under 6.5 @2.06 → 1.0u · Ergebnis 0 · +1.06u\n📈 Prob 68% · Edge +19.5% · Confidence 88/100\n💡 src:draftkings | Form L5 5/5 · L15 avg 3.5, 86% unter Linie\n\n🏁 Auswertung: 1✅ 0❌ · +1.06u\n@prophunter",
+        "settlement_updated_at": "2026-12-14T07:32:23.148852+00:00"
       },
       {
         "created_at": "2026-12-13T23:10:04.048794+00:00",
@@ -512288,9 +513033,9 @@
             "venue": "Golden 1 Center|Sacramento"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 3,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-14T02:10:00+00:00",
           "game_date": null,
@@ -512309,8 +513054,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 13.12.2026\n\n🏀 Saddiq Bey\n🏟 NO Pelicans @ SAC Kings\n\n• rebounds Over 3.5 @1.70 → 1.0u\n📈 Prob 67% · Edge +8.7% · Confidence 77/100\n💡 src:draftkings | Form L5 3/5 · L15 avg 5.1, 80% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-14T02:04:54.979688+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 13.12.2026\n\n🏀 Saddiq Bey\n🏟 NO Pelicans @ SAC Kings\n\n   ❌ • rebounds Over 3.5 @1.70 → 1.0u · Ergebnis 3 · -1.00u\n📈 Prob 67% · Edge +8.7% · Confidence 77/100\n💡 src:draftkings | Form L5 3/5 · L15 avg 5.1, 80% über Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-14T07:32:28.958334+00:00"
       },
       {
         "created_at": "2026-12-13T23:10:04.048801+00:00",
@@ -512417,9 +513162,9 @@
             "venue": "Frost Bank Center|San Antonio"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 7,
+          "profit": 0.72,
           "stake": 1.0,
           "commence_time": "2026-12-14T00:10:00+00:00",
           "game_date": null,
@@ -512438,8 +513183,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 13.12.2026\n\n🏀 Darius Garland\n🏟 LA Clippers @ SA Spurs\n\n• assists Over 6.5 @1.72 → 1.0u\n📈 Prob 67% · Edge +9.0% · Confidence 78/100\n💡 src:draftkings | Form L5 5/5 · L15 avg 6.9, 80% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-14T02:05:00.710836+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 13.12.2026\n\n🏀 Darius Garland\n🏟 LA Clippers @ SA Spurs\n\n   ✅ • assists Over 6.5 @1.72 → 1.0u · Ergebnis 7 · +0.72u\n📈 Prob 67% · Edge +9.0% · Confidence 78/100\n💡 src:draftkings | Form L5 5/5 · L15 avg 6.9, 80% über Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.72u\n@prophunter",
+        "settlement_updated_at": "2026-12-14T07:32:34.658767+00:00"
       },
       {
         "created_at": "2026-12-13T23:10:04.048808+00:00",
@@ -512827,7 +513572,7 @@
               "source_market": "rebounds",
               "direction": "under",
               "point": 7.5,
-              "odds": 1.5263,
+              "odds": 1.53,
               "probability": 0.8013,
               "edge_pct": 22.3,
               "gamelog_l15_hits": 14,
@@ -512871,7 +513616,12 @@
                 "gamelog_n": 15,
                 "venue": "Frost Bank Center|San Antonio"
               },
-              "commence_time": "2026-12-14 00:00:00+00:00"
+              "commence_time": "2026-12-14 00:00:00+00:00",
+              "stake": 0.34,
+              "date": "2026-12-13",
+              "created_at": "2026-12-13T23:10:01.987153+00:00",
+              "result": "win",
+              "actual_value": 0
             },
             {
               "player": "Luke Kornet",
@@ -512880,7 +513630,7 @@
               "source_market": "rebounds",
               "direction": "under",
               "point": 6.5,
-              "odds": 1.9091,
+              "odds": 1.91,
               "probability": 0.7177,
               "edge_pct": 37.0,
               "gamelog_l15_hits": 13,
@@ -512924,7 +513674,12 @@
                 "gamelog_n": 15,
                 "venue": "Frost Bank Center|San Antonio"
               },
-              "commence_time": "2026-12-14 00:00:00+00:00"
+              "commence_time": "2026-12-14 00:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-13",
+              "created_at": "2026-12-13T23:10:01.987153+00:00",
+              "result": "win",
+              "actual_value": 0
             },
             {
               "player": "Luke Kornet",
@@ -512977,12 +513732,17 @@
                 "gamelog_n": 15,
                 "venue": "Frost Bank Center|San Antonio"
               },
-              "commence_time": "2026-12-14 00:00:00+00:00"
+              "commence_time": "2026-12-14 00:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-13",
+              "created_at": "2026-12-13T23:10:01.987153+00:00",
+              "result": "win",
+              "actual_value": 0
             }
           ],
-          "result": "pending",
+          "result": "win",
           "actual_value": null,
-          "profit": null,
+          "profit": 1.02,
           "stake": 1.0,
           "commence_time": "2026-12-14T00:00:00+00:00",
           "game_date": null,
@@ -513061,8 +513821,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 13.12.2026\n\n🏀 Luke Kornet\n🏟 Los Angeles Clippers @ San Antonio Spurs\n\n• Rebounds Under 7.5 @1.53 → 0.34u\n  📈 Prob konservativ 80% · EV konservativ +22.3% · L15 14/15\n• Rebounds Under 6.5 @1.91 → 0.33u\n  📈 Prob konservativ 72% · EV konservativ +37.0% · L15 13/15\n• Rebounds Under 5.5 @2.65 → 0.33u\n  📈 Prob konservativ 72% · EV konservativ +90.2% · L15 13/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-14T02:05:06.369065+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 13.12.2026\n\n🏀 Luke Kornet\n🏟 Los Angeles Clippers @ San Antonio Spurs\n\n✅ Rebounds Under 7.5 @1.53 → 0.34u · Ergebnis 0 · +0.18u\n  📈 Prob konservativ 80% · EV konservativ +22.3% · L15 14/15\n✅ Rebounds Under 6.5 @1.91 → 0.33u · Ergebnis 0 · +0.30u\n  📈 Prob konservativ 72% · EV konservativ +37.0% · L15 13/15\n✅ Rebounds Under 5.5 @2.65 → 0.33u · Ergebnis 0 · +0.54u\n  📈 Prob konservativ 72% · EV konservativ +90.2% · L15 13/15\n\n\n🏁 Auswertung: 1✅ 0❌ · +1.02u\n@prophunter",
+        "settlement_updated_at": "2026-12-14T07:32:40.245869+00:00",
+        "ladder_rung_version": 3
       },
       {
         "created_at": "2026-12-13T23:10:04.048832+00:00",
@@ -513099,7 +513860,7 @@
               "source_market": "points",
               "direction": "under",
               "point": 22.5,
-              "odds": 1.9091,
+              "odds": 1.91,
               "probability": 0.5695,
               "edge_pct": 8.7,
               "gamelog_l15_hits": 11,
@@ -513143,7 +513904,12 @@
                 "gamelog_n": 15,
                 "venue": "Frost Bank Center|San Antonio"
               },
-              "commence_time": "2026-12-14 00:00:00+00:00"
+              "commence_time": "2026-12-14 00:00:00+00:00",
+              "stake": 0.34,
+              "date": "2026-12-13",
+              "created_at": "2026-12-13T23:10:02.481085+00:00",
+              "result": "win",
+              "actual_value": 17
             },
             {
               "player": "Stephon Castle",
@@ -513196,7 +513962,12 @@
                 "gamelog_n": 15,
                 "venue": "Frost Bank Center|San Antonio"
               },
-              "commence_time": "2026-12-14 00:00:00+00:00"
+              "commence_time": "2026-12-14 00:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-13",
+              "created_at": "2026-12-13T23:10:02.481085+00:00",
+              "result": "win",
+              "actual_value": 17
             },
             {
               "player": "Stephon Castle",
@@ -513249,12 +514020,17 @@
                 "gamelog_n": 15,
                 "venue": "Frost Bank Center|San Antonio"
               },
-              "commence_time": "2026-12-14 00:00:00+00:00"
+              "commence_time": "2026-12-14 00:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-13",
+              "created_at": "2026-12-13T23:10:02.481085+00:00",
+              "result": "win",
+              "actual_value": 17
             }
           ],
-          "result": "pending",
+          "result": "win",
           "actual_value": null,
-          "profit": null,
+          "profit": 1.15,
           "stake": 1.0,
           "commence_time": "2026-12-14T00:00:00+00:00",
           "game_date": null,
@@ -513333,8 +514109,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 13.12.2026\n\n🏀 Stephon Castle\n🏟 Los Angeles Clippers @ San Antonio Spurs\n\n• Points Under 22.5 @1.91 → 0.34u\n  📈 Prob konservativ 57% · EV konservativ +8.7% · L15 11/15\n• Points Under 21.5 @2.15 → 0.33u\n  📈 Prob konservativ 57% · EV konservativ +22.4% · L15 11/15\n• Points Under 20.5 @2.40 → 0.33u\n  📈 Prob konservativ 50% · EV konservativ +20.3% · L15 10/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-14T02:05:12.387987+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 13.12.2026\n\n🏀 Stephon Castle\n🏟 Los Angeles Clippers @ San Antonio Spurs\n\n✅ Points Under 22.5 @1.91 → 0.34u · Ergebnis 17 · +0.31u\n  📈 Prob konservativ 57% · EV konservativ +8.7% · L15 11/15\n✅ Points Under 21.5 @2.15 → 0.33u · Ergebnis 17 · +0.38u\n  📈 Prob konservativ 57% · EV konservativ +22.4% · L15 11/15\n✅ Points Under 20.5 @2.40 → 0.33u · Ergebnis 17 · +0.46u\n  📈 Prob konservativ 50% · EV konservativ +20.3% · L15 10/15\n\n\n🏁 Auswertung: 1✅ 0❌ · +1.15u\n@prophunter",
+        "settlement_updated_at": "2026-12-14T07:32:46.087235+00:00",
+        "ladder_rung_version": 3
       },
       {
         "created_at": "2026-12-13T23:10:04.048837+00:00",
@@ -513371,7 +514148,7 @@
               "source_market": "rebounds",
               "direction": "over",
               "point": 4.5,
-              "odds": 1.3636,
+              "odds": 1.36,
               "probability": 0.8013,
               "edge_pct": 9.3,
               "gamelog_l15_hits": 14,
@@ -513415,7 +514192,12 @@
                 "gamelog_n": 15,
                 "venue": "Golden 1 Center|Sacramento"
               },
-              "commence_time": "2026-12-14 02:00:00+00:00"
+              "commence_time": "2026-12-14 02:00:00+00:00",
+              "stake": 0.5,
+              "date": "2026-12-13",
+              "created_at": "2026-12-13T23:10:03.198545+00:00",
+              "result": "win",
+              "actual_value": 10
             },
             {
               "player": "Yves Missi",
@@ -513468,12 +514250,17 @@
                 "gamelog_n": 15,
                 "venue": "Golden 1 Center|Sacramento"
               },
-              "commence_time": "2026-12-14 02:00:00+00:00"
+              "commence_time": "2026-12-14 02:00:00+00:00",
+              "stake": 0.5,
+              "date": "2026-12-13",
+              "created_at": "2026-12-13T23:10:03.198545+00:00",
+              "result": "win",
+              "actual_value": 10
             }
           ],
-          "result": "pending",
+          "result": "win",
           "actual_value": null,
-          "profit": null,
+          "profit": 0.83,
           "stake": 1.0,
           "commence_time": "2026-12-14T02:00:00+00:00",
           "game_date": null,
@@ -513532,8 +514319,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 13.12.2026\n\n🏀 Yves Missi\n🏟 New Orleans Pelicans @ Sacramento Kings\n\n• 5+ Rebounds @1.36 → 0.5u\n  📈 Prob konservativ 80% · EV konservativ +9.3% · L15 14/15\n• 7+ Rebounds @2.30 → 0.5u\n  📈 Prob konservativ 50% · EV konservativ +15.3% · L15 10/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-14T02:05:18.763283+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 13.12.2026\n\n🏀 Yves Missi\n🏟 New Orleans Pelicans @ Sacramento Kings\n\n✅ 5+ Rebounds @1.36 → 0.5u · Ergebnis 10 · +0.18u\n  📈 Prob konservativ 80% · EV konservativ +9.3% · L15 14/15\n✅ 7+ Rebounds @2.30 → 0.5u · Ergebnis 10 · +0.65u\n  📈 Prob konservativ 50% · EV konservativ +15.3% · L15 10/15\n\n\n🏁 Auswertung: 1✅ 0❌ · +0.83u\n@prophunter",
+        "settlement_updated_at": "2026-12-14T07:32:52.253783+00:00",
+        "ladder_rung_version": 3
       }
     ]
   },
@@ -514449,7 +515237,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-14"
       },
       {
         "type": "ladder",
@@ -514615,7 +515404,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-14"
       },
       {
         "type": "ladder",
@@ -514781,7 +515571,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-14"
       },
       {
         "type": "betbuilder",
@@ -514927,7 +515718,7 @@
         "commence_time": "2026-12-15 00:00:00+00:00",
         "event_id": null,
         "probability": 0.5694,
-        "result": "pending",
+        "result": "withdrawn",
         "created_at": "2026-12-14T06:54:26.334508+00:00",
         "dedup_key": "a7a3437ca4cc3414cf193013f64ff1ad146f6f63",
         "combo_id": "f84359274ac285dd",
@@ -514940,7 +515731,15 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "quote_original_result": "pending",
+        "quote_original_profit": null,
+        "quote_invalidated": true,
+        "settlement_invalidated": true,
+        "quote_invalidation_reason": "Same-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote",
+        "status": "withdrawn",
+        "profit": null,
+        "actual_value": null
       },
       {
         "type": "betbuilder",
@@ -515086,7 +515885,7 @@
         "commence_time": "2026-12-15 00:30:00+00:00",
         "event_id": null,
         "probability": 0.6089,
-        "result": "pending",
+        "result": "withdrawn",
         "created_at": "2026-12-14T06:54:26.650006+00:00",
         "dedup_key": "da6e0f8ceea081e2072c8db3828c8d68372bb15c",
         "combo_id": "ac335154f7ed0cd0",
@@ -515099,7 +515898,15 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "quote_original_result": "pending",
+        "quote_original_profit": null,
+        "quote_invalidated": true,
+        "settlement_invalidated": true,
+        "quote_invalidation_reason": "Same-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote",
+        "status": "withdrawn",
+        "profit": null,
+        "actual_value": null
       },
       {
         "type": "betbuilder",
@@ -515250,7 +516057,7 @@
         "commence_time": "2026-12-15T00:30:00+00:00",
         "event_id": null,
         "probability": 0.636,
-        "result": "pending",
+        "result": "withdrawn",
         "created_at": "2026-12-14T06:54:26.968060+00:00",
         "dedup_key": "abf800496adeb1accf609b20f65893c25d46a79e",
         "combo_id": "08bcbb001ae8fdba",
@@ -515263,7 +516070,15 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
-        "same_player_multistat": true
+        "same_player_multistat": true,
+        "quote_original_result": "pending",
+        "quote_original_profit": null,
+        "quote_invalidated": true,
+        "settlement_invalidated": true,
+        "quote_invalidation_reason": "Same-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote",
+        "status": "withdrawn",
+        "profit": null,
+        "actual_value": null
       },
       {
         "type": "betbuilder",
@@ -515426,7 +516241,8 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": true,
         "combo_scope": "cross_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-14"
       }
     ],
     "cards": [
@@ -516251,13 +517067,13 @@
             "venue": "Kia Center|Orlando"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-15T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-14",
           "team": "",
           "combo_scope": null,
           "probability": 0.6748,
@@ -516270,7 +517086,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 14.12.2026\n\n🏀 LeBron James\n🏟 Philadelphia 76ers @ Orlando Magic\n\n• points Over 15.5 @1.74 → 1.0u\n📈 Prob 67% · Edge +10.0% · Confidence 79/100\n💡 src:kambi_ub | DATA+: Basket Line vorhanden | Form L5 4/5 · L15 avg 18.1, 66% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-14T07:31:42.333836+00:00"
       },
       {
         "created_at": "2026-12-14T06:54:27.615589+00:00",
@@ -517001,13 +517820,13 @@
               "commence_time": "2026-12-15 00:00:00+00:00"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-15T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-14",
           "team": "",
           "combo_scope": null,
           "probability": 0.86,
@@ -517036,9 +517855,34 @@
               "bookmaker": "kambi_ub"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "3+ Assists",
+              "odds": 1.26,
+              "stake": 0.5,
+              "point": 2.5,
+              "direction": "over",
+              "probability": 0.86,
+              "edge_pct": 8.4,
+              "bookmaker": "kambi_ub"
+            },
+            {
+              "market": "4+ Assists",
+              "odds": 1.64,
+              "stake": 0.5,
+              "point": 3.5,
+              "direction": "over",
+              "probability": 0.8013,
+              "edge_pct": 31.4,
+              "bookmaker": "kambi_ub"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 14.12.2026\n\n🏀 VJ Edgecombe\n🏟 Philadelphia 76ers @ Orlando Magic\n\n• 3+ Assists @1.26 → 0.5u\n  📈 Prob konservativ 86% · EV konservativ +8.4% · L15 15/15\n• 4+ Assists @1.64 → 0.5u\n  📈 Prob konservativ 80% · EV konservativ +31.4% · L15 14/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-14T07:31:48.189999+00:00"
       },
       {
         "created_at": "2026-12-14T06:54:27.615609+00:00",
@@ -517363,7 +518207,7 @@
               "commence_time": "2026-12-15 00:00:00+00:00"
             }
           ],
-          "result": null,
+          "result": "withdrawn",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
@@ -517379,7 +518223,10 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "⚠️ TIPP ZURÜCKGEZOGEN\nSame-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote\nVJ Edgecombe + Desmond Bane\n\n🎯 PROP HUNTER PRO TIP — BUILDER — 14.12.2026\n\n🏟 PHI 76ers @ ORL Magic\n• 2-Leg SAFE · Berechnete Gesamtquote @3.18\n  ├ VJ Edgecombe Assists Over 3.5 @1.64\n  └ Desmond Bane Threes Over 3.5 @1.94\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter\n🏁 Auswertung: zurückgezogen · von der Tippstatistik ausgeschlossen",
+        "settlement_updated_at": "2026-12-14T07:31:54.044049+00:00"
       },
       {
         "created_at": "2026-12-14T06:54:27.615617+00:00",
@@ -517873,13 +518720,13 @@
               "market_family": "points"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
-          "date": null,
+          "date": "2026-12-14",
           "team": "",
           "combo_scope": null,
           "probability": 0.34321,
@@ -517889,7 +518736,10 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🌐 PROP HUNTER PRO TIP — CROSS MIX — 14.12.2026\n\n🏟 MULTI-GAME\n• 2-Leg SAFE ACCA · Berechnete Gesamtquote @3.80\n  ├ Kyshawn George Points Over 14.5 @1.92\n  └ Desmond Bane Points Over 20.5 @1.98\n🌐 Cross-Game\nEinzelquoten multipliziert · keine Buchmacherquote\n\n@prophunter",
+        "settlement_updated_at": "2026-12-14T07:31:59.687902+00:00"
       }
     ]
   }

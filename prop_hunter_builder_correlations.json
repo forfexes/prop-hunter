@@ -491,10 +491,10 @@
     },
     "NBA:5+_rebounds:over|NBA:7+_rebounds:over": {
       "factor": 1.0,
-      "n": 2,
-      "both_wins": 1,
-      "observed_joint": 0.5,
-      "expected_joint": 0.21186,
+      "n": 3,
+      "both_wins": 2,
+      "observed_joint": 0.66667,
+      "expected_joint": 0.27511,
       "raw_ratio": 1.35
     },
     "NBA:5+_rebounds:over|NBA:9+_rebounds:over": {
@@ -707,19 +707,19 @@
     },
     "NBA:points:under|NBA:points:under": {
       "factor": 0.85,
-      "n": 582,
-      "both_wins": 194,
-      "observed_joint": 0.33333,
-      "expected_joint": 0.40202,
-      "raw_ratio": 0.8291
+      "n": 585,
+      "both_wins": 197,
+      "observed_joint": 0.33675,
+      "expected_joint": 0.40149,
+      "raw_ratio": 0.8388
     },
     "NBA:rebounds:under|NBA:rebounds:under": {
       "factor": 1.12,
-      "n": 202,
-      "both_wins": 104,
-      "observed_joint": 0.51485,
-      "expected_joint": 0.44848,
-      "raw_ratio": 1.148
+      "n": 205,
+      "both_wins": 107,
+      "observed_joint": 0.52195,
+      "expected_joint": 0.45004,
+      "raw_ratio": 1.1598
     },
     "NBA:blocks:under|NBA:blocks:under": {
       "factor": 1.0146,
@@ -1322,12 +1322,12 @@
       "raw_ratio": 1.1003
     },
     "NBA:11+_points:over|NBA:12+_points:over": {
-      "factor": 1.001,
-      "n": 9,
+      "factor": 0.9996,
+      "n": 10,
       "both_wins": 3,
-      "observed_joint": 0.33333,
-      "expected_joint": 0.31058,
-      "raw_ratio": 1.0733
+      "observed_joint": 0.3,
+      "expected_joint": 0.30464,
+      "raw_ratio": 0.9848
     },
     "NBA:7+_points:over|NBA:8+_points:over": {
       "factor": 1.0,
@@ -1640,8 +1640,24 @@
       "observed_joint": 0.0,
       "expected_joint": 0.61722,
       "raw_ratio": 0.6
+    },
+    "NBA:11+_points:over|NBA:13+_points:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.2512,
+      "raw_ratio": 0.6
+    },
+    "NBA:12+_points:over|NBA:13+_points:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.2512,
+      "raw_ratio": 0.6
     }
   },
   "profiles": {},
-  "updated_at": "2026-12-14T02:05:41.972432+00:00"
+  "updated_at": "2026-12-14T07:33:16.994960+00:00"
 }
