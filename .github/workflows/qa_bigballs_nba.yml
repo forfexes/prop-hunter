@@ -93,12 +93,12 @@ jobs:
                   and isinstance(v,(float,int)) and not isinstance(v,bool)
                   for d in objects(row) for k,v in d.items()) for row in rows)
               print(f"Advanced {season}: game rows={len(rows)} with_usage={usable}", flush=True)
-              print("Direct Usage keys", sorted(k for k in usage_cols if re.fullmatch(r"[A-Za-z0-9_]{1,40}", k)), flush=True)
+              for field in ("usage_percentage","estimated_usage_percentage"):
+                  vals = [d[field] for row in rows for d in objects(row) if type(d.get(field)) in (int,float)]
+                  print(f"Advanced {season} {field}: numeric={len(vals)} in_unit_interval={sum(0<=v<=1 for v in vals)}", flush=True)
+              dates = sorted({r.get("game_date") for r in rows if re.fullmatch(r"\d{4}-\d{2}-\d{2}",str(r.get("game_date","")))})
+              game_ids = {str(r.get("match_id")) for r in rows if r.get("match_id")}
+              print(f"Advanced {season}: distinct_games={len(game_ids)} days={len(dates)} first={dates[0] if dates else None} last={dates[-1] if dates else None}", flush=True)
               report(f"Advanced {season}", obj)
           report("Current player game log", get("Current player game log", f"/v1/players/{pid}/gamelog?season=2026&limit=15"))
-          if isinstance(current_match,str) and re.fullmatch(r"[a-fA-F0-9-]{36}",current_match):
-              report("Exact match player box", get("Exact match player box", f"/v1/stored/matches/{current_match}/stats"))
-              report("Exact match team box", get("Exact match team box", f"/v1/matches/{current_match}/statistics"))
-          else:
-              print("No supported current match UUID in advanced data", flush=True)
           PY
