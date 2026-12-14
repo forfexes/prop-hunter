@@ -72,12 +72,23 @@ def _touchdowns(plays, game):
         by_play[play] = row
     if not by_play:
         return None
-    last = by_play[max(by_play)]
+    # nflverse play_id identifies a play, but inserted administrative events
+    # can carry larger IDs than the plays they precede.
+    sequence = [_int(row.get("order_sequence")) for row in by_play.values()]
+    if all(n is not None for n in sequence):
+        if len(set(sequence)) != len(sequence):
+            return None
+        ordered = sorted(by_play.values(), key=lambda r: _int(r.get("order_sequence")))
+    elif not any(_txt(row, "order_sequence") for row in by_play.values()):
+        ordered = [row for _, row in sorted(by_play.items())]
+    else:
+        return None
+    last = ordered[-1]
     if _txt(last, "desc").upper().rstrip(".") not in {"END GAME", "END OF GAME"}:
         return None
     counts = Counter()
     score = (0, 0)
-    for _, row in sorted(by_play.items()):
+    for row in ordered:
         new = (_int(row.get("total_home_score")), _int(row.get("total_away_score")))
         if None in new:
             if _int(row.get("touchdown")) == 1:
