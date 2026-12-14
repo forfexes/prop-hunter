@@ -49,26 +49,6 @@ def read_game(db, game, day):
     return rows
 
 
-def guarded_apply(db, changes, local, game, day):
-    confirmed=not_changed=0
-    for rid,n in sorted(changes.items()):
-        hit=local[rid]
-        q=db.table(TABLE).update({"blocked_shots":n}).eq("id",rid).eq("league","NHL")
-        q=q.eq("source","nhl_official_api").eq("game_id",game).eq("game_date",day)
-        q=q.eq("player_name",hit["player_name"]).eq("team",hit["team"]).eq("toi",hit["toi"])
-        reply=q.is_("blocked_shots","null").execute()
-        if not reply.data:
-            not_changed+=1
-            continue
-        if len(reply.data)!=1:
-            raise RuntimeError("Unexpected write receipt")
-        reread=db.table(TABLE).select("id,blocked_shots").eq("id",rid).limit(2).execute().data or []
-        if len(reread)!=1 or reread[0].get("id")!=rid or blocks(reread[0].get("blocked_shots"))!=n:
-            raise RuntimeError("NHL blocks readback failed")
-        confirmed+=1
-    return confirmed,not_changed
-
-
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("official_game_id")
@@ -76,7 +56,6 @@ def main():
     p.add_argument("expected_start",help="Verified scheduled start, including timezone")
     p.add_argument("away",choices=TEAM)
     p.add_argument("home",choices=TEAM)
-    p.add_argument("--apply",action="store_true")
     a=p.parse_args()
     if urlsplit(os.getenv("SUPABASE_URL","")).hostname!=HOST:
         raise SystemExit("Wrong or missing Prop Hunter Supabase project")
@@ -99,7 +78,6 @@ def main():
     primary=[r for r in games if r.get("source")=="nhl_official_api" and r.get("team") in (a.away,a.home)
              and r.get("opponent")==(a.home if r.get("team")==a.away else a.away)]
     target=[r for r in primary if r.get("blocked_shots") is None]
-    local={r["id"]:r for r in target}
     known={r["id"]:next(iter(v)) for r in target
            if len(v:=existing.get((key(r["player_name"]),r["team"]),set()))==1
            and blocks(next(iter(v))) is not None}
@@ -122,9 +100,6 @@ def main():
             provider=reconcile(unresolved,box["players"],a.official_game_id)
             changes.update(provider)
     print(f"NHL blocks: missing={len(target)} existing_source_matches={len(known)} fallback_matches={len(provider)} unresolved={len(target)-len(changes)}",flush=True)
-    if a.apply:
-        confirmed,skipped=guarded_apply(db,changes,local,a.official_game_id,a.game_day)
-        print(f"NHL blocks written_and_read_back={confirmed} unchanged_on_write={skipped}",flush=True)
 
 
 if __name__=="__main__":
