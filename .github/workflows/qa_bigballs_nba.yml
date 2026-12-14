@@ -96,10 +96,9 @@ jobs:
                   state=row.get("status",row.get("state"))
                   if isinstance(state,dict):state=state.get("name",state.get("state"))
                   if not isinstance(id,str) or not re.fullmatch(r"[a-fA-F0-9-]{36}",id):continue
-                  print("NHL candidate schema", sorted(k for k in row if re.fullmatch(r"[A-Za-z0-9_]{1,30}",k)), "expected_pair", (team(row,"away"),team(row,"home")) in labels.values(), "final", str(state).lower() in {"finished","final","completed","complete","ft","aot","ot","so","full_time","post","status_final","ended"},flush=True)
                   if str(state).lower() not in {"finished","final","completed","complete","ft","aot","ot","so","full_time","post","status_final","ended"}:continue
-                  stamp=next((str(row[k]) for k in ("date","game_date","match_date","scheduled_at","starts_at","start_at","start_time","start_date","commence_time","kickoff","kickoff_at","scheduled_start","scheduled_start_time","scheduled_time","date_start","start_time_utc") if row.get(k)),"")
-                  if stamp and stamp[:10] not in {"2026-12-13","2026-12-14"}:continue
+                  stamp=next((str(row[k]) for k in ("kickoff_utc","date","game_date","match_date","scheduled_at","starts_at","start_at","start_time","start_date","commence_time","kickoff","kickoff_at","scheduled_start","scheduled_start_time","scheduled_time","date_start","start_time_utc") if row.get(k)),"")
+                  if stamp[:10] not in {"2026-12-13","2026-12-14"}:continue
                   ts=(team(row,"away"),team(row,"home"))
                   for gid,pair in labels.items():
                       if ts==pair:found[gid].add(id)
@@ -112,19 +111,27 @@ jobs:
               players=data.get("players",[]) if isinstance(data,dict) else []
               if not isinstance(players,list):continue
               count=goalies=with_native=0
+              from collections import Counter
+              positions=Counter()
+              valid_field=Counter()
               for p in players:
                   if not isinstance(p,dict):continue
                   stats=p.get("stats",{})
                   if not isinstance(stats,dict):continue
                   pos=str(stats.get("position") or p.get("position") or "").strip().upper()
-                  if pos in {"G","GOALIE","GOALTENDER"}:
+                  positions[pos if re.fullmatch(r"[A-Z ]{1,24}",pos) else "UNKNOWN"]+=1
+                  val=stats.get("blocked_shots")
+                  valid_field[type(val).__name__]+=1
+                  if pos in {"G","GOALIE","GOALTENDER","GOALKEEPER"}:
                       goalies+=1
                       continue
-                  if pos not in {"C","L","R","LW","RW","F","D","LD","RD"}:continue
+                  if pos not in {"C","L","R","LW","RW","F","D","LD","RD","CENTRE","CENTER","LEFT WING","RIGHT WING","FORWARD","DEFENSE","DEFENSEMAN","DEFENCEMAN"}:continue
                   val=stats.get("blocked_shots")
+                  if isinstance(val,str) and re.fullmatch(r"[0-9]{1,2}",val):val=int(val)
                   if type(val) not in (float,int) or val<0 or val>100 or int(val)!=val:continue
                   count+=1
                   if any(re.fullmatch(r"\d{7}",str(p.get(k,""))) for k in ("native_id","league_player_id","nhl_player_id","player_id")):
                       with_native+=1
+              print(f"NHL {gid} shape: players={len(players)} positions={dict(positions)} block_types={dict(valid_field)}",flush=True)
               print(f"NHL {gid}: skaters_with_blocks={count} with_native_id={with_native} goalies_excluded={goalies}",flush=True)
           PY
