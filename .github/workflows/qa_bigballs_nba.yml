@@ -91,6 +91,8 @@ jobs:
               ("EPL","football","epl","2026-12-12",{"goals","shots","shotsontarget","tackles","fouls","corners","cornerkicks","possession","expectedgoals","xg"}),
           ]
           for label,sport,league,date,wanted in tests:
+              if label not in {"NFL","WNBA","NHL"}:
+                  continue
               data = get(label, f"/v1/matches?sport={sport}&league={league}&date={date}&limit=10")
               matched = []
               for row in objects(data):
@@ -109,5 +111,14 @@ jobs:
                   d = obj.get("data",{}) if isinstance(obj,dict) else {}
                   size = len(d.get("players",[])) if isinstance(d,dict) and isinstance(d.get("players"),list) else None
                   meta = obj.get("meta",{}) if isinstance(obj,dict) else {}
+                  if detail == "player" and isinstance(d,dict) and isinstance(d.get("players"),list):
+                      from collections import Counter
+                      cnt = Counter()
+                      for player in d["players"]:
+                          stats = player.get("stats",{}) if isinstance(player,dict) else {}
+                          if not isinstance(stats,dict): continue
+                          for k,v in stats.items():
+                              if v is not None and re.fullmatch(r"[A-Za-z0-9_]{1,40}",k): cnt[k]+=1
+                      print(f"{label} populated player stat columns {cnt.most_common(55)}",flush=True)
                   print(f"{label} {detail}: tracked={sorted(wanted & fields_seen(d))} players={size} available={meta.get('available') if isinstance(meta,dict) else None}",flush=True)
           PY
