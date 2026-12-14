@@ -96,9 +96,10 @@ jobs:
                   state=row.get("status",row.get("state"))
                   if isinstance(state,dict):state=state.get("name",state.get("state"))
                   if not isinstance(id,str) or not re.fullmatch(r"[a-fA-F0-9-]{36}",id):continue
+                  print("NHL candidate schema", sorted(k for k in row if re.fullmatch(r"[A-Za-z0-9_]{1,30}",k)), "expected_pair", (team(row,"away"),team(row,"home")) in labels.values(), "final", str(state).lower() in {"finished","final","completed","complete","ft","aot","ot","so","full_time","post","status_final","ended"},flush=True)
                   if str(state).lower() not in {"finished","final","completed","complete","ft","aot","ot","so","full_time","post","status_final","ended"}:continue
-                  stamp=next((str(row[k]) for k in ("date","scheduled_at","start_time","start_date","commence_time","kickoff","kickoff_at","scheduled_start") if row.get(k)),"")
-                  if stamp[:10] not in ({"2026-12-13","2026-12-14"} if date=="2026-12-14" else {"2026-12-13","2026-12-14"}):continue
+                  stamp=next((str(row[k]) for k in ("date","game_date","match_date","scheduled_at","starts_at","start_at","start_time","start_date","commence_time","kickoff","kickoff_at","scheduled_start","scheduled_start_time","scheduled_time","date_start","start_time_utc") if row.get(k)),"")
+                  if stamp and stamp[:10] not in {"2026-12-13","2026-12-14"}:continue
                   ts=(team(row,"away"),team(row,"home"))
                   for gid,pair in labels.items():
                       if ts==pair:found[gid].add(id)
