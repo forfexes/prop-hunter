@@ -6,6 +6,8 @@ Usage: python prop_hunter_retrosheet_pa.py --season 2026 --archive 2026csvs.zip 
 All manifests are JSON arrays. Supply exact, independently verified crosswalks.
 Game: game_id, retro_id, date, away, home, away_runs, home_runs.
 Player: player_id (MLBAM), retro_id. Row: id, game_id, date, player_id, team, pa.
+With --find-missing-appearances, supply all existing rows across sources in the
+selected fixture scope. The player crosswalk selects the tracked players.
 Use numeric MLBAM IDs as strings and MLB team abbreviations. Output is a report,
 not an import command. Feed: https://www.retrosheet.org/downloads/csvdownloads.html
 """
@@ -59,7 +61,7 @@ def _read(z, season, filename, required):
         yield from rows
 
 
-def audit(archive, season, games, players, rows):
+def audit(archive, season, games, players, rows, *, find_missing_appearances=False):
     season = int(season)
     game_map = index(games, "game_id", "retro_id")
     player_map = index(players, "player_id", "retro_id")
@@ -116,6 +118,36 @@ def audit(archive, season, games, players, rows):
         result[key].append({"id": r["id"], "game_id": gid, "player_id": pid, "team": side,
                             "date": r["date"], "pa": pa, "retro_game_id": retro,
                             "retro_player_id": str(p["retro_id"]), "source": "retrosheet"})
+    if find_missing_appearances:
+        # Deduplicate across all prior sources regardless of stored team or PA.
+        existing = {(str(r["game_id"]), str(r["player_id"])) for r in rows}
+        games_by_retro = {str(g["retro_id"]): g for g in games}
+        players_by_retro = {str(p["retro_id"]): str(p["player_id"]) for p in players}
+        sides = Counter((retro, pid) for retro, pid, _ in batting)
+        result["missing_appearances"] = []
+        for (retro, retro_pid, side), bb in sorted(batting.items()):
+            g = games_by_retro[retro]
+            p_id = players_by_retro.get(retro_pid, "")
+            game_id = str(g["game_id"])
+            if (not re.fullmatch(r"[1-9][0-9]*", p_id) or (game_id, p_id) in existing
+                    or sides[retro, retro_pid] != 1 or len(bb) != 1):
+                continue
+            b = matched.get(retro)
+            d = date.fromisoformat(g["date"])
+            pa = natural(bb[0]["b_pa"])
+            if (not pa or not b or d.year != season or b["season"] != str(season)
+                    or b["date"] != d.strftime("%Y%m%d") or bb[0]["date"] != b["date"]
+                    or b["gametype"] not in GAME_TYPES or b["box"] != "y"
+                    or side not in {team(g["home"]), team(g["away"])}
+                    or (team(b["visteam"]), team(b["hometeam"])) != (team(g["away"]), team(g["home"]))
+                    or any(natural(b[k]) is None or natural(b[k]) != natural(g[v])
+                           for k, v in (("vruns", "away_runs"), ("hruns", "home_runs")))):
+                continue
+            counts["missing_appearances"] += 1
+            result["missing_appearances"].append({
+                "game_id": game_id, "player_id": p_id, "team": side, "date": g["date"],
+                "pa": pa, "retro_game_id": retro, "retro_player_id": retro_pid, "source": "retrosheet",
+            })
     result["counts"] = dict(counts)
     return result
 
@@ -125,9 +157,12 @@ def main():
     parser.add_argument("--season", required=True, type=int)
     for arg in ("archive", "games", "players", "rows"):
         parser.add_argument(f"--{arg}", type=Path, required=True)
+    parser.add_argument("--find-missing-appearances", action="store_true",
+                        help="report positive-PA appearances absent from a complete existing-row manifest")
     args = parser.parse_args()
     values = [json.loads(p.read_text(encoding="utf-8")) for p in (args.games, args.players, args.rows)]
-    print(json.dumps(audit(args.archive, args.season, *values), indent=2))
+    print(json.dumps(audit(args.archive, args.season, *values,
+                           find_missing_appearances=args.find_missing_appearances), indent=2))
 
 
 if __name__ == "__main__":
