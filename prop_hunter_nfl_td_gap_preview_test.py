@@ -51,3 +51,13 @@ def test_exact_fixture_team_crosswalk_and_date():
     assert not run([one()], players=PLAYERS + [{"gsis_id":"other","pfr_id":"P0"}])
     assert not run([one()], snaps=SNAPS+[dict(SNAPS[0],team="AWAY")])
     assert not run([one()], snaps=[dict(SNAPS[0],st_snaps=0)])
+
+
+def test_nflverse_order_sequence_handles_inserted_timeout():
+    timeout = dict(PLAYS[0], play_id=110, order_sequence=90, play_type="no_play",
+                   touchdown=0, td_team="", td_player_id="", total_home_score=0)
+    rows = [dict(PLAYS[0], order_sequence=100), timeout,
+            dict(PLAYS[1], order_sequence=120), dict(PLAYS[2], order_sequence=999)]
+    assert len(run([one("G1")], plays=rows)) == 1
+    rows[0].pop("order_sequence")
+    assert run([one("G1")], plays=rows) == []
