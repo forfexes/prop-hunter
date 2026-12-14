@@ -72,33 +72,18 @@ jobs:
 
               print(label, "schema", sorted(common, key=common.get, reverse=True)[:40], flush=True)
 
-          players = get("NBA player lookup", "/v1/players?sport=basketball&league=nba&name=jokic")
-          player = next((row for row in objects(players)
-              if "jokic" in str(row.get("name",row.get("full_name",""))).lower().replace("ć","c")
-              and re.fullmatch(r"[a-fA-F0-9-]{36}",str(row.get("id","")))), None)
-          if not player:
-              print("No exact player UUID located", flush=True)
-              raise SystemExit(1)
-          pid = player["id"]
-          current_match = None
-          for season in (2026,2025):
-              obj = get(f"Advanced {season}", f"/v1/nba/players/{pid}/advanced-game-stats?season={season}&period=0&limit=15")
-              rows = obj.get("data") if isinstance(obj,dict) else []
-              if not isinstance(rows,list):
-                  rows = []
-              if season == 2026 and rows:
-                  current_match = rows[0].get("match_id")
-              usage_cols = {k for row in rows for d in objects(row) for k in d if ("usage" in norm(k) or "usg" in norm(k))}
-              usable = sum(any(k in usage_cols
-                  and isinstance(v,(float,int)) and not isinstance(v,bool)
-                  for d in objects(row) for k,v in d.items()) for row in rows)
-              print(f"Advanced {season}: game rows={len(rows)} with_usage={usable}", flush=True)
-              for field in ("usage_percentage","estimated_usage_percentage"):
-                  vals = [d[field] for row in rows for d in objects(row) if type(d.get(field)) in (int,float)]
-                  print(f"Advanced {season} {field}: numeric={len(vals)} in_unit_interval={sum(0<=v<=1 for v in vals)}", flush=True)
-              dates = sorted({r.get("game_date") for r in rows if re.fullmatch(r"\d{4}-\d{2}-\d{2}",str(r.get("game_date","")))})
-              game_ids = {str(r.get("match_id")) for r in rows if r.get("match_id")}
-              print(f"Advanced {season}: distinct_games={len(game_ids)} days={len(dates)} first={dates[0] if dates else None} last={dates[-1] if dates else None}", flush=True)
-              report(f"Advanced {season}", obj)
-          report("Current player game log", get("Current player game log", f"/v1/players/{pid}/gamelog?season=2026&limit=15"))
+          for label,sport,league,date in (
+              ("NBA","basketball","nba","2026-12-12"),
+              ("WNBA","basketball","wnba","2026-07-15"),
+              ("NHL","hockey","nhl","2026-12-12"),
+              ("NFL","american_football","nfl","2026-12-13"),
+              ("MLB","baseball","mlb","2026-08-15"),
+              ("EPL","football","epl","2026-12-12"),
+          ):
+              data = get(label, f"/v1/matches?sport={sport}&league={league}&date={date}&limit=3")
+              if isinstance(data,dict):
+                  rows = data.get("data")
+                  if isinstance(rows,dict):
+                      rows=rows.get("matches",rows.get("games"))
+                  print(f"{label} schedule rows={len(rows) if isinstance(rows,list) else 0}", flush=True)
           PY
