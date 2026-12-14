@@ -72,27 +72,23 @@ jobs:
 
               print(label, "schema", sorted(common, key=common.get, reverse=True)[:40], flush=True)
 
-          schedule = get("NBA schedule", "/v1/matches?sport=basketball&league=nba&date=2026-12-12")
-          final = []
-          for row in objects(schedule):
-              id = row.get("id", row.get("match_id"))
-              status = row.get("status", row.get("state"))
-              if isinstance(status, dict):
-                  status = status.get("name", status.get("state"))
-              if isinstance(id,str) and re.fullmatch(r"[a-fA-F0-9-]{36}",id) and str(status).lower() in {"finished","final","completed","complete","ft","full_time","post","status_final","ended"}:
-                  final.append((id,row))
-          if not final:
-              print("No completed match recognized; no box-score request", flush=True)
+          players = get("NBA player lookup", "/v1/players?sport=basketball&league=nba&name=jokic")
+          player = next((row for row in objects(players)
+              if "jokic" in str(row.get("name",row.get("full_name",""))).lower().replace("ć","c")
+              and re.fullmatch(r"[a-fA-F0-9-]{36}",str(row.get("id","")))), None)
+          if not player:
+              print("No exact player UUID located", flush=True)
               raise SystemExit(1)
-          mid, game = final[0]
-          print("One completed NBA match selected", flush=True)
-          report("Player box", get("Player box", f"/v1/stored/matches/{mid}/stats"))
-          report("Team stats", get("Team stats", f"/v1/matches/{mid}/statistics"))
-          for field in ("league_game_id","external_id","source_event_id","nba_game_id","provider_game_id"):
-              native = game.get(field)
-              if re.fullmatch(r"\\d{5,12}", str(native or "")):
-                  report("NBA native box", get("NBA native box", f"/v1/nba/games/{native}/box"))
-                  break
-          else:
-              print("NBA native game ID unavailable in matched schedule row", flush=True)
+          pid = player["id"]
+          for season in (2026,2025):
+              obj = get(f"Advanced {season}", f"/v1/nba/players/{pid}/advanced-game-stats?season={season}&period=0&limit=15")
+              rows = obj.get("data") if isinstance(obj,dict) else []
+              if not isinstance(rows,list):
+                  rows = []
+              usable = sum(any(norm(k) in {"usg","usgpct","usage","usagepct","usagepercent","epercentageusage","eusgpct"}
+                  and isinstance(v,(float,int)) and not isinstance(v,bool)
+                  for d in objects(row) for k,v in d.items()) for row in rows)
+              print(f"Advanced {season}: game rows={len(rows)} with_usage={usable}", flush=True)
+              report(f"Advanced {season}", obj)
+          report("Current player game log", get("Current player game log", f"/v1/players/{pid}/gamelog?season=2026&limit=15"))
           PY
