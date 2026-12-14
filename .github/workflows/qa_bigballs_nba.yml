@@ -113,14 +113,18 @@ jobs:
               count=goalies=with_native=0
               from collections import Counter
               positions=Counter()
+              identity_fields=set()
+              def value(x):
+                  return x.get("value") if isinstance(x,dict) else x
               valid_field=Counter()
               for p in players:
                   if not isinstance(p,dict):continue
                   stats=p.get("stats",{})
                   if not isinstance(stats,dict):continue
-                  pos=str(stats.get("position") or p.get("position") or "").strip().upper()
+                  identity_fields.update(k for k in p if re.fullmatch(r"[A-Za-z0-9_]{1,35}",k))
+                  pos=str(value(stats.get("position")) or p.get("position") or "").strip().upper()
                   positions[pos if re.fullmatch(r"[A-Z ]{1,24}",pos) else "UNKNOWN"]+=1
-                  val=stats.get("blocked_shots")
+                  val=value(stats.get("blocked_shots"))
                   valid_field[type(val).__name__]+=1
                   if pos in {"G","GOALIE","GOALTENDER","GOALKEEPER"}:
                       goalies+=1
@@ -132,6 +136,6 @@ jobs:
                   count+=1
                   if any(re.fullmatch(r"\d{7}",str(p.get(k,""))) for k in ("native_id","league_player_id","nhl_player_id","player_id")):
                       with_native+=1
-              print(f"NHL {gid} shape: players={len(players)} positions={dict(positions)} block_types={dict(valid_field)}",flush=True)
+              print(f"NHL {gid} shape: players={len(players)} positions={dict(positions)} block_types={dict(valid_field)} identity_keys={sorted(identity_fields)}",flush=True)
               print(f"NHL {gid}: skaters_with_blocks={count} with_native_id={with_native} goalies_excluded={goalies}",flush=True)
           PY
