@@ -144,6 +144,22 @@ def active_roster_players(day=None):
         if len(names)>=cap: break
     return names[:cap]
 
+def save_gamelogs(rows):
+    """Keep a provider's confirmed blocks when this collector supplies no value."""
+    from prop_hunter_nhl_blocks_fallback import blocks
+    groups = {True: [], False: []}
+    for row in rows:
+        payload = dict(row)
+        observed = blocks(payload.get("blocked_shots"))
+        if observed is None:
+            payload.pop("blocked_shots", None)
+        else:
+            payload["blocked_shots"] = observed
+        groups[observed is not None].append(payload)
+    for batch in groups.values():
+        if batch:
+            upsert_rows('prop_hunter_player_gamelogs',batch,'sport,league,season,game_id,normalized_name')
+
 def main():
     players=pending_players()
     pending_n=len(players)
@@ -158,6 +174,6 @@ def main():
         try: rows.extend(logs_for(name,int(os.getenv('LAST_N_GAMES','15'))))
         except Exception as e: warn(f'NHL gamelog failed {name}: {e}')
     safe_json_write(OUT,rows)
-    if rows: upsert_rows('prop_hunter_player_gamelogs',rows,'sport,league,season,game_id,normalized_name')
+    if rows: save_gamelogs(rows)
     log(f'NHL results done: pending_players={pending_n} roster_added={len(players)-pending_n} players={len(set(r["normalized_name"] for r in rows))} rows={len(rows)}')
 if __name__=='__main__': main()
