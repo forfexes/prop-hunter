@@ -1,0 +1,83 @@
+name: Big Balls NBA access smoke test
+on:
+  push:
+    branches: [dot/qa-bigballs-nba-20261214]
+    paths: ['.github/workflows/qa_bigballs_nba.yml']
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Read one completed NBA game (no writes)
+        env:
+          BIGBALLS_API_KEY: ${{ secrets.BIGBALLS_API_KEY }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from urllib.error import HTTPError, URLError
+          from urllib.request import Request, build_opener, HTTPRedirectHandler
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          key = os.getenv("BIGBALLS_API_KEY", "").strip()
+          if not key:
+              raise SystemExit("BIGBALLS_API_KEY not available in this workflow")
+          opener = build_opener(NoRedirect)
+          def get(label, path):
+              req = Request("https://api.bigballsdata.com" + path, headers={"Authorization": "Bearer " + key, "Accept": "application/json"})
+              try:
+                  with opener.open(req, timeout=15) as res:
+                      print(f"{label}: HTTP {res.status}", flush=True)
+                      return json.loads(res.read(4000000))
+              except HTTPError as exc:
+                  print(f"{label}: HTTP {exc.code}", flush=True)
+                  if exc.code in (401, 429):
+                      raise SystemExit(1)
+              except (URLError, TimeoutError, ValueError):
+                  print(f"{label}: network or JSON error", flush=True)
+
+          def objects(x):
+              if isinstance(x, dict):
+                  yield x
+                  for v in x.values():
+                      yield from objects(v)
+              elif isinstance(x, list):
+                  for v in x:
+                      yield from objects(v)
+
+          def norm(k):
+              return re.sub("[^a-z0-9]", "", k.lower())
+
+          fields = dict(minutes={"min","minutes","minplayed","minutesplayed","secplayed"}, fga={"fga","fieldgoalsattempted"}, fta={"fta","freethrowsattempted"}, turnovers={"tov","to","turnovers","turnover","totalturnovers"})
+          def report(label, obj):
+              n = 0
+              keys = set()
+              for row in objects(obj):
+                  got = {norm(k) for k,v in row.items() if v is not None and not isinstance(v, (list,dict))}
+                  if isinstance(row.get("label"), str) and any(row.get(k) is not None for k in ("value","home","away","home_value","away_value")):
+                      got.add(norm(row["label"]))
+                  keys |= got
+                  n += all(got & vals for vals in fields.values())
+              print(label, "fields", {f: bool(keys & a) for f,a in fields.items()}, "complete_rows", n, "exact_seconds", "secplayed" in keys, flush=True)
+
+          schedule = get("NBA schedule", "/v1/matches?sport=basketball&league=nba&date=2026-12-12")
+          final = []
+          for row in objects(schedule):
+              id = row.get("id", row.get("match_id"))
+              status = row.get("status", row.get("state"))
+              if isinstance(status, dict):
+                  status = status.get("name", status.get("state"))
+              if isinstance(id,str) and re.fullmatch(r"[a-fA-F0-9-]{36}",id) and str(status).lower() in {"finished","final","completed","complete","ft","full_time","post","status_final","ended"}:
+                  final.append((id,row))
+          if not final:
+              print("No completed match recognized; no box-score request", flush=True)
+              raise SystemExit(1)
+          mid, game = final[0]
+          print("One completed NBA match selected", flush=True)
+          report("Player box", get("Player box", f"/v1/stored/matches/{mid}/stats"))
+          report("Team stats", get("Team stats", f"/v1/matches/{mid}/statistics"))
+          PY
