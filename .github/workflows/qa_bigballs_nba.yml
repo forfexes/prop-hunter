@@ -11,7 +11,7 @@ jobs:
     steps:
       - name: Read one completed NBA game (no writes)
         env:
-          BIGBALLS_API_KEY: ${{ secrets.BIGBALLS_API_KEY }}
+          BIGBALLS_API_KEY: ${{ secrets.BIGBALLS_API_KEY || secrets.BBS_API_KEY }}
         shell: bash
         run: |
           python3 - <<'PY'
@@ -25,7 +25,7 @@ jobs:
 
           key = os.getenv("BIGBALLS_API_KEY", "").strip()
           if not key:
-              raise SystemExit("BIGBALLS_API_KEY not available in this workflow")
+              raise SystemExit("Neither BIGBALLS_API_KEY nor BBS_API_KEY is available in this workflow")
           opener = build_opener(NoRedirect)
           def get(label, path):
               req = Request("https://api.bigballsdata.com" + path, headers={"Authorization": "Bearer " + key, "Accept": "application/json"})
