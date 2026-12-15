@@ -133,6 +133,31 @@ def _nba_binary_owner_quality(pick, odds, prob, edge):
     return True, "nba_binary_minimums_passed"
 
 
+def single_price_policy(pick):
+    """Apply only a regular Single's price range; delegate NBA binary evidence."""
+    try:
+        odds = float(_pick_value(pick, "odds"))
+    except (TypeError, ValueError, OverflowError):
+        return False, "single_invalid_price"
+    if not math.isfinite(odds):
+        return False, "single_invalid_price"
+    # A finite sentinel cannot pass the NBA binary probability/edge checks.
+    def model_field(name):
+        try:
+            v = float(_pick_value(pick, name))
+            return v if math.isfinite(v) else -1.0
+        except (TypeError, ValueError, OverflowError):
+            return -1.0
+
+    special = _nba_binary_owner_quality(pick, odds, model_field("probability"),
+                                       model_field("edge_pct"))
+    if special is not None:
+        return special
+    if 1.70 <= odds <= 3.00:
+        return True, "regular_single_price_valid"
+    return False, "single_odds_outside_1_70_to_3_00"
+
+
 def owner_single_quality(pick):
     """Final NBA Single minimums; rescue and AI picks share the SAME gate.
 
