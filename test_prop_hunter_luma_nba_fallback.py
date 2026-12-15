@@ -22,9 +22,13 @@ def test_luma_secondary_l15():
     assert len(plan(luma + [luma[-1]])) == 14
     assert not plan(appearances=apps + [apps[-1]])
     assert plan(luma[:-1])[-1]["game_date"] == "2026-11-02"
+    assert plan([{**row, "game_id": int(row["game_id"])} for row in luma]) == valid
+    assert len(plan(luma[:-1] + [{**luma[-1], "game_id": True}])) == 14
+    assert len(plan(luma[:-1] + [{**luma[-1], "game_id": 62600347}])) == 14
+    assert not plan(appearances=[{**row, "game_id": int(row["game_id"])} for row in apps])
     assert not plan(appearances=[{**app, "league": "WNBA"} for app in apps])
 
 
 if __name__ == "__main__":
     test_luma_secondary_l15()
-    print("LUMA fallback: 10 offline assertions passed")
+    print("LUMA fallback: 14 offline assertions passed")
