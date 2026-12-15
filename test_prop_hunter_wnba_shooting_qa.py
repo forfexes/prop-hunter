@@ -28,6 +28,36 @@ class ShootingQA(unittest.TestCase):
         self.assertFalse(report["all_matched"])
         self.assertFalse(report["compared"]["home"]["fta"])
 
+    def test_player_credited_turnovers_neither_total_nor_system_adjusted(self):
+        self.fixture["home"].update(player_credited_tov=4, total_tov=6)
+        self.fixture["away"].update(player_credited_tov=6, total_tov=7)
+        self.stint[5][15], self.stint[6][15] = 2, 1
+        report = compare_shooting(self.data, self.fixture)
+        self.assertTrue(report["all_matched"])
+        self.assertTrue(report["compared"]["home"]["player_credited_tov"])
+        self.assertNotIn("total_tov", str(report))
+        self.fixture["home"]["player_credited_tov"] = 6
+        self.assertFalse(compare_shooting(self.data, self.fixture)["all_matched"])
+
+    def test_turnover_input_must_be_explicit_on_both_sides(self):
+        self.fixture["home"]["player_credited_tov"] = 4
+        with self.assertRaisesRegex(ValueError, "both teams"):
+            compare_shooting(self.data, self.fixture)
+
+    def test_manual_att_benchmark_subtracts_team_only_and_never_drives_qa(self):
+        self.fixture["home"]["player_credited_tov"] = 4
+        self.fixture["away"]["player_credited_tov"] = 6
+        self.fixture["att_benchmark"] = {
+            "home": {"total_tov": 6, "team_only_tov": 2},
+            "away": {"total_tov": 9, "team_only_tov": 1},
+        }
+        report = compare_shooting(self.data, self.fixture)
+        self.assertTrue(report["all_matched"])
+        self.assertEqual(report["att_benchmark"]["player_credited_tov_matches"], {"home": True, "away": False})
+        self.fixture["att_benchmark"]["home"]["team_only_tov"] = 7
+        with self.assertRaisesRegex(ValueError, "exceed total"):
+            compare_shooting(self.data, self.fixture)
+
     def test_overtime(self):
         self.stint[2] += 300
         with self.assertRaisesRegex(ValueError, "elapsed"):
