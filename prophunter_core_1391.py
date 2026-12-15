@@ -5896,6 +5896,15 @@ def run(dry_run=False,sport_filter=None):
                     _ticket.stake=0.0
         except (ValueError, TypeError) as _stake_exc:
             raise RuntimeError("Invalid PH_FLAT_ALL_STAKE") from _stake_exc
+    from prop_hunter_final_audit import audit_publishable_tips
+    picks, rejected_publication, publication_audit = audit_publishable_tips(picks)
+    log.info("Final Telegram evidence audit: eligible=%d rejected=%s",
+             len(picks), rejected_publication)
+    for entry in publication_audit:
+        log.debug("Telegram tip evidence: %s", entry)
+    if not picks:
+        log.info("NO_QUALIFIED_PICKS at FINAL EVIDENCE AUDIT; no Telegram delivery attempted")
+        return
     # Verify each enabled league's renderer, image and quote before sending.
     # Filter BEFORE both Telegram transport and history persistence; otherwise
     # a text-only/deferred pick would be falsely recorded as posted.
