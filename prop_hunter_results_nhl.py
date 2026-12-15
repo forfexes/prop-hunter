@@ -82,6 +82,33 @@ def goalie_saves(game):
     shots, goals = count('shotsAgainst'), count('goalsAgainst')
     return shots - goals if shots is not None and goals is not None and shots >= goals else None
 
+def blocked_shots(game):
+    """Missing and malformed data are not observations; an explicit zero is."""
+    value=game.get('blockedShots')
+    if value is None or isinstance(value,bool):
+        return None
+    try:
+        count=float(value)
+        return int(count) if count >= 0 and count.is_integer() else None
+    except (TypeError,ValueError,OverflowError):
+        return None
+
+
+def persist_gamelogs(rows):
+    # PostgREST uses the union of payload keys in a bulk upsert. Separate the
+    # batches so an unobserved value cannot clear an existing boxscore value.
+    unknown=[]
+    observed=[]
+    for row in rows:
+        if row.get('blocked_shots') is None:
+            unknown.append({k:v for k,v in row.items() if k != 'blocked_shots'})
+        else:
+            observed.append(row)
+    for batch in (unknown,observed):
+        if batch:
+            upsert_rows('prop_hunter_player_gamelogs',batch,'sport,league,season,game_id,normalized_name')
+
+
 def logs_for(name,last_n=30):
     pid=player_id(name)
     if not pid: return []
@@ -95,9 +122,9 @@ def logs_for(name,last_n=30):
           'team':g.get('teamAbbrev'),'opponent':g.get('opponentAbbrev'),
           'goals':goals,'assists_hockey':assists,'hockey_points':goals+assists,
           'shots_on_goal':float(g.get('shots') or 0),'goalie_saves':goalie_saves(g),
-          'blocked_shots':float(g.get('blockedShots') or 0) if g.get('blockedShots') is not None else None,
+          'blocked_shots':blocked_shots(g),
           'power_play_points':float(g.get('powerPlayPoints') or 0),
-          'toi':g.get('toi'),'raw':g})
+          'toi':g.get('toi'),'raw':{**g,'source_player_id':str(pid)}})
     return [r for r in rows if r['game_id'] and r['game_date']]
 
 def active_roster_players(day=None):
@@ -158,6 +185,6 @@ def main():
         try: rows.extend(logs_for(name,int(os.getenv('LAST_N_GAMES','15'))))
         except Exception as e: warn(f'NHL gamelog failed {name}: {e}')
     safe_json_write(OUT,rows)
-    if rows: upsert_rows('prop_hunter_player_gamelogs',rows,'sport,league,season,game_id,normalized_name')
+    persist_gamelogs(rows)
     log(f'NHL results done: pending_players={pending_n} roster_added={len(players)-pending_n} players={len(set(r["normalized_name"] for r in rows))} rows={len(rows)}')
 if __name__=='__main__': main()
