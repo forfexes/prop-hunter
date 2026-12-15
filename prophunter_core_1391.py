@@ -1309,7 +1309,7 @@ def enrich_gamelogs_fairprob(props: list) -> list:
     _binary_full_rows = {}
     try:
         wanted_names = sorted({norm_name(getattr(p, "player", "")) for p in props if getattr(p, "player", None)})
-        cols = ("normalized_name,league,season,game_id,game_date,raw,source,points,rebounds,assists,threes_made,"
+        cols = ("normalized_name,league,season,game_id,game_date,raw,source,minutes,points,rebounds,assists,threes_made,"
                 "double_double,triple_double,home_runs,pitcher_hits_allowed,"
                 "strikeouts_batter,pitcher_strikeouts,total_bases,rbi,walks_batter,"
                 "steals,blocks,stolen_bases,hits,runs,receptions,receiving_yards,targets,"
@@ -1413,8 +1413,10 @@ def enrich_gamelogs_fairprob(props: list) -> list:
             feats.update(form_context(rows0, sport_label, reference))
             feats["form_current_games"] = n_current
             feats["form_prev_season_games"] = prev_used
+            feats.pop("nba_binary_l15_game_ids", None)
+            feats.pop("nba_binary_l15_market", None)
             p.features = feats
-            if cache_k not in _GAMELOG_CACHE:
+            if binary or cache_k not in _GAMELOG_CACHE:
                 vals0 = []
                 for row in fast_rows:
                     if stat in COMBO_STATS:
@@ -1455,6 +1457,18 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                 continue
             # Double/Triple-Double: Rate = Anteil Spiele mit DD (Linie ignoriert, ist ja Ja/Nein)
             if stat in ("double_double", "triple_double"):
+                if sport_label == "NBA" and n == len(fast_rows) == 15 and all(v in (0., 1.) for v in vals):
+                    distinct_ids = [str(row.get("game_id") or "") for row in fast_rows]
+                    days = [str(row.get("game_date") or "")[:10] for row in fast_rows]
+                    ids, unknown = _binary_history_identity(fast_rows, sport_label)
+                    from prop_hunter_form_quality import numeric
+                    if (not unknown and len(ids) == 1 and len(set(days)) == 15
+                            and all(day and day < str(reference)[:10] for day in days)
+                            and all(re.fullmatch(r"[0-9]+", gid) for gid in distinct_ids)
+                            and len(set(distinct_ids)) == 15
+                            and all((numeric(row.get("minutes")) or 0) > 0 for row in fast_rows)):
+                        feats["nba_binary_l15_game_ids"] = distinct_ids
+                        feats["nba_binary_l15_market"] = stat.replace("_", " ")
                 dd_rate = sum(vals) / n
                 feats = getattr(p, "features", None) or {}
                 old = feats.get("fair_prob")
