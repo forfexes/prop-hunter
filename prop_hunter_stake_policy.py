@@ -9,10 +9,7 @@ from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 def apply_flat_ticket_stake(ticket, amount: float, *, lottery_amount: float | None = None):
     """Mutate a validated Pick before image preflight, text and DB persistence.
 
-    Every published ticket, INCLUDING Lottery, totals the configured unit.
-    A different lottery stake is possible only via explicit opt-in. Each Ladder rung receives an exact 0.01u
-    allocation, with any rounding cents assigned deterministically to the
-    earliest rungs; no extra bankroll is quietly risked.
+    Standard tickets retain the configured stake; each Ladder rung uses 1u.
     """
     def cents(value):
         try:
@@ -39,15 +36,38 @@ def apply_flat_ticket_stake(ticket, amount: float, *, lottery_amount: float | No
     )
     total_cents = cents(lottery_amount if lottery and lottery_amount is not None else amount)
     if kind == "ladder":
-        rungs = list(get("picks", []) or [])
-        if not 2 <= len(rungs) <= 6 or total_cents < len(rungs):
-            raise ValueError("Ladder requires 2-6 independently priced stakes")
-        base, remainder = divmod(total_cents, len(rungs))
-        for i, rung in enumerate(rungs):
-            set_(rung, "stake", (base + (i < remainder)) / 100)
-        assert round(sum(
-            float(r.get("stake")) if isinstance(r, dict)
-            else float(getattr(r, "stake")) for r in rungs
-        ), 2) == total_cents / 100
+        return apply_ladder_stakes(ticket)
     set_(ticket, "stake", total_cents / 100)
+    return ticket
+
+def apply_ladder_stakes(ticket, *, require_details=False):
+    def get(obj, key, default=None):
+        return obj.get(key, default) if isinstance(obj, dict) else getattr(obj, key, default)
+
+    rungs = list(get(ticket, "picks", []) or [])
+    details = list(get(ticket, "leg_details", []) or [])
+    if not 2 <= len(rungs) <= 6:
+        raise ValueError("Ladder requires 2-6 priced rungs")
+    if (details or require_details) and (len(details) != len(rungs) or
+            not all(isinstance(row, dict) for row in details)):
+        raise ValueError("Ladder rung/detail mismatch")
+    if require_details:
+        for rung, detail in zip(rungs, details):
+            try:
+                if any(Decimal(str(get(rung, key))) != Decimal(str(get(detail, key)))
+                       for key in ("point", "odds")):
+                    raise ValueError("Ladder line/price disagreement")
+            except InvalidOperation as exc:
+                raise ValueError("Ladder line or price missing") from exc
+    if len({id(row) for row in rungs}) != len(rungs):
+        raise ValueError("Duplicate ladder rung")
+    for row in rungs + details:
+        if isinstance(row, dict):
+            row["stake"] = 1.0
+        else:
+            row.stake = 1.0
+    if isinstance(ticket, dict):
+        ticket["stake"] = float(len(rungs))
+    else:
+        ticket.stake = float(len(rungs))
     return ticket
