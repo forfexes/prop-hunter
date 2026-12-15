@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import json
 import os
+import re
 from pathlib import Path
 from urllib.request import Request, HTTPRedirectHandler, build_opener
 
@@ -46,13 +47,20 @@ def prepare(manifest, raw_history, raw_db, start=0, limit=MAX_BATCH, now=None):
         if target.get("edit_only") is not True:
             raise ValueError("not edit-only")
         original=c.get("text")
-        if (not isinstance(original,str) or not original.strip()
-                or "auswertung:" in original.casefold()):
+        if not isinstance(original,str) or not original.strip():
             raise ValueError("unsafe original text")
         medium=c.get("media_type") or "text"
         if medium not in {"photo","text"}:
             raise ValueError("unsupported medium")
-        text=original.rstrip()+"\n\n🏁 Auswertung: "+LABELS[target["result"]]
+        outcome="🏁 Auswertung: "+LABELS[target["result"]]
+        if "auswertung:" in original.casefold():
+            pending=list(re.finditer(r"(?m)^🏁 Auswertung: ⏳ offen(?=\r?$)",original))
+            if len(pending)!=1 or original.casefold().count("auswertung:")!=1:
+                raise ValueError("unsafe original text")
+            marker=pending[0]
+            text=original[:marker.start()]+outcome+original[marker.end():]
+        else:
+            text=original+"\n\n"+outcome
         if c.get("combo_ids"):
             ids=set(map(str,c["combo_ids"]))
             ticket=next(t for t in e["kombis"] if str(t.get("combo_id")) in ids)
