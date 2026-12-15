@@ -519039,7 +519039,11 @@
               "quote_observed_at": "2026-12-14T09:26:48.586364+00:00"
             },
             "event_id": "35183913",
-            "commence_time": "2026-12-15 01:40:00+00:00"
+            "commence_time": "2026-12-15 01:40:00+00:00",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:27.800146+00:00",
+            "result": "void",
+            "actual_value": null
           },
           {
             "player": "Zion Williamson",
@@ -519094,7 +519098,11 @@
               "quote_observed_at": "2026-12-14T09:26:48.586364+00:00"
             },
             "event_id": "35183921",
-            "commence_time": "2026-12-15 03:10:00+00:00"
+            "commence_time": "2026-12-15 03:10:00+00:00",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:27.800146+00:00",
+            "result": "win",
+            "actual_value": 24
           }
         ],
         "odds": 3.4404,
@@ -519119,7 +519127,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.689,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-14T09:34:27.800146+00:00",
         "dedup_key": "b4f4c8b04ec7b574e590f6e673b7a47c6fc70cd1",
         "combo_id": "dfc016b9b51998a3",
@@ -519133,7 +519141,128 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "cross_game",
         "same_player_multistat": false,
-        "date": "2026-12-14"
+        "date": "2026-12-14",
+        "profit": 0.0,
+        "settlement_legs": [
+          {
+            "player": "Alperen Sengun",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 18.5",
+            "direction": "over",
+            "point": 18.5,
+            "odds": 1.83,
+            "probability": 0.86,
+            "bookmaker": "draftkings",
+            "game": "NY Knicks @ HOU Rockets",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 13,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 18.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 18.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 25.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 22.2
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 13,
+                  "avg": 23.5333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Toyota Center (Houston)|Houston",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "draftkings",
+              "source": "draftkings_direct",
+              "quote_observed_at": "2026-12-14T09:26:48.586364+00:00"
+            },
+            "event_id": "35183913",
+            "commence_time": "2026-12-15 01:40:00+00:00",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:27.800146+00:00",
+            "result": "void",
+            "actual_value": null
+          },
+          {
+            "player": "Zion Williamson",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 21.5",
+            "direction": "over",
+            "point": 21.5,
+            "odds": 1.88,
+            "probability": 0.8012,
+            "bookmaker": "draftkings",
+            "game": "NO Pelicans @ LA Lakers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 21.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 21.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 27.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 24.8
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 24.2
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "draftkings",
+              "source": "draftkings_direct",
+              "quote_observed_at": "2026-12-14T09:26:48.586364+00:00"
+            },
+            "event_id": "35183921",
+            "commence_time": "2026-12-15 03:10:00+00:00",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:27.800146+00:00",
+            "result": "win",
+            "actual_value": 24
+          }
+        ]
       },
       {
         "type": "betbuilder",
@@ -525412,7 +525541,11 @@
                 "quote_observed_at": "2026-12-14T09:26:48.586364+00:00"
               },
               "event_id": "35183913",
-              "commence_time": "2026-12-15 01:40:00+00:00"
+              "commence_time": "2026-12-15 01:40:00+00:00",
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:27.800146+00:00",
+              "result": "void",
+              "actual_value": null
             },
             {
               "player": "Zion Williamson",
@@ -525467,12 +525600,16 @@
                 "quote_observed_at": "2026-12-14T09:26:48.586364+00:00"
               },
               "event_id": "35183921",
-              "commence_time": "2026-12-15 03:10:00+00:00"
+              "commence_time": "2026-12-15 03:10:00+00:00",
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:27.800146+00:00",
+              "result": "win",
+              "actual_value": 24
             }
           ],
-          "result": "pending",
+          "result": "win",
           "actual_value": null,
-          "profit": null,
+          "profit": 0.0,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
@@ -527116,7 +527253,7 @@
         "commence_time": "2026-12-16 01:00:00+00:00",
         "event_id": null,
         "probability": 0.427,
-        "result": "pending",
+        "result": "withdrawn",
         "created_at": "2026-12-15T13:09:59.020885+00:00",
         "dedup_key": "4f53790f9c424b86f393ec2cdfd2b19f9a62f4ca",
         "combo_id": "ebeec932f58bf965",
@@ -527129,7 +527266,15 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "quote_original_result": "pending",
+        "quote_original_profit": null,
+        "quote_invalidated": true,
+        "settlement_invalidated": true,
+        "quote_invalidation_reason": "Same-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote",
+        "status": "withdrawn",
+        "profit": null,
+        "actual_value": null
       },
       {
         "type": "betbuilder",
@@ -527275,7 +527420,7 @@
         "commence_time": "2026-12-16 01:00:00+00:00",
         "event_id": null,
         "probability": 0.5277,
-        "result": "pending",
+        "result": "withdrawn",
         "created_at": "2026-12-15T13:09:59.313172+00:00",
         "dedup_key": "435c045d6b444ff0036e9f60c30c863d9d0a7a25",
         "combo_id": "305418008328b6cc",
@@ -527288,7 +527433,15 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "quote_original_result": "pending",
+        "quote_original_profit": null,
+        "quote_invalidated": true,
+        "settlement_invalidated": true,
+        "quote_invalidation_reason": "Same-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote",
+        "status": "withdrawn",
+        "profit": null,
+        "actual_value": null
       },
       {
         "type": "betbuilder",
@@ -527439,7 +527592,7 @@
         "commence_time": "2026-12-16 01:00:00+00:00",
         "event_id": null,
         "probability": 0.6958,
-        "result": "pending",
+        "result": "withdrawn",
         "created_at": "2026-12-15T13:09:59.618354+00:00",
         "dedup_key": "216e5ea455688b89e3964e0c022b73ec3ce95769",
         "combo_id": "3970f2a4a406ab13",
@@ -527452,7 +527605,15 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "quote_original_result": "pending",
+        "quote_original_profit": null,
+        "quote_invalidated": true,
+        "settlement_invalidated": true,
+        "quote_invalidation_reason": "Same-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote",
+        "status": "withdrawn",
+        "profit": null,
+        "actual_value": null
       },
       {
         "type": "betbuilder",
@@ -527615,7 +527776,8 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": true,
         "combo_scope": "cross_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-15"
       }
     ],
     "cards": [
@@ -527957,13 +528119,13 @@
             "venue": "Rocket Arena|Cleveland"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
-          "commence_time": null,
+          "commence_time": "2026-12-16T01:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-15",
           "team": "",
           "combo_scope": null,
           "probability": 0.7426,
@@ -527976,7 +528138,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 15.12.2026\n\n🏀 James Harden\n🏟 SA Spurs @ CLE Cavaliers\n\n• points Over 15.5 @1.71 → 1.0u\n📈 Prob 74% · Edge +15.8% · Confidence 88/100\n💡 src:betrivers | Form L5 4/5 · L15 avg 21.0, 73% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-15T13:48:00.332730+00:00"
       },
       {
         "created_at": "2026-12-15T13:10:00.197472+00:00",
@@ -528650,7 +528815,7 @@
               "commence_time": "2026-12-16 01:00:00+00:00"
             }
           ],
-          "result": null,
+          "result": "withdrawn",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
@@ -528666,7 +528831,10 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "⚠️ TIPP ZURÜCKGEZOGEN\nSame-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote\nJames Harden + Jarrett Allen + Stephon Castle\n\n🎯 PROP HUNTER PRO TIP — BUILDER — 15.12.2026\n\n🏟 SA Spurs @ CLE Cavaliers\n• 3-Leg VALUE · Berechnete Gesamtquote @5.70\n  ├ James Harden Points Over 16.5 @1.88\n  ├ Jarrett Allen Rebounds Over 7.5 @1.86\n  └ Stephon Castle Threes Over 1.5 @1.63\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter\n🏁 Auswertung: zurückgezogen · von der Tippstatistik ausgeschlossen",
+        "settlement_updated_at": "2026-12-15T13:48:06.484345+00:00"
       },
       {
         "created_at": "2026-12-15T13:10:00.197498+00:00",
@@ -528817,7 +528985,7 @@
               "commence_time": "2026-12-16 01:00:00+00:00"
             }
           ],
-          "result": null,
+          "result": "withdrawn",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
@@ -528833,7 +529001,10 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "⚠️ TIPP ZURÜCKGEZOGEN\nSame-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote\nJames Harden + Jarrett Allen\n\n🎯 PROP HUNTER PRO TIP — BUILDER — 15.12.2026\n\n🏟 SA Spurs @ CLE Cavaliers\n• 2-Leg SAFE · Berechnete Gesamtquote @3.50\n  ├ James Harden Points Over 16.5 @1.88\n  └ Jarrett Allen Rebounds Over 7.5 @1.86\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter\n🏁 Auswertung: zurückgezogen · von der Tippstatistik ausgeschlossen",
+        "settlement_updated_at": "2026-12-15T13:48:11.093996+00:00"
       },
       {
         "created_at": "2026-12-15T13:10:00.197502+00:00",
@@ -528989,7 +529160,7 @@
               "market_family": "rebounds"
             }
           ],
-          "result": null,
+          "result": "withdrawn",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
@@ -529005,7 +529176,10 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "⚠️ TIPP ZURÜCKGEZOGEN\nSame-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote\nStephon Castle + James Harden\n\n🎯 PROP HUNTER PRO TIP — BUILDER — 15.12.2026\n\n🏟 SA Spurs @ CLE Cavaliers\n• 2-Leg SAFE SGP · Berechnete Gesamtquote @2.30\n  ├ Stephon Castle Threes Over 1.5 @1.63\n  └ James Harden Rebounds Over 3.5 @1.41\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter\n🏁 Auswertung: zurückgezogen · von der Tippstatistik ausgeschlossen",
+        "settlement_updated_at": "2026-12-15T13:48:15.807359+00:00"
       },
       {
         "created_at": "2026-12-15T13:10:00.197507+00:00",
@@ -529160,13 +529334,13 @@
               "market_family": "points"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
-          "date": null,
+          "date": "2026-12-15",
           "team": "",
           "combo_scope": null,
           "probability": 0.45487,
@@ -529176,7 +529350,10 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🌐 PROP HUNTER PRO TIP — CROSS MIX — 15.12.2026\n\n🏟 MULTI-GAME\n• 2-Leg SAFE ACCA · Berechnete Gesamtquote @3.80\n  ├ Jarrett Allen Rebounds Over 7.5 @1.96\n  └ Julian Strawther Points Over 8.5 @1.94\n🌐 Cross-Game\nEinzelquoten multipliziert · keine Buchmacherquote\n\n@prophunter",
+        "settlement_updated_at": "2026-12-15T13:48:20.530148+00:00"
       }
     ]
   }
