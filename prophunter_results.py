@@ -987,7 +987,64 @@ def _edit_card_settlement(card, text, linked, verified_keys, caption_targets=Non
     return _edit_message(card.get("message_id"), text, card.get("chat_id"), **kwargs)
 
 
-def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=None, fallback_pick=None) -> bool:
+def _nba_formula_photo(card, linked):
+    image = card.get("image_pick")
+    if (card.get("media_type") != "photo" or not isinstance(image, dict)
+            or not linked or linked.get("type") not in {"betbuilder", "kombi2", "kombi3", "big", "super", "lottery"}):
+        return False
+    if linked.get("calculated_display_quote") is None and image.get("calculated_display_quote") is None:
+        return False
+    legs = image.get("leg_details") or []
+    return bool(legs and all(isinstance(leg, dict) and
+                _norm(leg.get("sport")) in {"nba", "basketball nba"} for leg in legs))
+
+
+def _nba_formula_caption(card, linked, verified_keys, by_dedup, by_signature):
+    """Only replace the caption of the exact originally posted Formula photo."""
+    import math
+    source_id = str(linked.get("combo_id") or "")
+    if (not re.fullmatch(r"-?\d+", str(card.get("chat_id") or ""))
+            or not re.fullmatch(r"[1-9]\d*", str(card.get("message_id") or ""))
+            or not source_id or list(map(str, card.get("combo_ids") or [])) != [source_id]
+            or card.get("pick_keys") or ("combo", source_id) not in verified_keys
+            or any(linked.get(k) for k in ("quality_invalidated", "quote_invalidated", "settlement_invalidated"))
+            or not _status_icon(linked.get("result"))):
+        return None
+    original = card["image_pick"].get("leg_details") or []
+    settled = linked.get("settlement_legs") or []
+    if not 2 <= len(original) == len(settled) <= 12:
+        return None
+    outcomes = []
+    for a, leg in zip(original, settled):
+        if not isinstance(leg, dict):
+            return None
+        fixture = _norm(a.get("game"))
+        start = _commence_dt(a)
+        identity = _signature(a)
+        if (not fixture or fixture != _norm(leg.get("game")) or start is None
+                or start != _commence_dt(leg) or not all(identity[:2]) or identity[2] is None
+                or identity != _signature(leg)):
+            return None
+        row = _match_result(leg, by_dedup, by_signature)
+        evidence = row.get("result_raw") if row else None
+        result_pick = _result_pick(row) if row else {}
+        value = _to_float(row.get("actual_value")) if row else None
+        status = _result_status(row) if row else ""
+        if (not isinstance(evidence, dict) or evidence.get("source") not in
+                {"nba_api", "espn_summary", "espn_cdn_boxscore"}
+                or not (evidence.get("game_id") or evidence.get("source_game_id"))
+                or _norm(result_pick.get("game")) != fixture or _commence_dt(result_pick) is None
+                or _signature(result_pick) != identity or value is None or not math.isfinite(value)
+                or value != _to_float(leg.get("actual_value")) or status not in CLOSED
+                or _status_icon(status) != _status_icon(leg.get("result"))):
+            return None
+        outcomes.append(f"{_status_icon(status)} {a.get('player') or a.get('player_name')} "
+                        f"{a.get('market')} · Ist: {value:g}")
+    caption = "@prophunter\n" + f"🏁 Auswertung: {_status_icon(linked.get('result'))}\n" + "\n".join(outcomes)
+    return caption if len(caption) <= 1024 else None
+
+
+def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=None, fallback_pick=None, force_original_caption=False) -> bool:
     _EDIT_STATE["reason"] = ""
     _EDIT_STATE["unchanged"] = False
     if _EDIT_STATE.get("gateway_unavailable"):
@@ -1005,7 +1062,7 @@ def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=No
     media_payload = None
     for attempt in range(retries+1):
         try:
-            caption_only=bool(image_pick and _original_photo_caption_only(image_pick))
+            caption_only=force_original_caption or bool(image_pick and _original_photo_caption_only(image_pick))
             if caption_only:
                 # Existing non-NBA legacy photo is still the user's original
                 # Telegram message. Do not re-render old example artwork or
@@ -1076,7 +1133,11 @@ def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=No
                 result = reply.get("result")
                 same_message = isinstance(result, dict) and str(result.get("message_id")) == str(message_id)
                 has_photo = bool(result.get("photo")) if isinstance(result, dict) else False
-                if reply.get("ok") is not True or not same_message or (image_pick and not has_photo):
+                same_chat = (isinstance(result, dict) and isinstance(result.get("chat"), dict)
+                             and str(result["chat"].get("id")) == target)
+                if (reply.get("ok") is not True or not same_message
+                        or ((image_pick or force_original_caption) and not has_photo)
+                        or (force_original_caption and not same_chat)):
                     _EDIT_STATE["reason"] = (
                         f"telegram_ack_invalid:ok={reply.get('ok')},"
                         f"id_match={same_message},photo={has_photo},"
@@ -1499,6 +1560,19 @@ def main() -> int:
             # Skip network call when identical to the last successful in-place settlement.
             legacy_source = _card_pick(card,picks,combos)
             if _skip_unproven_historical_caption(card, text, legacy_source, verified_caption_keys):
+                continue
+            if _nba_formula_photo(card, legacy_source):
+                caption = _nba_formula_caption(card, legacy_source, verified_caption_keys, by_dedup, by_signature)
+                if not caption or caption == card.get("settlement_text"):
+                    continue
+                _EDIT_STATE["gone"] = False
+                if _edit_message(card["message_id"], caption, card["chat_id"], force_original_caption=True):
+                    card["settlement_text"] = caption
+                    cards_edited += 1
+                    changed = True
+                elif _EDIT_STATE["gone"]:
+                    card["tg_gone"] = True
+                    changed = True
                 continue
             historical_photo = card.get("image_pick") if card.get("media_type") == "photo" else None
             if (_nfl_nhl_card_leagues(historical_photo) and _original_photo_caption_only(historical_photo)
