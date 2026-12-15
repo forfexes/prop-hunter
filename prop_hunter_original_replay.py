@@ -12,6 +12,7 @@ from hashlib import sha256
 import json
 import os
 import re
+from time import sleep
 from pathlib import Path
 from urllib.request import Request, HTTPRedirectHandler, build_opener
 
@@ -84,10 +85,12 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def apply(edits, token, log, opener=None):
+def apply(edits, token, log, opener=None, pause_seconds=0):
     opener = opener or build_opener(NoRedirect()).open
     counts=Counter()
-    for method,field,payload in edits:
+    for index,(method,field,payload) in enumerate(edits):
+        if index and pause_seconds:
+            sleep(pause_seconds)
         fingerprint=sha256(json.dumps([method,payload],sort_keys=True).encode()).hexdigest()
         log.write(json.dumps({"fingerprint":fingerprint,"status":"attempt_started"})+"\n")
         log.flush()
