@@ -16,7 +16,7 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener
 
 from prop_hunter_original_replay import NoRedirect, apply, prepare
-from prop_hunter_settlement_backlog import plan
+from prop_hunter_settlement_backlog import pair, plan
 
 PAGE=5
 
@@ -74,13 +74,41 @@ def build(raw, offset, get_rows, now):
     report,targets=plan(history,rows,now,offset=offset,limit=PAGE)
     report.update(targets=targets,history_sha256=sha256(raw).hexdigest(),db_sha256=sha256(db).hexdigest())
     safe_counts={k:v for k,v in report.items() if k in {"counts","offset","next_offset","total"}}
+    positions={pair(c):i for i,c in enumerate(c for e in history for c in (e.get("cards") or []))}
     edits=[]
+    offsets=[]
     for i in range(len(targets)):
         try:
             edits.extend(prepare(report,raw,db,start=i,limit=1,now=now))
+            offsets.append(positions[pair(targets[i])])
         except ValueError:
             safe_counts["blocked_render"]=safe_counts.get("blocked_render",0)+1
-    return safe_counts,edits,report["history_sha256"],report["db_sha256"]
+    return safe_counts,edits,report["history_sha256"],report["db_sha256"],offsets
+
+
+class ReceiptSink:
+    """Emit only digests and archive positions; Actions logs retain the evidence."""
+    def __init__(self, local, digest, offsets):
+        self.local, self.digest, self.offsets = local, digest, offsets
+        self.index = 0
+
+    def write(self, value):
+        row=json.loads(value)
+        if (set(row)!={"fingerprint","status"} or
+                not re.fullmatch(r"[0-9a-f]{64}",row["fingerprint"]) or
+                row["status"] not in {"attempt_started","confirmed","unconfirmed_stop"}):
+            raise ValueError("unsafe receipt")
+        self.local.write(value)
+        print(json.dumps({"receipt_digest":self.digest,"position":self.offsets[self.index],
+                          **row},sort_keys=True),flush=True)
+        if row["status"]=="confirmed":
+            self.index+=1
+
+    def flush(self):
+        self.local.flush()
+
+    def fileno(self):
+        return self.local.fileno()
 
 
 def entrypoint():
@@ -96,18 +124,22 @@ def entrypoint():
         sha=os.environ["GITHUB_SHA"]
         if mode=="apply" and not os.environ.get("TELEGRAM_BOT_TOKEN"):
             raise ValueError("missing credential")
-        counts,edits,h,d=build(Path("picks_history.json").read_bytes(),args.offset,
+        counts,edits,h,d,positions=build(Path("picks_history.json").read_bytes(),args.offset,
                              reader(os.environ["SUPABASE_URL"],os.environ["SUPABASE_KEY"]),
                              datetime.now(timezone.utc))
         digest=sha256(json.dumps([sha,args.offset,h,d,edits],sort_keys=True).encode()).hexdigest()
-        print(json.dumps({**counts,"ready":len(edits),"approval_digest":digest},sort_keys=True),flush=True)
+        print(json.dumps({**counts,"ready":len(edits),"approval_digest":digest,"history_sha256":h,"snapshot_commit":sha},sort_keys=True),flush=True)
         if mode=="dry-run":
             return 0
         if not edits or os.environ.get("REPLAY_APPROVAL")!=digest:
             raise ValueError("approval does not match preview")
         with tempfile.TemporaryFile(mode="w+",encoding="utf-8") as receipts:
-            result=apply(edits,os.environ["TELEGRAM_BOT_TOKEN"],receipts)
-        print(json.dumps(result,sort_keys=True),flush=True)
+            sink=ReceiptSink(receipts,digest,positions)
+            result=apply(edits,os.environ["TELEGRAM_BOT_TOKEN"],sink)
+        print(json.dumps({**result,"resume_review_at":positions[sink.index]
+                          if sink.index<len(positions) else None,
+                          "next_offset":counts["next_offset"] if sink.index==len(positions) else None},
+                         sort_keys=True),flush=True)
         return int(bool(result.get("unconfirmed_stop")))
     except Exception:
         # Request URLs and tracebacks may disclose private data. Never print them.
