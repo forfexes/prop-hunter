@@ -1002,6 +1002,8 @@ def _nba_formula_photo(card, linked):
 def _nba_formula_caption(card, linked, verified_keys, by_dedup, by_signature):
     """Only replace the caption of the exact originally posted Formula photo."""
     import math
+    if card.get("original_caption") != "@prophunter":
+        return None
     source_id = str(linked.get("combo_id") or "")
     if (not re.fullmatch(r"-?\d+", str(card.get("chat_id") or ""))
             or not re.fullmatch(r"[1-9]\d*", str(card.get("message_id") or ""))
@@ -1041,7 +1043,7 @@ def _nba_formula_caption(card, linked, verified_keys, by_dedup, by_signature):
         outcomes.append(f"{_status_icon(status)} {a.get('player') or a.get('player_name')} "
                         f"{a.get('market')} · Ist: {value:g}")
     caption = "@prophunter\n" + f"🏁 Auswertung: {_status_icon(linked.get('result'))}\n" + "\n".join(outcomes)
-    return caption if len(caption) <= 1024 else None
+    return caption if len(caption.encode("utf-16-le")) // 2 <= 1024 else None
 
 
 def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=None, fallback_pick=None, force_original_caption=False) -> bool:
@@ -1067,7 +1069,7 @@ def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=No
                 # Existing non-NBA legacy photo is still the user's original
                 # Telegram message. Do not re-render old example artwork or
                 # silently truncate their tip just to force the result.
-                if len(str(text)) > 1024:
+                if (len(str(text).encode("utf-16-le")) // 2 if force_original_caption else len(str(text))) > 1024:
                     _EDIT_STATE["reason"]="original_photo_caption_exceeds_1024_no_truncation"
                     return False
                 r=requests.post(
@@ -1137,7 +1139,7 @@ def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=No
                              and str(result["chat"].get("id")) == target)
                 if (reply.get("ok") is not True or not same_message
                         or ((image_pick or force_original_caption) and not has_photo)
-                        or (force_original_caption and not same_chat)):
+                        or (force_original_caption and (not same_chat or result.get("caption") != str(text)))):
                     _EDIT_STATE["reason"] = (
                         f"telegram_ack_invalid:ok={reply.get('ok')},"
                         f"id_match={same_message},photo={has_photo},"
@@ -1152,6 +1154,9 @@ def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=No
             if r.status_code == 400 and "message is not modified" in r.text.lower():
                 # The request was accepted, but NO Telegram image was changed.
                 # Do not count a no-op as a confirmed replacement.
+                if force_original_caption:
+                    _EDIT_STATE["reason"] = "telegram_caption_ack_unverified"
+                    return False
                 _EDIT_STATE["unchanged"] = True
                 _EDIT_STATE["reason"] = "telegram_media_already_identical"
                 print(f"Telegram photo unchanged: message_id={message_id}", flush=True)
@@ -1561,19 +1566,6 @@ def main() -> int:
             legacy_source = _card_pick(card,picks,combos)
             if _skip_unproven_historical_caption(card, text, legacy_source, verified_caption_keys):
                 continue
-            if _nba_formula_photo(card, legacy_source):
-                caption = _nba_formula_caption(card, legacy_source, verified_caption_keys, by_dedup, by_signature)
-                if not caption or caption == card.get("settlement_text"):
-                    continue
-                _EDIT_STATE["gone"] = False
-                if _edit_message(card["message_id"], caption, card["chat_id"], force_original_caption=True):
-                    card["settlement_text"] = caption
-                    cards_edited += 1
-                    changed = True
-                elif _EDIT_STATE["gone"]:
-                    card["tg_gone"] = True
-                    changed = True
-                continue
             historical_photo = card.get("image_pick") if card.get("media_type") == "photo" else None
             if (_nfl_nhl_card_leagues(historical_photo) and _original_photo_caption_only(historical_photo)
                     and _caption_target_pair(card) not in caption_targets):
@@ -1627,8 +1619,9 @@ def main() -> int:
             elif (_time_upgrade_due or _design_due) and text == card.get("settlement_text"):
                 # Visual-only refresh (time or design) counts against migration limit.
                 image_migrations += 1
-            if card.get("image_pick") and legacy_source:
-                card["image_pick"] = _card_visual_with_history(card["image_pick"], legacy_source)
+            original_image = card.get("image_pick")
+            if original_image and legacy_source:
+                card["image_pick"] = _card_visual_with_history(original_image, legacy_source)
             # Text messages cannot be converted by editMessageMedia. For recent
             # bot-owned cards only, replace text atomically: send new image, then
             # delete original, with rollback if deletion fails.
@@ -1640,6 +1633,22 @@ def main() -> int:
                 continue
             _EDIT_STATE["gone"] = False
             _edit_ok = _edit_card_settlement(card, text, legacy_source, verified_caption_keys, caption_targets)
+            if _edit_ok is False and _EDIT_STATE.get("reason") == "image_render_failed":
+                original_card = {**card, "image_pick": original_image}
+                if _nba_formula_photo(original_card, legacy_source):
+                    card["image_pick"] = original_image
+                    caption = _nba_formula_caption(original_card, legacy_source, verified_caption_keys, by_dedup, by_signature)
+                    if caption and caption != card.get("formula_caption_settlement"):
+                        if _edit_message(card["message_id"], caption, card["chat_id"], force_original_caption=True):
+                            card["formula_caption_settlement"] = caption
+                            card["settlement_text"] = text
+                            card["settlement_updated_at"] = datetime.now(timezone.utc).isoformat()
+                            cards_edited += 1
+                            changed = True
+                    if _EDIT_STATE["gone"]:
+                        card["tg_gone"] = True
+                        changed = True
+                    continue
             if _edit_ok is None:
                 continue
             if not _edit_ok and _EDIT_STATE["gone"]:

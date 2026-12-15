@@ -29,12 +29,12 @@ class FormulaCaptionTests(unittest.TestCase):
                           result_raw=dict(source="espn_summary", game_id="fixture")) for p in settlements}
         self.linked = dict(type="betbuilder", combo_id="c", result="win", calculated_display_quote=2.5,
                            settlement_legs=settlements)
-        self.card = dict(media_type="photo", message_id=2, chat_id="-3", combo_ids=["c"],
+        self.card = dict(media_type="photo", message_id=2, chat_id="-3", combo_ids=["c"], original_caption="@prophunter",
                          image_pick=dict(leg_details=originals))
 
     def record(self, url, **kwargs):
         self.requests.append((url, kwargs))
-        return NS(status_code=200, json=lambda: dict(ok=True, result=dict(message_id=2, chat={"id": -3}, photo=[{}])))
+        return NS(status_code=200, json=lambda: dict(ok=True, result=dict(message_id=2, chat={"id": -3}, photo=[{}], caption=kwargs["json"]["caption"])))
 
     def caption(self):
         return self.env["_nba_formula_caption"](self.card,self.linked,{("combo","c")},{},{})
@@ -64,7 +64,7 @@ class FormulaCaptionTests(unittest.TestCase):
         del self.card["chat_id"]
         self.assertIsNone(self.caption())
 
-    def test_real_replay_hooks_before_rendering(self):
+    def test_real_replay_caption_follows_primary_path(self):
         tree = ast.parse(Path(__file__).with_name("prophunter_results.py").read_text())
         for node in tree.body:
             if not isinstance(node, ast.FunctionDef):
@@ -72,12 +72,30 @@ class FormulaCaptionTests(unittest.TestCase):
             calls = {n.func.id: n.lineno for n in ast.walk(node)
                      if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)}
             if {"_nba_formula_caption", "_card_visual_with_history", "_edit_card_settlement"} <= calls.keys():
-                self.assertLess(calls["_nba_formula_caption"], calls["_card_visual_with_history"])
-                self.assertLess(calls["_nba_formula_caption"], calls["_edit_card_settlement"])
+                self.assertGreater(calls["_nba_formula_caption"], calls["_card_visual_with_history"])
+                self.assertGreater(calls["_nba_formula_caption"], calls["_edit_card_settlement"])
                 return
         self.fail("Replay did not invoke the guarded caption path")
 
     def test_telegram_ack_must_identify_original_chat_photo(self):
         self.env["requests"] = NS(post=lambda *args, **kwargs: NS(
             status_code=200, json=lambda: dict(ok=True, result=dict(message_id=2, chat={"id": -4}))))
+        self.assertFalse(self.env["_edit_message"](2,self.caption(),"-3",force_original_caption=True))
+
+    def test_unknown_or_custom_original_caption_stays_untouched(self):
+        self.card["original_caption"] = "A caption to preserve"
+        self.assertIsNone(self.caption())
+        del self.card["original_caption"]
+        self.assertIsNone(self.caption())
+
+    def test_utf16_budget(self):
+        self.card["image_pick"]["leg_details"][0]["market"] = "🏀" * 550
+        self.linked["settlement_legs"][0]["market"] = "🏀" * 550
+        self.official["A"]["pick_raw"]["market"] = "🏀" * 550
+        self.assertIsNone(self.caption())
+
+    def test_telegram_ack_caption_must_match(self):
+        self.env["requests"] = NS(post=lambda *args, **kwargs: NS(
+            status_code=200, json=lambda: dict(ok=True, result=dict(
+                message_id=2, chat={"id": -3}, photo=[{}], caption="Different"))))
         self.assertFalse(self.env["_edit_message"](2,self.caption(),"-3",force_original_caption=True))
