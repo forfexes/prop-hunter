@@ -21,6 +21,18 @@ class ReplayTest(unittest.TestCase):
         self.assertEqual(method,"editMessageCaption")
         self.assertEqual(body[field],"Original\n\n🏁 Auswertung: Gewonnen")
 
+    def test_only_replace_the_exact_pending_marker(self):
+        data=json.loads(self.history)
+        data[0]["cards"][0]["text"]="Before\n🏁 Auswertung: ⏳ offen\nAfter"
+        self.history=json.dumps(data).encode()
+        self.m["history_sha256"]=sha256(self.history).hexdigest()
+        self.assertEqual(self.edits()[0][2]["caption"],"Before\n🏁 Auswertung: Gewonnen\nAfter")
+        data[0]["cards"][0]["text"]="Before\n🏁 Auswertung: Verloren\nAfter"
+        self.history=json.dumps(data).encode()
+        self.m["history_sha256"]=sha256(self.history).hexdigest()
+        with self.assertRaises(ValueError):
+            self.edits()
+
     def test_changed_snapshot_or_target_and_limit(self):
         with self.assertRaises(ValueError):
             prepare(self.m,self.history,self.db+b" ",now=self.now)
