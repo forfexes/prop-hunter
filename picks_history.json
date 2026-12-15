@@ -515419,8 +515419,8 @@
           "bookmaker": "draftkings",
           "source": "draftkings_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-14T09:34:26.164974+00:00",
@@ -515459,7 +515459,10 @@
           },
           "gamelog_n": 15,
           "venue": "Golden 1 Center|Sacramento"
-        }
+        },
+        "actual_value": 31,
+        "settled_at": "2026-12-15T05:36:10.113621+00:00",
+        "settlement_source": "prop_hunter_results"
       }
     ],
     "kombis": [
@@ -517765,7 +517768,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-15 03:00:00+00:00"
+            "commence_time": "2026-12-15 03:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:26.839934+00:00",
+            "result": "win",
+            "actual_value": 9
           },
           {
             "player": "Collin Sexton",
@@ -517774,7 +517782,7 @@
             "source_market": "points",
             "direction": "under",
             "point": 15.5,
-            "odds": 1.625,
+            "odds": 1.62,
             "probability": 0.7177,
             "edge_pct": 16.6,
             "gamelog_l15_hits": 13,
@@ -517818,7 +517826,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-15 03:00:00+00:00"
+            "commence_time": "2026-12-15 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:26.839934+00:00",
+            "result": "win",
+            "actual_value": 9
           },
           {
             "player": "Collin Sexton",
@@ -517827,7 +517840,7 @@
             "source_market": "points",
             "direction": "under",
             "point": 17.5,
-            "odds": 1.3636,
+            "odds": 1.36,
             "probability": 0.8013,
             "edge_pct": 9.3,
             "gamelog_l15_hits": 14,
@@ -517871,7 +517884,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-15 03:00:00+00:00"
+            "commence_time": "2026-12-15 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:26.839934+00:00",
+            "result": "win",
+            "actual_value": 9
           }
         ],
         "odds": 2.35,
@@ -517886,7 +517904,7 @@
         "commence_time": "2026-12-15T03:00:00+00:00",
         "event_id": null,
         "probability": 0.6413,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-14T09:34:26.839934+00:00",
         "ladder_legs": [
           {
@@ -517934,7 +517952,184 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-14"
+        "date": "2026-12-14",
+        "profit": 0.78,
+        "settlement_legs": [
+          {
+            "player": "Collin Sexton",
+            "sport": "NBA",
+            "market": "Points Under 12.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 12.5,
+            "odds": 2.35,
+            "probability": 0.6413,
+            "edge_pct": 50.7,
+            "gamelog_l15_hits": 12,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "New Orleans Pelicans @ Los Angeles Lakers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 12.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 12.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 7.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 9.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 10.3333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-15 03:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:26.839934+00:00",
+            "result": "win",
+            "actual_value": 9
+          },
+          {
+            "player": "Collin Sexton",
+            "sport": "NBA",
+            "market": "Points Under 15.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 15.5,
+            "odds": 1.62,
+            "probability": 0.7177,
+            "edge_pct": 16.6,
+            "gamelog_l15_hits": 13,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "New Orleans Pelicans @ Los Angeles Lakers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 13,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 15.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 15.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 7.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 9.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 13,
+                  "avg": 10.3333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-15 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:26.839934+00:00",
+            "result": "win",
+            "actual_value": 9
+          },
+          {
+            "player": "Collin Sexton",
+            "sport": "NBA",
+            "market": "Points Under 17.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 17.5,
+            "odds": 1.36,
+            "probability": 0.8013,
+            "edge_pct": 9.3,
+            "gamelog_l15_hits": 14,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "New Orleans Pelicans @ Los Angeles Lakers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 14,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 17.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 17.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 7.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 10,
+                  "avg": 9.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 14,
+                  "avg": 10.3333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-15 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:26.839934+00:00",
+            "result": "win",
+            "actual_value": 9
+          }
+        ]
       },
       {
         "type": "ladder",
@@ -517995,7 +518190,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-15 03:00:00+00:00"
+            "commence_time": "2026-12-15 03:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:27.156841+00:00",
+            "result": "loss",
+            "actual_value": 19
           },
           {
             "player": "Quentin Grimes",
@@ -518048,7 +518248,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-15 03:00:00+00:00"
+            "commence_time": "2026-12-15 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:27.156841+00:00",
+            "result": "loss",
+            "actual_value": 19
           },
           {
             "player": "Quentin Grimes",
@@ -518101,7 +518306,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-15 03:00:00+00:00"
+            "commence_time": "2026-12-15 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:27.156841+00:00",
+            "result": "loss",
+            "actual_value": 19
           }
         ],
         "odds": 2.15,
@@ -518116,7 +518326,7 @@
         "commence_time": "2026-12-15T03:00:00+00:00",
         "event_id": null,
         "probability": 0.5012,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-14T09:34:27.156841+00:00",
         "ladder_legs": [
           {
@@ -518164,7 +518374,184 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-14"
+        "date": "2026-12-14",
+        "profit": -1.0,
+        "settlement_legs": [
+          {
+            "player": "Quentin Grimes",
+            "sport": "NBA",
+            "market": "Points Under 16.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 16.5,
+            "odds": 2.15,
+            "probability": 0.5012,
+            "edge_pct": 7.8,
+            "gamelog_l15_hits": 10,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "New Orleans Pelicans @ Los Angeles Lakers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 16.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 16.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 13.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 16.3
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 14.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-15 03:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:27.156841+00:00",
+            "result": "loss",
+            "actual_value": 19
+          },
+          {
+            "player": "Quentin Grimes",
+            "sport": "NBA",
+            "market": "Points Under 15.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 15.5,
+            "odds": 2.45,
+            "probability": 0.5012,
+            "edge_pct": 22.8,
+            "gamelog_l15_hits": 10,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "New Orleans Pelicans @ Los Angeles Lakers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 15.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 15.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 13.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 16.3
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 14.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-15 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:27.156841+00:00",
+            "result": "loss",
+            "actual_value": 19
+          },
+          {
+            "player": "Quentin Grimes",
+            "sport": "NBA",
+            "market": "Points Under 14.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 14.5,
+            "odds": 2.85,
+            "probability": 0.5012,
+            "edge_pct": 42.8,
+            "gamelog_l15_hits": 10,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "New Orleans Pelicans @ Los Angeles Lakers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 14.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 14.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 13.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 16.3
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 14.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-15 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:27.156841+00:00",
+            "result": "loss",
+            "actual_value": 19
+          }
+        ]
       },
       {
         "type": "ladder",
@@ -518225,7 +518612,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-15 03:00:00+00:00"
+            "commence_time": "2026-12-15 03:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:27.467057+00:00",
+            "result": "loss",
+            "actual_value": 31
           },
           {
             "player": "Austin Reaves",
@@ -518234,7 +518626,7 @@
             "source_market": "points",
             "direction": "under",
             "point": 30.5,
-            "odds": 1.6897,
+            "odds": 1.69,
             "probability": 0.8013,
             "edge_pct": 35.4,
             "gamelog_l15_hits": 14,
@@ -518278,7 +518670,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-15 03:00:00+00:00"
+            "commence_time": "2026-12-15 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:27.467057+00:00",
+            "result": "loss",
+            "actual_value": 31
           },
           {
             "player": "Austin Reaves",
@@ -518331,7 +518728,12 @@
               "gamelog_n": 15,
               "venue": "Golden 1 Center|Sacramento"
             },
-            "commence_time": "2026-12-15 03:00:00+00:00"
+            "commence_time": "2026-12-15 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:27.467057+00:00",
+            "result": "win",
+            "actual_value": 31
           }
         ],
         "odds": 2.45,
@@ -518346,7 +518748,7 @@
         "commence_time": "2026-12-15T03:00:00+00:00",
         "event_id": null,
         "probability": 0.4359,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-14T09:34:27.467057+00:00",
         "ladder_legs": [
           {
@@ -518394,7 +518796,184 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-14"
+        "date": "2026-12-14",
+        "profit": -0.54,
+        "settlement_legs": [
+          {
+            "player": "Austin Reaves",
+            "sport": "NBA",
+            "market": "Points Under 26.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 26.5,
+            "odds": 2.45,
+            "probability": 0.4359,
+            "edge_pct": 6.8,
+            "gamelog_l15_hits": 9,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "New Orleans Pelicans @ Los Angeles Lakers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 26.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 26.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 24.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 23.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 22.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-15 03:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:27.467057+00:00",
+            "result": "loss",
+            "actual_value": 31
+          },
+          {
+            "player": "Austin Reaves",
+            "sport": "NBA",
+            "market": "Points Under 30.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 30.5,
+            "odds": 1.69,
+            "probability": 0.8013,
+            "edge_pct": 35.4,
+            "gamelog_l15_hits": 14,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "New Orleans Pelicans @ Los Angeles Lakers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 14,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 30.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 30.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 24.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 23.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 14,
+                  "avg": 22.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 10
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-15 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:27.467057+00:00",
+            "result": "loss",
+            "actual_value": 31
+          },
+          {
+            "player": "Austin Reaves",
+            "sport": "NBA",
+            "market": "Points Under 33.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 33.5,
+            "odds": 1.4,
+            "probability": 0.8013,
+            "edge_pct": 12.2,
+            "gamelog_l15_hits": 14,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "New Orleans Pelicans @ Los Angeles Lakers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 14,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 33.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 33.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 24.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 23.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 14,
+                  "avg": 22.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 10
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento"
+            },
+            "commence_time": "2026-12-15 03:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:27.467057+00:00",
+            "result": "win",
+            "actual_value": 31
+          }
+        ]
       },
       {
         "type": "kombi2",
@@ -519099,7 +519678,9 @@
             "commence_time": "2026-12-15 03:10:00+00:00",
             "market_family": "points",
             "date": "2026-12-14",
-            "created_at": "2026-12-14T09:34:28.453460+00:00"
+            "created_at": "2026-12-14T09:34:28.453460+00:00",
+            "result": "win",
+            "actual_value": 24
           },
           {
             "player": "Bobby Portis",
@@ -519376,7 +519957,9 @@
             "commence_time": "2026-12-15 03:10:00+00:00",
             "market_family": "points",
             "date": "2026-12-14",
-            "created_at": "2026-12-14T09:34:28.453460+00:00"
+            "created_at": "2026-12-14T09:34:28.453460+00:00",
+            "result": "win",
+            "actual_value": 24
           },
           {
             "player": "Bobby Portis",
@@ -519634,7 +520217,9 @@
             "commence_time": "2026-12-15 03:10:00+00:00",
             "market_family": "points",
             "date": "2026-12-14",
-            "created_at": "2026-12-14T09:34:28.764587+00:00"
+            "created_at": "2026-12-14T09:34:28.764587+00:00",
+            "result": "win",
+            "actual_value": 24
           },
           {
             "player": "Julius Randle",
@@ -520028,7 +520613,9 @@
             "commence_time": "2026-12-15 03:10:00+00:00",
             "market_family": "points",
             "date": "2026-12-14",
-            "created_at": "2026-12-14T09:34:28.764587+00:00"
+            "created_at": "2026-12-14T09:34:28.764587+00:00",
+            "result": "win",
+            "actual_value": 24
           },
           {
             "player": "Julius Randle",
@@ -523558,9 +524145,9 @@
             "venue": "Golden 1 Center|Sacramento"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 31,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-15T03:10:00+00:00",
           "game_date": null,
@@ -523579,8 +524166,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 14.12.2026\n\n🏀 Austin Reaves\n🏟 NO Pelicans @ LA Lakers\n\n• points Under 29.5 @1.87 → 1.0u\n📈 Prob 71% · Edge +17.5% · Confidence 88/100\n💡 src:draftkings | DATA+: Basket Line vorhanden | Form L5 4/5 · L15(+4 Vorsaison) avg 22.6, 93% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-15T05:27:19.766811+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 14.12.2026\n\n🏀 Austin Reaves\n🏟 NO Pelicans @ LA Lakers\n\n   ❌ • points Under 29.5 @1.87 → 1.0u · Ergebnis 31 · -1.00u\n📈 Prob 71% · Edge +17.5% · Confidence 88/100\n💡 src:draftkings | DATA+: Basket Line vorhanden | Form L5 4/5 · L15(+4 Vorsaison) avg 22.6, 93% unter Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-15T07:51:30.300422+00:00"
       },
       {
         "created_at": "2026-12-14T09:34:29.081293+00:00",
@@ -523949,7 +524536,12 @@
                 "gamelog_n": 15,
                 "venue": "Golden 1 Center|Sacramento"
               },
-              "commence_time": "2026-12-15 03:00:00+00:00"
+              "commence_time": "2026-12-15 03:00:00+00:00",
+              "stake": 0.34,
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:26.839934+00:00",
+              "result": "win",
+              "actual_value": 9
             },
             {
               "player": "Collin Sexton",
@@ -523958,7 +524550,7 @@
               "source_market": "points",
               "direction": "under",
               "point": 15.5,
-              "odds": 1.625,
+              "odds": 1.62,
               "probability": 0.7177,
               "edge_pct": 16.6,
               "gamelog_l15_hits": 13,
@@ -524002,7 +524594,12 @@
                 "gamelog_n": 15,
                 "venue": "Golden 1 Center|Sacramento"
               },
-              "commence_time": "2026-12-15 03:00:00+00:00"
+              "commence_time": "2026-12-15 03:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:26.839934+00:00",
+              "result": "win",
+              "actual_value": 9
             },
             {
               "player": "Collin Sexton",
@@ -524011,7 +524608,7 @@
               "source_market": "points",
               "direction": "under",
               "point": 17.5,
-              "odds": 1.3636,
+              "odds": 1.36,
               "probability": 0.8013,
               "edge_pct": 9.3,
               "gamelog_l15_hits": 14,
@@ -524055,12 +524652,17 @@
                 "gamelog_n": 15,
                 "venue": "Golden 1 Center|Sacramento"
               },
-              "commence_time": "2026-12-15 03:00:00+00:00"
+              "commence_time": "2026-12-15 03:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:26.839934+00:00",
+              "result": "win",
+              "actual_value": 9
             }
           ],
-          "result": "pending",
+          "result": "win",
           "actual_value": null,
-          "profit": null,
+          "profit": 0.78,
           "stake": 1.0,
           "commence_time": "2026-12-15T03:00:00+00:00",
           "game_date": null,
@@ -524139,8 +524741,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 14.12.2026\n\n🏀 Collin Sexton\n🏟 New Orleans Pelicans @ Los Angeles Lakers\n\n• Points Under 12.5 @2.35 → 0.34u\n  📈 Prob konservativ 64% · EV konservativ +50.7% · L15 12/15\n• Points Under 15.5 @1.62 → 0.33u\n  📈 Prob konservativ 72% · EV konservativ +16.6% · L15 13/15\n• Points Under 17.5 @1.36 → 0.33u\n  📈 Prob konservativ 80% · EV konservativ +9.3% · L15 14/15\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-15T05:27:25.399801+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 14.12.2026\n\n🏀 Collin Sexton\n🏟 New Orleans Pelicans @ Los Angeles Lakers\n\n✅ Points Under 12.5 @2.35 → 0.34u · Ergebnis 9 · +0.46u\n  📈 Prob konservativ 64% · EV konservativ +50.7% · L15 12/15\n✅ Points Under 15.5 @1.62 → 0.33u · Ergebnis 9 · +0.20u\n  📈 Prob konservativ 72% · EV konservativ +16.6% · L15 13/15\n✅ Points Under 17.5 @1.36 → 0.33u · Ergebnis 9 · +0.12u\n  📈 Prob konservativ 80% · EV konservativ +9.3% · L15 14/15\n\n\n🏁 Auswertung: 1✅ 0❌ · +0.78u\n@prophunter",
+        "settlement_updated_at": "2026-12-15T07:51:36.420232+00:00",
+        "ladder_rung_version": 3
       },
       {
         "created_at": "2026-12-14T09:34:29.081301+00:00",
@@ -524221,7 +524824,12 @@
                 "gamelog_n": 15,
                 "venue": "Golden 1 Center|Sacramento"
               },
-              "commence_time": "2026-12-15 03:00:00+00:00"
+              "commence_time": "2026-12-15 03:00:00+00:00",
+              "stake": 0.34,
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:27.156841+00:00",
+              "result": "loss",
+              "actual_value": 19
             },
             {
               "player": "Quentin Grimes",
@@ -524274,7 +524882,12 @@
                 "gamelog_n": 15,
                 "venue": "Golden 1 Center|Sacramento"
               },
-              "commence_time": "2026-12-15 03:00:00+00:00"
+              "commence_time": "2026-12-15 03:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:27.156841+00:00",
+              "result": "loss",
+              "actual_value": 19
             },
             {
               "player": "Quentin Grimes",
@@ -524327,12 +524940,17 @@
                 "gamelog_n": 15,
                 "venue": "Golden 1 Center|Sacramento"
               },
-              "commence_time": "2026-12-15 03:00:00+00:00"
+              "commence_time": "2026-12-15 03:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:27.156841+00:00",
+              "result": "loss",
+              "actual_value": 19
             }
           ],
-          "result": "pending",
+          "result": "loss",
           "actual_value": null,
-          "profit": null,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-15T03:00:00+00:00",
           "game_date": null,
@@ -524411,8 +525029,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 14.12.2026\n\n🏀 Quentin Grimes\n🏟 New Orleans Pelicans @ Los Angeles Lakers\n\n• Points Under 16.5 @2.15 → 0.34u\n  📈 Prob konservativ 50% · EV konservativ +7.8% · L15 10/15\n• Points Under 15.5 @2.45 → 0.33u\n  📈 Prob konservativ 50% · EV konservativ +22.8% · L15 10/15\n• Points Under 14.5 @2.85 → 0.33u\n  📈 Prob konservativ 50% · EV konservativ +42.8% · L15 10/15\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-15T05:27:31.031137+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 14.12.2026\n\n🏀 Quentin Grimes\n🏟 New Orleans Pelicans @ Los Angeles Lakers\n\n❌ Points Under 16.5 @2.15 → 0.34u · Ergebnis 19 · -0.34u\n  📈 Prob konservativ 50% · EV konservativ +7.8% · L15 10/15\n❌ Points Under 15.5 @2.45 → 0.33u · Ergebnis 19 · -0.33u\n  📈 Prob konservativ 50% · EV konservativ +22.8% · L15 10/15\n❌ Points Under 14.5 @2.85 → 0.33u · Ergebnis 19 · -0.33u\n  📈 Prob konservativ 50% · EV konservativ +42.8% · L15 10/15\n\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-15T07:51:42.619437+00:00",
+        "ladder_rung_version": 3
       },
       {
         "created_at": "2026-12-14T09:34:29.081305+00:00",
@@ -524493,7 +525112,12 @@
                 "gamelog_n": 15,
                 "venue": "Golden 1 Center|Sacramento"
               },
-              "commence_time": "2026-12-15 03:00:00+00:00"
+              "commence_time": "2026-12-15 03:00:00+00:00",
+              "stake": 0.34,
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:27.467057+00:00",
+              "result": "loss",
+              "actual_value": 31
             },
             {
               "player": "Austin Reaves",
@@ -524502,7 +525126,7 @@
               "source_market": "points",
               "direction": "under",
               "point": 30.5,
-              "odds": 1.6897,
+              "odds": 1.69,
               "probability": 0.8013,
               "edge_pct": 35.4,
               "gamelog_l15_hits": 14,
@@ -524546,7 +525170,12 @@
                 "gamelog_n": 15,
                 "venue": "Golden 1 Center|Sacramento"
               },
-              "commence_time": "2026-12-15 03:00:00+00:00"
+              "commence_time": "2026-12-15 03:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:27.467057+00:00",
+              "result": "loss",
+              "actual_value": 31
             },
             {
               "player": "Austin Reaves",
@@ -524599,12 +525228,17 @@
                 "gamelog_n": 15,
                 "venue": "Golden 1 Center|Sacramento"
               },
-              "commence_time": "2026-12-15 03:00:00+00:00"
+              "commence_time": "2026-12-15 03:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:27.467057+00:00",
+              "result": "win",
+              "actual_value": 31
             }
           ],
-          "result": "pending",
+          "result": "loss",
           "actual_value": null,
-          "profit": null,
+          "profit": -0.54,
           "stake": 1.0,
           "commence_time": "2026-12-15T03:00:00+00:00",
           "game_date": null,
@@ -524683,8 +525317,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 14.12.2026\n\n🏀 Austin Reaves\n🏟 New Orleans Pelicans @ Los Angeles Lakers\n\n• Points Under 26.5 @2.45 → 0.34u\n  📈 Prob konservativ 44% · EV konservativ +6.8% · L15 9/15\n• Points Under 30.5 @1.69 → 0.33u\n  📈 Prob konservativ 80% · EV konservativ +35.4% · L15 14/15\n• Points Under 33.5 @1.40 → 0.33u\n  📈 Prob konservativ 80% · EV konservativ +12.2% · L15 14/15\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-15T05:27:36.351729+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 14.12.2026\n\n🏀 Austin Reaves\n🏟 New Orleans Pelicans @ Los Angeles Lakers\n\n❌ Points Under 26.5 @2.45 → 0.34u · Ergebnis 31 · -0.34u\n  📈 Prob konservativ 44% · EV konservativ +6.8% · L15 9/15\n❌ Points Under 30.5 @1.69 → 0.33u · Ergebnis 31 · -0.33u\n  📈 Prob konservativ 80% · EV konservativ +35.4% · L15 14/15\n✅ Points Under 33.5 @1.40 → 0.33u · Ergebnis 31 · +0.13u\n  📈 Prob konservativ 80% · EV konservativ +12.2% · L15 14/15\n\n\n🏁 Auswertung: 0✅ 1❌ · -0.54u\n@prophunter",
+        "settlement_updated_at": "2026-12-15T07:51:48.469633+00:00",
+        "ladder_rung_version": 3
       },
       {
         "created_at": "2026-12-14T09:34:29.081309+00:00",
@@ -525244,7 +525879,9 @@
               "commence_time": "2026-12-15 03:10:00+00:00",
               "market_family": "points",
               "date": "2026-12-14",
-              "created_at": "2026-12-14T09:34:28.453460+00:00"
+              "created_at": "2026-12-14T09:34:28.453460+00:00",
+              "result": "win",
+              "actual_value": 24
             },
             {
               "player": "Bobby Portis",
@@ -525538,7 +526175,9 @@
               "commence_time": "2026-12-15 03:10:00+00:00",
               "market_family": "points",
               "date": "2026-12-14",
-              "created_at": "2026-12-14T09:34:28.764587+00:00"
+              "created_at": "2026-12-14T09:34:28.764587+00:00",
+              "result": "win",
+              "actual_value": 24
             },
             {
               "player": "Julius Randle",
