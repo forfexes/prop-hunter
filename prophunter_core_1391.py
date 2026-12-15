@@ -3059,6 +3059,8 @@ def persist(picks, telegram_message_id=None, telegram_text=None, telegram_cards=
                   "card_design_version":(5 if os.getenv("PH_USE_USER_ORIGINALS","1")!="0" else 3) if is_photo else 0}
             if is_photo:
                 item["image_pick"]=image_pick
+                if payload.get("original_caption") == "@prophunter":
+                    item["original_caption"] = payload["original_caption"]
             new_cards.append(item)
         if len(seen_single)!=len(singles) or len(seen_combo)!=len(original_combos):
             raise RuntimeError("Telegram card coverage incomplete; no history write")
@@ -3803,7 +3805,16 @@ def send_telegram(text,dry_run=False,picks=None):
                 if data.get("ok") is not True or type(mid) is not int or mid<=0:
                     log.error("Telegram returned invalid positive message receipt kind=%s",payload.get("kind"))
                     break
-                item=dict(payload);item["message_id"]=mid;sent.append(item)
+                item=dict(payload);item["message_id"]=mid
+                item.pop("original_caption", None)
+                receipt = data.get("result") or {}
+                receipt_chat = receipt.get("chat") or {}
+                if (png and payload.get("media_type") == "photo"
+                        and isinstance(receipt.get("photo"), list) and receipt["photo"]
+                        and isinstance(receipt_chat, dict) and str(receipt_chat.get("id") or "") == str(TG_CHAT)
+                        and receipt.get("caption") == "@prophunter"):
+                    item["original_caption"] = receipt["caption"]
+                sent.append(item)
                 delivered=True
                 break
             except Exception as e:
