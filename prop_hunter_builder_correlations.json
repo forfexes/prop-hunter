@@ -1555,19 +1555,19 @@
     },
     "NBA:3+_assists:over|NBA:4+_assists:over": {
       "factor": 1.0,
-      "n": 2,
-      "both_wins": 1,
-      "observed_joint": 0.5,
-      "expected_joint": 0.48511,
-      "raw_ratio": 1.0307
+      "n": 4,
+      "both_wins": 3,
+      "observed_joint": 0.75,
+      "expected_joint": 0.58711,
+      "raw_ratio": 1.2774
     },
     "NBA:4+_assists:over|NBA:5+_assists:over": {
       "factor": 1.0,
-      "n": 3,
+      "n": 4,
       "both_wins": 1,
-      "observed_joint": 0.33333,
-      "expected_joint": 0.18837,
-      "raw_ratio": 1.35
+      "observed_joint": 0.25,
+      "expected_joint": 0.26974,
+      "raw_ratio": 0.9268
     },
     "NBA:4+_assists:over|NBA:6+_assists:over": {
       "factor": 1.0,
@@ -1587,10 +1587,10 @@
     },
     "NHL:3+_shots_on_goal:over|NHL:4+_shots_on_goal:over": {
       "factor": 1.0,
-      "n": 2,
+      "n": 3,
       "both_wins": 0,
       "observed_joint": 0.0,
-      "expected_joint": 0.17837,
+      "expected_joint": 0.18978,
       "raw_ratio": 0.6
     },
     "NBA:steals:under|NBA:steals:under": {
@@ -1656,8 +1656,48 @@
       "observed_joint": 0.0,
       "expected_joint": 0.2512,
       "raw_ratio": 0.6
+    },
+    "NHL:3+_shots_on_goal:over|NHL:5+_shots_on_goal:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.11436,
+      "raw_ratio": 0.6
+    },
+    "NHL:4+_shots_on_goal:over|NHL:5+_shots_on_goal:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.07496,
+      "raw_ratio": 0.6
+    },
+    "NBA:points:over|NBA:points:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.35382,
+      "raw_ratio": 0.6
+    },
+    "NBA:3+_assists:over|NBA:5+_assists:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.55152,
+      "raw_ratio": 0.6
+    },
+    "NBA:assists:over|NBA:points:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.5522,
+      "raw_ratio": 0.6
     }
   },
   "profiles": {},
-  "updated_at": "2026-12-14T07:33:16.994960+00:00"
+  "updated_at": "2026-12-15T04:24:37.969488+00:00"
 }

@@ -1,18 +1,79 @@
 {
-  "generated_at": "2026-12-14T07:33:08.604064+00:00",
-  "unresolved": 35,
+  "generated_at": "2026-12-15T04:24:29.364902+00:00",
+  "unresolved": 41,
   "counts": {
-    "awaiting_game_completion": 23,
-    "no_unique_official_game": 12
+    "awaiting_combo_legs": 3,
+    "awaiting_game_completion": 19,
+    "no_unique_official_game": 19
   },
   "picks": [
     {
-      "pick_id": "7335907095ba0c833657c1013d2f736f",
+      "pick_id": "e394c840ffb08002213ab9d4245b6777",
       "source": "prop_hunter_picks",
       "date": "2026-12-14",
       "league": "NBA",
-      "player": "Kyshawn George + Desmond Bane",
-      "market": "2-Leg SAFE ACCA",
+      "player": "Alperen Sengun + Zion Williamson + Bobby Portis + Scottie Barnes",
+      "market": "4-Leg VALUE ACCA",
+      "reason": "awaiting_combo_legs",
+      "evidence": null
+    },
+    {
+      "pick_id": "06592d958ddcf7a958c2080a0697e9f5",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-14",
+      "league": "NBA",
+      "player": "Alperen Sengun + Bobby Portis + Naz Reid",
+      "market": "3-Leg SAFE ACCA",
+      "reason": "awaiting_combo_legs",
+      "evidence": null
+    },
+    {
+      "pick_id": "f0a84c7ff98c161ef4824f33e388d6fb",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-14",
+      "league": "NBA",
+      "player": "Alperen Sengun + Zion Williamson",
+      "market": "2-Leg SAFE",
+      "reason": "awaiting_combo_legs",
+      "evidence": null
+    },
+    {
+      "pick_id": "b065c78761b48edecd7aeb2a86b02396",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-14",
+      "league": "NBA",
+      "player": "Austin Reaves",
+      "market": "Points Ladder",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "059160c49734ccebe5d258a4ed2e734d",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-14",
+      "league": "NBA",
+      "player": "Quentin Grimes",
+      "market": "Points Ladder",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "8c3d65a1e0b5274e169f2c6395d35d6b",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-14",
+      "league": "NBA",
+      "player": "Collin Sexton",
+      "market": "Points Ladder",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "283f6d2ee4af9e6fa3ad58911dc6a659",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-14",
+      "league": "NBA",
+      "player": "Austin Reaves",
+      "market": "points Under 29.5",
       "reason": "awaiting_game_completion",
       "evidence": null
     },
@@ -23,28 +84,30 @@
       "league": "NHL",
       "player": "Cole Caufield",
       "market": "Points Ladder",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "3cd49d84ecec84be3ec201a3ee1a2ee3",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-14",
-      "league": "NBA",
-      "player": "VJ Edgecombe",
-      "market": "Assists Ladder",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "5f8c9e0cb5790bd19da98cba7a747e5b",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-14",
-      "league": "NHL",
-      "player": "Jack Quinn",
-      "market": "Shots On Goal Ladder",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": null,
+        "quoted_kickoff": null,
+        "quoted_game": "Edmonton Oilers @ Montreal Canadiens",
+        "loaded_player_rows": 15,
+        "loaded_game_dates": [
+          "2026-11-14",
+          "2026-11-16",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-21",
+          "2026-11-23",
+          "2026-11-25",
+          "2026-11-28",
+          "2026-11-30",
+          "2026-12-02",
+          "2026-12-05",
+          "2026-12-06",
+          "2026-12-08",
+          "2026-12-10",
+          "2026-12-12"
+        ]
+      }
     },
     {
       "pick_id": "6d05e6a2429fe9e55530306bb3fff778",
@@ -63,8 +126,30 @@
       "league": "NHL",
       "player": "Drake Batherson",
       "market": "points Under 1",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": "1028410685",
+        "quoted_kickoff": "2026-12-14T19:00:00+00:00",
+        "quoted_game": "Buffalo Sabres @ Ottawa Senators",
+        "loaded_player_rows": 15,
+        "loaded_game_dates": [
+          "2026-11-14",
+          "2026-11-17",
+          "2026-11-19",
+          "2026-11-21",
+          "2026-11-23",
+          "2026-11-25",
+          "2026-11-27",
+          "2026-11-28",
+          "2026-11-30",
+          "2026-12-03",
+          "2026-12-05",
+          "2026-12-06",
+          "2026-12-08",
+          "2026-12-10",
+          "2026-12-12"
+        ]
+      }
     },
     {
       "pick_id": "34239d9353e44e9f96b35dfbf0c747e8",
@@ -73,18 +158,30 @@
       "league": "NHL",
       "player": "Jake Sanderson",
       "market": "points Under 1",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "b33ceb109c4aa8760bb5f6c5b7855a80",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-14",
-      "league": "NBA",
-      "player": "LeBron James",
-      "market": "points Over 15.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": "1028410685",
+        "quoted_kickoff": "2026-12-14T19:00:00+00:00",
+        "quoted_game": "Buffalo Sabres @ Ottawa Senators",
+        "loaded_player_rows": 15,
+        "loaded_game_dates": [
+          "2026-11-14",
+          "2026-11-17",
+          "2026-11-19",
+          "2026-11-21",
+          "2026-11-23",
+          "2026-11-25",
+          "2026-11-27",
+          "2026-11-28",
+          "2026-11-30",
+          "2026-12-03",
+          "2026-12-05",
+          "2026-12-06",
+          "2026-12-08",
+          "2026-12-10",
+          "2026-12-12"
+        ]
+      }
     },
     {
       "pick_id": "bab23fec13e309ebafdfdb2e0b4f51f1",
@@ -93,8 +190,28 @@
       "league": "NHL",
       "player": "Brady Tkachuk",
       "market": "assists Under 1",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": "1028409982",
+        "quoted_kickoff": "2026-12-15T00:00:00+00:00",
+        "quoted_game": "Florida Panthers @ Philadelphia Flyers",
+        "loaded_player_rows": 13,
+        "loaded_game_dates": [
+          "2026-11-14",
+          "2026-11-15",
+          "2026-11-17",
+          "2026-11-21",
+          "2026-11-25",
+          "2026-11-27",
+          "2026-11-28",
+          "2026-12-01",
+          "2026-12-03",
+          "2026-12-05",
+          "2026-12-08",
+          "2026-12-10",
+          "2026-12-12"
+        ]
+      }
     },
     {
       "pick_id": "0b2ee2ce321842f1163ec6d38fce66f0",
@@ -103,8 +220,28 @@
       "league": "NHL",
       "player": "Travis Konecny",
       "market": "assists Under 1",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": "1028409982",
+        "quoted_kickoff": "2026-12-15T00:00:00+00:00",
+        "quoted_game": "Florida Panthers @ Philadelphia Flyers",
+        "loaded_player_rows": 13,
+        "loaded_game_dates": [
+          "2026-11-14",
+          "2026-11-15",
+          "2026-11-17",
+          "2026-11-19",
+          "2026-11-21",
+          "2026-11-25",
+          "2026-11-27",
+          "2026-11-28",
+          "2026-11-30",
+          "2026-12-03",
+          "2026-12-05",
+          "2026-12-08",
+          "2026-12-11"
+        ]
+      }
     },
     {
       "pick_id": "845183ef8f4aab2a8323e5c54e6ed106",
@@ -113,8 +250,28 @@
       "league": "NHL",
       "player": "Trevor Zegras",
       "market": "points Under 1",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": "1028409982",
+        "quoted_kickoff": "2026-12-15T00:00:00+00:00",
+        "quoted_game": "Florida Panthers @ Philadelphia Flyers",
+        "loaded_player_rows": 13,
+        "loaded_game_dates": [
+          "2026-11-14",
+          "2026-11-15",
+          "2026-11-17",
+          "2026-11-19",
+          "2026-11-21",
+          "2026-11-25",
+          "2026-11-27",
+          "2026-11-28",
+          "2026-11-30",
+          "2026-12-03",
+          "2026-12-05",
+          "2026-12-08",
+          "2026-12-11"
+        ]
+      }
     },
     {
       "pick_id": "908f0a1a8a2c8838dc12e563dabb5444",
@@ -123,8 +280,26 @@
       "league": "NHL",
       "player": "Zach Benson",
       "market": "points Over 0.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": "36413749",
+        "quoted_kickoff": "2026-12-14T19:00:00+00:00",
+        "quoted_game": "Buffalo Sabres @ Ottawa Senators",
+        "loaded_player_rows": 11,
+        "loaded_game_dates": [
+          "2026-11-14",
+          "2026-11-17",
+          "2026-11-19",
+          "2026-11-21",
+          "2026-11-22",
+          "2026-11-25",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-06",
+          "2026-12-10",
+          "2026-12-12"
+        ]
+      }
     },
     {
       "pick_id": "29d4103ad1e378568f6854c18972ccc6",
@@ -133,16 +308,6 @@
       "league": "NHL",
       "player": "Evan Bouchard",
       "market": "assists Over 0.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "16a7f8abfb50d4e2ee99b8e2cd8e4909",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-14",
-      "league": "NHL",
-      "player": "Connor McDavid",
-      "market": "shots_on_goal Over 1.5",
       "reason": "awaiting_game_completion",
       "evidence": null
     },
@@ -464,56 +629,6 @@
       }
     },
     {
-      "pick_id": "7356c8700176116662803f3212d8a328",
-      "source": "history_leg",
-      "date": "2026-12-14",
-      "league": "NHL",
-      "player": "Jack Quinn",
-      "market": "3+ Shots On Goal",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "276acc1769f2551745b39fc1dbfccf86",
-      "source": "history_leg",
-      "date": "2026-12-14",
-      "league": "NHL",
-      "player": "Jack Quinn",
-      "market": "4+ Shots On Goal",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "fd78d3f90fadb02e585125066d78bb28",
-      "source": "history_leg",
-      "date": "2026-12-14",
-      "league": "NHL",
-      "player": "Jack Quinn",
-      "market": "5+ Shots On Goal",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "d10497fbd41c3a601055a83003a26e78",
-      "source": "history_leg",
-      "date": "2026-12-14",
-      "league": "NBA",
-      "player": "VJ Edgecombe",
-      "market": "3+ Assists",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "b0dee8c9fdb0967850ea4e95e8365ee6",
-      "source": "history_leg",
-      "date": "2026-12-14",
-      "league": "NBA",
-      "player": "VJ Edgecombe",
-      "market": "4+ Assists",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
       "pick_id": "2c7be428dd438709c8f6cfbd1df44784",
       "source": "history_leg",
       "date": "2026-12-14",
@@ -534,31 +649,121 @@
       "evidence": null
     },
     {
-      "pick_id": "c4b7ef4b9ea18e2dbe4148d2e0d020d5",
+      "pick_id": "ed4ba01014ef9a4b5e11d308b92aca37",
       "source": "history_leg",
       "date": "2026-12-14",
       "league": "NBA",
-      "player": "Kyshawn George",
-      "market": "Points Over 14.5",
+      "player": "Collin Sexton",
+      "market": "Points Under 12.5",
       "reason": "awaiting_game_completion",
       "evidence": null
     },
     {
-      "pick_id": "f07f0cb294b12b7c29045b986eef7d24",
+      "pick_id": "76ee0736c7f4fbd701b54368cb6bf383",
       "source": "history_leg",
       "date": "2026-12-14",
       "league": "NBA",
-      "player": "Desmond Bane",
-      "market": "Points Over 20.5",
+      "player": "Collin Sexton",
+      "market": "Points Under 15.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "7381b4e56281c6f2b369c88a8a28eff7",
+      "source": "history_leg",
+      "date": "2026-12-14",
+      "league": "NBA",
+      "player": "Collin Sexton",
+      "market": "Points Under 17.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "25d5f5406c5aaa9907e76815906457df",
+      "source": "history_leg",
+      "date": "2026-12-14",
+      "league": "NBA",
+      "player": "Quentin Grimes",
+      "market": "Points Under 16.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "f87c3dbbb937c62593926774515f2d92",
+      "source": "history_leg",
+      "date": "2026-12-14",
+      "league": "NBA",
+      "player": "Quentin Grimes",
+      "market": "Points Under 15.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "4582de23df647f44e6f90f99244e6f6c",
+      "source": "history_leg",
+      "date": "2026-12-14",
+      "league": "NBA",
+      "player": "Quentin Grimes",
+      "market": "Points Under 14.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "14c0eab553e6341e88cd41ce6362ce6b",
+      "source": "history_leg",
+      "date": "2026-12-14",
+      "league": "NBA",
+      "player": "Austin Reaves",
+      "market": "Points Under 26.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "ba03c0c2e1cb221f030d54dd39ae3a15",
+      "source": "history_leg",
+      "date": "2026-12-14",
+      "league": "NBA",
+      "player": "Austin Reaves",
+      "market": "Points Under 30.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "d2797c71fa5fded3422caa3b22f921f7",
+      "source": "history_leg",
+      "date": "2026-12-14",
+      "league": "NBA",
+      "player": "Austin Reaves",
+      "market": "Points Under 33.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "869bb6b2ceb96953b933214683c6a2f6",
+      "source": "history_leg",
+      "date": "2026-12-14",
+      "league": "NBA",
+      "player": "Alperen Sengun",
+      "market": "Points Over 18.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "e35e40e9ecaec59b22af75b08fd28cb2",
+      "source": "history_leg",
+      "date": "2026-12-14",
+      "league": "NBA",
+      "player": "Zion Williamson",
+      "market": "Points Over 21.5",
       "reason": "awaiting_game_completion",
       "evidence": null
     }
   ],
   "history_pending_counts": {
-    "kombis": 8,
-    "picks": 10
+    "kombis": 11,
+    "picks": 11
   },
-  "history_pending_total": 18,
+  "history_pending_total": 22,
   "history_pending": [
     {
       "group": "kombis",
@@ -633,13 +838,6 @@
     {
       "group": "picks",
       "date": "2026-12-14",
-      "player": "LeBron James",
-      "market": "points Over 15.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-14",
       "player": "Jake Sanderson",
       "market": "points Under 1",
       "id": null
@@ -659,17 +857,17 @@
       "id": null
     },
     {
-      "group": "kombis",
+      "group": "picks",
       "date": "2026-12-14",
-      "player": "Jack Quinn",
-      "market": "Shots On Goal Ladder",
+      "player": "Isaac Okoro",
+      "market": "assists Over 1.5",
       "id": null
     },
     {
-      "group": "kombis",
+      "group": "picks",
       "date": "2026-12-14",
-      "player": "VJ Edgecombe",
-      "market": "Assists Ladder",
+      "player": "Austin Reaves",
+      "market": "points Under 29.5",
       "id": null
     },
     {
@@ -682,8 +880,43 @@
     {
       "group": "kombis",
       "date": "2026-12-14",
-      "player": "Kyshawn George + Desmond Bane",
-      "market": "2-Leg SAFE ACCA",
+      "player": "Collin Sexton",
+      "market": "Points Ladder",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2026-12-14",
+      "player": "Quentin Grimes",
+      "market": "Points Ladder",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2026-12-14",
+      "player": "Austin Reaves",
+      "market": "Points Ladder",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2026-12-14",
+      "player": "Alperen Sengun + Zion Williamson",
+      "market": "2-Leg SAFE",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2026-12-14",
+      "player": "Alperen Sengun + Bobby Portis + Naz Reid",
+      "market": "3-Leg SAFE ACCA",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2026-12-14",
+      "player": "Alperen Sengun + Zion Williamson + Bobby Portis + Scottie Barnes",
+      "market": "4-Leg VALUE ACCA",
       "id": null
     }
   ]

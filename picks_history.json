@@ -514762,8 +514762,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-14T06:54:23.923847+00:00",
@@ -514802,7 +514802,10 @@
           },
           "gamelog_n": 15,
           "venue": "Kia Center|Orlando"
-        }
+        },
+        "actual_value": 14,
+        "settled_at": "2026-12-15T04:21:51.890704+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-14",
@@ -515034,8 +515037,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-14T09:34:23.636103+00:00",
@@ -515074,7 +515077,10 @@
           },
           "gamelog_n": 15,
           "venue": "Kia Center|Orlando"
-        }
+        },
+        "actual_value": 16,
+        "settled_at": "2026-12-15T04:21:47.694263+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-14",
@@ -515102,8 +515108,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-14T09:34:24.825335+00:00",
@@ -515142,7 +515148,10 @@
           },
           "gamelog_n": 15,
           "venue": "TD Garden|Boston"
-        }
+        },
+        "actual_value": 23,
+        "settled_at": "2026-12-15T04:21:46.798437+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-14",
@@ -515170,8 +515179,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-14T09:34:25.165780+00:00",
@@ -515210,7 +515219,10 @@
           },
           "gamelog_n": 15,
           "venue": "TD Garden|Boston"
-        }
+        },
+        "actual_value": 15,
+        "settled_at": "2026-12-15T04:21:45.76103+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-14",
@@ -515306,8 +515318,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-14T09:34:25.824573+00:00",
@@ -515346,7 +515358,10 @@
           },
           "gamelog_n": 15,
           "venue": "Kia Center|Orlando"
-        }
+        },
+        "actual_value": 26,
+        "settled_at": "2026-12-15T04:21:43.988027+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-14",
@@ -515477,7 +515492,12 @@
               "gamelog_n": 15,
               "venue": "Canadian Tire Centre|Ottawa"
             },
-            "commence_time": "2026-12-14 19:00:00+00:00"
+            "commence_time": "2026-12-14 19:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T06:54:25.356731+00:00",
+            "result": "loss",
+            "actual_value": 0
           },
           {
             "player": "Jack Quinn",
@@ -515530,7 +515550,12 @@
               "gamelog_n": 15,
               "venue": "Canadian Tire Centre|Ottawa"
             },
-            "commence_time": "2026-12-14 19:00:00+00:00"
+            "commence_time": "2026-12-14 19:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T06:54:25.356731+00:00",
+            "result": "loss",
+            "actual_value": 0
           },
           {
             "player": "Jack Quinn",
@@ -515583,7 +515608,12 @@
               "gamelog_n": 15,
               "venue": "Canadian Tire Centre|Ottawa"
             },
-            "commence_time": "2026-12-14 19:00:00+00:00"
+            "commence_time": "2026-12-14 19:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T06:54:25.356731+00:00",
+            "result": "loss",
+            "actual_value": 0
           }
         ],
         "odds": 2.1,
@@ -515598,7 +515628,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.5695,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-14T06:54:25.356731+00:00",
         "ladder_legs": [
           {
@@ -515646,7 +515676,184 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-14"
+        "date": "2026-12-14",
+        "profit": -1.0,
+        "settlement_legs": [
+          {
+            "player": "Jack Quinn",
+            "sport": "NHL",
+            "market": "3+ Shots On Goal",
+            "source_market": "shots_on_goal",
+            "direction": "over",
+            "point": 2.5,
+            "odds": 2.1,
+            "probability": 0.5695,
+            "edge_pct": 19.6,
+            "gamelog_l15_hits": 11,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "fanduel",
+            "game": "Buffalo Sabres @ Ottawa Senators",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-14",
+              "form_season_start": "2026-09-01",
+              "form_last_game_date": "2026-12-12",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 2.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 2.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 3.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 3.5
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 3.5333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Canadian Tire Centre|Ottawa"
+            },
+            "commence_time": "2026-12-14 19:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T06:54:25.356731+00:00",
+            "result": "loss",
+            "actual_value": 0
+          },
+          {
+            "player": "Jack Quinn",
+            "sport": "NHL",
+            "market": "4+ Shots On Goal",
+            "source_market": "shots_on_goal",
+            "direction": "over",
+            "point": 3.5,
+            "odds": 3.7,
+            "probability": 0.3733,
+            "edge_pct": 38.1,
+            "gamelog_l15_hits": 8,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "fanduel",
+            "game": "Buffalo Sabres @ Ottawa Senators",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-14",
+              "form_season_start": "2026-09-01",
+              "form_last_game_date": "2026-12-12",
+              "gamelog_l15_hits": 8,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 3.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 3.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 3.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 5,
+                  "avg": 3.5
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 8,
+                  "avg": 3.5333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Canadian Tire Centre|Ottawa"
+            },
+            "commence_time": "2026-12-14 19:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T06:54:25.356731+00:00",
+            "result": "loss",
+            "actual_value": 0
+          },
+          {
+            "player": "Jack Quinn",
+            "sport": "NHL",
+            "market": "5+ Shots On Goal",
+            "source_market": "shots_on_goal",
+            "direction": "over",
+            "point": 4.5,
+            "odds": 7.0,
+            "probability": 0.2008,
+            "edge_pct": 40.5,
+            "gamelog_l15_hits": 5,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "fanduel",
+            "game": "Buffalo Sabres @ Ottawa Senators",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-14",
+              "form_season_start": "2026-09-01",
+              "form_last_game_date": "2026-12-12",
+              "gamelog_l15_hits": 5,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 4.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 4.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 3.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 3,
+                  "avg": 3.5
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 5,
+                  "avg": 3.5333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 3
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Canadian Tire Centre|Ottawa"
+            },
+            "commence_time": "2026-12-14 19:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T06:54:25.356731+00:00",
+            "result": "loss",
+            "actual_value": 0
+          }
+        ]
       },
       {
         "type": "ladder",
@@ -515707,7 +515914,12 @@
               "gamelog_n": 15,
               "venue": "Kia Center|Orlando"
             },
-            "commence_time": "2026-12-15 00:00:00+00:00"
+            "commence_time": "2026-12-15 00:00:00+00:00",
+            "stake": 0.5,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T06:54:25.687932+00:00",
+            "result": "win",
+            "actual_value": 4
           },
           {
             "player": "VJ Edgecombe",
@@ -515760,7 +515972,12 @@
               "gamelog_n": 15,
               "venue": "Kia Center|Orlando"
             },
-            "commence_time": "2026-12-15 00:00:00+00:00"
+            "commence_time": "2026-12-15 00:00:00+00:00",
+            "stake": 0.5,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T06:54:25.687932+00:00",
+            "result": "win",
+            "actual_value": 4
           }
         ],
         "odds": 1.26,
@@ -515775,7 +515992,7 @@
         "commence_time": "2026-12-15T00:00:00+00:00",
         "event_id": null,
         "probability": 0.86,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-14T06:54:25.687932+00:00",
         "ladder_legs": [
           {
@@ -515813,7 +516030,126 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-14"
+        "date": "2026-12-14",
+        "profit": 0.45,
+        "settlement_legs": [
+          {
+            "player": "VJ Edgecombe",
+            "sport": "NBA",
+            "market": "3+ Assists",
+            "source_market": "assists",
+            "direction": "over",
+            "point": 2.5,
+            "odds": 1.26,
+            "probability": 0.86,
+            "edge_pct": 8.4,
+            "gamelog_l15_hits": 15,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "kambi_ub",
+            "game": "Philadelphia 76ers @ Orlando Magic",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-12",
+              "gamelog_l15_hits": 15,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 2.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 2.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 5.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 10,
+                  "avg": 5.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 15,
+                  "avg": 5.7333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 10
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Kia Center|Orlando"
+            },
+            "commence_time": "2026-12-15 00:00:00+00:00",
+            "stake": 0.5,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T06:54:25.687932+00:00",
+            "result": "win",
+            "actual_value": 4
+          },
+          {
+            "player": "VJ Edgecombe",
+            "sport": "NBA",
+            "market": "4+ Assists",
+            "source_market": "assists",
+            "direction": "over",
+            "point": 3.5,
+            "odds": 1.64,
+            "probability": 0.8013,
+            "edge_pct": 31.4,
+            "gamelog_l15_hits": 14,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "kambi_ub",
+            "game": "Philadelphia 76ers @ Orlando Magic",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-12",
+              "gamelog_l15_hits": 14,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 3.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 3.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 5.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 5.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 14,
+                  "avg": 5.7333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 10
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Kia Center|Orlando"
+            },
+            "commence_time": "2026-12-15 00:00:00+00:00",
+            "stake": 0.5,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T06:54:25.687932+00:00",
+            "result": "win",
+            "actual_value": 4
+          }
+        ]
       },
       {
         "type": "ladder",
@@ -516553,7 +516889,11 @@
             },
             "event_id": "35183909",
             "commence_time": "2026-12-15 00:40:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T06:54:27.302078+00:00",
+            "result": "loss",
+            "actual_value": 5
           },
           {
             "player": "Desmond Bane",
@@ -516608,7 +516948,11 @@
             },
             "event_id": "35183908",
             "commence_time": "2026-12-15 00:10:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T06:54:27.302078+00:00",
+            "result": "loss",
+            "actual_value": 18
           }
         ],
         "odds": 3.8016,
@@ -516636,7 +516980,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.34321,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-14T06:54:27.302078+00:00",
         "dedup_key": "f09f6ad13bd0dc004fb0dc10fb1e10c7e5a4a04f",
         "combo_id": "09e515d26ffd4a47",
@@ -516650,7 +516994,136 @@
         "acca_odds_estimated_from_legs": true,
         "combo_scope": "cross_game",
         "same_player_multistat": false,
-        "date": "2026-12-14"
+        "date": "2026-12-14",
+        "profit": -0.0,
+        "settlement_legs": [
+          {
+            "player": "Kyshawn George",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 14.5",
+            "direction": "over",
+            "point": 14.5,
+            "odds": 1.92,
+            "probability": 0.6176,
+            "bookmaker": "draftkings",
+            "game": "WAS Wizards @ BOS Celtics",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 14.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 14.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 18.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 18.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 18.0
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "TD Garden|Boston",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "draftkings",
+              "source": "draftkings_direct",
+              "quote_observed_at": "2026-12-14T06:44:05.576221+00:00"
+            },
+            "event_id": "35183909",
+            "commence_time": "2026-12-15 00:40:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T06:54:27.302078+00:00",
+            "result": "loss",
+            "actual_value": 5
+          },
+          {
+            "player": "Desmond Bane",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 20.5",
+            "direction": "over",
+            "point": 20.5,
+            "odds": 1.98,
+            "probability": 0.5729,
+            "bookmaker": "draftkings",
+            "game": "PHI 76ers @ ORL Magic",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 20.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 20.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 19.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 5,
+                  "avg": 19.3
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 20.2667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "draftkings",
+              "source": "draftkings_direct",
+              "quote_observed_at": "2026-12-14T06:44:05.576221+00:00"
+            },
+            "event_id": "35183908",
+            "commence_time": "2026-12-15 00:10:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T06:54:27.302078+00:00",
+            "result": "loss",
+            "actual_value": 18
+          }
+        ],
+        "settlement_decisive_leg": {
+          "player": "Desmond Bane",
+          "market": "Points Over 20.5",
+          "actual_value": 18,
+          "result_id": "73decc7fe403028bbd5551488fb37bbd",
+          "official_game_id": null
+        }
       },
       {
         "type": "ladder",
@@ -516711,7 +517184,12 @@
               "gamelog_n": 15,
               "venue": "Kia Center|Orlando"
             },
-            "commence_time": "2026-12-15 00:00:00+00:00"
+            "commence_time": "2026-12-15 00:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:26.491631+00:00",
+            "result": "win",
+            "actual_value": 4
           },
           {
             "player": "VJ Edgecombe",
@@ -516764,7 +517242,12 @@
               "gamelog_n": 15,
               "venue": "Kia Center|Orlando"
             },
-            "commence_time": "2026-12-15 00:00:00+00:00"
+            "commence_time": "2026-12-15 00:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:26.491631+00:00",
+            "result": "win",
+            "actual_value": 4
           },
           {
             "player": "VJ Edgecombe",
@@ -516817,7 +517300,12 @@
               "gamelog_n": 15,
               "venue": "Kia Center|Orlando"
             },
-            "commence_time": "2026-12-15 00:00:00+00:00"
+            "commence_time": "2026-12-15 00:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:26.491631+00:00",
+            "result": "loss",
+            "actual_value": 4
           }
         ],
         "odds": 1.26,
@@ -516832,7 +517320,7 @@
         "commence_time": "2026-12-15T00:00:00+00:00",
         "event_id": null,
         "probability": 0.86,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-14T09:34:26.491631+00:00",
         "ladder_legs": [
           {
@@ -516879,7 +517367,185 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-14",
+        "profit": -0.03,
+        "settlement_legs": [
+          {
+            "player": "VJ Edgecombe",
+            "sport": "NBA",
+            "market": "3+ Assists",
+            "source_market": "assists",
+            "direction": "over",
+            "point": 2.5,
+            "odds": 1.26,
+            "probability": 0.86,
+            "edge_pct": 8.4,
+            "gamelog_l15_hits": 15,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "kambi_ub",
+            "game": "Philadelphia 76ers @ Orlando Magic",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-12",
+              "gamelog_l15_hits": 15,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 2.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 2.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 5.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 10,
+                  "avg": 5.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 15,
+                  "avg": 5.7333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 10
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Kia Center|Orlando"
+            },
+            "commence_time": "2026-12-15 00:00:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:26.491631+00:00",
+            "result": "win",
+            "actual_value": 4
+          },
+          {
+            "player": "VJ Edgecombe",
+            "sport": "NBA",
+            "market": "4+ Assists",
+            "source_market": "assists",
+            "direction": "over",
+            "point": 3.5,
+            "odds": 1.64,
+            "probability": 0.8013,
+            "edge_pct": 31.4,
+            "gamelog_l15_hits": 14,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "kambi_ub",
+            "game": "Philadelphia 76ers @ Orlando Magic",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-12",
+              "gamelog_l15_hits": 14,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 3.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 3.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 5.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 5.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 14,
+                  "avg": 5.7333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 10
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Kia Center|Orlando"
+            },
+            "commence_time": "2026-12-15 00:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:26.491631+00:00",
+            "result": "win",
+            "actual_value": 4
+          },
+          {
+            "player": "VJ Edgecombe",
+            "sport": "NBA",
+            "market": "5+ Assists",
+            "source_market": "assists",
+            "direction": "over",
+            "point": 4.5,
+            "odds": 2.35,
+            "probability": 0.6413,
+            "edge_pct": 50.7,
+            "gamelog_l15_hits": 12,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "kambi_ub",
+            "game": "Philadelphia 76ers @ Orlando Magic",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-12",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 4.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 4.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 5.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 5.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 5.7333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Kia Center|Orlando"
+            },
+            "commence_time": "2026-12-15 00:00:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:26.491631+00:00",
+            "result": "loss",
+            "actual_value": 4
+          }
+        ]
       },
       {
         "type": "ladder",
@@ -517108,7 +517774,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-14"
       },
       {
         "type": "ladder",
@@ -517337,7 +518004,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-14"
       },
       {
         "type": "ladder",
@@ -517566,7 +518234,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-14"
       },
       {
         "type": "kombi2",
@@ -517725,7 +518394,8 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "cross_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-14"
       },
       {
         "type": "betbuilder",
@@ -517944,7 +518614,8 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": true,
         "combo_scope": "cross_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-14"
       },
       {
         "type": "betbuilder",
@@ -518220,7 +518891,8 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": true,
         "combo_scope": "cross_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-14"
       },
       {
         "type": "betbuilder",
@@ -518291,7 +518963,9 @@
             },
             "event_id": "35183913",
             "commence_time": "2026-12-15 01:40:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:28.764587+00:00"
           },
           {
             "player": "Zion Williamson",
@@ -518347,7 +519021,9 @@
             },
             "event_id": "35183921",
             "commence_time": "2026-12-15 03:10:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:28.764587+00:00"
           },
           {
             "player": "Julius Randle",
@@ -518402,7 +519078,11 @@
             },
             "event_id": "35183907",
             "commence_time": "2026-12-15 00:10:00+00:00",
-            "market_family": "assists"
+            "market_family": "assists",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:28.764587+00:00",
+            "result": "loss",
+            "actual_value": 1
           },
           {
             "player": "Bobby Portis",
@@ -518457,7 +519137,9 @@
             },
             "event_id": "35183910",
             "commence_time": "2026-12-15 01:10:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:28.764587+00:00"
           },
           {
             "player": "Scottie Barnes",
@@ -518512,7 +519194,11 @@
             },
             "event_id": "35183906",
             "commence_time": "2026-12-15 00:10:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:28.764587+00:00",
+            "result": "win",
+            "actual_value": 29
           },
           {
             "player": "Darryn Peterson",
@@ -518568,7 +519254,9 @@
             },
             "event_id": "35183920",
             "commence_time": "2026-12-15 02:10:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:28.764587+00:00"
           }
         ],
         "odds": 40.165,
@@ -518596,7 +519284,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.17584,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-14T09:34:28.764587+00:00",
         "dedup_key": "73e6b6351e9a5e3eeabccb8cfe072a69aaa5ba4e",
         "combo_id": "d9511d96ca205725",
@@ -518609,7 +519297,367 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": true,
         "combo_scope": "cross_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-14",
+        "profit": -0.0,
+        "settlement_legs": [
+          {
+            "player": "Alperen Sengun",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 18.5",
+            "direction": "over",
+            "point": 18.5,
+            "odds": 1.83,
+            "probability": 0.86,
+            "bookmaker": "draftkings",
+            "game": "NY Knicks @ HOU Rockets",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 13,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 18.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 18.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 25.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 22.2
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 13,
+                  "avg": 23.5333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Toyota Center (Houston)|Houston",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "draftkings",
+              "source": "draftkings_direct",
+              "quote_observed_at": "2026-12-14T09:26:48.586364+00:00"
+            },
+            "event_id": "35183913",
+            "commence_time": "2026-12-15 01:40:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:28.764587+00:00"
+          },
+          {
+            "player": "Zion Williamson",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 21.5",
+            "direction": "over",
+            "point": 21.5,
+            "odds": 1.88,
+            "probability": 0.8012,
+            "bookmaker": "draftkings",
+            "game": "NO Pelicans @ LA Lakers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 21.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 21.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 27.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 24.8
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 24.2
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Golden 1 Center|Sacramento",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "draftkings",
+              "source": "draftkings_direct",
+              "quote_observed_at": "2026-12-14T09:26:48.586364+00:00"
+            },
+            "event_id": "35183921",
+            "commence_time": "2026-12-15 03:10:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:28.764587+00:00"
+          },
+          {
+            "player": "Julius Randle",
+            "team": "",
+            "sport": "NBA",
+            "market": "Assists Over 3.5",
+            "direction": "over",
+            "point": 3.5,
+            "odds": 1.69,
+            "probability": 0.7943,
+            "bookmaker": "draftkings",
+            "game": "BKN Nets @ DET Pistons",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 3.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 3.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 4.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 4.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 4.4667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "draftkings",
+              "source": "draftkings_direct",
+              "quote_observed_at": "2026-12-14T09:26:48.986736+00:00"
+            },
+            "event_id": "35183907",
+            "commence_time": "2026-12-15 00:10:00+00:00",
+            "market_family": "assists",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:28.764587+00:00",
+            "result": "loss",
+            "actual_value": 1
+          },
+          {
+            "player": "Bobby Portis",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 6.5",
+            "direction": "over",
+            "point": 6.5,
+            "odds": 1.78,
+            "probability": 0.7939,
+            "bookmaker": "draftkings",
+            "game": "MIA Heat @ CHI Bulls",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 6.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 6.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 7.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 8.8
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 8.7333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "draftkings",
+              "source": "draftkings_direct",
+              "quote_observed_at": "2026-12-14T09:26:48.586364+00:00"
+            },
+            "event_id": "35183910",
+            "commence_time": "2026-12-15 01:10:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:28.764587+00:00"
+          },
+          {
+            "player": "Scottie Barnes",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 26.5",
+            "direction": "over",
+            "point": 26.5,
+            "odds": 1.97,
+            "probability": 0.6952,
+            "bookmaker": "draftkings",
+            "game": "TOR Raptors @ CHA Hornets",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 26.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 26.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 39.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 32.2
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 28.3333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15,
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "draftkings",
+              "source": "draftkings_direct",
+              "quote_observed_at": "2026-12-14T09:26:48.586364+00:00"
+            },
+            "event_id": "35183906",
+            "commence_time": "2026-12-15 00:10:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:28.764587+00:00",
+            "result": "win",
+            "actual_value": 29
+          },
+          {
+            "player": "Darryn Peterson",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 15.5",
+            "direction": "over",
+            "point": 15.5,
+            "odds": 1.97,
+            "probability": 0.6779,
+            "bookmaker": "draftkings",
+            "game": "MIN Timberwolves @ UTA Jazz",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-15",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 15.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 15.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 20.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 16.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 17.6667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Delta Center|Salt Lake City",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "draftkings",
+              "source": "draftkings_direct",
+              "quote_observed_at": "2026-12-14T09:26:48.586364+00:00"
+            },
+            "event_id": "35183920",
+            "commence_time": "2026-12-15 02:10:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-14",
+            "created_at": "2026-12-14T09:34:28.764587+00:00"
+          }
+        ],
+        "settlement_decisive_leg": {
+          "player": "Julius Randle",
+          "market": "Assists Over 3.5",
+          "actual_value": 1,
+          "result_id": "f49ded229a52ec308a556e9c0702dffe",
+          "official_game_id": null
+        }
       }
     ],
     "cards": [
@@ -519434,9 +520482,9 @@
             "venue": "Kia Center|Orlando"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 14,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-15T00:00:00+00:00",
           "game_date": null,
@@ -519455,8 +520503,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 14.12.2026\n\n🏀 LeBron James\n🏟 Philadelphia 76ers @ Orlando Magic\n\n• points Over 15.5 @1.74 → 1.0u\n📈 Prob 67% · Edge +10.0% · Confidence 79/100\n💡 src:kambi_ub | DATA+: Basket Line vorhanden | Form L5 4/5 · L15 avg 18.1, 66% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-14T07:31:42.333836+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 14.12.2026\n\n🏀 LeBron James\n🏟 Philadelphia 76ers @ Orlando Magic\n\n   ❌ • points Over 15.5 @1.74 → 1.0u · Ergebnis 14 · -1.00u\n📈 Prob 67% · Edge +10.0% · Confidence 79/100\n💡 src:kambi_ub | DATA+: Basket Line vorhanden | Form L5 4/5 · L15 avg 18.1, 66% über Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-15T04:23:18.634294+00:00"
       },
       {
         "created_at": "2026-12-14T06:54:27.615589+00:00",
@@ -520131,7 +521179,12 @@
                 "gamelog_n": 15,
                 "venue": "Kia Center|Orlando"
               },
-              "commence_time": "2026-12-15 00:00:00+00:00"
+              "commence_time": "2026-12-15 00:00:00+00:00",
+              "stake": 0.5,
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T06:54:25.687932+00:00",
+              "result": "win",
+              "actual_value": 4
             },
             {
               "player": "VJ Edgecombe",
@@ -520184,12 +521237,17 @@
                 "gamelog_n": 15,
                 "venue": "Kia Center|Orlando"
               },
-              "commence_time": "2026-12-15 00:00:00+00:00"
+              "commence_time": "2026-12-15 00:00:00+00:00",
+              "stake": 0.5,
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T06:54:25.687932+00:00",
+              "result": "win",
+              "actual_value": 4
             }
           ],
-          "result": "pending",
+          "result": "win",
           "actual_value": null,
-          "profit": null,
+          "profit": 0.45,
           "stake": 1.0,
           "commence_time": "2026-12-15T00:00:00+00:00",
           "game_date": null,
@@ -520248,8 +521306,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 14.12.2026\n\n🏀 VJ Edgecombe\n🏟 Philadelphia 76ers @ Orlando Magic\n\n• 3+ Assists @1.26 → 0.5u\n  📈 Prob konservativ 86% · EV konservativ +8.4% · L15 15/15\n• 4+ Assists @1.64 → 0.5u\n  📈 Prob konservativ 80% · EV konservativ +31.4% · L15 14/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-14T07:31:48.189999+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 14.12.2026\n\n🏀 VJ Edgecombe\n🏟 Philadelphia 76ers @ Orlando Magic\n\n✅ 3+ Assists @1.26 → 0.5u · Ergebnis 4 · +0.13u\n  📈 Prob konservativ 86% · EV konservativ +8.4% · L15 15/15\n✅ 4+ Assists @1.64 → 0.5u · Ergebnis 4 · +0.32u\n  📈 Prob konservativ 80% · EV konservativ +31.4% · L15 14/15\n\n\n🏁 Auswertung: 1✅ 0❌ · +0.45u\n@prophunter",
+        "settlement_updated_at": "2026-12-15T04:23:23.590337+00:00",
+        "ladder_rung_version": 3
       },
       {
         "created_at": "2026-12-14T06:54:27.615609+00:00",
@@ -521029,7 +522088,11 @@
               },
               "event_id": "35183909",
               "commence_time": "2026-12-15 00:40:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T06:54:27.302078+00:00",
+              "result": "loss",
+              "actual_value": 5
             },
             {
               "player": "Desmond Bane",
@@ -521084,12 +522147,16 @@
               },
               "event_id": "35183908",
               "commence_time": "2026-12-15 00:10:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T06:54:27.302078+00:00",
+              "result": "loss",
+              "actual_value": 18
             }
           ],
-          "result": "pending",
+          "result": "loss",
           "actual_value": null,
-          "profit": null,
+          "profit": -0.0,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
@@ -521217,13 +522284,13 @@
             "venue": "Kia Center|Orlando"
           },
           "leg_details": null,
-          "result": null,
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 16,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-15T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-14",
           "team": "",
           "combo_scope": null,
           "probability": 0.8724,
@@ -521236,7 +522303,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 14.12.2026\n\n🏀 Goga Bitadze\n🏟 Philadelphia 76ers @ Orlando Magic\n\n   ❌ • points Under 8.5 @1.77 → 1.0u · Ergebnis 16 · -1.00u\n📈 Prob 87% · Edge +30.7% · Confidence 99/100\n💡 src:bovada | DATA+: Basket Line vorhanden | Form L5 5/5 · L15(+1 Vorsaison) avg 5.2, 86% unter Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-15T04:23:28.985402+00:00"
       },
       {
         "created_at": "2026-12-14T09:34:29.081270+00:00",
@@ -521346,13 +522416,13 @@
             "venue": "TD Garden|Boston"
           },
           "leg_details": null,
-          "result": null,
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 23,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-15T00:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-14",
           "team": "",
           "combo_scope": null,
           "probability": 0.792,
@@ -521365,7 +522435,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 14.12.2026\n\n🏀 Derrick White\n🏟 Washington Wizards @ Boston Celtics\n\n   ❌ • points Under 17.5 @1.77 → 1.0u · Ergebnis 23 · -1.00u\n📈 Prob 79% · Edge +22.7% · Confidence 95/100\n💡 src:bovada | DATA+: Basket Line vorhanden | Form L5 3/5 · L15 avg 13.4, 80% unter Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-15T04:23:33.742387+00:00"
       },
       {
         "created_at": "2026-12-14T09:34:29.081275+00:00",
@@ -521476,13 +522549,13 @@
             "venue": "TD Garden|Boston"
           },
           "leg_details": null,
-          "result": null,
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 15,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-15T00:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-14",
           "team": "",
           "combo_scope": null,
           "probability": 0.7619,
@@ -521495,7 +522568,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 14.12.2026\n\n🏀 AJ Dybantsa\n🏟 Washington Wizards @ Boston Celtics\n\n   ❌ • points Over 15.5 @1.77 → 1.0u · Ergebnis 15 · -1.00u\n📈 Prob 76% · Edge +19.7% · Confidence 93/100\n💡 src:bovada | DATA+: Basket Line vorhanden | Form L5 5/5 · L15(+2 Vorsaison) avg 17.1, 73% über Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-15T04:23:38.747474+00:00"
       },
       {
         "created_at": "2026-12-14T09:34:29.081280+00:00",
@@ -521605,13 +522681,13 @@
             "venue": "United Center|Chicago"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
-          "commence_time": null,
+          "commence_time": "2026-12-15T01:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-14",
           "team": "",
           "combo_scope": null,
           "probability": 0.7347,
@@ -521624,7 +522700,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 14.12.2026\n\n🏀 Isaac Okoro\n🏟 Miami Heat @ Chicago Bulls\n\n• assists Over 1.5 @1.77 → 1.0u\n📈 Prob 73% · Edge +16.9% · Confidence 89/100\n💡 src:bovada | DATA+: Basket Line vorhanden | Form L5 4/5 · L15 avg 2.1, 73% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-15T04:23:44.153875+00:00"
       },
       {
         "created_at": "2026-12-14T09:34:29.081285+00:00",
@@ -521732,13 +522811,13 @@
             "venue": "Kia Center|Orlando"
           },
           "leg_details": null,
-          "result": null,
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 26,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-15T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-14",
           "team": "",
           "combo_scope": null,
           "probability": 0.7273,
@@ -521751,7 +522830,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 14.12.2026\n\n🏀 Jalen Suggs\n🏟 Philadelphia 76ers @ Orlando Magic\n\n   ❌ • points Under 12.5 @1.77 → 1.0u · Ergebnis 26 · -1.00u\n📈 Prob 73% · Edge +16.2% · Confidence 88/100\n💡 src:bovada | DATA+: Basket Line vorhanden | Form L5 3/5 · L15 avg 9.5, 73% unter Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-15T04:23:48.939680+00:00"
       },
       {
         "created_at": "2026-12-14T09:34:29.081289+00:00",
@@ -521861,13 +522943,13 @@
             "venue": "Golden 1 Center|Sacramento"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-15T03:10:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-14",
           "team": "",
           "combo_scope": null,
           "probability": 0.7097,
@@ -521880,7 +522962,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 14.12.2026\n\n🏀 Austin Reaves\n🏟 NO Pelicans @ LA Lakers\n\n• points Under 29.5 @1.87 → 1.0u\n📈 Prob 71% · Edge +17.5% · Confidence 88/100\n💡 src:draftkings | DATA+: Basket Line vorhanden | Form L5 4/5 · L15(+4 Vorsaison) avg 22.6, 93% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-15T04:23:53.959985+00:00"
       },
       {
         "created_at": "2026-12-14T09:34:29.081293+00:00",
@@ -521961,7 +523046,12 @@
                 "gamelog_n": 15,
                 "venue": "Kia Center|Orlando"
               },
-              "commence_time": "2026-12-15 00:00:00+00:00"
+              "commence_time": "2026-12-15 00:00:00+00:00",
+              "stake": 0.34,
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:26.491631+00:00",
+              "result": "win",
+              "actual_value": 4
             },
             {
               "player": "VJ Edgecombe",
@@ -522014,7 +523104,12 @@
                 "gamelog_n": 15,
                 "venue": "Kia Center|Orlando"
               },
-              "commence_time": "2026-12-15 00:00:00+00:00"
+              "commence_time": "2026-12-15 00:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:26.491631+00:00",
+              "result": "win",
+              "actual_value": 4
             },
             {
               "player": "VJ Edgecombe",
@@ -522067,16 +523162,21 @@
                 "gamelog_n": 15,
                 "venue": "Kia Center|Orlando"
               },
-              "commence_time": "2026-12-15 00:00:00+00:00"
+              "commence_time": "2026-12-15 00:00:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:26.491631+00:00",
+              "result": "loss",
+              "actual_value": 4
             }
           ],
-          "result": null,
+          "result": "loss",
           "actual_value": null,
-          "profit": null,
+          "profit": -0.03,
           "stake": 1.0,
           "commence_time": "2026-12-15T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-14",
           "team": "",
           "combo_scope": null,
           "probability": 0.86,
@@ -522115,9 +523215,45 @@
               "bookmaker": "kambi_ub"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "3+ Assists",
+              "odds": 1.26,
+              "stake": 0.34,
+              "point": 2.5,
+              "direction": "over",
+              "probability": 0.86,
+              "edge_pct": 8.4,
+              "bookmaker": "kambi_ub"
+            },
+            {
+              "market": "4+ Assists",
+              "odds": 1.64,
+              "stake": 0.33,
+              "point": 3.5,
+              "direction": "over",
+              "probability": 0.8013,
+              "edge_pct": 31.4,
+              "bookmaker": "kambi_ub"
+            },
+            {
+              "market": "5+ Assists",
+              "odds": 2.35,
+              "stake": 0.33,
+              "point": 4.5,
+              "direction": "over",
+              "probability": 0.6413,
+              "edge_pct": 50.7,
+              "bookmaker": "kambi_ub"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "ladder_rung_version": 3,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 14.12.2026\n\n🏀 VJ Edgecombe\n🏟 Philadelphia 76ers @ Orlando Magic\n\n✅ 3+ Assists @1.26 → 0.34u · Ergebnis 4 · +0.09u\n  📈 Prob konservativ 86% · EV konservativ +8.4% · L15 15/15\n✅ 4+ Assists @1.64 → 0.33u · Ergebnis 4 · +0.21u\n  📈 Prob konservativ 80% · EV konservativ +31.4% · L15 14/15\n❌ 5+ Assists @2.35 → 0.33u · Ergebnis 4 · -0.33u\n  📈 Prob konservativ 64% · EV konservativ +50.7% · L15 12/15\n\n\n🏁 Auswertung: 0✅ 1❌ · -0.03u\n@prophunter",
+        "settlement_updated_at": "2026-12-15T04:23:58.425523+00:00"
       },
       {
         "created_at": "2026-12-14T09:34:29.081297+00:00",
@@ -522307,13 +523443,13 @@
               "commence_time": "2026-12-15 03:00:00+00:00"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-15T03:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-14",
           "team": "",
           "combo_scope": null,
           "probability": 0.6413,
@@ -522352,9 +523488,44 @@
               "bookmaker": "bovada"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "Points Under 12.5",
+              "odds": 2.35,
+              "stake": 0.34,
+              "point": 12.5,
+              "direction": "under",
+              "probability": 0.6413,
+              "edge_pct": 50.7,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Points Under 15.5",
+              "odds": 1.62,
+              "stake": 0.33,
+              "point": 15.5,
+              "direction": "under",
+              "probability": 0.7177,
+              "edge_pct": 16.6,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Points Under 17.5",
+              "odds": 1.36,
+              "stake": 0.33,
+              "point": 17.5,
+              "direction": "under",
+              "probability": 0.8013,
+              "edge_pct": 9.3,
+              "bookmaker": "bovada"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 14.12.2026\n\n🏀 Collin Sexton\n🏟 New Orleans Pelicans @ Los Angeles Lakers\n\n• Points Under 12.5 @2.35 → 0.34u\n  📈 Prob konservativ 64% · EV konservativ +50.7% · L15 12/15\n• Points Under 15.5 @1.62 → 0.33u\n  📈 Prob konservativ 72% · EV konservativ +16.6% · L15 13/15\n• Points Under 17.5 @1.36 → 0.33u\n  📈 Prob konservativ 80% · EV konservativ +9.3% · L15 14/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-15T04:24:03.321102+00:00"
       },
       {
         "created_at": "2026-12-14T09:34:29.081301+00:00",
@@ -522544,13 +523715,13 @@
               "commence_time": "2026-12-15 03:00:00+00:00"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-15T03:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-14",
           "team": "",
           "combo_scope": null,
           "probability": 0.5012,
@@ -522589,9 +523760,44 @@
               "bookmaker": "bovada"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "Points Under 16.5",
+              "odds": 2.15,
+              "stake": 0.34,
+              "point": 16.5,
+              "direction": "under",
+              "probability": 0.5012,
+              "edge_pct": 7.8,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Points Under 15.5",
+              "odds": 2.45,
+              "stake": 0.33,
+              "point": 15.5,
+              "direction": "under",
+              "probability": 0.5012,
+              "edge_pct": 22.8,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Points Under 14.5",
+              "odds": 2.85,
+              "stake": 0.33,
+              "point": 14.5,
+              "direction": "under",
+              "probability": 0.5012,
+              "edge_pct": 42.8,
+              "bookmaker": "bovada"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 14.12.2026\n\n🏀 Quentin Grimes\n🏟 New Orleans Pelicans @ Los Angeles Lakers\n\n• Points Under 16.5 @2.15 → 0.34u\n  📈 Prob konservativ 50% · EV konservativ +7.8% · L15 10/15\n• Points Under 15.5 @2.45 → 0.33u\n  📈 Prob konservativ 50% · EV konservativ +22.8% · L15 10/15\n• Points Under 14.5 @2.85 → 0.33u\n  📈 Prob konservativ 50% · EV konservativ +42.8% · L15 10/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-15T04:24:07.980791+00:00"
       },
       {
         "created_at": "2026-12-14T09:34:29.081305+00:00",
@@ -522781,13 +523987,13 @@
               "commence_time": "2026-12-15 03:00:00+00:00"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-15T03:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-14",
           "team": "",
           "combo_scope": null,
           "probability": 0.4359,
@@ -522826,9 +524032,44 @@
               "bookmaker": "bovada"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "Points Under 26.5",
+              "odds": 2.45,
+              "stake": 0.34,
+              "point": 26.5,
+              "direction": "under",
+              "probability": 0.4359,
+              "edge_pct": 6.8,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Points Under 30.5",
+              "odds": 1.69,
+              "stake": 0.33,
+              "point": 30.5,
+              "direction": "under",
+              "probability": 0.8013,
+              "edge_pct": 35.4,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Points Under 33.5",
+              "odds": 1.4,
+              "stake": 0.33,
+              "point": 33.5,
+              "direction": "under",
+              "probability": 0.8013,
+              "edge_pct": 12.2,
+              "bookmaker": "bovada"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 14.12.2026\n\n🏀 Austin Reaves\n🏟 New Orleans Pelicans @ Los Angeles Lakers\n\n• Points Under 26.5 @2.45 → 0.34u\n  📈 Prob konservativ 44% · EV konservativ +6.8% · L15 9/15\n• Points Under 30.5 @1.69 → 0.33u\n  📈 Prob konservativ 80% · EV konservativ +35.4% · L15 14/15\n• Points Under 33.5 @1.40 → 0.33u\n  📈 Prob konservativ 80% · EV konservativ +12.2% · L15 14/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-15T04:24:12.365496+00:00"
       },
       {
         "created_at": "2026-12-14T09:34:29.081309+00:00",
@@ -522979,13 +524220,13 @@
               "commence_time": "2026-12-15 03:10:00+00:00"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
-          "date": null,
+          "date": "2026-12-14",
           "team": "",
           "combo_scope": null,
           "probability": 0.689,
@@ -523205,13 +524446,13 @@
               "market_family": "assists"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
-          "date": null,
+          "date": "2026-12-14",
           "team": "",
           "combo_scope": null,
           "probability": 0.48919,
@@ -523487,13 +524728,13 @@
               "market_family": "points"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
-          "date": null,
+          "date": "2026-12-14",
           "team": "",
           "combo_scope": null,
           "probability": 0.34708,
@@ -523600,7 +524841,9 @@
               },
               "event_id": "35183913",
               "commence_time": "2026-12-15 01:40:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:28.764587+00:00"
             },
             {
               "player": "Zion Williamson",
@@ -523656,7 +524899,9 @@
               },
               "event_id": "35183921",
               "commence_time": "2026-12-15 03:10:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:28.764587+00:00"
             },
             {
               "player": "Julius Randle",
@@ -523711,7 +524956,11 @@
               },
               "event_id": "35183907",
               "commence_time": "2026-12-15 00:10:00+00:00",
-              "market_family": "assists"
+              "market_family": "assists",
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:28.764587+00:00",
+              "result": "loss",
+              "actual_value": 1
             },
             {
               "player": "Bobby Portis",
@@ -523766,7 +525015,9 @@
               },
               "event_id": "35183910",
               "commence_time": "2026-12-15 01:10:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:28.764587+00:00"
             },
             {
               "player": "Scottie Barnes",
@@ -523821,7 +525072,11 @@
               },
               "event_id": "35183906",
               "commence_time": "2026-12-15 00:10:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:28.764587+00:00",
+              "result": "win",
+              "actual_value": 29
             },
             {
               "player": "Darryn Peterson",
@@ -523877,16 +525132,18 @@
               },
               "event_id": "35183920",
               "commence_time": "2026-12-15 02:10:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2026-12-14",
+              "created_at": "2026-12-14T09:34:28.764587+00:00"
             }
           ],
-          "result": null,
+          "result": "loss",
           "actual_value": null,
-          "profit": null,
+          "profit": -0.0,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
-          "date": null,
+          "date": "2026-12-14",
           "team": "",
           "combo_scope": null,
           "probability": 0.17584,
