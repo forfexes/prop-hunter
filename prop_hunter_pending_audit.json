@@ -1,11 +1,102 @@
 {
-  "generated_at": "2026-12-15T13:48:35.544227+00:00",
-  "unresolved": 22,
+  "generated_at": "2026-12-16T02:16:03.989638+00:00",
+  "unresolved": 31,
   "counts": {
-    "awaiting_game_completion": 10,
+    "awaiting_game_completion": 18,
+    "awaiting_combo_legs": 1,
     "no_unique_official_game": 12
   },
   "picks": [
+    {
+      "pick_id": "4644841b131745906a6cdf60f43ed83a",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-15",
+      "league": "NHL",
+      "player": "Rickard Rakell",
+      "market": "points Under 1",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "a2975275bb0bdbc71dc42dc7a9bb91f0",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-15",
+      "league": "NBA",
+      "player": "Donovan Clingan",
+      "market": "double_double Over 0.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "8a13cac6f22b16f75aa048c5de13d7a2",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-15",
+      "league": "NBA",
+      "player": "Sidy Cissoko",
+      "market": "steals Over 0.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "f3423e125da852398337c629e5cdcc3c",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-15",
+      "league": "NBA",
+      "player": "Toumani Camara",
+      "market": "blocks Under 1.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "ee69d1daf815a1d476520244a7590efe",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-15",
+      "league": "NBA",
+      "player": "Christian Braun",
+      "market": "blocks Under 1.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "86826c901b0eb5efa65b2be855560b78",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-15",
+      "league": "NBA",
+      "player": "Devin Vassell",
+      "market": "blocks Under 1.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "961de91917c7517e30f76cdabba1774e",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-15",
+      "league": "NHL",
+      "player": "Sidney Crosby",
+      "market": "points Under 2",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "ba97d384c97e8f034c3886ab682eb770",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-15",
+      "league": "NBA",
+      "player": "Julian Champagnie",
+      "market": "blocks Under 1.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "941aefb59a38fe7e550c67c8f8aea626",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-15",
+      "league": "NBA",
+      "player": "Stephon Castle",
+      "market": "blocks Under 1.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
     {
       "pick_id": "29ca07b933d1ea2539a5fde8d00ae30f",
       "source": "prop_hunter_picks",
@@ -13,7 +104,7 @@
       "league": "NBA",
       "player": "Jarrett Allen + Julian Strawther",
       "market": "2-Leg SAFE ACCA",
-      "reason": "awaiting_game_completion",
+      "reason": "awaiting_combo_legs",
       "evidence": null
     },
     {
@@ -426,9 +517,9 @@
   ],
   "history_pending_counts": {
     "kombis": 5,
-    "picks": 7
+    "picks": 16
   },
-  "history_pending_total": 12,
+  "history_pending_total": 21,
   "history_pending": [
     {
       "group": "kombis",
@@ -505,6 +596,69 @@
       "date": "2026-12-15",
       "player": "Sean Walker",
       "market": "shots_on_goal Over 1.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-15",
+      "player": "Stephon Castle",
+      "market": "blocks Under 1.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-15",
+      "player": "Julian Champagnie",
+      "market": "blocks Under 1.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-15",
+      "player": "Sidney Crosby",
+      "market": "points Under 2",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-15",
+      "player": "Devin Vassell",
+      "market": "blocks Under 1.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-15",
+      "player": "Christian Braun",
+      "market": "blocks Under 1.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-15",
+      "player": "Toumani Camara",
+      "market": "blocks Under 1.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-15",
+      "player": "Sidy Cissoko",
+      "market": "steals Over 0.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-15",
+      "player": "Donovan Clingan",
+      "market": "double_double Over 0.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-15",
+      "player": "Rickard Rakell",
+      "market": "points Under 1",
       "id": null
     },
     {
