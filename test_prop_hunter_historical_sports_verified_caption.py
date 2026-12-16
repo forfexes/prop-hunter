@@ -8,7 +8,7 @@ import prophunter_results as R
 
 
 class HistoricalSportsVerifiedCaption(unittest.TestCase):
-    def attempt(self, league="NFL", known=True, current="win", previous=None, text=None, media=False, bad=False, targets=(("-1","41"),)):
+    def attempt(self, league="NFL", known=True, current="win", previous=None, text=None, media=False, bad=False, targets=(("-1","41"),), wrong_chat=False, unchanged=False):
         pending = "Original\n🏁 Auswertung: ⏳ offen\n@prophunter"
         new = "Original\n   ✅ Rebounds · Ergebnis 7 · +0.50u\n🏁 Auswertung: 1✅ 0❌ · +0.50u\n@prophunter"
         caption = text if text is not None else new
@@ -18,8 +18,9 @@ class HistoricalSportsVerifiedCaption(unittest.TestCase):
                   "text":pending,"settlement_text":previous}
         pick = {"dedup_key":"exact","result":current,"type":"single"}
         keys = {("pick","exact")} if known else set()
-        reply = SimpleNamespace(status_code=200,json=lambda:{"ok":True,"result":{
-            "message_id":42 if bad else 41,"photo":[{"file_id":"mock"}]}})
+        reply = SimpleNamespace(status_code=400 if unchanged else 200, text="message is not modified" if unchanged else "", json=lambda:{"ok":True,"result":{
+            "message_id":42 if bad else 41,"photo":[{"file_id":"mock"}],
+            "chat":{"id":-2 if wrong_chat else -1}, "caption":"@prophunter" if media else caption}})
         with patch.dict(os.environ,{"PH_MASTER_CARDS":"1","PH_MASTER_SETTLE_IMAGE":"1",
               "PH_OWNER_PIXEL_QA":"1","PH_TELEGRAM_EDIT_DELAY":"0"}), \
             patch.object(R,"TG_TOKEN","OFFLINE"), patch.dict(R._EDIT_STATE,{},clear=True), \
@@ -27,6 +28,10 @@ class HistoricalSportsVerifiedCaption(unittest.TestCase):
             patch("prop_hunter_image_cards.settled_image",return_value=b"dummy offline PNG") as render, \
             patch("prop_hunter_owner_pixel_qa.owner_pixel_provenance",return_value=(True,"mock")):
             result = R._edit_card_settlement(record,caption,pick,keys,set(targets))
+            self.last_record = record
+            self.typed_receipt = R._EDIT_STATE.get("typed_receipt")
+            if result:
+                R._record_settlement_transport(record, caption, self.typed_receipt, rung_version=3)
             return result,post,render
 
     def test_new_verified_nfl_and_nhl_go_to_same_caption(self):
@@ -82,3 +87,24 @@ class HistoricalSportsVerifiedCaption(unittest.TestCase):
         self.assertFalse(ok)
         post.assert_called_once()
         render.assert_not_called()
+
+
+    def test_caption_does_not_mark_image_or_rung_settled(self):
+        self.assertTrue(self.attempt()[0])
+        self.assertEqual(self.last_record["settlement_transport_receipt_v1"], {"method": "caption"})
+        self.assertNotIn("image_settlement_version", self.last_record)
+        self.assertNotIn("ladder_rung_version", self.last_record)
+
+    def test_real_media_ack_marks_upload_but_not_visual_verification(self):
+        self.assertTrue(self.attempt(league="NBA", media=True)[0])
+        self.assertEqual(self.typed_receipt["method"], "image")
+        self.assertEqual(len(self.typed_receipt["upload_sha256"]), 64)
+        self.assertEqual(self.last_record["image_settlement_version"], 1)
+        self.assertNotIn("visible_image_verified", self.last_record)
+
+    def test_wrong_chat_and_noop_do_not_record_any_receipt(self):
+        self.assertFalse(self.attempt(wrong_chat=True)[0])
+        self.assertIsNone(self.typed_receipt)
+        self.attempt(unchanged=True)
+        self.assertIsNone(self.typed_receipt)
+        self.assertNotIn("settlement_transport_receipt_v1", self.last_record)

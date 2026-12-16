@@ -987,9 +987,28 @@ def _edit_card_settlement(card, text, linked, verified_keys, caption_targets=Non
     return _edit_message(card.get("message_id"), text, card.get("chat_id"), **kwargs)
 
 
+def _record_settlement_transport(card, text, receipt, *, rung_version=None,
+                                 time_version=None, design_version=None):
+    """Record the confirmed operation; a caption does not change image state."""
+    if not receipt:
+        return False
+    card["settlement_transport_receipt_v1"] = dict(receipt)
+    if receipt["method"] == "image":
+        card["image_settlement_version"] = 1
+        for field, version in (("ladder_rung_version", rung_version),
+                               ("card_time_version", time_version),
+                               ("card_design_version", design_version)):
+            if version is not None:
+                card[field] = version
+    card["settlement_text"] = text
+    card["settlement_updated_at"] = datetime.now(timezone.utc).isoformat()
+    return True
+
+
 def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=None, fallback_pick=None) -> bool:
     _EDIT_STATE["reason"] = ""
     _EDIT_STATE["unchanged"] = False
+    _EDIT_STATE.pop("typed_receipt", None)
     if _EDIT_STATE.get("gateway_unavailable"):
         _EDIT_STATE["reason"] = "telegram_gateway_unavailable_5xx"
         return False
@@ -1074,17 +1093,24 @@ def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=No
                 if not isinstance(reply, dict):
                     reply = {}
                 result = reply.get("result")
-                same_message = isinstance(result, dict) and str(result.get("message_id")) == str(message_id)
-                has_photo = bool(result.get("photo")) if isinstance(result, dict) else False
-                if reply.get("ok") is not True or not same_message or (image_pick and not has_photo):
-                    _EDIT_STATE["reason"] = (
-                        f"telegram_ack_invalid:ok={reply.get('ok')},"
-                        f"id_match={same_message},photo={has_photo},"
-                        f"result_type={type(result).__name__}")
-                    print(f"Telegram edit unverified: message_id={message_id} {_EDIT_STATE['reason']}", flush=True)
+                method = "caption" if caption_only else "image" if image_pick else "text"
+                expected_text = "@prophunter" if method == "image" else str(text)
+                content_key = "text" if method == "text" else "caption"
+                exact = (isinstance(result, dict) and isinstance(result.get("chat"), dict)
+                         and str(result["chat"].get("id")) == target
+                         and str(result.get("message_id")) == str(message_id)
+                         and result.get(content_key) == expected_text
+                         and (method == "text" or bool(result.get("photo"))))
+                if reply.get("ok") is not True or not exact:
+                    _EDIT_STATE["reason"] = f"telegram_ack_invalid:method={method}"
+                    print(f"Telegram edit unverified: message_id={message_id} method={method}", flush=True)
                     return False
-                if image_pick:
-                    print(f"Telegram photo edit confirmed: message_id={message_id}", flush=True)
+                receipt = {"method": method}
+                if method == "image":
+                    from hashlib import sha256
+                    receipt["upload_sha256"] = sha256(media_payload[1]).hexdigest()
+                _EDIT_STATE["typed_receipt"] = receipt
+                print(f"Telegram transport ACK: message_id={message_id} method={method}", flush=True)
                 if base_delay:
                     time.sleep(base_delay)
                 return True
@@ -1572,16 +1598,11 @@ def main() -> int:
                 # Nachricht existiert nicht mehr (geloescht): nie wieder versuchen.
                 card["tg_gone"] = True
                 changed = True
-            if _edit_ok:
-                card["image_settlement_version"] = 1
-                if _is_graded_ladder:
-                    card["ladder_rung_version"] = LADDER_RUNG_CARD_VERSION
-                if _time_upgrade_due:
-                    card["card_time_version"] = CARD_TIME_VERSION
-                if _design_due:
-                    card["card_design_version"] = CARD_DESIGN_VERSION
-                card["settlement_text"] = text
-                card["settlement_updated_at"] = datetime.now(timezone.utc).isoformat()
+            if _edit_ok and _record_settlement_transport(
+                    card, text, _EDIT_STATE.get("typed_receipt"),
+                    rung_version=LADDER_RUNG_CARD_VERSION if _is_graded_ladder else None,
+                    time_version=CARD_TIME_VERSION if _time_upgrade_due else None,
+                    design_version=CARD_DESIGN_VERSION if _design_due else None):
                 cards_edited += 1
                 changed = True
 
