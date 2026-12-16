@@ -527382,8 +527382,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.78,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-15T15:32:36.454393+00:00",
@@ -527422,7 +527422,10 @@
           },
           "gamelog_n": 15,
           "venue": "Moda Center|Portland"
-        }
+        },
+        "actual_value": 0,
+        "settled_at": "2026-12-16T08:26:45.819332+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-15",
@@ -527450,8 +527453,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.83,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-15T15:32:37.152613+00:00",
@@ -527490,7 +527493,10 @@
           },
           "gamelog_n": 15,
           "venue": "Moda Center|Portland"
-        }
+        },
+        "actual_value": 0,
+        "settled_at": "2026-12-16T08:26:45.819106+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-15",
@@ -527518,8 +527524,8 @@
           "bookmaker": "betrivers",
           "source": "betrivers_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.71,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-15T15:32:37.470823+00:00",
@@ -527558,7 +527564,10 @@
           },
           "gamelog_n": 15,
           "venue": "Moda Center|Portland"
-        }
+        },
+        "actual_value": 2,
+        "settled_at": "2026-12-16T08:26:45.818922+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-15",
@@ -527586,8 +527595,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-15T15:32:38.009779+00:00",
@@ -527627,7 +527636,10 @@
           "gamelog_l15_hits": 9,
           "gamelog_n": 15,
           "venue": "Moda Center|Portland"
-        }
+        },
+        "actual_value": 0,
+        "settled_at": "2026-12-16T08:26:45.818739+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-15",
@@ -528329,7 +528341,11 @@
             },
             "event_id": "36433829",
             "commence_time": "2026-12-16 01:11:00+00:00",
-            "market_family": "rebounds"
+            "market_family": "rebounds",
+            "date": "2026-12-15",
+            "created_at": "2026-12-15T13:09:59.898215+00:00",
+            "result": "win",
+            "actual_value": 12
           },
           {
             "player": "Julian Strawther",
@@ -528384,7 +528400,11 @@
             },
             "event_id": "36433830",
             "commence_time": "2026-12-16 04:10:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2026-12-15",
+            "created_at": "2026-12-15T13:09:59.898215+00:00",
+            "result": "win",
+            "actual_value": 10
           }
         ],
         "odds": 3.8024,
@@ -528412,7 +528432,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.45487,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-15T13:09:59.898215+00:00",
         "dedup_key": "c81b839c2bdd70b50527d68d74c8d402a5b5a2e7",
         "combo_id": "11a32df996c22fb8",
@@ -528426,7 +528446,129 @@
         "acca_odds_estimated_from_legs": true,
         "combo_scope": "cross_game",
         "same_player_multistat": false,
-        "date": "2026-12-15"
+        "date": "2026-12-15",
+        "profit": 0.0,
+        "settlement_legs": [
+          {
+            "player": "Jarrett Allen",
+            "team": "",
+            "sport": "NBA",
+            "market": "Rebounds Over 7.5",
+            "direction": "over",
+            "point": 7.5,
+            "odds": 1.96,
+            "probability": 0.7167,
+            "bookmaker": "fanduel",
+            "game": "San Antonio Spurs @ Cleveland Cavaliers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-16",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 7.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 7.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 9.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 8.8
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 9.1333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Rocket Arena|Cleveland",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "fanduel",
+              "source": "fanduel_direct",
+              "quote_observed_at": "2026-12-15T13:01:43.310565+00:00"
+            },
+            "event_id": "36433829",
+            "commence_time": "2026-12-16 01:11:00+00:00",
+            "market_family": "rebounds",
+            "date": "2026-12-15",
+            "created_at": "2026-12-15T13:09:59.898215+00:00",
+            "result": "win",
+            "actual_value": 12
+          },
+          {
+            "player": "Julian Strawther",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 8.5",
+            "direction": "over",
+            "point": 8.5,
+            "odds": 1.94,
+            "probability": 0.6543,
+            "bookmaker": "fanduel",
+            "game": "Denver Nuggets @ Portland Trail Blazers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-16",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-12",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 8.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 8.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 11.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 11.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 11.8
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "fanduel",
+              "source": "fanduel_direct",
+              "quote_observed_at": "2026-12-15T13:01:43.440800+00:00"
+            },
+            "event_id": "36433830",
+            "commence_time": "2026-12-16 04:10:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-15",
+            "created_at": "2026-12-15T13:09:59.898215+00:00",
+            "result": "win",
+            "actual_value": 10
+          }
+        ]
       }
     ],
     "cards": [
@@ -529925,7 +530067,11 @@
               },
               "event_id": "36433829",
               "commence_time": "2026-12-16 01:11:00+00:00",
-              "market_family": "rebounds"
+              "market_family": "rebounds",
+              "date": "2026-12-15",
+              "created_at": "2026-12-15T13:09:59.898215+00:00",
+              "result": "win",
+              "actual_value": 12
             },
             {
               "player": "Julian Strawther",
@@ -529980,12 +530126,16 @@
               },
               "event_id": "36433830",
               "commence_time": "2026-12-16 04:10:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2026-12-15",
+              "created_at": "2026-12-15T13:09:59.898215+00:00",
+              "result": "win",
+              "actual_value": 10
             }
           ],
-          "result": "pending",
+          "result": "win",
           "actual_value": null,
-          "profit": null,
+          "profit": 0.0,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
@@ -530609,9 +530759,9 @@
             "venue": "Moda Center|Portland"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 0,
+          "profit": 0.78,
           "stake": 1.0,
           "commence_time": "2026-12-16T04:00:00+00:00",
           "game_date": null,
@@ -530630,8 +530780,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 15.12.2026\n\n🏀 Christian Braun\n🏟 Denver Nuggets @ Portland Trail Blazers\n\n• blocks Under 1.5 @1.78 → 1.0u\n📈 Prob 74% · Edge +18.0% · Confidence 90/100\n💡 src:kambi_ub | Form L5 5/5 · L15 avg 0.5, 100% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-16T04:57:44.959291+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 15.12.2026\n\n🏀 Christian Braun\n🏟 Denver Nuggets @ Portland Trail Blazers\n\n   ✅ • blocks Under 1.5 @1.78 → 1.0u · Ergebnis 0 · +0.78u\n📈 Prob 74% · Edge +18.0% · Confidence 90/100\n💡 src:kambi_ub | Form L5 5/5 · L15 avg 0.5, 100% unter Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.78u\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:33:10.093590+00:00"
       },
       {
         "created_at": "2026-12-15T15:32:38.990989+00:00",
@@ -530737,9 +530887,9 @@
             "venue": "Moda Center|Portland"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 0,
+          "profit": 0.83,
           "stake": 1.0,
           "commence_time": "2026-12-16T04:00:00+00:00",
           "game_date": null,
@@ -530758,8 +530908,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 15.12.2026\n\n🏀 Toumani Camara\n🏟 Denver Nuggets @ Portland Trail Blazers\n\n• blocks Under 1.5 @1.83 → 1.0u\n📈 Prob 73% · Edge +18.6% · Confidence 90/100\n💡 src:kambi_ub | Form L5 3/5 · L15 avg 1.1, 66% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-16T04:57:50.511293+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 15.12.2026\n\n🏀 Toumani Camara\n🏟 Denver Nuggets @ Portland Trail Blazers\n\n   ✅ • blocks Under 1.5 @1.83 → 1.0u · Ergebnis 0 · +0.83u\n📈 Prob 73% · Edge +18.6% · Confidence 90/100\n💡 src:kambi_ub | Form L5 3/5 · L15 avg 1.1, 66% unter Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.83u\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:33:15.290633+00:00"
       },
       {
         "created_at": "2026-12-15T15:32:38.990995+00:00",
@@ -530865,9 +531015,9 @@
             "venue": "Moda Center|Portland"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 2,
+          "profit": 0.71,
           "stake": 1.0,
           "commence_time": "2026-12-16T04:00:00+00:00",
           "game_date": null,
@@ -530886,8 +531036,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 15.12.2026\n\n🏀 Sidy Cissoko\n🏟 DEN Nuggets @ POR Trail Blazers\n\n• steals Over 0.5 @1.71 → 1.0u\n📈 Prob 67% · Edge +8.9% · Confidence 78/100\n💡 src:betrivers | Form L5 3/5 · L15 avg 0.9, 66% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-16T04:57:56.027503+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 15.12.2026\n\n🏀 Sidy Cissoko\n🏟 DEN Nuggets @ POR Trail Blazers\n\n   ✅ • steals Over 0.5 @1.71 → 1.0u · Ergebnis 2 · +0.71u\n📈 Prob 67% · Edge +8.9% · Confidence 78/100\n💡 src:betrivers | Form L5 3/5 · L15 avg 0.9, 66% über Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.71u\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:33:20.553553+00:00"
       },
       {
         "created_at": "2026-12-15T15:32:38.991001+00:00",
@@ -531003,9 +531153,9 @@
             "venue": "Moda Center|Portland"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 0,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-16 04:00:00+00:00",
           "game_date": null,
@@ -531024,8 +531174,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 15.12.2026\n\n🏀 Donovan Clingan\n🏟 Denver Nuggets @ Portland Trail Blazers\n\n• double_double Over 0.5 @1.77 → 1.0u\n📈 Prob 60% · Edge +3.5% · Confidence 68/100\n💡 src:kambi_ub | DB double_double 60% (15g)\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-16T04:58:01.508400+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 15.12.2026\n\n🏀 Donovan Clingan\n🏟 Denver Nuggets @ Portland Trail Blazers\n\n   ❌ • double_double Over 0.5 @1.77 → 1.0u · Ergebnis 0 · -1.00u\n📈 Prob 60% · Edge +3.5% · Confidence 68/100\n💡 src:kambi_ub | DB double_double 60% (15g)\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:33:25.759075+00:00"
       },
       {
         "created_at": "2026-12-15T15:32:38.991006+00:00",
@@ -531175,8 +531325,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.83,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-16T03:11:38.162994+00:00",
@@ -531215,7 +531365,10 @@
           },
           "gamelog_n": 15,
           "venue": "Moda Center|Portland"
-        }
+        },
+        "actual_value": 0,
+        "settled_at": "2026-12-16T08:26:45.818591+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-16",
@@ -531243,8 +531396,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.83,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-16T03:11:39.488619+00:00",
@@ -531283,7 +531436,10 @@
           },
           "gamelog_n": 15,
           "venue": "Moda Center|Portland"
-        }
+        },
+        "actual_value": 0,
+        "settled_at": "2026-12-16T08:26:45.818387+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-16",
@@ -531311,8 +531467,8 @@
           "bookmaker": "betrivers",
           "source": "betrivers_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.72,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-16T03:11:40.213670+00:00",
@@ -531351,7 +531507,10 @@
           },
           "gamelog_n": 15,
           "venue": "Moda Center|Portland"
-        }
+        },
+        "actual_value": 2,
+        "settled_at": "2026-12-16T08:26:45.818161+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-16",
@@ -531379,8 +531538,8 @@
           "bookmaker": "betrivers",
           "source": "betrivers_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-16T03:11:40.622044+00:00",
@@ -531420,7 +531579,10 @@
           "gamelog_l15_hits": 9,
           "gamelog_n": 15,
           "venue": "Moda Center|Portland"
-        }
+        },
+        "actual_value": 0,
+        "settled_at": "2026-12-16T08:26:45.817937+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-16",
@@ -532771,7 +532933,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-16"
       },
       {
         "type": "ladder",
@@ -533000,7 +533163,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-16"
       },
       {
         "type": "ladder",
@@ -533166,7 +533330,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-16"
       },
       {
         "type": "betbuilder",
@@ -533312,7 +533477,7 @@
         "commence_time": "2026-12-17 00:10:00+00:00",
         "event_id": null,
         "probability": 0.579,
-        "result": "pending",
+        "result": "withdrawn",
         "created_at": "2026-12-16T07:59:24.621480+00:00",
         "dedup_key": "62e148f0a3f0ba8cf6afd7cb5b9aa70bf6e749b4",
         "combo_id": "4dae06815cd1390b",
@@ -533325,7 +533490,15 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "quote_original_result": "pending",
+        "quote_original_profit": null,
+        "quote_invalidated": true,
+        "settlement_invalidated": true,
+        "quote_invalidation_reason": "Same-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote",
+        "status": "withdrawn",
+        "profit": null,
+        "actual_value": null
       },
       {
         "type": "betbuilder",
@@ -533527,7 +533700,7 @@
         "commence_time": "2026-12-17T01:10:00+00:00",
         "event_id": null,
         "probability": 0.4398,
-        "result": "pending",
+        "result": "withdrawn",
         "created_at": "2026-12-16T07:59:25.000632+00:00",
         "dedup_key": "7e792d78d1ebc8fbc567a2515479aa5e6bcacf33",
         "combo_id": "cd762ba4e1e3479f",
@@ -533540,7 +533713,15 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "quote_original_result": "pending",
+        "quote_original_profit": null,
+        "quote_invalidated": true,
+        "settlement_invalidated": true,
+        "quote_invalidation_reason": "Same-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote",
+        "status": "withdrawn",
+        "profit": null,
+        "actual_value": null
       },
       {
         "type": "betbuilder",
@@ -533684,7 +533865,7 @@
         "commence_time": "2026-12-17 01:10:00+00:00",
         "event_id": null,
         "probability": 0.4903,
-        "result": "pending",
+        "result": "withdrawn",
         "created_at": "2026-12-16T07:59:25.377389+00:00",
         "dedup_key": "960103e6605897195c559faf9e6252594633e119",
         "combo_id": "d27102b340c38193",
@@ -533697,7 +533878,15 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "quote_original_result": "pending",
+        "quote_original_profit": null,
+        "quote_invalidated": true,
+        "settlement_invalidated": true,
+        "quote_invalidation_reason": "Same-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote",
+        "status": "withdrawn",
+        "profit": null,
+        "actual_value": null
       },
       {
         "type": "betbuilder",
@@ -533843,7 +534032,7 @@
         "commence_time": "2026-12-17T01:10:00+00:00",
         "event_id": null,
         "probability": 0.6174,
-        "result": "pending",
+        "result": "withdrawn",
         "created_at": "2026-12-16T07:59:25.751301+00:00",
         "dedup_key": "7660cbbc5b388816b9d56a88c8a5a09b2cb0c926",
         "combo_id": "c02b9533fb466aea",
@@ -533856,7 +534045,15 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "quote_original_result": "pending",
+        "quote_original_profit": null,
+        "quote_invalidated": true,
+        "settlement_invalidated": true,
+        "quote_invalidation_reason": "Same-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote",
+        "status": "withdrawn",
+        "profit": null,
+        "actual_value": null
       },
       {
         "type": "betbuilder",
@@ -534007,7 +534204,7 @@
         "commence_time": "2026-12-17T01:10:00+00:00",
         "event_id": null,
         "probability": 0.7176,
-        "result": "pending",
+        "result": "withdrawn",
         "created_at": "2026-12-16T07:59:26.120236+00:00",
         "dedup_key": "d505cf4e8de5144b72ea3bf471a0bae956d1f3ec",
         "combo_id": "fadf30b648c5134e",
@@ -534020,7 +534217,15 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "quote_original_result": "pending",
+        "quote_original_profit": null,
+        "quote_invalidated": true,
+        "settlement_invalidated": true,
+        "quote_invalidation_reason": "Same-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote",
+        "status": "withdrawn",
+        "profit": null,
+        "actual_value": null
       },
       {
         "type": "betbuilder",
@@ -534228,7 +534433,7 @@
         "commence_time": "2026-12-17T01:10:00+00:00",
         "event_id": null,
         "probability": 0.5309,
-        "result": "pending",
+        "result": "withdrawn",
         "created_at": "2026-12-16T07:59:26.488002+00:00",
         "dedup_key": "f8f30566111e450c1ee3a7fb72ffb5583be2ee30",
         "combo_id": "29355d2387655ada",
@@ -534241,7 +534446,15 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "quote_original_result": "pending",
+        "quote_original_profit": null,
+        "quote_invalidated": true,
+        "settlement_invalidated": true,
+        "quote_invalidation_reason": "Same-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote",
+        "status": "withdrawn",
+        "profit": null,
+        "actual_value": null
       },
       {
         "type": "betbuilder",
@@ -534563,7 +534776,7 @@
         "commence_time": "2026-12-17T01:10:00+00:00",
         "event_id": null,
         "probability": 0.264,
-        "result": "pending",
+        "result": "withdrawn",
         "created_at": "2026-12-16T07:59:26.855090+00:00",
         "dedup_key": "5a36bcc6a11770ea7734e0efdb8256caba7d2714",
         "combo_id": "34c4ba6370f16c76",
@@ -534576,7 +534789,15 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "quote_original_result": "pending",
+        "quote_original_profit": null,
+        "quote_invalidated": true,
+        "settlement_invalidated": true,
+        "quote_invalidation_reason": "Same-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote",
+        "status": "withdrawn",
+        "profit": null,
+        "actual_value": null
       }
     ],
     "cards": [
@@ -534688,9 +534909,9 @@
             "venue": "Moda Center|Portland"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 0,
+          "profit": 0.83,
           "stake": 1.0,
           "commence_time": "2026-12-16T04:00:00+00:00",
           "game_date": null,
@@ -534709,8 +534930,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 Christian Braun\n🏟 Denver Nuggets @ Portland Trail Blazers\n\n• blocks Under 1.5 @1.83 → 1.0u\n📈 Prob 74% · Edge +19.2% · Confidence 91/100\n💡 src:kambi_ub | DATA+: Basket Line vorhanden | Form L5 5/5 · L15 avg 0.5, 100% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-16T04:56:50.344131+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 Christian Braun\n🏟 Denver Nuggets @ Portland Trail Blazers\n\n   ✅ • blocks Under 1.5 @1.83 → 1.0u · Ergebnis 0 · +0.83u\n📈 Prob 74% · Edge +19.2% · Confidence 91/100\n💡 src:kambi_ub | DATA+: Basket Line vorhanden | Form L5 5/5 · L15 avg 0.5, 100% unter Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.83u\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:30:56.860557+00:00"
       },
       {
         "created_at": "2026-12-16T03:11:41.451392+00:00",
@@ -534820,9 +535041,9 @@
             "venue": "Moda Center|Portland"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 0,
+          "profit": 0.83,
           "stake": 1.0,
           "commence_time": "2026-12-16T04:00:00+00:00",
           "game_date": null,
@@ -534841,8 +535062,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 Toumani Camara\n🏟 Denver Nuggets @ Portland Trail Blazers\n\n• blocks Under 1.5 @1.83 → 1.0u\n📈 Prob 74% · Edge +18.9% · Confidence 91/100\n💡 src:kambi_ub | DATA+: Basket Line vorhanden | Form L5 3/5 · L15 avg 1.1, 66% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-16T04:56:56.284632+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 Toumani Camara\n🏟 Denver Nuggets @ Portland Trail Blazers\n\n   ✅ • blocks Under 1.5 @1.83 → 1.0u · Ergebnis 0 · +0.83u\n📈 Prob 74% · Edge +18.9% · Confidence 91/100\n💡 src:kambi_ub | DATA+: Basket Line vorhanden | Form L5 3/5 · L15 avg 1.1, 66% unter Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.83u\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:31:02.346448+00:00"
       },
       {
         "created_at": "2026-12-16T03:11:41.451400+00:00",
@@ -534952,9 +535173,9 @@
             "venue": "Moda Center|Portland"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 2,
+          "profit": 0.72,
           "stake": 1.0,
           "commence_time": "2026-12-16T04:00:00+00:00",
           "game_date": null,
@@ -534973,8 +535194,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 Sidy Cissoko\n🏟 DEN Nuggets @ POR Trail Blazers\n\n• steals Over 0.5 @1.72 → 1.0u\n📈 Prob 67% · Edge +9.2% · Confidence 78/100\n💡 src:betrivers | DATA+: Basket Line vorhanden | Form L5 3/5 · L15 avg 0.9, 66% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-16T04:57:02.101328+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 Sidy Cissoko\n🏟 DEN Nuggets @ POR Trail Blazers\n\n   ✅ • steals Over 0.5 @1.72 → 1.0u · Ergebnis 2 · +0.72u\n📈 Prob 67% · Edge +9.2% · Confidence 78/100\n💡 src:betrivers | DATA+: Basket Line vorhanden | Form L5 3/5 · L15 avg 0.9, 66% über Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.72u\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:31:07.852040+00:00"
       },
       {
         "created_at": "2026-12-16T03:11:41.451407+00:00",
@@ -535095,9 +535316,9 @@
             "venue": "Moda Center|Portland"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 0,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-16 04:00:00+00:00",
           "game_date": null,
@@ -535116,8 +535337,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 Donovan Clingan\n🏟 DEN Nuggets @ POR Trail Blazers\n\n• double_double Over 0.5 @1.77 → 1.0u\n📈 Prob 60% · Edge +3.5% · Confidence 68/100\n💡 src:betrivers | DATA+: Basket Line vorhanden | DB double_double 60% (15g)\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-16T04:57:07.825939+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 Donovan Clingan\n🏟 DEN Nuggets @ POR Trail Blazers\n\n   ❌ • double_double Over 0.5 @1.77 → 1.0u · Ergebnis 0 · -1.00u\n📈 Prob 60% · Edge +3.5% · Confidence 68/100\n💡 src:betrivers | DATA+: Basket Line vorhanden | DB double_double 60% (15g)\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:31:13.248352+00:00"
       },
       {
         "created_at": "2026-12-16T03:11:41.451413+00:00",
@@ -535388,13 +535609,13 @@
             "venue": "Smoothie King Center|New Orleans"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-17T01:10:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-16",
           "team": "",
           "combo_scope": null,
           "probability": 0.8613,
@@ -535407,7 +535628,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 Zion Williamson\n🏟 New York Knicks @ New Orleans Pelicans\n\n• points Over 19.5 @1.82 → 1.0u\n📈 Prob 86% · Edge +31.2% · Confidence 98/100\n💡 src:fanduel | Form L5 4/5 · L15 avg 24.7, 86% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:31:19.299215+00:00"
       },
       {
         "created_at": "2026-12-16T07:59:27.320352+00:00",
@@ -535630,13 +535854,13 @@
             "venue": "Smoothie King Center|New Orleans"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-17T01:10:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-16",
           "team": "",
           "combo_scope": null,
           "probability": 0.7168,
@@ -535649,7 +535873,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 Saddiq Bey\n🏟 New York Knicks @ New Orleans Pelicans\n\n• threes Over 1.5 @1.98 → 1.0u\n📈 Prob 72% · Edge +21.2% · Confidence 91/100\n💡 src:fanduel | Form L5 4/5 · L15 avg 2.3, 73% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:31:24.758567+00:00"
       },
       {
         "created_at": "2026-12-16T07:59:27.320362+00:00",
@@ -535755,13 +535982,13 @@
             "venue": "Smoothie King Center|New Orleans"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-17T01:10:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-16",
           "team": "",
           "combo_scope": null,
           "probability": 0.7124,
@@ -535774,7 +536001,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 Karl-Anthony Towns\n🏟 New York Knicks @ New Orleans Pelicans\n\n• threes Over 1.5 @1.87 → 1.0u\n📈 Prob 71% · Edge +17.8% · Confidence 88/100\n💡 src:fanduel | Form L5 3/5 · L15 avg 2.1, 73% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:31:30.110179+00:00"
       },
       {
         "created_at": "2026-12-16T07:59:27.320366+00:00",
@@ -535879,13 +536109,13 @@
             "venue": "TD Garden|Boston"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-17T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-16",
           "team": "",
           "combo_scope": null,
           "probability": 0.6804,
@@ -535898,7 +536128,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 Kyshawn George\n🏟 Washington Wizards @ Boston Celtics\n\n• points Over 13.5 @1.73 → 1.0u\n📈 Prob 68% · Edge +10.2% · Confidence 79/100\n💡 src:kambi_ub | Form L5 3/5 · L15 avg 18.0, 66% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:31:35.654785+00:00"
       },
       {
         "created_at": "2026-12-16T07:59:27.320370+00:00",
@@ -536004,13 +536237,13 @@
             "venue": "TD Garden|Boston"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-17T00:10:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-16",
           "team": "",
           "combo_scope": null,
           "probability": 0.6756,
@@ -536023,7 +536256,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 Anthony Davis\n🏟 WAS Wizards @ BOS Celtics\n\n• points Over 19.5 @1.73 → 1.0u\n📈 Prob 68% · Edge +9.8% · Confidence 79/100\n💡 src:draftkings | Form L5 3/5 · L15 avg 25.1, 66% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:31:40.917435+00:00"
       },
       {
         "created_at": "2026-12-16T07:59:27.320374+00:00",
@@ -536128,13 +536364,13 @@
             "venue": "Spectrum Center|Charlotte"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-17T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-16",
           "team": "",
           "combo_scope": null,
           "probability": 0.6726,
@@ -536147,7 +536383,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 Rui Hachimura\n🏟 LA Clippers @ Charlotte Hornets\n\n• points Over 13.5 @1.96 → 1.0u\n📈 Prob 67% · Edge +16.2% · Confidence 85/100\n💡 src:kambi_ub | Form L5 4/5 · L15 avg 14.1, 66% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:31:46.259372+00:00"
       },
       {
         "created_at": "2026-12-16T07:59:27.320378+00:00",
@@ -536250,13 +536489,13 @@
             "venue": "Spectrum Center|Charlotte"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-17T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-16",
           "team": "",
           "combo_scope": null,
           "probability": 0.6715,
@@ -536269,7 +536508,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 Brandon Ingram\n🏟 LA Clippers @ Charlotte Hornets\n\n• assists Under 4.5 @1.72 → 1.0u\n📈 Prob 67% · Edge +9.0% · Confidence 78/100\n💡 src:kambi_ub | Form L5 4/5 · L15(+9 Vorsaison) avg 3.8, 80% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:31:51.590096+00:00"
       },
       {
         "created_at": "2026-12-16T07:59:27.320382+00:00",
@@ -536737,13 +536979,13 @@
             "venue": "TD Garden|Boston"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-17 00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-16",
           "team": "",
           "combo_scope": null,
           "probability": 0.533,
@@ -536756,7 +536998,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 Trae Young\n🏟 Washington Wizards @ Boston Celtics\n\n• double_double Over 0.5 @3.50 → 1.0u\n📈 Prob 53% · Edge +24.7% · Confidence 77/100\n💡 src:kambi_ub | DB double_double 53% (15g)\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:31:57.007232+00:00"
       },
       {
         "created_at": "2026-12-16T07:59:27.320397+00:00",
@@ -536872,13 +537117,13 @@
             "venue": "TD Garden|Boston"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-17 00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-16",
           "team": "",
           "combo_scope": null,
           "probability": 0.333,
@@ -536891,7 +537136,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 AJ Dybantsa\n🏟 Washington Wizards @ Boston Celtics\n\n• double_double Over 0.5 @5.20 → 1.0u\n📈 Prob 33% · Edge +14.1% · Confidence 56/100\n💡 src:kambi_ub | DB double_double 33% (15g)\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:32:02.427399+00:00"
       },
       {
         "created_at": "2026-12-16T07:59:27.320400+00:00",
@@ -537007,13 +537255,13 @@
             "venue": "Little Caesars Arena|Detroit"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-17 00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-16",
           "team": "",
           "combo_scope": null,
           "probability": 0.133,
@@ -537026,7 +537274,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 Ausar Thompson\n🏟 Phoenix Suns @ Detroit Pistons\n\n• triple_double Over 0.5 @15.00 → 1.0u\n📈 Prob 13% · Edge +6.6% · Confidence 9/100\n💡 src:kambi_ub | DB triple_double 13% (15g)\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:32:07.919761+00:00"
       },
       {
         "created_at": "2026-12-16T07:59:27.320404+00:00",
@@ -537216,13 +537467,13 @@
               "commence_time": "2026-12-17 00:00:00+00:00"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-17T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-16",
           "team": "",
           "combo_scope": null,
           "probability": 0.3733,
@@ -537261,9 +537512,44 @@
               "bookmaker": "kambi_ub"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "10+ Assists",
+              "odds": 3.0,
+              "stake": 0.34,
+              "point": 9.5,
+              "direction": "over",
+              "probability": 0.3733,
+              "edge_pct": 12.0,
+              "bookmaker": "kambi_ub"
+            },
+            {
+              "market": "11+ Assists",
+              "odds": 4.25,
+              "stake": 0.33,
+              "point": 10.5,
+              "direction": "over",
+              "probability": 0.3132,
+              "edge_pct": 33.1,
+              "bookmaker": "kambi_ub"
+            },
+            {
+              "market": "12+ Assists",
+              "odds": 6.0,
+              "stake": 0.33,
+              "point": 11.5,
+              "direction": "over",
+              "probability": 0.2557,
+              "edge_pct": 53.4,
+              "bookmaker": "kambi_ub"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 16.12.2026\n\n🏀 Trae Young\n🏟 Washington Wizards @ Boston Celtics\n\n• 10+ Assists @3.00 → 0.34u\n  📈 Prob konservativ 37% · EV konservativ +12.0% · L15 8/15\n• 11+ Assists @4.25 → 0.33u\n  📈 Prob konservativ 31% · EV konservativ +33.1% · L15 7/15\n• 12+ Assists @6.00 → 0.33u\n  📈 Prob konservativ 26% · EV konservativ +53.4% · L15 6/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:32:13.004903+00:00"
       },
       {
         "created_at": "2026-12-16T07:59:27.320407+00:00",
@@ -537453,13 +537739,13 @@
               "commence_time": "2026-12-17 01:10:00+00:00"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-17T01:10:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-16",
           "team": "",
           "combo_scope": null,
           "probability": 0.86,
@@ -537498,9 +537784,44 @@
               "bookmaker": "fanduel"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "15+ Points",
+              "odds": 1.22,
+              "stake": 0.34,
+              "point": 14.5,
+              "direction": "over",
+              "probability": 0.86,
+              "edge_pct": 4.7,
+              "bookmaker": "fanduel"
+            },
+            {
+              "market": "20+ Points",
+              "odds": 1.82,
+              "stake": 0.33,
+              "point": 19.5,
+              "direction": "over",
+              "probability": 0.7177,
+              "edge_pct": 30.6,
+              "bookmaker": "fanduel"
+            },
+            {
+              "market": "25+ Points",
+              "odds": 3.5,
+              "stake": 0.33,
+              "point": 24.5,
+              "direction": "over",
+              "probability": 0.3132,
+              "edge_pct": 9.6,
+              "bookmaker": "fanduel"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 16.12.2026\n\n🏀 Zion Williamson\n🏟 New York Knicks @ New Orleans Pelicans\n\n• 15+ Points @1.22 → 0.34u\n  📈 Prob konservativ 86% · EV konservativ +4.7% · L15 15/15\n• 20+ Points @1.82 → 0.33u\n  📈 Prob konservativ 72% · EV konservativ +30.6% · L15 13/15\n• 25+ Points @3.50 → 0.33u\n  📈 Prob konservativ 31% · EV konservativ +9.6% · L15 7/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:32:18.186373+00:00"
       },
       {
         "created_at": "2026-12-16T07:59:27.320411+00:00",
@@ -537637,13 +537958,13 @@
               "commence_time": "2026-12-17 00:10:00+00:00"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-17T00:10:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-16",
           "team": "",
           "combo_scope": null,
           "probability": 0.86,
@@ -537672,9 +537993,34 @@
               "bookmaker": "draftkings"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "10+ Points",
+              "odds": 1.28,
+              "stake": 0.5,
+              "point": 9.5,
+              "direction": "over",
+              "probability": 0.86,
+              "edge_pct": 10.2,
+              "bookmaker": "draftkings"
+            },
+            {
+              "market": "18+ Points",
+              "odds": 3.02,
+              "stake": 0.5,
+              "point": 17.5,
+              "direction": "over",
+              "probability": 0.3733,
+              "edge_pct": 12.7,
+              "bookmaker": "draftkings"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 16.12.2026\n\n🏀 Kyshawn George\n🏟 WAS Wizards @ BOS Celtics\n\n• 10+ Points @1.28 → 0.5u\n  📈 Prob konservativ 86% · EV konservativ +10.2% · L15 15/15\n• 18+ Points @3.02 → 0.5u\n  📈 Prob konservativ 37% · EV konservativ +12.7% · L15 8/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-16T08:32:23.294608+00:00"
       },
       {
         "created_at": "2026-12-16T07:59:27.320414+00:00",
@@ -537825,7 +538171,7 @@
               "commence_time": "2026-12-17 00:10:00+00:00"
             }
           ],
-          "result": null,
+          "result": "withdrawn",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
@@ -537841,7 +538187,10 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "⚠️ TIPP ZURÜCKGEZOGEN\nSame-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote\nAnthony Davis + Kyshawn George\n\n🎯 PROP HUNTER PRO TIP — BUILDER — 16.12.2026\n\n🏟 WAS Wizards @ BOS Celtics\n• 2-Leg SAFE · Berechnete Gesamtquote @2.62\n  ├ Anthony Davis Points Over 17.5 @1.45\n  └ Kyshawn George Points Over 13.5 @1.81\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter\n🏁 Auswertung: zurückgezogen · von der Tippstatistik ausgeschlossen",
+        "settlement_updated_at": "2026-12-16T08:32:28.516162+00:00"
       },
       {
         "created_at": "2026-12-16T07:59:27.320418+00:00",
@@ -538047,7 +538396,7 @@
               "commence_time": "2026-12-17T01:10:00+00:00"
             }
           ],
-          "result": null,
+          "result": "withdrawn",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
@@ -538063,7 +538412,10 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "⚠️ TIPP ZURÜCKGEZOGEN\nSame-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote\nZion Williamson + Saddiq Bey + Karl-Anthony Towns\n\n🎯 PROP HUNTER PRO TIP — BUILDER — 16.12.2026\n\n🏟 New York Knicks @ New Orleans Pelicans\n• 3-Leg VALUE · Berechnete Gesamtquote @6.74\n  ├ Zion Williamson Points Over 19.5 @1.82\n  ├ Saddiq Bey Threes Over 1.5 @1.98\n  └ Karl-Anthony Towns Threes Over 1.5 @1.87\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter\n🏁 Auswertung: zurückgezogen · von der Tippstatistik ausgeschlossen",
+        "settlement_updated_at": "2026-12-16T08:32:33.894074+00:00"
       },
       {
         "created_at": "2026-12-16T07:59:27.320421+00:00",
@@ -538212,7 +538564,7 @@
               "commence_time": "2026-12-17 01:10:00+00:00"
             }
           ],
-          "result": null,
+          "result": "withdrawn",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
@@ -538228,7 +538580,10 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "⚠️ TIPP ZURÜCKGEZOGEN\nSame-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote\nRyan Conwell + Andrew Wiggins\n\n🎯 PROP HUNTER PRO TIP — BUILDER — 16.12.2026\n\n🏟 Miami Heat @ Memphis Grizzlies\n• 2-Leg SAFE · Berechnete Gesamtquote @3.74\n  ├ Ryan Conwell Points Over 7.5 @1.89\n  └ Andrew Wiggins Points Over 7.5 @1.98\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter\n🏁 Auswertung: zurückgezogen · von der Tippstatistik ausgeschlossen",
+        "settlement_updated_at": "2026-12-16T08:32:39.538536+00:00"
       },
       {
         "created_at": "2026-12-16T07:59:27.320425+00:00",
@@ -538379,7 +538734,7 @@
               "commence_time": "2026-12-17T01:10:00+00:00"
             }
           ],
-          "result": null,
+          "result": "withdrawn",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
@@ -538395,7 +538750,10 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "⚠️ TIPP ZURÜCKGEZOGEN\nSame-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote\nZion Williamson + Saddiq Bey\n\n🎯 PROP HUNTER PRO TIP — BUILDER — 16.12.2026\n\n🏟 New York Knicks @ New Orleans Pelicans\n• 2-Leg SAFE · Berechnete Gesamtquote @3.60\n  ├ Zion Williamson Points Over 19.5 @1.82\n  └ Saddiq Bey Threes Over 1.5 @1.98\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter\n🏁 Auswertung: zurückgezogen · von der Tippstatistik ausgeschlossen",
+        "settlement_updated_at": "2026-12-16T08:32:44.758776+00:00"
       },
       {
         "created_at": "2026-12-16T07:59:27.320429+00:00",
@@ -538551,7 +538909,7 @@
               "market_family": "assists"
             }
           ],
-          "result": null,
+          "result": "withdrawn",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
@@ -538567,7 +538925,10 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "⚠️ TIPP ZURÜCKGEZOGEN\nSame-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote\nZion Williamson + Jeremiah Fears\n\n🎯 PROP HUNTER PRO TIP — BUILDER — 16.12.2026\n\n🏟 New York Knicks @ New Orleans Pelicans\n• 2-Leg SAFE SGP · Berechnete Gesamtquote @2.35\n  ├ Zion Williamson Points Over 19.5 @1.82\n  └ Jeremiah Fears Assists Over 3.5 @1.29\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter\n🏁 Auswertung: zurückgezogen · von der Tippstatistik ausgeschlossen",
+        "settlement_updated_at": "2026-12-16T08:32:50.132944+00:00"
       },
       {
         "created_at": "2026-12-16T07:59:27.320433+00:00",
@@ -538779,7 +539140,7 @@
               "market_family": "threes"
             }
           ],
-          "result": null,
+          "result": "withdrawn",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
@@ -538795,7 +539156,10 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "⚠️ TIPP ZURÜCKGEZOGEN\nSame-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote\nZion Williamson + Saddiq Bey + Landry Shamet\n\n🎯 PROP HUNTER PRO TIP — BUILDER — 16.12.2026\n\n🏟 New York Knicks @ New Orleans Pelicans\n• 3-Leg VALUE SGP · Berechnete Gesamtquote @4.83\n  ├ Zion Williamson Points Over 19.5 @1.82\n  ├ Saddiq Bey Threes Over 1.5 @1.98\n  └ Landry Shamet Threes Over 1.5 @1.34\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter\n🏁 Auswertung: zurückgezogen · von der Tippstatistik ausgeschlossen",
+        "settlement_updated_at": "2026-12-16T08:32:55.504893+00:00"
       },
       {
         "created_at": "2026-12-16T07:59:27.320436+00:00",
@@ -539119,7 +539483,7 @@
               "market_family": "threes"
             }
           ],
-          "result": null,
+          "result": "withdrawn",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
@@ -539135,7 +539499,10 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "⚠️ TIPP ZURÜCKGEZOGEN\nSame-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote\nZion Williamson + Saddiq Bey + Karl-Anthony Towns + Jeremiah Fears + Landry Shamet\n\n🎯 PROP HUNTER PRO TIP — BUILDER — 16.12.2026\n\n🏟 New York Knicks @ New Orleans Pelicans\n• 5-Leg AGGRESSIVE SGP · Berechnete Gesamtquote @17.16\n  ├ Zion Williamson Points Over 19.5 @1.82\n  ├ Saddiq Bey Threes Over 1.5 @1.98\n  ├ Karl-Anthony Towns Threes Over 1.5 @1.87\n  ├ Jeremiah Fears Rebounds Over 3.5 @1.90\n  └ Landry Shamet Threes Over 1.5 @1.34\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter\n🏁 Auswertung: zurückgezogen · von der Tippstatistik ausgeschlossen",
+        "settlement_updated_at": "2026-12-16T08:33:00.924114+00:00"
       }
     ]
   }
