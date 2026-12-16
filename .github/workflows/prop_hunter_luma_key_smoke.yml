@@ -1,0 +1,60 @@
+name: LUMA key read-only smoke
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [dot/luma-key-smoke-dec16]
+    paths: ['.github/workflows/prop_hunter_luma_key_smoke.yml']
+
+permissions: {}
+
+jobs:
+  smoke:
+    if: github.ref == 'refs/heads/dot/luma-key-smoke-dec16' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check one LUMA NBA API response
+        env:
+          LUMA_KEY: ${{ secrets.LUMA_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          from urllib.error import HTTPError, URLError
+          from urllib.request import HTTPRedirectHandler, Request, build_opener
+          
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          
+          key = os.environ.get("LUMA_KEY", "").strip()
+          if not key:
+              sys.exit("LUMA_KEY is not available to this workflow; no request made.")
+          
+          req = Request("https://lumahoops.org/api/luma/q",
+                        data=json.dumps({"tool": "sql", "args": {
+                            "query": "select pid from box_game where pid = 203999 limit 1"
+                        }}).encode(),
+                        headers={"x-luma-key": key, "Content-Type": "application/json",
+                                 "Accept": "application/json"}, method="POST")
+          try:
+              with build_opener(NoRedirect()).open(req, timeout=12) as response:
+                  raw = response.read(16385)
+              if len(raw) > 16384:
+                  sys.exit("LUMA response exceeded the smoke-test limit.")
+              data = json.loads(raw)
+          except HTTPError as exc:
+              sys.exit(f"LUMA returned HTTP {exc.code}. No response body logged.")
+          except (URLError, TimeoutError, ValueError):
+              sys.exit("LUMA connection or response check failed. No response body logged.")
+          
+          if not isinstance(data, dict) or data.get("ok") is not True:
+              sys.exit("LUMA did not confirm the SQL query.")
+          rows = data.get("rows")
+          if rows not in ([[203999]], [{"pid": 203999}]):
+              sys.exit("LUMA returned an unexpected row shape.")
+          print("LUMA returned the expected NBA row for one request sent with the repository key header.")
+          print("This does not independently verify the provider quota tier. No data persisted.")
+          PY
