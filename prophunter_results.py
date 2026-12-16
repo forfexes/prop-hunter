@@ -421,8 +421,13 @@ def _settle_proven_losing_accumulator(combo, legs, by_dedup, by_signature, conte
             quoted_game=_norm(leg.get("game"));result_game=_norm(_result_pick(row).get("game"))
             if quoted_game and result_game and quoted_game!=result_game:row=None
         status=_result_status(row) if row else ""
-        if row and status in CLOSED and row.get("actual_value") is not None:
-            leg.update(result=status,actual_value=row["actual_value"])
+        exact_void = row is not None and status == "void" and row.get("actual_value") is None
+        if not exact_void and (not row or status not in CLOSED or row.get("actual_value") is None):
+            row = _match_actual_stat(leg, by_signature) if _settlement_ready_time(leg) else None
+            status = _grade_from_actual(leg, row) if row else None
+        if row and status in CLOSED and (exact_void or row.get("actual_value") is not None):
+            # Carry explicit line-specific voids; a missing player stat is never a void.
+            leg.update(result=status,actual_value=row.get("actual_value"))
             if status in {"loss","lost"}:
                 decisive={"player":leg.get("player"),"market":leg.get("market"),"actual_value":row["actual_value"],
                           "result_id":row.get("result_id"),"official_game_id":row.get("game_id")}
@@ -519,13 +524,13 @@ def _settle_combo(combo: dict, by_dedup: dict, by_signature: dict, context_picks
         else:
             final = "push"
             profit = 0.0
-    old = (combo.get("result"), combo.get("profit"))
+    old = (combo.get("result"), combo.get("profit"), combo.get("settlement_legs"))
     combo.pop("settlement_invalidated", None)
     combo["result"] = final
     combo["profit"] = round(profit, 2) if profit is not None else None
     combo["leg_details"] = legs if combo.get("leg_details") else combo.get("leg_details", [])
     combo["settlement_legs"] = legs
-    return old != (combo["result"], combo["profit"])
+    return old != (combo["result"], combo["profit"], combo["settlement_legs"])
 
 
 def _status_icon(status: Any) -> str:
