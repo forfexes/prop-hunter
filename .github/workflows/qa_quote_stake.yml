@@ -1,0 +1,15 @@
+name: Prop Hunter price and stake QA
+on:
+  push:
+    branches: [dot/prop-hunter-quote-units]
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m py_compile prophunter_core_1391.py prop_hunter_stake_policy.py
+      - run: python3 prop_hunter_stake_policy_test.py

@@ -3,16 +3,26 @@
 A Ladder is one ticket with several individually recorded positions: the
 displayed rung stakes MUST sum to its total stake. Never invent betting prices.
 """
+import math
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+
+
+def regular_single_quote_allowed(ticket):
+    """Enforce the published Single price range, not a rung or combo leg rule."""
+    if getattr(ticket, "type", "") != "single":
+        return True
+    try:
+        quote = float(ticket.odds)
+    except (AttributeError, TypeError, ValueError, OverflowError):
+        return False
+    return math.isfinite(quote) and 1.70 <= quote <= 3.00
 
 
 def apply_flat_ticket_stake(ticket, amount: float, *, lottery_amount: float | None = None):
     """Mutate a validated Pick before image preflight, text and DB persistence.
 
-    Every published ticket, INCLUDING Lottery, totals the configured unit.
-    A different lottery stake is possible only via explicit opt-in. Each Ladder rung receives an exact 0.01u
-    allocation, with any rounding cents assigned deterministically to the
-    earliest rungs; no extra bankroll is quietly risked.
+    Standard tickets use the configured stake. Ladders are separate
+    positions: every rung is exactly 1u, and the ticket shows their total.
     """
     def cents(value):
         try:
@@ -40,14 +50,15 @@ def apply_flat_ticket_stake(ticket, amount: float, *, lottery_amount: float | No
     total_cents = cents(lottery_amount if lottery and lottery_amount is not None else amount)
     if kind == "ladder":
         rungs = list(get("picks", []) or [])
-        if not 2 <= len(rungs) <= 6 or total_cents < len(rungs):
+        if not 2 <= len(rungs) <= 6:
             raise ValueError("Ladder requires 2-6 independently priced stakes")
-        base, remainder = divmod(total_cents, len(rungs))
-        for i, rung in enumerate(rungs):
-            set_(rung, "stake", (base + (i < remainder)) / 100)
-        assert round(sum(
-            float(r.get("stake")) if isinstance(r, dict)
-            else float(getattr(r, "stake")) for r in rungs
-        ), 2) == total_cents / 100
+        details = get("leg_details", []) or []
+        if details and len(details) != len(rungs):
+            raise ValueError("Ladder detail/rung count mismatch")
+        for rung in rungs:
+            set_(rung, "stake", 1.0)
+        for detail in details:
+            set_(detail, "stake", 1.0)
+        total_cents = 100 * len(rungs)
     set_(ticket, "stake", total_cents / 100)
     return ticket
