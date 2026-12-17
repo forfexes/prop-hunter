@@ -100,8 +100,29 @@ class TestMatchupPreview(unittest.TestCase):
                    if k not in {"player_id","fixture_id","opponent","offer_line","direction"}}
         sandbox_enrich([p], {"0022609999": payload})
         self.assertEqual(6, p.features["nba_points_matchup_preview"]["filtered"]["hits"])
+        self.assertEqual("Matchup: ATL Rang 24/30 (Team-Proxy)", p.features["nba_opponent_card_preview_line"])
+        self.assertIsNone(p.features["nba_opponent_matchup_shadow"]["direct_defender"])
         self.assertEqual((0.61, 1.96, 0.62), (p.probability, p.odds, p.features["fair_prob"]))
 
+    def test_exact_private_card_context_does_not_guess_defender(self):
+        from prop_hunter_nba_matchup_preview import shadow_card_line, shadow_matchup
+        fixed = dict(player_id=123, fixture_id="0022609999", player_team="BOS",
+                     opponent="ATL", as_of="2026-12-13T00:00:00Z", tipoff="2026-12-13T01:00:00Z")
+        observed = dict(game_id=fixed["fixture_id"], team="ATL", source="fixture_test",
+                        verified=True, observed_at="2026-12-12T23:40:00Z")
+        lineup = dict(observed, status="confirmed", starter_ids=[1,2,3,4,5])
+        role = dict(observed, team="BOS", player_id=123, role="starter", position="SG",
+                    minutes=33, minutes_kind="provider_projection")
+        direct = dict(observed, player_id=123, defender_id=3,
+                      evidence_kind="documented_direct_assignment")
+        out = shadow_matchup(**fixed, opponent_lineups=[lineup], role_rows=[role],
+                             defender_rows=[dict(direct, observed_at="2026-12-13T01:00:00Z")])
+        self.assertIsNone(out["direct_defender"])
+        self.assertIsNone(shadow_card_line(out))
+        self.assertEqual(33, out["role"]["expected_minutes"])
+        out = shadow_matchup(**fixed, defender_rows=[direct])
+        self.assertEqual("Matchup: direkter Gegenspieler für ATL belegt", shadow_card_line(out))
+        self.assertIsNone(shadow_matchup(**fixed, defender_rows=[direct, dict(direct, defender_id=4)]))
 
 if __name__ == "__main__":
     unittest.main()
