@@ -6,6 +6,7 @@ name: PROP HUNTER NHL Offline Portrait QA
       - prop_hunter_nhl_cards.py
       - prophunter.py
       - test_prop_hunter_nhl_source_aliases.py
+      - test_prop_hunter_nhl_render_isolation.py
       - test_prop_hunter_nhl_production_cards.py
       - prop_hunter_nhl_offline_assets.py
       - prop_hunter_nhl_offline_layout.py
@@ -16,6 +17,7 @@ name: PROP HUNTER NHL Offline Portrait QA
       - prop_hunter_nhl_cards.py
       - prophunter.py
       - test_prop_hunter_nhl_source_aliases.py
+      - test_prop_hunter_nhl_render_isolation.py
       - test_prop_hunter_nhl_production_cards.py
       - prop_hunter_image_cards.py
       - prop_hunter_image_publication_gate.py
@@ -38,7 +40,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pytest cairosvg pillow requests
-      - run: python -m pytest -q test_prop_hunter_nhl_offline_layout.py test_prop_hunter_nhl_offline_assets.py test_prop_hunter_nhl_production_cards.py test_prop_hunter_nhl_source_aliases.py
+      - run: python -m pytest -q test_prop_hunter_nhl_offline_layout.py test_prop_hunter_nhl_offline_assets.py test_prop_hunter_nhl_production_cards.py test_prop_hunter_nhl_source_aliases.py test_prop_hunter_nhl_render_isolation.py
       - run: python prop_hunter_nhl_offline_layout.py
       - run: |
           python - <<'PY'
