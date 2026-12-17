@@ -1,20 +1,67 @@
 {
-  "generated_at": "2026-12-15T07:52:08.832922+00:00",
-  "unresolved": 14,
+  "generated_at": "2026-12-17T12:53:23.314704+00:00",
+  "unresolved": 17,
   "counts": {
-    "awaiting_combo_legs": 1,
-    "no_unique_official_game": 13
+    "no_unique_official_game": 17
   },
   "picks": [
     {
-      "pick_id": "f0a84c7ff98c161ef4824f33e388d6fb",
+      "pick_id": "37175e5497a813dea305383195f7c078",
       "source": "prop_hunter_picks",
-      "date": "2026-12-14",
+      "date": "2026-12-17",
       "league": "NBA",
-      "player": "Alperen Sengun + Zion Williamson",
-      "market": "2-Leg SAFE",
-      "reason": "awaiting_combo_legs",
-      "evidence": null
+      "player": "Trey Lyles",
+      "market": "Points Ladder",
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": null,
+        "quoted_kickoff": "2026-12-17T02:30:00+00:00",
+        "quoted_game": "Los Angeles Lakers @ Minnesota Timberwolves",
+        "loaded_player_rows": 13,
+        "loaded_game_dates": [
+          "2026-11-14",
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-19",
+          "2026-11-21",
+          "2026-11-23",
+          "2026-11-25",
+          "2026-11-27",
+          "2026-11-29",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-06",
+          "2026-12-16"
+        ]
+      }
+    },
+    {
+      "pick_id": "e989a0ed1475995d8ec4bbf2db72699a",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-16",
+      "league": "NBA",
+      "player": "Paul George",
+      "market": "blocks Under 1.5",
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": "1028754357",
+        "quoted_kickoff": "2026-12-17T00:00:00+00:00",
+        "quoted_game": "Washington Wizards @ Boston Celtics",
+        "loaded_player_rows": 11,
+        "loaded_game_dates": [
+          "2026-11-15",
+          "2026-11-16",
+          "2026-11-18",
+          "2026-11-21",
+          "2026-11-24",
+          "2026-11-27",
+          "2026-11-29",
+          "2026-12-02",
+          "2026-12-05",
+          "2026-12-08",
+          "2026-12-11"
+        ]
+      }
     },
     {
       "pick_id": "5d7dd3eaf8bc698c83848f1502999f5a",
@@ -334,37 +381,101 @@
       }
     },
     {
-      "pick_id": "869bb6b2ceb96953b933214683c6a2f6",
+      "pick_id": "310b4b6352b9f6ae94e3bc1b619260f9",
       "source": "history_leg",
-      "date": "2026-12-14",
+      "date": "2026-12-17",
       "league": "NBA",
-      "player": "Alperen Sengun",
-      "market": "Points Over 18.5",
+      "player": "Trey Lyles",
+      "market": "Points Under 11.5",
       "reason": "no_unique_official_game",
       "evidence": {
         "quoted_game_id": null,
-        "quoted_kickoff": "2026-12-15 01:40:00+00:00",
-        "quoted_game": "NY Knicks @ HOU Rockets",
-        "loaded_player_rows": 10,
+        "quoted_kickoff": "2026-12-17 02:30:00+00:00",
+        "quoted_game": "Los Angeles Lakers @ Minnesota Timberwolves",
+        "loaded_player_rows": 13,
         "loaded_game_dates": [
-          "2026-11-15",
+          "2026-11-14",
           "2026-11-16",
-          "2026-11-18",
-          "2026-11-20",
+          "2026-11-17",
+          "2026-11-19",
+          "2026-11-21",
           "2026-11-23",
           "2026-11-25",
-          "2026-11-28",
-          "2026-11-30",
+          "2026-11-27",
+          "2026-11-29",
           "2026-12-01",
-          "2026-12-06"
+          "2026-12-02",
+          "2026-12-06",
+          "2026-12-16"
+        ]
+      }
+    },
+    {
+      "pick_id": "7e5cd007f0d6638f2c3d8f7d01181b10",
+      "source": "history_leg",
+      "date": "2026-12-17",
+      "league": "NBA",
+      "player": "Trey Lyles",
+      "market": "Points Under 10.5",
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": null,
+        "quoted_kickoff": "2026-12-17 02:30:00+00:00",
+        "quoted_game": "Los Angeles Lakers @ Minnesota Timberwolves",
+        "loaded_player_rows": 13,
+        "loaded_game_dates": [
+          "2026-11-14",
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-19",
+          "2026-11-21",
+          "2026-11-23",
+          "2026-11-25",
+          "2026-11-27",
+          "2026-11-29",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-06",
+          "2026-12-16"
+        ]
+      }
+    },
+    {
+      "pick_id": "8fff867d07780f11783cc3988dccee43",
+      "source": "history_leg",
+      "date": "2026-12-17",
+      "league": "NBA",
+      "player": "Trey Lyles",
+      "market": "Points Under 9.5",
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": null,
+        "quoted_kickoff": "2026-12-17 02:30:00+00:00",
+        "quoted_game": "Los Angeles Lakers @ Minnesota Timberwolves",
+        "loaded_player_rows": 13,
+        "loaded_game_dates": [
+          "2026-11-14",
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-19",
+          "2026-11-21",
+          "2026-11-23",
+          "2026-11-25",
+          "2026-11-27",
+          "2026-11-29",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-06",
+          "2026-12-16"
         ]
       }
     }
   ],
   "history_pending_counts": {
-    "kombis": 5
+    "kombis": 5,
+    "picks": 1
   },
-  "history_pending_total": 5,
+  "history_pending_total": 6,
   "history_pending": [
     {
       "group": "kombis",
@@ -395,10 +506,17 @@
       "id": null
     },
     {
+      "group": "picks",
+      "date": "2026-12-16",
+      "player": "Paul George",
+      "market": "blocks Under 1.5",
+      "id": null
+    },
+    {
       "group": "kombis",
-      "date": "2026-12-14",
-      "player": "Alperen Sengun + Zion Williamson",
-      "market": "2-Leg SAFE",
+      "date": "2026-12-17",
+      "player": "Trey Lyles",
+      "market": "Points Ladder",
       "id": null
     }
   ]

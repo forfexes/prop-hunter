@@ -82,7 +82,7 @@ class GateTests(unittest.TestCase):
         a = leg("QA-A", "Boston Celtics @ New York Knicks", "east")
         b = leg("QA-A", a["game"], "east", point=25.5)
         ticket = N(type="ladder", player="QA-A", features={}, leg_details=[a, b],
-                   picks=[N(point=x["point"], odds=x["odds"], stake=.5) for x in (a,b)])
+                   picks=[N(point=x["point"], odds=x["odds"], market=x["market"], direction=x["direction"], stake=.5) for x in (a,b)])
         self.assertEqual(audit_publishable_tips([ticket])[0], [ticket])
         self.assertEqual(ticket.stake, 2.0)
         self.assertEqual([r.stake for r in ticket.picks], [1.0, 1.0])

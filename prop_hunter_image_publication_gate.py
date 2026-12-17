@@ -134,7 +134,8 @@ def _nba_binary_owner_quality(pick, odds, prob, edge):
 
 
 def single_price_policy(pick):
-    """Apply only a regular Single's price range; delegate NBA binary evidence."""
+    """Apply the regular Single range; preserve dedicated NBA binary/MLB HR lanes."""
+    import re
     try:
         odds = float(_pick_value(pick, "odds"))
     except (TypeError, ValueError, OverflowError):
@@ -153,6 +154,14 @@ def single_price_policy(pick):
                                        model_field("edge_pct"))
     if special is not None:
         return special
+    # Owner-confirmed exception: the existing MLB HR selection rules remain in
+    # charge. This exception is market- and sport-specific, not a longshot bypass.
+    sport = str(_pick_value(pick, "source_sport") or _pick_value(pick, "sport") or "").strip().casefold()
+    market = re.sub(r"[_-]+", " ", str(_pick_value(pick, "market") or "").strip().casefold())
+    direction = str(_pick_value(pick, "direction") or "").strip().casefold()
+    if (sport in {"mlb", "baseball_mlb"} and direction in {"over", "yes"}
+            and re.fullmatch(r"(?:batter +)?(?:home runs?|hr)(?: +(?:yes|over +0[.,]5))?", market)):
+        return (True, "mlb_hr_dedicated_price_policy") if odds > 1 else (False, "single_invalid_price")
     if 1.70 <= odds <= 3.00:
         return True, "regular_single_price_valid"
     return False, "single_odds_outside_1_70_to_3_00"

@@ -51,14 +51,38 @@ def apply_ladder_stakes(ticket, *, require_details=False):
     if (details or require_details) and (len(details) != len(rungs) or
             not all(isinstance(row, dict) for row in details)):
         raise ValueError("Ladder rung/detail mismatch")
-    if require_details:
-        for rung, detail in zip(rungs, details):
+    if details or require_details:
+        # Validate *all* pairs before mutating anything. The production builder
+        # emits the same label, direction, exact line and observed decimal price.
+        def number(row, field):
             try:
-                if any(Decimal(str(get(rung, key))) != Decimal(str(get(detail, key)))
-                       for key in ("point", "odds")):
-                    raise ValueError("Ladder line/price disagreement")
-            except InvalidOperation as exc:
+                result = Decimal(str(get(row, field)))
+            except (InvalidOperation, ValueError, TypeError) as exc:
                 raise ValueError("Ladder line or price missing") from exc
+            if not result.is_finite():
+                raise ValueError("Nonfinite ladder line or price")
+            return result
+
+        def text(row, field):
+            return " ".join(str(get(row, field) or "").casefold().split())
+
+        seen = set()
+        for rung, detail in zip(rungs, details):
+            point, odds = number(rung, "point"), number(rung, "odds")
+            if odds <= 1 or point != number(detail, "point") or odds != number(detail, "odds"):
+                raise ValueError("Ladder line/price disagreement")
+            market, direction = text(rung, "market"), text(rung, "direction")
+            if (not market or direction not in {"over", "under", "yes", "no"}
+                    or market != text(detail, "market") or direction != text(detail, "direction")):
+                raise ValueError("Ladder market/direction disagreement")
+            if text(rung, "bookmaker") and text(detail, "bookmaker") and text(rung, "bookmaker") != text(detail, "bookmaker"):
+                raise ValueError("Ladder bookmaker disagreement")
+            # The upstream audit already requires one player, game and market.
+            # Distinct objects or differently priced copies of one line are not
+            # distinct stages of that market.
+            if point in seen:
+                raise ValueError("Duplicate ladder line")
+            seen.add(point)
     if len({id(row) for row in rungs}) != len(rungs):
         raise ValueError("Duplicate ladder rung")
     for row in rungs + details:
