@@ -1,0 +1,60 @@
+name: Prop Hunter exact original replay
+on:
+  workflow_dispatch:
+    inputs:
+      offset:
+        description: "First original card offset (max five scanned); no identifiers"
+        required: true
+        type: number
+      positions:
+        description: "Optional: 1–20 explicit ascending archive positions, comma-separated; set offset to 0"
+        required: false
+        type: string
+      reviewed_positions:
+        description: "Apply only: repeat positions after excluding ALL prior confirmed or uncertain edits"
+        required: false
+        type: string
+      mode:
+        description: "Only apply after checking dry-run on the same revision"
+        required: true
+        type: choice
+        default: dry-run
+        options: [dry-run, apply]
+      approval:
+        description: "Paste the dry-run approval digest for this exact batch (apply only)"
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: prop-hunter-history-writer
+  cancel-in-progress: false
+jobs:
+  original-replay:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preview bounded original page
+        if: inputs.mode == 'dry-run'
+        env:
+          REPLAY_POSITIONS: ${{ inputs.positions }}
+          REPLAY_OFFSET: ${{ inputs.offset }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: python -B prop_hunter_original_replay_runner.py --offset "$REPLAY_OFFSET" --positions "$REPLAY_POSITIONS"
+      - name: Apply only the approved original page
+        if: inputs.mode == 'apply'
+        env:
+          REPLAY_MODE: apply
+          REPLAY_POSITIONS: ${{ inputs.positions }}
+          REPLAY_OFFSET: ${{ inputs.offset }}
+          REPLAY_REVIEWED_POSITIONS: ${{ inputs.reviewed_positions }}
+          REPLAY_APPROVAL: ${{ inputs.approval }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python -B prop_hunter_original_replay_runner.py --offset "$REPLAY_OFFSET" --positions "$REPLAY_POSITIONS"

@@ -4,23 +4,22 @@ from pathlib import Path
 import re
 import unittest
 from types import SimpleNamespace as NS
+from typing import Any, Optional, Tuple
 
 
 class FormulaCaptionTests(unittest.TestCase):
     def setUp(self):
         tree = ast.parse(Path(__file__).with_name("prophunter_results.py").read_text())
-        names = {"_nba_formula_photo", "_nba_formula_caption", "_edit_message"}
+        names = {"_nba_formula_photo", "_nba_formula_caption", "_edit_message",
+                 "_norm", "_to_float", "_result_status", "_result_pick", "_commence_dt",
+                 "_line_of_pick", "_side_of_pick", "_signature", "_result_context",
+                 "_fixture_compatible", "_match_result", "_grade_from_actual", "_status_icon"}
         functions = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in names]
         self.requests = []
-        self.env = dict(Any=object, re=re, CLOSED={"win", "loss"}, TG_TOKEN="test", TG_CHAT="",
+        self.env = dict(Any=Any, Optional=Optional, Tuple=Tuple, datetime=datetime, timezone=timezone,
+                        re=re, CLOSED={"win", "won", "loss", "lost", "push", "void"}, TG_TOKEN="test", TG_CHAT="",
                         TIMEOUT=2, _EDIT_STATE={}, os=NS(getenv=lambda k, d: "0" if "DELAY" in k else d),
-                        requests=NS(post=self.record), _status_icon=lambda s: {"win":"✅","loss":"❌"}.get(s),
-                        _norm=lambda s: str(s or "").lower().replace("_"," "),
-                        _commence_dt=lambda x: x.get("commence_time"),
-                        _signature=lambda x: (x["player"], x["market"], x["point"], x["direction"]),
-                        _to_float=lambda x: float(x) if x is not None else None,
-                        _result_status=lambda x: x["result"], _result_pick=lambda x: x["pick_raw"],
-                        _match_result=lambda x, *args: self.official.get(x["player"]))
+                        requests=NS(post=self.record))
         exec(compile(ast.Module(body=functions,type_ignores=[]),"settle","exec"),self.env)
         originals = [dict(player=p, sport="NBA", market="Points", point=20.5, direction="over",
                           commence_time="2026-10-01T00:00:00Z", game="Away @ Home") for p in ("A","B")]
@@ -37,7 +36,14 @@ class FormulaCaptionTests(unittest.TestCase):
         return NS(status_code=200, json=lambda: dict(ok=True, result=dict(message_id=2, chat={"id": -3}, photo=[{}], caption=kwargs["json"]["caption"])))
 
     def caption(self):
-        return self.env["_nba_formula_caption"](self.card,self.linked,{("combo","c")},{},{})
+        # Exercise the real matcher. A reused key with incompatible fixture
+        # data is still rejected by the production lookup and caption gate.
+        by_signature = {}
+        for row in self.official.values():
+            raw = row["pick_raw"]
+            day, event = self.env["_result_context"](raw)
+            by_signature[(self.env["_signature"](raw), day, event)] = row
+        return self.env["_nba_formula_caption"](self.card,self.linked,{("combo","c")},{},by_signature)
 
     def test_caption_route_preserves_photo(self):
         self.assertTrue(self.env["_nba_formula_photo"](self.card,self.linked))
@@ -55,6 +61,8 @@ class FormulaCaptionTests(unittest.TestCase):
 
     def test_requires_exact_original_link_and_fixture(self):
         self.card["combo_ids"]=["other"]
+        self.assertIsNone(self.caption())
+        self.card["combo_ids"]="c"
         self.assertIsNone(self.caption())
         self.card["combo_ids"]=["c"]
         self.official["B"]["pick_raw"]["game"]="Other @ Home"
@@ -89,9 +97,9 @@ class FormulaCaptionTests(unittest.TestCase):
         self.assertIsNone(self.caption())
 
     def test_utf16_budget(self):
-        self.card["image_pick"]["leg_details"][0]["market"] = "🏀" * 550
-        self.linked["settlement_legs"][0]["market"] = "🏀" * 550
-        self.official["A"]["pick_raw"]["market"] = "🏀" * 550
+        # Keep a valid normalized player and stat signature while exceeding
+        # Telegram's UTF-16 caption limit with non-BMP display characters.
+        self.card["image_pick"]["leg_details"][0]["player"] = "A" + "🏀" * 550
         self.assertIsNone(self.caption())
 
     def test_telegram_ack_caption_must_match(self):
@@ -99,3 +107,58 @@ class FormulaCaptionTests(unittest.TestCase):
             status_code=200, json=lambda: dict(ok=True, result=dict(
                 message_id=2, chat={"id": -3}, photo=[{}], caption="Different"))))
         self.assertFalse(self.env["_edit_message"](2,self.caption(),"-3",force_original_caption=True))
+
+    def test_identical_caption_http_400_is_not_a_confirmed_receipt(self):
+        self.env["requests"] = NS(post=lambda *args, **kwargs: NS(
+            status_code=400, text="Bad Request: message is not modified"))
+        self.assertFalse(self.env["_edit_message"](2,self.caption(),"-3",force_original_caption=True))
+        self.assertEqual(self.env["_EDIT_STATE"]["reason"], "telegram_caption_ack_unverified")
+        self.assertFalse(self.env["_EDIT_STATE"]["unchanged"])
+
+    def test_official_kickoff_must_match_even_inside_matcher_tolerance(self):
+        self.official["B"]["pick_raw"]["commence_time"] = "2026-10-01T00:15:00Z"
+        self.assertIsNone(self.caption())
+
+    def test_missing_or_conflicting_direction_fails_closed(self):
+        orig = self.card["image_pick"]["leg_details"][0]
+        del orig["direction"]
+        self.assertIsNone(self.caption())
+        orig.update(direction="over", side="under")
+        self.assertIsNone(self.caption())
+
+    def test_duplicate_leg_and_nonfinite_line_rejected(self):
+        originals = self.card["image_pick"]["leg_details"]
+        original_b = originals[1]
+        originals[1] = dict(originals[0])
+        self.linked["settlement_legs"][1] = dict(self.linked["settlement_legs"][0])
+        self.assertIsNone(self.caption())
+        originals[1] = original_b
+        originals[0]["point"] = float("inf")
+        self.assertIsNone(self.caption())
+
+    def test_grade_and_parent_outcome_must_match_actuals(self):
+        self.official["B"]["actual_value"] = 10
+        self.linked["settlement_legs"][1]["actual_value"] = 10
+        self.assertIsNone(self.caption())
+        self.official["B"]["result"] = "loss"
+        self.linked["settlement_legs"][1]["result"] = "loss"
+        self.assertIsNone(self.caption())  # stale parent win
+        self.linked["result"] = "loss"
+        self.assertIn("🏁 Auswertung: ❌", self.caption())
+
+    def test_missing_formula_and_wrong_quote_are_not_recovered(self):
+        image = self.card["image_pick"]
+        image["calculated_display_quote"] = 2.6
+        self.assertIsNone(self.caption())
+        del self.linked["calculated_display_quote"]
+        self.assertIsNone(self.caption())
+
+    def test_formula_caption_requires_explicit_chat_even_if_default_exists(self):
+        self.env["TG_CHAT"] = "-3"
+        self.assertFalse(self.env["_edit_message"](2,self.caption(),force_original_caption=True))
+        self.assertFalse(self.requests)
+
+    def test_unexplained_void_cannot_be_rendered_as_a_numeric_result(self):
+        self.official["B"]["result"] = "void"
+        self.linked["settlement_legs"][1]["result"] = "void"
+        self.assertIsNone(self.caption())

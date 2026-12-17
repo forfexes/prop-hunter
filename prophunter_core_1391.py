@@ -250,7 +250,7 @@ class LadderLeg(BaseModel):
     edge_pct:Optional[float]=None; bookmaker:Optional[str]=None
 class Pick(BaseModel):
     model_config = ConfigDict(extra="allow")
-    type:PickType; odds:float=Field(gt=1); stake:float=Field(ge=0,le=5)
+    type:PickType; odds:float=Field(gt=1); stake:float=Field(ge=0,le=6)
     tier:Optional[int]=None; emoji:Optional[str]=None; player:Optional[str]=None
     team:Optional[str]=None; market:Optional[str]=None
     direction:Optional[Literal["over","under","yes","no"]]=None
@@ -260,7 +260,11 @@ class Pick(BaseModel):
     ev:Optional[float]=None; edge_pct:Optional[float]=None
     @field_validator("stake")
     @classmethod
-    def cap(cls,v): return round(min(v,5.0),2)
+    def cap(cls,v,info):
+        # Only a six-rung Ladder may have a six-unit ticket total.
+        if v > 5.0 and info.data.get("type") != "ladder":
+            raise ValueError("Non-ladder stake exceeds 5u")
+        return round(v,2)
 class HistoricalPick(BaseModel):
     date:str; player:str; team:str; market:str; sport:str; odds:float; stake:float
     direction:Optional[str]=None; probability:Optional[float]=None; dedup_key:str
@@ -1309,7 +1313,7 @@ def enrich_gamelogs_fairprob(props: list) -> list:
     _binary_full_rows = {}
     try:
         wanted_names = sorted({norm_name(getattr(p, "player", "")) for p in props if getattr(p, "player", None)})
-        cols = ("normalized_name,league,season,game_id,game_date,raw,source,points,rebounds,assists,threes_made,"
+        cols = ("normalized_name,league,season,game_id,game_date,raw,source,minutes,points,rebounds,assists,threes_made,"
                 "double_double,triple_double,home_runs,pitcher_hits_allowed,"
                 "strikeouts_batter,pitcher_strikeouts,total_bases,rbi,walks_batter,"
                 "steals,blocks,stolen_bases,hits,runs,receptions,receiving_yards,targets,"
@@ -1413,8 +1417,10 @@ def enrich_gamelogs_fairprob(props: list) -> list:
             feats.update(form_context(rows0, sport_label, reference))
             feats["form_current_games"] = n_current
             feats["form_prev_season_games"] = prev_used
+            feats.pop("nba_binary_l15_game_ids", None)
+            feats.pop("nba_binary_l15_market", None)
             p.features = feats
-            if cache_k not in _GAMELOG_CACHE:
+            if binary or cache_k not in _GAMELOG_CACHE:
                 vals0 = []
                 for row in fast_rows:
                     if stat in COMBO_STATS:
@@ -1455,6 +1461,18 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                 continue
             # Double/Triple-Double: Rate = Anteil Spiele mit DD (Linie ignoriert, ist ja Ja/Nein)
             if stat in ("double_double", "triple_double"):
+                if sport_label == "NBA" and n == len(fast_rows) == 15 and all(v in (0., 1.) for v in vals):
+                    distinct_ids = [str(row.get("game_id") or "") for row in fast_rows]
+                    days = [str(row.get("game_date") or "")[:10] for row in fast_rows]
+                    ids, unknown = _binary_history_identity(fast_rows, sport_label)
+                    from prop_hunter_form_quality import numeric
+                    if (not unknown and len(ids) == 1 and len(set(days)) == 15
+                            and all(day and day < str(reference)[:10] for day in days)
+                            and all(re.fullmatch(r"[0-9]+", gid) for gid in distinct_ids)
+                            and len(set(distinct_ids)) == 15
+                            and all((numeric(row.get("minutes")) or 0) > 0 for row in fast_rows)):
+                        feats["nba_binary_l15_game_ids"] = distinct_ids
+                        feats["nba_binary_l15_market"] = stat.replace("_", " ")
                 dd_rate = sum(vals) / n
                 feats = getattr(p, "features", None) or {}
                 old = feats.get("fair_prob")
@@ -5876,9 +5894,8 @@ def run(dry_run=False,sport_filter=None):
     confirmed_starts=enrich_verified_tipoffs(picks,props)
     log.info("verified NBA ticket kickoffs recovered=%d from exact source game/player keys",
              confirmed_starts)
-    # Global flat stake applies to every published ticket, including ladders,
-    # builders and lotteries.  Apply before rendering AND persistence so that
-    # settlement profit uses the same stake shown in Telegram.
+    # Flat stake for non-ladders only; the final audit validates and normalizes
+    # each new ladder independently before rendering and persistence.
     _flat_all = os.getenv("PH_FLAT_ALL_STAKE", "1.0").strip()
     if _flat_all:
         try:
@@ -5887,15 +5904,23 @@ def run(dry_run=False,sport_filter=None):
                 raise ValueError("flat stake outside 0..5")
             from prop_hunter_stake_policy import apply_flat_ticket_stake
             for _ticket in picks:
-                # One published 1u ticket -> ALL its rung stakes must add up to
-                # the same unit displayed in the Telegram premium card and
-                # settled in the bankroll. Previously legs still said 0.05u.
+                if _ticket.type == "ladder":
+                    continue  # Audit owns ladder validation and stake normalization.
                 if calculated_combo_quote(_ticket) is None:
                     apply_flat_ticket_stake(_ticket, _stake_all)
                 else:
                     _ticket.stake=0.0
         except (ValueError, TypeError) as _stake_exc:
             raise RuntimeError("Invalid PH_FLAT_ALL_STAKE") from _stake_exc
+    from prop_hunter_final_audit import audit_publishable_tips
+    picks, rejected_publication, publication_audit = audit_publishable_tips(picks)
+    log.info("Final Telegram evidence audit: eligible=%d rejected=%s",
+             len(picks), rejected_publication)
+    for entry in publication_audit:
+        log.debug("Telegram tip evidence: %s", entry)
+    if not picks:
+        log.info("NO_QUALIFIED_PICKS at FINAL EVIDENCE AUDIT; no Telegram delivery attempted")
+        return
     # Verify each enabled league's renderer, image and quote before sending.
     # Filter BEFORE both Telegram transport and history persistence; otherwise
     # a text-only/deferred pick would be falsely recorded as posted.

@@ -83,6 +83,90 @@ def _pick_value(pick, key, default=None):
     return pick.get(key, default) if isinstance(pick, dict) else getattr(pick, key, default)
 
 
+def _nba_binary_owner_quality(pick, odds, prob, edge):
+    import re
+    from prop_hunter_form_quality import publication_rejection
+    sport = str(_pick_value(pick, "source_sport") or _pick_value(pick, "sport") or "").upper()
+    if sport != "NBA":
+        return None
+    market = re.sub(r"[_‐‑–-]+", " ", str(_pick_value(pick, "market") or "").lower())
+    match = re.fullmatch(r"\s*(double double|triple double)(?:[\s:]+(yes|no|over\s+0[.,]5|under\s+0[.,]5))?\s*", market)
+    if not match:
+        if re.search(r"\b(?:double double|triple double)\b", market):
+            return False, "nba_binary_unverified_market"
+        return None
+    special, side = match.groups()
+    f = _pick_value(pick, "features", {}) or {}
+    direction = str(_pick_value(pick, "direction") or "").lower().strip()
+    selection = str(f.get("selection") or _pick_value(pick, "selection") or "").lower().strip()
+    if (direction not in {"yes", "over"} or (side or "").startswith(("no", "under"))
+            or selection in {"no", "under"}):
+        return False, "nba_binary_unverified_yes"
+    point = _pick_value(pick, "point")
+    if point is not None and str(point) not in {"0.5", ".5"}:
+        return False, "nba_binary_wrong_line"
+    if (f.get("odds_observed") is not True or not (f.get("bookmaker") or _pick_value(pick,"bookmaker"))
+            or not f.get("source")):
+        return False, "nba_binary_price_unverified"
+    reason = publication_rejection(f, point, direction)
+    games = f.get("nba_binary_l15_game_ids")
+    if (reason or not isinstance(games, (list, tuple)) or len(games) != 15
+            or not all(isinstance(k, str) and re.fullmatch(r"[0-9]+", k) for k in games)
+            or len(set(games)) != 15 or f.get("nba_binary_l15_market") != special):
+        return False, reason or "nba_binary_distinct_l15_missing"
+    try:
+        hits = float(f["gamelog_l15_hits"])
+        rate = float(f["gamelog_dd_rate"])
+    except (KeyError, ValueError, TypeError, OverflowError):
+        return False, "nba_binary_invalid_model"
+    if not math.isfinite(rate) or abs(rate - round(hits / 15, 3)) > 1e-6 or odds <= 1:
+        return False, "nba_binary_invalid_model"
+    expected = max(.01, min(.98, rate))
+    expected_edge = 100 * (expected - 1 / odds)
+    if abs(prob - expected) > .000051 or abs(edge - expected_edge) > .00501:
+        return False, "nba_binary_model_mismatch"
+    is_triple = special == "triple double"
+    if expected < (.04 if is_triple else .28):
+        return False, "ddtd_prob"
+    if expected_edge < (4.0 if is_triple else 2.0):
+        return False, "ddtd_edge"
+    return True, "nba_binary_minimums_passed"
+
+
+def single_price_policy(pick):
+    """Apply the regular Single range; preserve dedicated NBA binary/MLB HR lanes."""
+    import re
+    try:
+        odds = float(_pick_value(pick, "odds"))
+    except (TypeError, ValueError, OverflowError):
+        return False, "single_invalid_price"
+    if not math.isfinite(odds):
+        return False, "single_invalid_price"
+    # A finite sentinel cannot pass the NBA binary probability/edge checks.
+    def model_field(name):
+        try:
+            v = float(_pick_value(pick, name))
+            return v if math.isfinite(v) else -1.0
+        except (TypeError, ValueError, OverflowError):
+            return -1.0
+
+    special = _nba_binary_owner_quality(pick, odds, model_field("probability"),
+                                       model_field("edge_pct"))
+    if special is not None:
+        return special
+    # Owner-confirmed exception: the existing MLB HR selection rules remain in
+    # charge. This exception is market- and sport-specific, not a longshot bypass.
+    sport = str(_pick_value(pick, "source_sport") or _pick_value(pick, "sport") or "").strip().casefold()
+    market = re.sub(r"[_-]+", " ", str(_pick_value(pick, "market") or "").strip().casefold())
+    direction = str(_pick_value(pick, "direction") or "").strip().casefold()
+    if (sport in {"mlb", "baseball_mlb"} and direction in {"over", "yes"}
+            and re.fullmatch(r"(?:batter +)?(?:home runs?|hr)(?: +(?:yes|over +0[.,]5))?", market)):
+        return (True, "mlb_hr_dedicated_price_policy") if odds > 1 else (False, "single_invalid_price")
+    if 1.70 <= odds <= 3.00:
+        return True, "regular_single_price_valid"
+    return False, "single_odds_outside_1_70_to_3_00"
+
+
 def owner_single_quality(pick):
     """Final NBA Single minimums; rescue and AI picks share the SAME gate.
 
@@ -100,6 +184,9 @@ def owner_single_quality(pick):
         return False, "single_minimums_missing_observed_model"
     if not (math.isfinite(odds) and math.isfinite(prob) and math.isfinite(edge)):
         return False, "single_minimums_nonfinite"
+    special = _nba_binary_owner_quality(pick, odds, prob, edge)
+    if special is not None:
+        return special
     if not 1.70 <= odds <= 3.00:
         return False, "single_odds_outside_1_70_to_3_00"
     if not 0.67 <= prob <= 1.0:

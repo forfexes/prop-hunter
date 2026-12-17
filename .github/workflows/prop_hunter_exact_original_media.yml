@@ -1,0 +1,49 @@
+name: Prop Hunter exact original photo repair
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Exact original chat_id:message_id (one proven single)"
+        required: true
+        type: string
+      caption_sha:
+        description: "SHA-256 of the independently reviewed current Telegram caption"
+        required: true
+        type: string
+      approval:
+        description: "Empty for dry run; exact dry-run digest to apply once"
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: prop-hunter-history-writer
+  cancel-in-progress: false
+jobs:
+  exact-original-media:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PH_MEDIA_TARGET: ${{ inputs.target }}
+      PH_MEDIA_CAPTION_SHA: ${{ inputs.caption_sha }}
+      PH_MEDIA_APPROVAL: ${{ inputs.approval }}
+      PH_NHL_PREMIUM_CARDS: "1"
+      PH_NFL_PREMIUM_CARDS: "1"
+      PH_MASTER_CARDS: "1"
+      PH_MASTER_SETTLE_IMAGE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pillow cairosvg pytest requests
+      - run: python -m pytest -q test_prop_hunter_original_media_repair.py
+      - if: inputs.approval == ''
+        run: python prop_hunter_original_media_repair.py
+      - if: inputs.approval != ''
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python prop_hunter_original_media_repair.py --apply
