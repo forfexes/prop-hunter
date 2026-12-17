@@ -463,6 +463,24 @@ def inherit_leg_context(leg: Dict[str, Any], context_rows) -> Dict[str, Any]:
 _HISTORY_FIXTURE_KEYS = ("game", "event_id", "game_id", "source_game_id")
 
 
+def _history_fixture_conflict(row: dict) -> bool:
+    raw = row.get("raw") if isinstance(row.get("raw"), dict) else {}
+    for key in _HISTORY_FIXTURE_KEYS + ("source_event_id",):
+        if row.get(key) and raw.get(key):
+            left, right = str(row[key]).strip(), str(raw[key]).strip()
+            if (norm_name(left) != norm_name(right) if key == "game" else left != right):
+                return True
+    if row.get("commence_time") and raw.get("commence_time"):
+        try:
+            left, right = (datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+                           for v in (row["commence_time"], raw["commence_time"]))
+            if left != right:
+                return True
+        except (TypeError, ValueError):
+            return True
+    return False
+
+
 def _history_fixture_fields(row: dict) -> dict:
     """Extract a real fixture, not routing titles like SAFE or MULTI-GAME."""
     raw = row.get("raw") if isinstance(row.get("raw"), dict) else {}
@@ -485,7 +503,7 @@ def _history_fixture_overlap(a: dict, b: dict) -> tuple:
 
 def _history_parent_fixture_allowed(combo: dict, legs: list, parent: dict) -> bool:
     """Parent fixture is evidence only for a proven single-game ticket."""
-    if not parent:
+    if not parent or _history_fixture_conflict(combo) or any(_history_fixture_conflict(leg) for leg in legs):
         return False
     features = combo.get("features") if isinstance(combo.get("features"), dict) else {}
     scope = str(combo.get("combo_scope") or features.get("combo_scope") or "").strip().lower()
@@ -516,6 +534,8 @@ def _history_leg_clock(leg: dict, context_rows: list) -> None:
     for candidate in context_rows:
         if str(candidate.get("sent_date") or candidate.get("date") or candidate.get("created_at") or "")[:10] != day:
             continue
+        if _history_fixture_conflict(candidate):
+            continue
         matches, conflict = _history_fixture_overlap(fixture, _history_fixture_fields(candidate))
         if matches and not conflict:
             raw = candidate.get("raw") if isinstance(candidate.get("raw"), dict) else {}
@@ -545,8 +565,12 @@ def select_settlement_picks(limit: int = 5000) -> List[Dict[str, Any]]:
                 if not isinstance(detail, dict):
                     continue
                 leg = dict(detail)
+                if _history_fixture_conflict(leg):
+                    continue
                 if combo.get("type") == "ladder" and i < len(rungs) and isinstance(rungs[i], dict):
                     rung = rungs[i]
+                    if _history_fixture_conflict(rung):
+                        continue
                     _, conflict = _history_fixture_overlap(
                         _history_fixture_fields(leg), _history_fixture_fields(rung))
                     if conflict:

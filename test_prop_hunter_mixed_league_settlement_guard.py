@@ -33,3 +33,26 @@ def test_mismatched_legs_cannot_use_nba_original():
 if __name__ == "__main__":
     test_mismatched_legs_cannot_use_nba_original()
     print("MIXED-LEAGUE ORIGINAL IMAGE AND SETTLEMENT BLOCK: PASS")
+
+
+def test_exact_delayed_lyles_fixture_requires_unique_reviewed_espn_row():
+    from prop_hunter_settler import build_log_index, find_gamelog, result_for_value
+    base = {"league": "NBA", "player_name": "Trey Lyles",
+            "game": "Los Angeles Lakers @ Minnesota Timberwolves",
+            "date": "2026-12-17", "commence_time": "2026-12-17T02:30:00+00:00",
+            "direction": "under"}
+    log = {"league": "NBA", "player_name": "Trey Lyles", "team": "Minnesota Timberwolves",
+           "source": "espn_summary", "game_id": "401910129", "game_date": "2026-12-16",
+           "minutes": 26, "points": 21, "raw": {"start_time_utc": "2026-12-17T02:47Z"}}
+    for line in (11.5, 10.5, 9.5):
+        pick = dict(base, market=f"points under {line}", line=line)
+        assert find_gamelog(pick, [log], log_index=build_log_index([log])) == log
+        assert result_for_value(log["points"], line, "under") == "loss"
+        assert find_gamelog(pick, [log, log]) is None
+        assert find_gamelog(pick, [dict(log, game_id="401910130")]) is None
+        assert find_gamelog(pick, [dict(log, source="unverified")]) is None
+        assert find_gamelog(dict(pick, game="Another fixture"), [log]) is None
+        assert find_gamelog(dict(pick, commence_time="2099-12-17T02:30:00Z"), [log]) is None
+        assert find_gamelog(dict(pick, line=8.5), [log]) is None
+    parent = dict(base, market="Points Ladder", line=11.5)
+    assert find_gamelog(parent, [log]) == log

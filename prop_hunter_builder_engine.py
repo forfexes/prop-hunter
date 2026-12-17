@@ -582,7 +582,7 @@ def _real_ladders(props: Iterable[Any], PickCls: Any, LadderLegCls: Any, selecte
             row = item["prop"]
             label = _display_line(base, direction, item["point"], getattr(row, "market", ""))
             ladder_legs.append(LadderLegCls(
-                market=label, odds=round(item["odds"], 2), stake=item["stake"],
+                market=label, odds=item["odds"], stake=item["stake"],
                 point=item["point"], direction=direction,
                 probability=item["probability"], edge_pct=round(item["edge"] * 100, 1),
                 bookmaker=book,

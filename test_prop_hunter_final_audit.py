@@ -35,6 +35,29 @@ class GateTests(unittest.TestCase):
         td.features["odds_observed"] = False
         self.assertEqual(audit_publishable_tips([td])[1], {"single_missing_observed_bookmaker": 1})
 
+    def test_normal_single_bounds(self):
+        for sport in ("NBA", "WNBA", "NHL", "NFL", "MLB"):
+            for quote in (1.24, 1.699, 3.001, 7.5):
+                pick = single()
+                pick.sport, pick.odds = sport, quote
+                self.assertEqual(audit_publishable_tips([pick])[1],
+                                 {"single_odds_outside_1_70_to_3_00": 1})
+            for quote in (1.70, 3.00):
+                pick = single()
+                pick.sport, pick.odds = sport, quote
+                self.assertEqual(audit_publishable_tips([pick])[0], [pick])
+
+    def test_nba_triple_double_uses_its_separate_evidence_rule(self):
+        pick = single()
+        pick.market, pick.direction, pick.point, pick.odds = "Triple Double", "yes", .5, 7.5
+        pick.features.update(gamelog_l15_line=.5, gamelog_l15_hits=3,
+                             gamelog_dd_rate=.2, nba_binary_l15_market="triple double",
+                             nba_binary_l15_game_ids=[str(i) for i in range(15)])
+        pick.probability, pick.edge_pct = .2, round(100 * (.2 - 1 / 7.5), 2)
+        self.assertEqual(audit_publishable_tips([pick])[1], {})
+        pick.features["nba_binary_l15_game_ids"][0] = "1"
+        self.assertEqual(audit_publishable_tips([pick])[1], {"nba_binary_distinct_l15_missing": 1})
+
     def test_redacted_conflict_and_form_errors(self):
         wrong, partial = single(), single()
         wrong.team = "Philadelphia 76ers"
@@ -58,8 +81,12 @@ class GateTests(unittest.TestCase):
     def test_ladder_requires_its_own_rungs_not_bookmaker_total(self):
         a = leg("QA-A", "Boston Celtics @ New York Knicks", "east")
         b = leg("QA-A", a["game"], "east", point=25.5)
-        ticket = N(type="ladder", player="QA-A", features={}, leg_details=[a, b])
+        ticket = N(type="ladder", player="QA-A", features={}, leg_details=[a, b],
+                   picks=[N(point=x["point"], odds=x["odds"], market=x["market"], direction=x["direction"], stake=.5) for x in (a,b)])
         self.assertEqual(audit_publishable_tips([ticket])[0], [ticket])
+        self.assertEqual(ticket.stake, 2.0)
+        self.assertEqual([r.stake for r in ticket.picks], [1.0, 1.0])
+        self.assertEqual([r["stake"] for r in ticket.leg_details], [1.0, 1.0])
         b["market"] = "Rebounds Over 25.5"
         self.assertFalse(audit_publishable_tips([ticket])[0])
 

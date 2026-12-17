@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import io
 import re
+from contextvars import ContextVar
 from functools import lru_cache
 from pathlib import Path
 
@@ -54,7 +55,7 @@ def _master_bytes():
         return im.convert("RGBA").tobytes()
 
 
-_CTX = {"sport": "nba"}
+_SPORT = ContextVar("prop_hunter_card_sport", default="nba")
 SPORTS = ("nba", "nfl", "nhl")
 
 
@@ -158,7 +159,7 @@ def _sport_bytes(sport):
 
 
 def _canvas():
-    return Image.frombytes("RGBA", (W, H), _sport_bytes(_CTX["sport"]))
+    return Image.frombytes("RGBA", (W, H), _sport_bytes(_SPORT.get()))
 
 
 def _text(d, xy, text, max_w, size, fill=WHITE, anchor="mm", min_size=14, oblique=True):
@@ -239,7 +240,7 @@ def _cutout(im, source, box, align="bottom"):
     img = _rgba(source, "player photo")
     a = img.getchannel("A")
     if a.getextrema()[0] >= 250:
-        if _CTX["sport"] == "nba":
+        if _SPORT.get() == "nba":
             raise ValueError("Player photo must be a real transparent cutout")
         return _framed(im, img, box)
     bb = a.point(lambda v: 255 if v >= 24 else 0).getbbox()
@@ -554,7 +555,9 @@ def render_list(kind, title, subtitle, teams, rows, footer="", settlement="OFFEN
         _text(dd, (1010, 1240), ("~ " if formula_live and "~" in total.group(0) else "") + f"{float(total.group(2).replace(',', '.')):.2f}", 240, 48, GOLD, "rm")
         if not real:
             _text(dd, (540, 1240), "KEINE BUCHMACHERQUOTE" if formula_live else "KEINE BOOKIE-QUOTE", 470, 23, CYAN)
-    _foot(im, 1296, settlement)
+    # Formula provenance belongs in the quote panel, not the result ribbon.
+    result = "OFFEN" if total and formula_live and settlement == "KEINE BUCHMACHERQUOTE" else settlement
+    _foot(im, 1296, result)
     return _png(im)
 
 
@@ -599,9 +602,8 @@ def render_for_sport(sport, fn, *args, **kw):
     """Run a render_* function on the given sport's master background."""
     if sport not in SPORTS:
         raise ValueError("No master background for sport " + str(sport))
-    old = _CTX["sport"]
-    _CTX["sport"] = sport
+    token = _SPORT.set(sport)
     try:
         return fn(*args, **kw)
     finally:
-        _CTX["sport"] = old
+        _SPORT.reset(token)

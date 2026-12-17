@@ -113,7 +113,9 @@ class ProductionPathSmoke(unittest.TestCase):
         wanted = {"official-a": ("One", TIP_A, "20"), "official-b": ("Two", TIP_B, "11")}
         def payload(eid):
             name, start, points = wanted[eid]
-            return ({"header": {"competitions": [{"date": start}]},
+            team_codes = ("AAA", "BBB") if eid == "official-a" else ("CCC", "DDD")
+            return ({"header": {"competitions": [{"date": start, "competitors":
+                        [{"team": {"abbreviation": team}} for team in team_codes]}]},
                      "boxscore": {"players": [{"team": {"displayName": "Club"},
                                     "statistics": [{"labels": ["MIN", "PTS", "REB", "AST"],
                                        "athletes": [{"athlete": {"displayName": name},
@@ -165,6 +167,28 @@ class ProductionPathSmoke(unittest.TestCase):
         self.assertEqual(S.find_gamelog(p, [log]), log)
         log["raw"] = {"start_time_utc": TIP_B}
         self.assertIsNone(S.find_gamelog(p, [log]))
+
+    def test_same_start_in_other_matchup_is_not_proof(self):
+        p = collect(dict(type="cross", sport="NBA", legs=[leg("One", game="AAA @ BBB",
+                         event_id="book-a", commence_time=TIP_A)]))[0]
+        log = dict(player_name="One", league="NBA", game_id="official-b", game_date=DAY,
+                   points=20, raw={"start_time_utc": TIP_A, "fixture_teams": [["AAA"], ["DDD"]]})
+        self.assertIsNone(S.find_gamelog(p, [log]))
+        log["raw"]["fixture_teams"] = [["AAA"], ["BBB"]]
+        self.assertEqual(S.find_gamelog(p, [log]), log)
+        log["raw"].pop("fixture_teams")
+        self.assertIsNone(S.find_gamelog(p, [log]))
+
+    def test_exact_id_cannot_bind_wrong_date(self):
+        p = collect(dict(type="cross", sport="NBA", legs=[leg("One", event_id="official-a",
+                         commence_time=TIP_A)]))[0]
+        log = dict(player_name="One", league="NBA", game_id="official-a", game_date="2026-12-14", points=20)
+        self.assertIsNone(S.find_gamelog(p, [log]))
+
+    def test_contradictory_raw_fixture_never_submitted(self):
+        rows = collect(dict(type="cross", sport="NBA", legs=[leg("One", event_id="book-a",
+                         game="AAA @ BBB", raw={"event_id": "book-b", "game": "CCC @ DDD"})]))
+        self.assertEqual(rows, [])
 
 
 if __name__ == "__main__":

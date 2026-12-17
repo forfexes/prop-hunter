@@ -1,4 +1,7 @@
 import unittest
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
+from hashlib import sha256
 from PIL import Image, ImageDraw
 import prop_hunter_master_cards as M
 import prop_hunter_master_sports as S
@@ -39,10 +42,55 @@ class MasterSportsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             S.render("nfl", "single", "", self.teams, [dict(row, photo=_photo(), odds=None)])
 
+    def test_parallel_sports_keep_their_own_background_and_photo_policy(self):
+        sports = ("nba", "nfl", "nhl")
+        expected = {sport: sha256(M._sport_bytes(sport)).hexdigest() for sport in sports}
+        self.assertEqual(len(set(expected.values())), len(sports))
+        ready, checked = Barrier(len(sports)), Barrier(len(sports))
+
+        def draw(sport):
+            def probe():
+                ready.wait(timeout=10)
+                canvas = M._canvas()
+                bg = sha256(canvas.tobytes()).hexdigest()
+                try:
+                    M._cutout(canvas, _photo(), (90, 100, 240, 280))
+                    opaque_allowed = True
+                except ValueError as exc:
+                    if str(exc) != "Player photo must be a real transparent cutout":
+                        raise
+                    opaque_allowed = False
+                checked.wait(timeout=10)
+                return bg, opaque_allowed
+            return M.render_for_sport(sport, probe)
+
+        with ThreadPoolExecutor(max_workers=len(sports)) as pool:
+            results = tuple(pool.map(draw, sports))
+        self.assertEqual(results, tuple((expected[sport], sport != "nba") for sport in sports))
+        self.assertEqual(sha256(M._canvas().tobytes()).hexdigest(), expected["nba"])
+
+    def test_nested_sport_context_restores_after_exception(self):
+        def canvas_hash():
+            return sha256(M._canvas().tobytes()).hexdigest()
+        expected = {sport: sha256(M._sport_bytes(sport)).hexdigest() for sport in M.SPORTS}
+
+        def fail():
+            self.assertEqual(canvas_hash(), expected["nhl"])
+            raise RuntimeError("synthetic render failure")
+
+        def outer():
+            self.assertEqual(canvas_hash(), expected["nfl"])
+            with self.assertRaisesRegex(RuntimeError, "synthetic render failure"):
+                M.render_for_sport("nhl", fail)
+            self.assertEqual(canvas_hash(), expected["nfl"])
+
+        M.render_for_sport("nfl", outer)
+        self.assertEqual(canvas_hash(), expected["nba"])
+
     def test_unknown_sport_rejected_and_context_restored(self):
         with self.assertRaises(ValueError):
             M.render_for_sport("cricket", M.render_single)
-        self.assertEqual(M._CTX["sport"], "nba")
+        self.assertEqual(M._SPORT.get(), "nba")
 
 
 if __name__ == "__main__":
