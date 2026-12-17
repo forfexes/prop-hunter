@@ -599,11 +599,15 @@ def _nhl_single_fixture_pick(pick):
     features = features if isinstance(features, dict) else {}
     raw = get("raw")
     raw = raw if isinstance(raw, dict) else {}
-    source = str(get("source") or features.get("source") or raw.get("source") or "").strip().lower()
+    # Match the provenance written by persist(): features carry the source for a live Pick.
+    source = str(features.get("source") or get("source") or raw.get("source") or "").strip().lower()
     event = str(get("event_id") or features.get("source_event_id") or features.get("event_id")
                 or raw.get("source_event_id") or raw.get("event_id") or "").strip()
     kickoff = get("commence_time") or raw.get("commence_time") or features.get("commence_time")
-    if not source or not event or not kickoff or not get("player") or not get("market"):
+    player = str(get("player") or "").strip()
+    market = str(get("market") or "").strip()
+    direction = str(get("direction") or "").strip().lower()
+    if not source or not event or not kickoff or not player or not market or direction not in {"over", "under", "yes", "no"}:
         return None
     try:
         kickoff = datetime.fromisoformat(str(kickoff).replace("Z", "+00:00"))
@@ -612,11 +616,16 @@ def _nhl_single_fixture_pick(pick):
         point = get("point")
         if point is None:
             point = get("line")
+        if isinstance(point, bool) or (point is None and direction in {"over", "under"}):
+            return None
         point = float(point) if point is not None else None
+        from math import isfinite
+        if point is not None and not isfinite(point):
+            return None
     except (TypeError, ValueError, OverflowError):
         return None
     return source, event, kickoff.astimezone(timezone.utc), dedup_key(
-        get("player"), get("market"), point, get("direction"))
+        player, market, point, direction)
 
 
 def filter_picks(picks):

@@ -35,27 +35,27 @@
     },
     "NBA:15+_points:over|NBA:20+_points:over": {
       "factor": 1.0,
-      "n": 4,
-      "both_wins": 0,
-      "observed_joint": 0.0,
-      "expected_joint": 0.31088,
+      "n": 5,
+      "both_wins": 1,
+      "observed_joint": 0.2,
+      "expected_joint": 0.37215,
       "raw_ratio": 0.6
     },
     "NBA:15+_points:over|NBA:25+_points:over": {
       "factor": 1.0,
-      "n": 2,
-      "both_wins": 0,
-      "observed_joint": 0.0,
-      "expected_joint": 0.03492,
-      "raw_ratio": 0.6
+      "n": 3,
+      "both_wins": 1,
+      "observed_joint": 0.33333,
+      "expected_joint": 0.11306,
+      "raw_ratio": 1.35
     },
     "NBA:20+_points:over|NBA:25+_points:over": {
       "factor": 1.0,
-      "n": 3,
-      "both_wins": 0,
-      "observed_joint": 0.0,
-      "expected_joint": 0.01754,
-      "raw_ratio": 0.6
+      "n": 4,
+      "both_wins": 1,
+      "observed_joint": 0.25,
+      "expected_joint": 0.06935,
+      "raw_ratio": 1.35
     },
     "NFL:110+_rushing_yards:over|NFL:70+_rushing_yards:over": {
       "factor": 1.0,
@@ -123,11 +123,11 @@
     },
     "NBA:10+_assists:over|NBA:12+_assists:over": {
       "factor": 1.0,
-      "n": 5,
-      "both_wins": 0,
-      "observed_joint": 0.0,
-      "expected_joint": 0.07945,
-      "raw_ratio": 0.6
+      "n": 6,
+      "both_wins": 1,
+      "observed_joint": 0.16667,
+      "expected_joint": 0.08212,
+      "raw_ratio": 1.35
     },
     "NBA:6+_rebounds:over|NBA:8+_rebounds:over": {
       "factor": 1.0,
@@ -203,19 +203,19 @@
     },
     "NBA:10+_assists:over|NBA:11+_assists:over": {
       "factor": 1.0,
-      "n": 1,
-      "both_wins": 0,
-      "observed_joint": 0.0,
-      "expected_joint": 0.02392,
-      "raw_ratio": 0.6
+      "n": 2,
+      "both_wins": 1,
+      "observed_joint": 0.5,
+      "expected_joint": 0.07042,
+      "raw_ratio": 1.35
     },
     "NBA:11+_assists:over|NBA:12+_assists:over": {
       "factor": 1.0,
-      "n": 2,
-      "both_wins": 0,
-      "observed_joint": 0.0,
-      "expected_joint": 0.01438,
-      "raw_ratio": 0.6
+      "n": 3,
+      "both_wins": 1,
+      "observed_joint": 0.33333,
+      "expected_joint": 0.03628,
+      "raw_ratio": 1.35
     },
     "NBA:10+_points:over|NBA:16+_points:over": {
       "factor": 1.0,
@@ -227,11 +227,11 @@
     },
     "NBA:10+_points:over|NBA:18+_points:over": {
       "factor": 1.0,
-      "n": 3,
+      "n": 4,
       "both_wins": 1,
-      "observed_joint": 0.33333,
-      "expected_joint": 0.20827,
-      "raw_ratio": 1.35
+      "observed_joint": 0.25,
+      "expected_joint": 0.23646,
+      "raw_ratio": 1.0573
     },
     "NBA:10+_points:over|NBA:20+_points:over": {
       "factor": 1.0,
@@ -707,11 +707,11 @@
     },
     "NBA:points:under|NBA:points:under": {
       "factor": 0.85,
-      "n": 594,
-      "both_wins": 200,
-      "observed_joint": 0.3367,
-      "expected_joint": 0.40154,
-      "raw_ratio": 0.8385
+      "n": 597,
+      "both_wins": 203,
+      "observed_joint": 0.34003,
+      "expected_joint": 0.40193,
+      "raw_ratio": 0.846
     },
     "NBA:rebounds:under|NBA:rebounds:under": {
       "factor": 1.12,
@@ -963,11 +963,11 @@
     },
     "NBA:3+_rebounds:over|NBA:4+_rebounds:over": {
       "factor": 1.0,
-      "n": 3,
+      "n": 4,
       "both_wins": 2,
-      "observed_joint": 0.66667,
-      "expected_joint": 0.54783,
-      "raw_ratio": 1.2169
+      "observed_joint": 0.5,
+      "expected_joint": 0.43874,
+      "raw_ratio": 1.1396
     },
     "NBA:3+_rebounds:over|NBA:7+_rebounds:over": {
       "factor": 1.0,
@@ -1395,10 +1395,10 @@
     },
     "NBA:2+_rebounds:over|NBA:3+_rebounds:over": {
       "factor": 1.0,
-      "n": 2,
+      "n": 3,
       "both_wins": 0,
       "observed_joint": 0.0,
-      "expected_joint": 0.40161,
+      "expected_joint": 0.35049,
       "raw_ratio": 0.6
     },
     "NBA:5+_rebounds:over|NBA:6+_rebounds:over": {
@@ -1674,12 +1674,12 @@
       "raw_ratio": 0.6
     },
     "NBA:points:over|NBA:points:over": {
-      "factor": 1.0,
-      "n": 7,
-      "both_wins": 2,
-      "observed_joint": 0.28571,
-      "expected_joint": 0.54911,
-      "raw_ratio": 0.6
+      "factor": 0.9912,
+      "n": 30,
+      "both_wins": 19,
+      "observed_joint": 0.63333,
+      "expected_joint": 0.65211,
+      "raw_ratio": 0.9712
     },
     "NBA:3+_assists:over|NBA:5+_assists:over": {
       "factor": 1.0,
@@ -1690,11 +1690,11 @@
       "raw_ratio": 0.6
     },
     "NBA:assists:over|NBA:points:over": {
-      "factor": 1.0,
-      "n": 4,
-      "both_wins": 0,
-      "observed_joint": 0.0,
-      "expected_joint": 0.60594,
+      "factor": 0.9333,
+      "n": 20,
+      "both_wins": 6,
+      "observed_joint": 0.3,
+      "expected_joint": 0.63143,
       "raw_ratio": 0.6
     },
     "NBA:points:over|NBA:rebounds:over": {
@@ -1704,8 +1704,24 @@
       "observed_joint": 1.0,
       "expected_joint": 0.46894,
       "raw_ratio": 1.35
+    },
+    "NBA:assists:over|NBA:assists:over": {
+      "factor": 1.0,
+      "n": 3,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.62679,
+      "raw_ratio": 0.6
+    },
+    "NBA:2+_rebounds:over|NBA:4+_rebounds:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.14562,
+      "raw_ratio": 0.6
     }
   },
   "profiles": {},
-  "updated_at": "2026-12-16T23:55:33.183011+00:00"
+  "updated_at": "2026-12-17T21:54:49.497085+00:00"
 }

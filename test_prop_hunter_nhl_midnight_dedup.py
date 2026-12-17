@@ -4,6 +4,7 @@ import logging
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parent
@@ -93,6 +94,26 @@ class MidnightNhlDedupTest(unittest.TestCase):
     def test_same_fixture_different_line_is_not_a_duplicate(self):
         different = new_pick(market="Points Under 1.5", point=1.5)
         self.assertEqual(self.filter([different]), [different])
+
+    def test_missing_line_direction_or_invalid_numbers_are_not_guessed(self):
+        picks = [new_pick(point=None), new_pick(point=True), new_pick(point=float("nan")),
+                 new_pick(point=float("inf")), new_pick(direction=None), new_pick(direction="other"),
+                 new_pick(player=" "), new_pick(market=" ")]
+        for pick in picks:
+            with self.subTest(pick=pick):
+                self.assertIsNone(self.ns["_nhl_single_fixture_pick"](pick))
+
+    def test_production_entrypoint_uses_actual_presend_filter(self):
+        import prophunter as runtime
+        self.assertIs(runtime.run.__globals__["filter_picks"], runtime.filter_picks)
+        candidates = [runtime.Pick(odds=1.8, stake=1, **vars(new_pick(player)))
+                      for player in ("Matthew Schaefer", "Gabriel Landeskog")
+                     ]
+        with patch.object(runtime, "load_history", return_value=self.history), patch.object(
+            runtime, "datetime", self.ns["datetime"]
+        ):
+            self.assertEqual(runtime._filter_picks_1391(candidates), candidates)
+            self.assertEqual(runtime.filter_picks(candidates), [])
 
     def test_existing_same_day_single_guard_is_unchanged(self):
         self.history = [{"date": "2026-12-17", "picks": [history_pick(sport="NBA")]}]
