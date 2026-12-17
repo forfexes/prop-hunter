@@ -122,6 +122,45 @@ def apply(prepared, approval, token, post):
     return False  # No retries after possible partial success.
 
 
+
+def prepare_batch(history, manifest, renderer):
+    """Validate and render every original before allowing any edit."""
+    rows = json.loads(manifest)
+    if not isinstance(rows, list) or not 1 <= len(rows) <= 20:
+        raise ValueError("Batch manifest must contain 1–20 photo targets")
+    seen = set()
+    tickets = []
+    for row in rows:
+        if (not isinstance(row, dict) or set(row) - {"target", "caption_sha", "caption_mode"}
+                or not isinstance(row.get("target"), str)
+                or not isinstance(row.get("caption_sha"), str)
+                or not re.fullmatch(r"[0-9a-f]{64}", row["caption_sha"])
+                or row.get("caption_mode", "settled-text") not in ("settled-text", "handle-only")):
+            raise ValueError("Invalid exact photo manifest entry")
+        if row["target"] in seen:
+            raise ValueError("Duplicate original message in batch")
+        seen.add(row["target"])
+        tickets.append(prepare(history, row["target"], row["caption_sha"], renderer,
+                               caption_mode=row.get("caption_mode", "settled-text")))
+    approval = digest(("exact-ordered-original-photo-batch-v1/" +
+                       "/".join(ticket[3] for ticket in tickets)).encode())
+    return tickets, approval
+
+
+def apply_batch(prepared, approval, token, post, report):
+    tickets, expected = prepared
+    if approval != expected or not token:
+        raise ValueError("Exact batch approval digest and original bot credentials required")
+    for ticket in tickets:
+        if not apply(ticket, ticket[3], token, post):
+            report("Original photo edit not confirmed: " + ticket[0] +
+                   ". Stopped; do not retry without visual read-back.")
+            return False
+        report("Exact original photo transport confirmed: " + ticket[0] +
+               "; visual read-back still required.")
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--history", type=Path, default=Path("picks_history.json"))
@@ -130,7 +169,22 @@ def main():
     args = parser.parse_args()
     from prop_hunter_image_cards import settled_image
     # Run this process independently from other settlement schedules.
-    prepared = prepare(json.loads(args.history.read_text()), os.getenv("PH_MEDIA_TARGET", ""),
+    history = json.loads(args.history.read_text())
+    manifest = os.getenv("PH_MEDIA_BATCH", "")
+    if manifest:
+        if (args.preview or os.getenv("PH_MEDIA_TARGET") or os.getenv("PH_MEDIA_CAPTION_SHA")
+                or os.getenv("PH_MEDIA_CAPTION_MODE", "settled-text") != "settled-text"):
+            raise ValueError("Batch mode cannot be mixed with individual photo inputs")
+        batch = prepare_batch(history, manifest, settled_image)
+        if not args.apply:
+            for target, _, png, _ in batch[0]:
+                print("Reviewed original", target, "PNG SHA-256:", digest(png))
+            print("Offline exact batch approval digest:", batch[1])
+            return 0
+        import requests
+        return 0 if apply_batch(batch, os.getenv("PH_MEDIA_APPROVAL", ""),
+                                os.getenv("TELEGRAM_BOT_TOKEN"), requests.post, print) else 2
+    prepared = prepare(history, os.getenv("PH_MEDIA_TARGET", ""),
                        os.getenv("PH_MEDIA_CAPTION_SHA", ""), settled_image,
                        caption_mode=os.getenv("PH_MEDIA_CAPTION_MODE", "settled-text"))
     if not args.apply:
