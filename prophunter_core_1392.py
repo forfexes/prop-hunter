@@ -578,6 +578,83 @@ def build_jk_extras(picks):
     return [x for x in (_build_jk_extras_1391(picks) or []) if getattr(x, "type", "") != "ladder"]
 
 
+_filter_picks_1391 = filter_picks
+
+
+def _nhl_single_fixture_pick(pick):
+    """Return a source-scoped fixture and market identity, never a date guess."""
+    if isinstance(pick, dict):
+        get = pick.get
+        kind = get("type") or "single"  # Caller only reads history `picks`.
+    else:
+        get = lambda name: getattr(pick, name, None)
+        kind = get("type")
+    if kind != "single":
+        return None
+    league = str(get("source_sport") or get("sport") or get("league") or "").strip().upper()
+    if league != "NHL":
+        return None
+
+    features = get("features")
+    features = features if isinstance(features, dict) else {}
+    raw = get("raw")
+    raw = raw if isinstance(raw, dict) else {}
+    # Match the provenance written by persist(): features carry the source for a live Pick.
+    source = str(features.get("source") or get("source") or raw.get("source") or "").strip().lower()
+    event = str(get("event_id") or features.get("source_event_id") or features.get("event_id")
+                or raw.get("source_event_id") or raw.get("event_id") or "").strip()
+    kickoff = get("commence_time") or raw.get("commence_time") or features.get("commence_time")
+    player = str(get("player") or "").strip()
+    market = str(get("market") or "").strip()
+    direction = str(get("direction") or "").strip().lower()
+    if not source or not event or not kickoff or not player or not market or direction not in {"over", "under", "yes", "no"}:
+        return None
+    try:
+        kickoff = datetime.fromisoformat(str(kickoff).replace("Z", "+00:00"))
+        if kickoff.utcoffset() is None:
+            return None
+        point = get("point")
+        if point is None:
+            point = get("line")
+        if isinstance(point, bool) or (point is None and direction in {"over", "under"}):
+            return None
+        point = float(point) if point is not None else None
+        from math import isfinite
+        if point is not None and not isfinite(point):
+            return None
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return source, event, kickoff.astimezone(timezone.utc), dedup_key(
+        player, market, point, direction)
+
+
+def filter_picks(picks):
+    """Keep existing filters and block exact previously sent NHL singles across UTC days."""
+    filtered = _filter_picks_1391(picks)
+    keyed = [(pick, _nhl_single_fixture_pick(pick)) for pick in filtered]
+    candidates = {key for _, key in keyed if key is not None}
+    if not candidates:
+        return filtered
+    seen = {
+        key
+        for entry in load_history()
+        for pick in entry.get("picks", [])
+        if (key := _nhl_single_fixture_pick(pick)) in candidates
+    }
+    output = []
+    blocked = 0
+    for pick, key in keyed:
+        if key is not None:
+            if key in seen:
+                blocked += 1
+                continue
+            seen.add(key)
+        output.append(pick)
+    if blocked:
+        log.info("NHL exact fixture single dedup: blocked %d", blocked)
+    return output
+
+
 def main():
     """CLI compatible with the verified core's original entrypoint."""
     import argparse

@@ -65,48 +65,57 @@ def player_id(name):
         return None
     return matches[0].get('playerId')
 
-def goalie_saves(game):
-    """Official goalie logs may expose shotsAgainst/goalsAgainst instead of saves."""
-    def count(key):
-        value = game.get(key)
-        if value is None or isinstance(value, bool):
-            return None
-        try:
-            n = float(value)
-            return n if n >= 0 and n.is_integer() else None
-        except (ValueError, TypeError):
-            return None
-    direct = count('saves')
-    if direct is not None:
-        return direct
-    shots, goals = count('shotsAgainst'), count('goalsAgainst')
-    return shots - goals if shots is not None and goals is not None and shots >= goals else None
-
-def blocked_shots(game):
-    """Missing and malformed data are not observations; an explicit zero is."""
-    value=game.get('blockedShots')
-    if value is None or isinstance(value,bool):
+def observed_count(game, key):
+    """Only a finite, nonnegative integer is an observed count; zero is real."""
+    value = game.get(key)
+    if value is None or isinstance(value, bool):
         return None
     try:
-        count=float(value)
+        count = float(value)
         return int(count) if count >= 0 and count.is_integer() else None
-    except (TypeError,ValueError,OverflowError):
+    except (TypeError, ValueError, OverflowError):
         return None
+
+
+def goalie_saves(game):
+    """Official goalie logs may expose shotsAgainst/goalsAgainst instead of saves."""
+    direct = observed_count(game, 'saves')
+    if direct is not None:
+        return direct
+    shots, goals = observed_count(game, 'shotsAgainst'), observed_count(game, 'goalsAgainst')
+    return shots - goals if shots is not None and goals is not None and shots >= goals else None
+
+
+def blocked_shots(game):
+    return observed_count(game, 'blockedShots')
+
+
+def hockey_points(game, goals, assists):
+    direct = observed_count(game, 'points')
+    if goals is not None and assists is not None:
+        total = goals + assists
+        return total if direct is None or direct == total else None
+    if direct is not None and all(value is None or value <= direct for value in (goals, assists)):
+        return direct
+    return None
+
+
+_NHL_OBSERVED_STATS = (
+    'goals', 'assists_hockey', 'hockey_points', 'shots_on_goal',
+    'goalie_saves', 'blocked_shots', 'power_play_points',
+)
 
 
 def persist_gamelogs(rows):
-    # PostgREST uses the union of payload keys in a bulk upsert. Separate the
-    # batches so an unobserved value cannot clear an existing boxscore value.
-    unknown=[]
-    observed=[]
+    # PostgREST bulk writes use the union of payload keys. Group by identical
+    # keys so unobserved fields cannot erase verified values on conflict.
+    groups = {}
     for row in rows:
-        if row.get('blocked_shots') is None:
-            unknown.append({k:v for k,v in row.items() if k != 'blocked_shots'})
-        else:
-            observed.append(row)
-    for batch in (unknown,observed):
-        if batch:
-            upsert_rows('prop_hunter_player_gamelogs',batch,'sport,league,season,game_id,normalized_name')
+        payload = {k: v for k, v in row.items() if k not in _NHL_OBSERVED_STATS or v is not None}
+        groups.setdefault(tuple(sorted(payload)), []).append(payload)
+    for keys in sorted(groups, key=len):
+        upsert_rows('prop_hunter_player_gamelogs', groups[keys],
+                    'sport,league,season,game_id,normalized_name')
 
 
 def logs_for(name,last_n=30):
@@ -115,15 +124,15 @@ def logs_for(name,last_n=30):
     data=http_json(f'{API}/player/{pid}/game-log/now',retries=1) or {}
     rows=[]; season=season_id()
     for g in (data.get('gameLog') or [])[:last_n]:
-        goals=float(g.get('goals') or 0); assists=float(g.get('assists') or 0)
+        goals=observed_count(g, 'goals'); assists=observed_count(g, 'assists')
         rows.append({'sport':'NHL','league':'NHL','season':season,'source':'nhl_official_api',
           'source_game_id':str(g.get('gameId') or ''),'game_id':str(g.get('gameId') or ''),
           'game_date':str(g.get('gameDate') or '')[:10],'player_name':name,'normalized_name':norm_name(name),
           'team':g.get('teamAbbrev'),'opponent':g.get('opponentAbbrev'),
-          'goals':goals,'assists_hockey':assists,'hockey_points':goals+assists,
-          'shots_on_goal':float(g.get('shots') or 0),'goalie_saves':goalie_saves(g),
+          'goals':goals,'assists_hockey':assists,'hockey_points':hockey_points(g, goals, assists),
+          'shots_on_goal':observed_count(g, 'shots'),'goalie_saves':goalie_saves(g),
           'blocked_shots':blocked_shots(g),
-          'power_play_points':float(g.get('powerPlayPoints') or 0),
+          'power_play_points':observed_count(g, 'powerPlayPoints'),
           'toi':g.get('toi'),'raw':{**g,'source_player_id':str(pid)}})
     return [r for r in rows if r['game_id'] and r['game_date']]
 
