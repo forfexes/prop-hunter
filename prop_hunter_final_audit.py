@@ -1,11 +1,12 @@
-"""Read-only pre-publication quality gate for all routed Prop Hunter tickets."""
+"""Pre-publication eligibility and stake gate for all routed Prop Hunter tickets."""
 from collections import Counter
 from prop_hunter_combo_prices import (
     calculated_combo_quote, formula_reentry_rejection, publishable_extra,
     publishable_extra_reason,
 )
 from prop_hunter_form_quality import filter_tickets
-from prop_hunter_image_publication_gate import pre_match_quote_provenance
+from prop_hunter_image_publication_gate import pre_match_quote_provenance, single_price_policy
+from prop_hunter_stake_policy import apply_ladder_stakes
 from prop_hunter_player_fixture_guard import definite_team_fixture_conflict
 
 KINDS = {"single", "ladder", "betbuilder", "kombi2", "kombi3", "big", "super", "lottery"}
@@ -47,6 +48,10 @@ def _inspect(pick, kind):
     ok, reason = pre_match_quote_provenance(pick, calculated_price=price, league_routed=True)
     if not ok:
         return reason
+    if kind == "single":
+        ok, reason = single_price_policy(pick)
+        if not ok:
+            return reason
     valid, rejected = filter_tickets([pick])
     return None if valid else next(iter(rejected), "unverified_form")
 
@@ -58,6 +63,11 @@ def audit_publishable_tips(picks):
         kind = _text(pick, "type")
         try:
             reason = _inspect(pick, kind)
+            if reason is None and kind == "ladder":
+                try:
+                    apply_ladder_stakes(pick, require_details=True)
+                except (ValueError, TypeError, AttributeError):
+                    reason = "ladder_stake_data_mismatch"
         except (ValueError, TypeError, AttributeError, KeyError, OverflowError):
             reason = "malformed_evidence"
         if reason is None:

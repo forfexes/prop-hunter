@@ -147,7 +147,7 @@ def verified_snapshot_fixtures(rows, get_json):
     return out, rejected
 
 
-def _legacy_render_nhl_pick(pick, details, cards, *, formula_quote=None):
+def _legacy_render_nhl_pick(pick, details, cards, *, formula_quote=None, draw=None):
     import cairosvg
 
     features = pick.features or {}
@@ -237,7 +237,7 @@ def _legacy_render_nhl_pick(pick, details, cards, *, formula_quote=None):
                                      and type(row.get("hits")) is int and 0 <= row["hits"] <= 5):
             return ""
         return f"{row['hits']}/{row['n']}" if row.get("n") and row.get("hits") is not None else ""
-    return cairosvg.svg2png(bytestring=render(
+    return cairosvg.svg2png(bytestring=(draw or render)(
         kind, rows, player=pick.player, price=price, assets=assets,
         l5=hits("l5"), l10=hits("l10"), l15=hits("l15"), result=result,
         production=True, calculated=formula_quote is not None,
@@ -249,18 +249,15 @@ def render_nhl_pick(pick, details, cards, *, formula_quote=None):
     import prop_hunter_master_sports as S
     if not S.enabled():
         return _legacy_render_nhl_pick(pick, details, cards, formula_quote=formula_quote)
-    import prop_hunter_nhl_cards as me
     captured = {}
-    real = me.render
 
     def grab(kind, rows, **kw):
         captured.update(kind=kind, rows=rows, **kw)
         return "<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>"
-    me.render = grab
-    try:
-        _legacy_render_nhl_pick(pick, details, cards, formula_quote=formula_quote)
-    finally:
-        me.render = real
+
+    # Keep capture local to this render. Swapping the module renderer can
+    # leak another player's data when several NHL cards render concurrently.
+    _legacy_render_nhl_pick(pick, details, cards, formula_quote=formula_quote, draw=grab)
     kind, rows = captured["kind"], captured["rows"]
     first = re.split(r"\s+@\s+", rows[0]["match"], maxsplit=1)
     names = (first[0], first[1]) if len(first) == 2 else ("", "")

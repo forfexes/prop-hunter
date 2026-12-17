@@ -250,7 +250,7 @@ class LadderLeg(BaseModel):
     edge_pct:Optional[float]=None; bookmaker:Optional[str]=None
 class Pick(BaseModel):
     model_config = ConfigDict(extra="allow")
-    type:PickType; odds:float=Field(gt=1); stake:float=Field(ge=0,le=5)
+    type:PickType; odds:float=Field(gt=1); stake:float=Field(ge=0,le=6)
     tier:Optional[int]=None; emoji:Optional[str]=None; player:Optional[str]=None
     team:Optional[str]=None; market:Optional[str]=None
     direction:Optional[Literal["over","under","yes","no"]]=None
@@ -260,7 +260,11 @@ class Pick(BaseModel):
     ev:Optional[float]=None; edge_pct:Optional[float]=None
     @field_validator("stake")
     @classmethod
-    def cap(cls,v): return round(min(v,5.0),2)
+    def cap(cls,v,info):
+        # Only a six-rung Ladder may have a six-unit ticket total.
+        if v > 5.0 and info.data.get("type") != "ladder":
+            raise ValueError("Non-ladder stake exceeds 5u")
+        return round(v,2)
 class HistoricalPick(BaseModel):
     date:str; player:str; team:str; market:str; sport:str; odds:float; stake:float
     direction:Optional[str]=None; probability:Optional[float]=None; dedup_key:str
@@ -5890,9 +5894,8 @@ def run(dry_run=False,sport_filter=None):
     confirmed_starts=enrich_verified_tipoffs(picks,props)
     log.info("verified NBA ticket kickoffs recovered=%d from exact source game/player keys",
              confirmed_starts)
-    # Global flat stake applies to every published ticket, including ladders,
-    # builders and lotteries.  Apply before rendering AND persistence so that
-    # settlement profit uses the same stake shown in Telegram.
+    # Flat stake for non-ladders only; the final audit validates and normalizes
+    # each new ladder independently before rendering and persistence.
     _flat_all = os.getenv("PH_FLAT_ALL_STAKE", "1.0").strip()
     if _flat_all:
         try:
@@ -5901,9 +5904,8 @@ def run(dry_run=False,sport_filter=None):
                 raise ValueError("flat stake outside 0..5")
             from prop_hunter_stake_policy import apply_flat_ticket_stake
             for _ticket in picks:
-                # One published 1u ticket -> ALL its rung stakes must add up to
-                # the same unit displayed in the Telegram premium card and
-                # settled in the bankroll. Previously legs still said 0.05u.
+                if _ticket.type == "ladder":
+                    continue  # Audit owns ladder validation and stake normalization.
                 if calculated_combo_quote(_ticket) is None:
                     apply_flat_ticket_stake(_ticket, _stake_all)
                 else:
