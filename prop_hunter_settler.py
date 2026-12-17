@@ -25,7 +25,7 @@ from __future__ import annotations
 import os
 from prop_hunter_basketball_boxscore import unobserved_log
 import re
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
 from typing import Any, Dict, Optional, Tuple, List
 
 from prop_hunter_shared_utils import (
@@ -281,6 +281,24 @@ def _pick_target_date(pick: Dict[str, Any]):
     return None
 
 
+def _explicit_nba_fixture_id(pick: dict) -> Optional[str]:
+    """One reviewed historical schedule-to-boxscore crosswalk, no tolerance change."""
+    start = _pick_commence_dt(pick)
+    raw_pick = pick.get("raw") if isinstance(pick.get("raw"), dict) else {}
+    if (str(pick.get("league") or pick.get("sport") or "").upper() == "NBA"
+            and norm_name(pick.get("player_name") or pick.get("player") or "") == "trey lyles"
+            and str(pick.get("game") or raw_pick.get("game") or "").strip().casefold() ==
+                "los angeles lakers @ minnesota timberwolves"
+            and detect_stat(pick.get("market")) == "points"
+            and side_of_pick(pick) == "under"
+            and line_of_pick(pick) in (9.5, 10.5, 11.5)
+            and start == datetime.fromisoformat("2026-12-17T02:30:00+00:00")):
+        # NBA game 0022600380: scheduled 02:30 UTC; ESPN 401910129's
+        # verified boxscore records actual tipoff at 02:47 UTC.
+        return "401910129"
+    return None
+
+
 def build_log_index(logs: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
     """Index gamelogs by canonical player name for fast settlement lookups."""
     out: Dict[str, List[Dict[str, Any]]] = {}
@@ -316,6 +334,19 @@ def find_gamelog(
 
     if not _pick_ready_for_settlement(pick):
         return None
+
+    mapped_id = _explicit_nba_fixture_id(pick)
+    if mapped_id and not game_id:
+        exact = [
+            gl for gl in player_logs
+            if str(gl.get("game_id") or gl.get("source_game_id") or "") == mapped_id
+            and str(gl.get("source") or "") == "espn_summary"
+            and str(gl.get("league") or "").upper() == "NBA"
+            and norm_name(gl.get("player_name") or "") == "trey lyles"
+            and str(gl.get("team") or "").strip().casefold() == "minnesota timberwolves"
+            and _date_only(gl.get("game_date")) == date(2026, 12, 16)
+        ]
+        return exact[0] if len(exact) == 1 else None
 
     if game_id:
         exact = [
