@@ -555,7 +555,9 @@ def render_list(kind, title, subtitle, teams, rows, footer="", settlement="OFFEN
         _text(dd, (1010, 1240), ("~ " if formula_live and "~" in total.group(0) else "") + f"{float(total.group(2).replace(',', '.')):.2f}", 240, 48, GOLD, "rm")
         if not real:
             _text(dd, (540, 1240), "KEINE BUCHMACHERQUOTE" if formula_live else "KEINE BOOKIE-QUOTE", 470, 23, CYAN)
-    _foot(im, 1296, settlement)
+    # Formula provenance belongs in the quote panel, not the result ribbon.
+    result = "OFFEN" if total and formula_live and settlement == "KEINE BUCHMACHERQUOTE" else settlement
+    _foot(im, 1296, result)
     return _png(im)
 
 
