@@ -75,5 +75,92 @@ class NHLBlocksWriteTest(unittest.TestCase):
         self.assertEqual(collector.hockey_points({'points': 2}, 1, None), 2)
 
 
+class OfficialBoxscoreBlocksTest(unittest.TestCase):
+    # Exact public boxscore field layout observed for game 2026020547 (16 Dec 2026).
+    def row(self, pid='8476461', team='PHI', opponent='NYR', **values):
+        return dict(game_id='2026020547', game_date='2026-12-16', team=team,
+                    opponent=opponent, source='nhl_official_api', blocked_shots=None,
+                    raw={'source_player_id': pid}) | values
+
+    def box(self):
+        return dict(id=2026020547, gameDate='2026-12-16', gameState='OFF',
+                    awayTeam={'abbrev': 'NYR'}, homeTeam={'abbrev': 'PHI'},
+                    playerByGameStats={
+                        'awayTeam': {'forwards': [
+                            {'playerId': 8482109, 'blockedShots': 0, 'toi': '22:08'}],
+                            'defense': [], 'goalies': []},
+                        'homeTeam': {'forwards': [
+                            {'playerId': 8476461, 'blockedShots': 3, 'toi': '16:21'}],
+                            'defense': [], 'goalies': [
+                            {'playerId': 8482783, 'blockedShots': 0, 'toi': '00:00'}]},
+                    })
+
+    def test_one_request_per_game_exact_players_and_explicit_zero(self):
+        rows = [self.row(), self.row('8482109', 'NYR', 'PHI'), self.row(blocked_shots=9),
+                self.row('8482783'), self.row('8482109'), self.row('123')]
+        calls = []
+        def get(url, **kwargs):
+            calls.append(url)
+            return self.box()
+        self.assertEqual(collector.enrich_missing_blocks(rows, max_games=1, get_json=get), 2)
+        self.assertEqual([row['blocked_shots'] for row in rows], [3, 0, 9, None, None, None])
+        self.assertEqual(calls, ['https://api-web.nhle.com/v1/gamecenter/2026020547/boxscore'])
+        self.assertEqual(rows[0]['raw']['nhl_boxscore_blocks']['player_id'], '8476461')
+        self.assertNotIn('nhl_boxscore_blocks', rows[2]['raw'])
+
+    def test_live_collector_passes_verified_boxscore_count_into_writer(self):
+        official = {'gameId': 2026020547, 'gameDate': '2026-12-16',
+                    'teamAbbrev': 'PHI', 'opponentAbbrev': 'NYR', 'toi': '16:21'}
+        def get(url, **kwargs):
+            if '/game-log/' in url:
+                return {'gameLog': [official]}
+            if '/gamecenter/' in url:
+                return self.box()
+            raise AssertionError(url)
+        with patch.object(collector, 'pending_players', return_value=['Test Skater']), patch.object(
+            collector, 'active_roster_players', return_value=[]
+        ), patch.object(collector, 'player_id', return_value=8476461), patch.object(
+            collector, 'http_json', side_effect=get
+        ), patch.object(collector, 'safe_json_write') as save, patch.object(
+            collector, 'upsert_rows'
+        ) as upsert:
+            collector.main()
+        self.assertEqual(save.call_args.args[1][0]['blocked_shots'], 3)
+        self.assertEqual(upsert.call_args.args[1][0]['blocked_shots'], 3)
+        self.assertEqual(upsert.call_args.args[1][0]['raw']['nhl_boxscore_blocks']['player_id'], '8476461')
+
+    def test_wrong_game_date_state_duplicate_or_invalid_data_fail_closed(self):
+        cases = [
+            {'id': 2026020548}, {'gameDate': '2026-12-15'}, {'gameState': 'LIVE'},
+            {'homeTeam': {'abbrev': 'BOS'}}, {'playerByGameStats': {}},
+        ]
+        for changes in cases:
+            row = self.row()
+            self.assertEqual(collector.enrich_missing_blocks([row], max_games=1,
+                get_json=lambda *a, **k: self.box() | changes), 0)
+            self.assertIsNone(row['blocked_shots'])
+        for bad in [None, False, 'NaN', -1, 1.5]:
+            box = self.box()
+            box['playerByGameStats']['homeTeam']['forwards'][0]['blockedShots'] = bad
+            row = self.row()
+            self.assertEqual(collector.enrich_missing_blocks([row], max_games=1,
+                get_json=lambda *a, **k: box), 0)
+        box = self.box()
+        box['playerByGameStats']['awayTeam']['forwards'].append(
+            box['playerByGameStats']['homeTeam']['forwards'][0])
+        self.assertIsNone(collector._boxscore_blocks(self.row(), box))
+
+    def test_never_request_unknown_identity_and_respect_budget(self):
+        rows = [self.row(raw={}), self.row(raw={'source_player_id': 'x'}), self.row(blocked_shots=0)]
+        with patch.object(collector, 'http_json') as get:
+            self.assertEqual(collector.enrich_missing_blocks(rows), 0)
+            self.assertEqual(collector.enrich_missing_blocks([self.row()], max_games=0), 0)
+            get.assert_not_called()
+        fresh = [self.row(game_id=str(2026020540+i), game_date='2026-12-16') for i in range(5)]
+        with patch.object(collector, 'http_json', return_value=None) as get:
+            self.assertEqual(collector.enrich_missing_blocks(fresh, max_games=5), 0)
+            self.assertEqual(get.call_count, 3)
+
+
 if __name__=='__main__':
     unittest.main()
