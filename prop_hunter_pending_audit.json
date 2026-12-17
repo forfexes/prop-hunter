@@ -1,11 +1,31 @@
 {
-  "generated_at": "2026-12-17T16:56:03.531078+00:00",
-  "unresolved": 39,
+  "generated_at": "2026-12-17T21:54:39.072862+00:00",
+  "unresolved": 44,
   "counts": {
-    "awaiting_game_completion": 22,
+    "awaiting_game_completion": 27,
     "no_unique_official_game": 17
   },
   "picks": [
+    {
+      "pick_id": "1ada24cc5a95b83645b98045ce7d779a",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-17",
+      "league": "NBA",
+      "player": "Jaylen Brown + Pascal Siakam + Aaron Wiggins",
+      "market": "3-Leg VALUE ACCA",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "bcbafc4e361ef5d0c53ce3b5247c369c",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-17",
+      "league": "NBA",
+      "player": "Kingston Flemings",
+      "market": "points Under 11.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
     {
       "pick_id": "c37ab17643f24cba5298b45d7aeb9cb1",
       "source": "prop_hunter_picks",
@@ -690,13 +710,43 @@
       "market": "Points Over 24.5",
       "reason": "awaiting_game_completion",
       "evidence": null
+    },
+    {
+      "pick_id": "792cb77014692cd0ec692e7cb63f0d60",
+      "source": "history_leg",
+      "date": "2026-12-17",
+      "league": "NBA",
+      "player": "Jaylen Brown",
+      "market": "Points Over 15.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "abdb833e51dada2a2129c9562f21d69b",
+      "source": "history_leg",
+      "date": "2026-12-17",
+      "league": "NBA",
+      "player": "Pascal Siakam",
+      "market": "Threes Over 1.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "b28a4941d2405f9d4d567d2f243b7bc8",
+      "source": "history_leg",
+      "date": "2026-12-17",
+      "league": "NBA",
+      "player": "Aaron Wiggins",
+      "market": "Threes Over 2.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
     }
   ],
   "history_pending_counts": {
-    "kombis": 8,
-    "picks": 13
+    "kombis": 9,
+    "picks": 14
   },
-  "history_pending_total": 21,
+  "history_pending_total": 23,
   "history_pending": [
     {
       "group": "kombis",
@@ -818,6 +868,13 @@
       "id": null
     },
     {
+      "group": "picks",
+      "date": "2026-12-17",
+      "player": "Kingston Flemings",
+      "market": "points Under 11.5",
+      "id": null
+    },
+    {
       "group": "kombis",
       "date": "2026-12-17",
       "player": "Trey Lyles",
@@ -842,6 +899,13 @@
       "group": "kombis",
       "date": "2026-12-17",
       "player": "Deni Avdija + Jaylen Brown + Nikola Jokic",
+      "market": "3-Leg VALUE ACCA",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2026-12-17",
+      "player": "Jaylen Brown + Pascal Siakam + Aaron Wiggins",
       "market": "3-Leg VALUE ACCA",
       "id": null
     }
