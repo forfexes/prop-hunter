@@ -414,6 +414,57 @@ def current_formula_quote(obj, now):
     formula = _explicit_formula_legs(obj, now=now)
     return formula[0] if formula else None
 
+_SETTLED_LEG = {"win", "won", "loss", "lost", "push"}
+
+
+def archived_formula_settlement(obj):
+    """Prove a SENT formula card may show its archived quote next to results.
+
+    Returns ``(settlement, None)`` or ``(None, reason)``. The archived formula
+    quote is the product of the legs' own pre-match receipts (identity, book,
+    fixture and receipt time are re-verified WITHOUT the 'still pre-match'
+    clock, because the games are over). It is never a bookmaker ticket and is
+    never guessed: every leg must also carry its own verified result, and the
+    quote that was shown on the card must still equal the archived product.
+    """
+    def deny(reason):
+        return None, reason
+
+    formula = _explicit_formula_legs(obj)
+    if formula is None:
+        return deny("archived_formula_legs_unverified")
+    product, scope = formula
+    shown = value(obj, "odds")
+    try:
+        if shown is not None and abs(float(shown) - product) > .02:
+            return deny("shown_quote_differs_from_archive")
+        for key in ("calculated_combined_odds", "formula_indicative_leg_product"):
+            stored = features(obj).get(key)
+            if stored is not None and abs(float(stored) - product) > .02:
+                return deny("stored_formula_quote_differs")
+    except (TypeError, ValueError, OverflowError):
+        return deny("quote_not_numeric")
+    ticket = str(value(obj, "result") or "").strip().lower()
+    if ticket not in _SETTLED_LEG | {"void"}:
+        return deny("ticket_not_settled")
+    results = []
+    for leg in value(obj, "leg_details") or []:
+        state = str(value(leg, "result") or "").strip().lower()
+        if state in _SETTLED_LEG:
+            try:
+                if not math.isfinite(float(value(leg, "actual_value"))):
+                    return deny("leg_actual_missing")
+            except (TypeError, ValueError, OverflowError):
+                return deny("leg_actual_missing")
+        elif state == "void":
+            if str(value(leg, "void_reason") or "").lower() not in {"dnp", "did_not_play"}:
+                return deny("leg_void_unexplained")
+        else:
+            return deny("leg_result_missing")
+        results.append(state)
+    return {"quote": product, "scope": scope, "leg_results": results, "ticket": ticket}, None
+
+
 def publishable_tip(obj):
     """Allow explicitly labelled formula tips without accepting them as tickets."""
     return calculated_combo_quote(obj) is not None or publishable_extra(obj)

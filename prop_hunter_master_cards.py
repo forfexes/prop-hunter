@@ -543,12 +543,20 @@ def render_list(kind, title, subtitle, teams, rows, footer="", settlement="OFFEN
         _text(dd, (x, mid + off), str(_need(r, "label")), 540, fs_l, GOLD, "lm")
         _text(dd, (1015, mid - (10 if compact else 14)), _odds(r.get("odds")), 220, 32 if compact else 40, GOLD, "rm")
         w = _windows(r.get("form"))
-        if w:
+        res = str(r.get("result") or "").strip()
+        if res:
+            # A settled leg shows its own verified outcome in the form slot.
+            colour = GREEN if "GEWONNEN" in res else RED if "VERLOREN" in res else CYAN
+            _text(dd, (1015, mid + (16 if compact else 24)), res, 300, 16 if compact else 20, colour, "rm")
+        elif w:
             _text(dd, (1015, mid + (16 if compact else 24)), "  ".join(f"{a} {b}" for a, b in w), 300, 16 if compact else 20, GREEN, "rm")
     if total or cross:
         real = bool(total and total.group(1).lower() == "quote") and not cross
         formula_live = bool(total and total.group(1).lower() == "formelquote")
-        if not cross and formula_live and settlement != "KEINE BUCHMACHERQUOTE":
+        # Non-wager note: in the result slot on first sends, or carried in the
+        # footer text when a settlement keeps that slot for the result.
+        if not cross and formula_live and settlement != "KEINE BUCHMACHERQUOTE" and (
+                "KEINE BUCHMACHERQUOTE" not in str(footer or "").upper()):
             raise ValueError("Formula price lacks non-wager status")
         _panel(im, (40, 1200, 1040, 1280), GOLD, 20)
         dd = ImageDraw.Draw(im)
