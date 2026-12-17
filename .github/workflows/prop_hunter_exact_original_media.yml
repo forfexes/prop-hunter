@@ -10,6 +10,11 @@ on:
         description: "SHA-256 of the independently reviewed current Telegram caption"
         required: true
         type: string
+      caption_mode:
+        description: "Use handle-only solely for an independently verified exact @prophunter caption"
+        type: choice
+        default: settled-text
+        options: [settled-text, handle-only]
       approval:
         description: "Empty for dry run; exact dry-run digest to apply once"
         required: false
@@ -27,6 +32,7 @@ jobs:
     env:
       PH_MEDIA_TARGET: ${{ inputs.target }}
       PH_MEDIA_CAPTION_SHA: ${{ inputs.caption_sha }}
+      PH_MEDIA_CAPTION_MODE: ${{ inputs.caption_mode }}
       PH_MEDIA_APPROVAL: ${{ inputs.approval }}
       PH_NHL_PREMIUM_CARDS: "1"
       PH_NFL_PREMIUM_CARDS: "1"
