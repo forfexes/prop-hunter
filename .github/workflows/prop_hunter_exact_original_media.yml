@@ -4,17 +4,21 @@ on:
     inputs:
       target:
         description: "Exact original chat_id:message_id (one proven single)"
-        required: true
+        required: false
         type: string
       caption_sha:
         description: "SHA-256 of the independently reviewed current Telegram caption"
-        required: true
+        required: false
         type: string
       caption_mode:
         description: "Use handle-only solely for an independently verified exact @prophunter caption"
         type: choice
         default: settled-text
         options: [settled-text, handle-only]
+      batch_manifest:
+        description: "Optional JSON array of 1–20 exact targets and reviewed caption hashes"
+        type: string
+        required: false
       approval:
         description: "Empty for dry run; exact dry-run digest to apply once"
         required: false
@@ -28,11 +32,12 @@ jobs:
   exact-original-media:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 20
     env:
       PH_MEDIA_TARGET: ${{ inputs.target }}
       PH_MEDIA_CAPTION_SHA: ${{ inputs.caption_sha }}
       PH_MEDIA_CAPTION_MODE: ${{ inputs.caption_mode }}
+      PH_MEDIA_BATCH: ${{ inputs.batch_manifest }}
       PH_MEDIA_APPROVAL: ${{ inputs.approval }}
       PH_NHL_PREMIUM_CARDS: "1"
       PH_NFL_PREMIUM_CARDS: "1"
