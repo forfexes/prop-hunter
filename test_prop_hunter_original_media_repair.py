@@ -57,3 +57,34 @@ def test_receipt_mismatch_does_not_retry():
     post.assert_not_called()
     assert not apply(ticket, ticket[3], "offline", post)
     post.assert_called_once()
+
+
+def test_handle_only_requires_opt_in_and_preserves_exact_live_caption():
+    x=deepcopy(ENTRY)
+    original=x[0]["cards"][0]["image_pick"]
+    original.update(point=1,direction="under",commence_time="2026-12-12T01:00:00+00:00")
+    pick=x[0]["picks"][0]
+    pick.update(point=1,direction="under",commence_time="2026-12-12 01:00:00+00:00",
+                settled_at="2026-12-12T05:00:00+00:00",settlement_source="prop_hunter_results")
+    sha=digest(b"@prophunter")
+    renderer=Mock(return_value=PNG)
+    with pytest.raises(ValueError,match="live caption"):
+        prepare(x,TARGET,sha,renderer)
+    renderer.assert_not_called()
+    ticket=prepare(x,TARGET,sha,renderer,caption_mode="handle-only")
+    assert ticket[1]=="@prophunter"
+    expected=digest(("handle-only/"+TARGET+"/"+sha+"/win/"+digest(PNG)).encode())
+    assert ticket[3]==expected
+    pick["actual_value"]=1
+    with pytest.raises(ValueError,match="evidence"):
+        prepare(x,TARGET,sha,renderer,caption_mode="handle-only")
+    pick["result"]="push"
+    push=prepare(x,TARGET,sha,renderer,caption_mode="handle-only")
+    assert push[3]!=ticket[3]
+    assert "1↔" in renderer.call_args.args[1]
+    pick.update(result="dnp",actual_value=None,settlement_note="official nonparticipation")
+    with pytest.raises(ValueError,match="evidence"):
+        prepare(x,TARGET,sha,renderer,caption_mode="handle-only")
+    pick["official_nonparticipation"]=True
+    prepare(x,TARGET,sha,renderer,caption_mode="handle-only")
+    assert "Nicht eingesetzt" in renderer.call_args.args[1]
