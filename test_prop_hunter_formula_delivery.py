@@ -79,6 +79,9 @@ def test_active_original_publication_renders_non_bookmaker_formula():
             assert im.format=="PNG"
             labels=[str(c.args[2]) for c in drawn.call_args_list]
             assert "FORMELQUOTE" in labels and "KEINE BUCHMACHERQUOTE" in labels
+            assert labels.count("KEINE BUCHMACHERQUOTE") == 1
+            assert f"AUSWERTUNG   {master._state('OFFEN')[0]}" in labels
+            assert not any(label.startswith("AUSWERTUNG") and "BUCHMACHERQUOTE" in label for label in labels)
             assert ("3.61" if cross else "~ 3.61") in labels
             assert "GESAMTQUOTE" not in labels
             assert not any("EINSATZ" in t.upper() for t in labels)
