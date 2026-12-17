@@ -460,8 +460,74 @@ def inherit_leg_context(leg: Dict[str, Any], context_rows) -> Dict[str, Any]:
     return out
 
 
+_HISTORY_FIXTURE_KEYS = ("game", "event_id", "game_id", "source_game_id")
+
+
+def _history_fixture_fields(row: dict) -> dict:
+    """Extract a real fixture, not routing titles like SAFE or MULTI-GAME."""
+    raw = row.get("raw") if isinstance(row.get("raw"), dict) else {}
+    fields = {key: row.get(key) or raw.get(key) for key in _HISTORY_FIXTURE_KEYS}
+    fields["event_id"] = fields["event_id"] or row.get("source_event_id") or raw.get("source_event_id")
+    game = str(fields["game"] or "").strip()
+    fields["game"] = game if re.search(r"\s(?:@|vs\.?|v)\s", game, flags=re.I) else None
+    return {key: value for key, value in fields.items() if str(value or "").strip()}
+
+
+def _history_fixture_overlap(a: dict, b: dict) -> tuple:
+    common = a.keys() & b.keys()
+    mismatch = any(
+        (norm_name(a[key]) != norm_name(b[key]) if key == "game"
+         else str(a[key]).strip() != str(b[key]).strip())
+        for key in common
+    )
+    return bool(common), mismatch
+
+
+def _history_parent_fixture_allowed(combo: dict, legs: list, parent: dict) -> bool:
+    """Parent fixture is evidence only for a proven single-game ticket."""
+    if not parent:
+        return False
+    features = combo.get("features") if isinstance(combo.get("features"), dict) else {}
+    scope = str(combo.get("combo_scope") or features.get("combo_scope") or "").strip().lower()
+    kind = str(combo.get("type") or "").strip().lower()
+    if scope in {"cross", "cross_game", "multi_game"} or kind in {"cross", "cross_game"}:
+        return False
+    identities = [_history_fixture_fields(leg) for leg in legs]
+    matches = [_history_fixture_overlap(parent, identity) for identity in identities]
+    if any(conflict for _, conflict in matches) or any(
+        _history_fixture_overlap(a, b)[1]
+        for i, a in enumerate(identities) for b in identities[i + 1:]
+    ):
+        return False
+    if scope in {"same_game", "sgp"} or kind == "ladder":
+        return True
+    return bool(matches) and all(common for common, _ in matches)
+
+
+def _history_leg_clock(leg: dict, context_rows: list) -> None:
+    """Use only a same-date, same-fixture quote; never a same-player fallback."""
+    if leg.get("commence_time"):
+        return
+    fixture = _history_fixture_fields(leg)
+    day = str(leg.get("sent_date") or leg.get("date") or "")[:10]
+    if not fixture or not day:
+        return
+    starts = set()
+    for candidate in context_rows:
+        if str(candidate.get("sent_date") or candidate.get("date") or candidate.get("created_at") or "")[:10] != day:
+            continue
+        matches, conflict = _history_fixture_overlap(fixture, _history_fixture_fields(candidate))
+        if matches and not conflict:
+            raw = candidate.get("raw") if isinstance(candidate.get("raw"), dict) else {}
+            kickoff = candidate.get("commence_time") or raw.get("commence_time")
+            if kickoff:
+                starts.add(str(kickoff))
+    if len(starts) == 1:
+        leg["commence_time"] = starts.pop()
+
+
 def select_settlement_picks(limit: int = 5000) -> List[Dict[str, Any]]:
-    """Include retained combo legs so they can obtain their own official actuals."""
+    """Include retained combo legs only when bound to their own fixture."""
     rows = select_pick_rows(limit=limit)
     context_rows = list(rows)
     history = safe_json_load("picks_history.json", [])
@@ -471,18 +537,45 @@ def select_settlement_picks(limit: int = 5000) -> List[Dict[str, Any]]:
                 continue
             details = combo.get("leg_details") or combo.get("ladder_legs") or combo.get("legs") or []
             rungs = combo.get("ladder_legs") or []
+            parent = _history_fixture_fields(combo)
+            allow_parent = _history_parent_fixture_allowed(
+                combo, [leg for leg in details if isinstance(leg, dict)]
+                + [rung for rung in rungs if isinstance(rung, dict)], parent)
             for i, detail in enumerate(details):
                 if not isinstance(detail, dict):
                     continue
                 leg = dict(detail)
                 if combo.get("type") == "ladder" and i < len(rungs) and isinstance(rungs[i], dict):
-                    leg.update(rungs[i])
-                for key in ("player", "sport", "league", "game", "created_at", "commence_time", "event_id", "game_id"):
+                    rung = rungs[i]
+                    _, conflict = _history_fixture_overlap(
+                        _history_fixture_fields(leg), _history_fixture_fields(rung))
+                    if conflict:
+                        continue
+                    leg.update({k: v for k, v in rung.items() if v is not None and v != ""})
+                raw = leg.get("raw") if isinstance(leg.get("raw"), dict) else {}
+                fixture = _history_fixture_fields(leg)
+                for field in _HISTORY_FIXTURE_KEYS:
+                    leg.pop(field, None)
+                leg.update(fixture)
+                if not leg.get("commence_time") and raw.get("commence_time"):
+                    leg["commence_time"] = raw["commence_time"]
+                if allow_parent:
+                    linked, conflict = _history_fixture_overlap(fixture, parent)
+                    if not conflict and (linked or not fixture):
+                        for field, value in parent.items():
+                            leg.setdefault(field, value)
+                        if not leg.get("commence_time") and combo.get("commence_time"):
+                            leg["commence_time"] = combo["commence_time"]
+                if not _history_fixture_fields(leg):
+                    continue  # Never submit a sparse Cross leg under another game's ID.
+                for key in ("sport", "league", "created_at"):
                     if not leg.get(key) and combo.get(key):
                         leg[key] = combo[key]
+                if combo.get("type") == "ladder" and not leg.get("player") and combo.get("player"):
+                    leg["player"] = combo["player"]
                 leg.setdefault("date", entry.get("date"))
                 leg.setdefault("league", leg.get("sport"))
-                leg = inherit_leg_context(leg, context_rows)
+                _history_leg_clock(leg, context_rows)
                 # Virtual legs must never mirror their status onto a parent row.
                 leg = _normalise_pick_row(leg, "history_leg")
                 leg["_source_tables"] = []
