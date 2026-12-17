@@ -129,6 +129,95 @@ def preview(*, player_id, fixture_id, opponent, as_of, offer_line, direction,
                 expected_minutes=expected)
 
 
+def shadow_matchup(*, player_id, fixture_id, player_team, opponent, as_of, tipoff,
+                   role_rows=(), defender_rows=(), opponent_lineups=(), team_proxy=None):
+    """Only verified fixture-scoped evidence. Lineups never imply a defender."""
+    cutoff, start = stamp(as_of), stamp(tipoff)
+    if (not cutoff or not start or cutoff >= start or not game_id(fixture_id)
+            or type(player_id) is not int or player_id <= 0
+            or not isinstance(player_team, str) or not isinstance(opponent, str)
+            or not all(re.fullmatch(r"[A-Z]{3}", x) for x in (player_team, opponent))
+            or player_team == opponent):
+        return None
+
+    def accepted(row, team):
+        if not isinstance(row, dict) or row.get("verified") is not True:
+            return False
+        ts, source = stamp(row.get("observed_at")), row.get("source")
+        return (row.get("game_id") == fixture_id and row.get("team") == team
+                and isinstance(source, str) and bool(source.strip())
+                and ts is not None and 0 <= (cutoff-ts).total_seconds() <= 86400)
+
+    def single(rows):
+        unique = []
+        for item in rows:
+            if item not in unique:
+                unique.append(item)
+        return unique[0] if len(unique) == 1 else None
+
+    def provenance(row):
+        return dict(source=row["source"], observed_at=row["observed_at"])
+
+    roles, defenders, lineups = [], [], []
+    for row in role_rows or ():
+        if accepted(row, player_team) and type(row.get("player_id")) is int and row["player_id"] == player_id:
+            info = provenance(row)
+            if row.get("role") in ("starter", "bench"):
+                info["role"] = row["role"]
+            if row.get("position") in ("PG", "SG", "SF", "PF", "C", "G", "F"):
+                info["position"] = row["position"]
+            if row.get("minutes_kind") == "provider_projection" and number(row.get("minutes"), 0.001, 90):
+                info["expected_minutes"] = row["minutes"]
+                info["minutes_kind"] = "provider_projection"
+            if len(info) > 2:
+                roles.append(info)
+    for row in opponent_lineups or ():
+        if not accepted(row, opponent) or row.get("status") != "confirmed":
+            continue
+        ids = row.get("starter_ids")
+        if (isinstance(ids, list) and len(ids) == 5
+                and all(type(x) is int and x > 0 and x != player_id for x in ids)
+                and len(set(ids)) == 5):
+            lineups.append(dict(provenance(row), starter_ids=sorted(ids)))
+    lineup = single(lineups)
+    for row in defender_rows or ():
+        if (accepted(row, opponent) and row.get("evidence_kind") == "documented_direct_assignment"
+                and type(row.get("player_id")) is int and row["player_id"] == player_id
+                and type(row.get("defender_id")) is int and row["defender_id"] > 0
+                and row["defender_id"] != player_id):
+            defenders.append(dict(provenance(row), defender_id=row["defender_id"]))
+    direct = single(defenders)
+    proxy = None
+    if (isinstance(team_proxy, dict) and team_proxy.get("opponent") == opponent
+            and team_proxy.get("evidence_only") is True and team_proxy.get("model_ready") is False
+            and type(team_proxy.get("opponent_rank")) is int
+            and 1 <= team_proxy["opponent_rank"] <= 30):
+        proxy = dict(kind="team_level_proxy", opponent_rank=team_proxy["opponent_rank"],
+                     category=team_proxy.get("category"), provider=team_proxy.get("provider"))
+    role = single(roles)
+    if not any((direct, proxy, role, lineup)):
+        return None
+    return dict(evidence_only=True, model_ready=False, opponent=opponent,
+                matchup_kind="direct_documented" if direct else "team_level_proxy" if proxy else None,
+                direct_defender=direct, team_proxy=proxy, role=role, opposing_lineup=lineup)
+
+
+def shadow_card_line(evidence):
+    """Short optional line for a private card preview, never a live renderer hook."""
+    if not isinstance(evidence, dict) or evidence.get("evidence_only") is not True:
+        return None
+    opponent = evidence.get("opponent")
+    if not isinstance(opponent, str) or not re.fullmatch(r"[A-Z]{3}", opponent):
+        return None
+    if evidence.get("matchup_kind") == "direct_documented" and evidence.get("direct_defender"):
+        return f"Matchup: direkter Gegenspieler für {opponent} belegt"
+    proxy = evidence.get("team_proxy") or {}
+    rank = proxy.get("opponent_rank")
+    if evidence.get("matchup_kind") == "team_level_proxy" and type(rank) is int and 1 <= rank <= 30:
+        return f"Matchup: {opponent} Rang {rank}/30 (Team-Proxy)"
+    return None
+
+
 def sandbox_enrich(props, packets, *, now=None, cache_path="/dev/null"):
     """Run existing NBA context enrichment followed by a sandbox-only preview."""
     from prop_hunter_matchup import team_abbr
@@ -142,11 +231,13 @@ def sandbox_enrich(props, packets, *, now=None, cache_path="/dev/null"):
             continue
         f = dict(prop.features)
         f.pop("nba_points_matchup_preview", None)
+        f.pop("nba_opponent_matchup_shadow", None)
+        f.pop("nba_opponent_card_preview_line", None)
         prop.features = f
         fixture = f.get("official_nba_game_id")
         player = f.get("official_nba_player_id")
         item = packets.get(fixture)
-        if not item:
+        if not isinstance(item, dict):
             continue
         as_of = stamp(item.get("as_of"))
         start = getattr(prop, "commence_time", None)
@@ -157,9 +248,25 @@ def sandbox_enrich(props, packets, *, now=None, cache_path="/dev/null"):
         opponent = (away if own == home else home if own == away else None) if home != away else None
         if not opponent:
             continue
+        shadow_packet = item.get("opponent_matchup_shadow") or {}
+        if not isinstance(shadow_packet, dict):
+            shadow_packet = {}
+        context_packet = {k: item.get(k) for k in ("as_of", "category", "provider", "expected_minutes")}
+        context_packet.update(games=item.get("games") or (), defenses=item.get("defenses") or ())
         result = preview(player_id=player, fixture_id=fixture, opponent=opponent,
                          offer_line=getattr(prop, "point", None),
-                         direction=getattr(prop, "direction", None), **item)
+                         direction=getattr(prop, "direction", None), **context_packet)
         if result:
             f["nba_points_matchup_preview"] = result
+        shadow = shadow_matchup(player_id=player, fixture_id=fixture, player_team=own,
+                                opponent=opponent, as_of=item.get("as_of"), tipoff=start.isoformat(),
+                                role_rows=shadow_packet.get("role_rows"),
+                                defender_rows=shadow_packet.get("defender_rows"),
+                                opponent_lineups=shadow_packet.get("opponent_lineups"),
+                                team_proxy=result)
+        if shadow:
+            f["nba_opponent_matchup_shadow"] = shadow
+            line = shadow_card_line(shadow)
+            if line:
+                f["nba_opponent_card_preview_line"] = line
     return props
