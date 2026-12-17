@@ -1,4 +1,4 @@
-"""No Telegram, network or database: fractional Ladder units always match ticket."""
+"""No Telegram, network or database: one unit per Ladder rung."""
 from types import SimpleNamespace as P
 from prop_hunter_stake_policy import apply_flat_ticket_stake as flat
 
@@ -7,11 +7,9 @@ for n in (2, 3, 4, 5, 6):
         P(market=f"over {i}",odds=1.8+i*.1,stake=.05) for i in range(n)
     ])
     assert flat(ticket,1.0) is ticket
-    assert ticket.stake == 1.0
-    assert round(sum(leg.stake for leg in ticket.picks),2) == 1.0
-    assert all(0 < leg.stake <= 1.0 for leg in ticket.picks)
-    assert max(leg.stake for leg in ticket.picks)-min(
-        leg.stake for leg in ticket.picks) <= 0.01000001
+    assert ticket.stake == float(n)
+    assert sum(leg.stake for leg in ticket.picks) == n
+    assert all(leg.stake == 1.0 for leg in ticket.picks)
     print("ONE_UNIT_LADDER",n,[leg.stake for leg in ticket.picks])
 
 for kind in ("single","betbuilder","combo","kombi2"):
