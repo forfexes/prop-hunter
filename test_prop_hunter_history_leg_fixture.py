@@ -1,8 +1,13 @@
 """Offline tests of the actual history-leg collector, without services."""
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+import sys
+from types import SimpleNamespace
 
 import prop_hunter_shared_utils as U
+import prop_hunter_results_nba as NBA
+import prop_hunter_settler as S
+import os
 
 
 DAY = "2026-12-16"
@@ -90,6 +95,76 @@ class HistoryLegBinding(unittest.TestCase):
         self.assertEqual([r["point"] for r in rows], [11.5, 10.5, 9.5])
         self.assertTrue(all(r["player"] == "One" and r["event_id"] == "game-a" for r in rows))
         self.assertEqual(len({U.pick_id(r) for r in rows}), 3)
+
+
+
+class ProductionPathSmoke(unittest.TestCase):
+    def test_nba_collector_then_settler_uses_the_two_right_games(self):
+        combo = dict(type="betbuilder", combo_scope="cross_game", sport="NBA",
+                     game="AAA @ BBB", event_id="book-a", commence_time=TIP_A,
+                     legs=[leg("One", game="AAA @ BBB", event_id="book-a", commence_time=TIP_A),
+                           leg("Two", game="CCC @ DDD", event_id="book-b", commence_time=TIP_B),
+                           leg("Unknown")])
+        history = [{"date": DAY, "kombis": [combo]}]
+        def event(eid, *teams):
+            return {"id": eid, "status": {"type": {"completed": True}},
+                    "competitions": [{"competitors": [{"team": {"abbreviation": n}} for n in teams]}]}
+        events = [event("official-a", "AAA", "BBB"), event("official-b", "CCC", "DDD")]
+        wanted = {"official-a": ("One", TIP_A, "20"), "official-b": ("Two", TIP_B, "11")}
+        def payload(eid):
+            name, start, points = wanted[eid]
+            return ({"header": {"competitions": [{"date": start}]},
+                     "boxscore": {"players": [{"team": {"displayName": "Club"},
+                                    "statistics": [{"labels": ["MIN", "PTS", "REB", "AST"],
+                                       "athletes": [{"athlete": {"displayName": name},
+                                                     "stats": ["20", points, "3", "1"]}]}]}]}},
+                    "espn_summary")
+
+        with patch.object(U, "select_pick_rows", return_value=[]), patch.object(
+            U, "safe_json_load", return_value=history
+        ), patch.dict(os.environ, {"PH_NBA_API_RESULTS_ENABLED": "0", "PH_SETTLE_NAME_DATE_FALLBACK": "1"}):
+            with patch.object(NBA, "espn_scoreboard", return_value=events), patch.object(
+                NBA, "_espn_game_payload", side_effect=payload
+            ), patch.object(NBA, "safe_json_write") as nba_out, patch.object(NBA, "upsert_rows"):
+                NBA.main()
+            logs = nba_out.call_args.args[1]
+            self.assertEqual({r["game_id"] for r in logs}, set(wanted))
+            with patch.object(S, "_load_relevant_gamelogs", return_value=logs), patch.object(
+                S, "safe_json_write"
+            ), patch.object(S, "persist_settlements") as persisted:
+                S.main()
+            settled = persisted.call_args.args[0]
+        self.assertEqual({(r["player_name"], r["game_id"], r["result"]) for r in settled},
+                         {("One", "official-a", "win"), ("Two", "official-b", "loss")})
+
+    def test_known_wrong_start_cannot_reenter_through_either_fallback(self):
+        p = collect(dict(type="betbuilder", combo_scope="cross_game", sport="NBA",
+                         legs=[leg("One", game="AAA @ BBB", event_id="book-a", commence_time=TIP_A)]))[0]
+        log = dict(player_name="One", normalized_name="one", league="NBA", game_id="official-b",
+                   game_date=DAY, points=20, raw={"start_time_utc": TIP_B})
+        by_date_only = Mock(return_value={"points": 20})
+        fake_espn = SimpleNamespace(espn_player_statline=by_date_only)
+        with patch.dict(os.environ, {"PH_SETTLE_NAME_DATE_FALLBACK": "1", "PH_ESPN_FALLBACK": "1"}), patch.object(
+            S, "load_picks", return_value=[p]
+        ), patch.object(S, "_load_relevant_gamelogs", return_value=[log]), patch.object(
+            S, "safe_json_write"
+        ), patch.object(S, "persist_settlements") as persisted, patch.dict(
+            sys.modules, {"prop_hunter_espn_boxscore": fake_espn}
+        ):
+            self.assertIsNone(S.find_gamelog(p, [log]))
+            self.assertIsNone(S._espn_fallback_gamelog(p, "points"))
+            S.main()
+        by_date_only.assert_not_called()
+        persisted.assert_called_once_with([])
+
+    def test_exact_game_id_can_bind_without_clock_but_not_with_conflicting_clock(self):
+        p = collect(dict(type="betbuilder", combo_scope="cross_game", sport="NBA",
+                         legs=[leg("One", event_id="official-a", commence_time=TIP_A)]))[0]
+        log = dict(player_name="One", normalized_name="one", league="NBA",
+                   game_id="official-a", game_date=DAY, points=20)
+        self.assertEqual(S.find_gamelog(p, [log]), log)
+        log["raw"] = {"start_time_utc": TIP_B}
+        self.assertIsNone(S.find_gamelog(p, [log]))
 
 
 if __name__ == "__main__":

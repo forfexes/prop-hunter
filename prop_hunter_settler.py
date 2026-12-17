@@ -291,6 +291,14 @@ def build_log_index(logs: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]
     return out
 
 
+def _settlement_starts_match(quoted, official) -> bool:
+    try:
+        actual = datetime.fromisoformat(str(official).replace("Z", "+00:00"))
+        return actual.tzinfo is not None and abs((actual - quoted).total_seconds()) <= 900
+    except (ValueError, TypeError):
+        return False
+
+
 def find_gamelog(
     pick: Dict[str, Any],
     logs: List[Dict[str, Any]],
@@ -298,7 +306,11 @@ def find_gamelog(
     log_index: Optional[Dict[str, List[Dict[str, Any]]]] = None,
 ) -> Optional[Dict[str, Any]]:
     pname = pick.get("player_name") or pick.get("player") or pick.get("selection")
+    strict_fixture = pick.get("_require_exact_settlement_fixture") is True
     game_id = str(pick.get("game_id") or pick.get("source_game_id") or "")
+    if strict_fixture and not game_id:
+        game_id = str(pick.get("event_id") or "")
+    quoted_start = _pick_commence_dt(pick)
     player_logs: List[Dict[str, Any]] = []
     if pname and log_index is not None:
         player_logs = list(log_index.get(norm_name(pname), []))
@@ -323,6 +335,11 @@ def find_gamelog(
             if str(gl.get("game_id") or gl.get("source_game_id") or "") == game_id
         ]
         if len(exact) == 1:
+            if strict_fixture and quoted_start:
+                raw_log = exact[0].get("raw") if isinstance(exact[0].get("raw"), dict) else {}
+                official = raw_log.get("start_time_utc")
+                if official and not _settlement_starts_match(quoted_start, official):
+                    return None
             return exact[0]
         if len(exact) > 1:
             return None
@@ -332,7 +349,6 @@ def find_gamelog(
         return None
 
     dated = []
-    quoted_start = _pick_commence_dt(pick)
     for gl in player_logs:
         gd = _date_only(gl.get("game_date") or gl.get("date"))
         if gd is None:
@@ -357,15 +373,15 @@ def find_gamelog(
             official_start = raw_log.get("start_time_utc")
             verified_start = False
             if quoted_start and official_start:
-                try:
-                    actual_start = datetime.fromisoformat(str(official_start).replace("Z", "+00:00"))
-                    if actual_start.tzinfo is None or abs((actual_start - quoted_start).total_seconds()) > 900:
-                        continue
-                    verified_start = True
-                except (ValueError, TypeError):
+                if not _settlement_starts_match(quoted_start, official_start):
                     continue
+                verified_start = True
+            if strict_fixture and not verified_start:
+                continue
             dated.append((-1 if verified_start else abs(delta), 0 if delta == 0 else 1, gl))
     if not dated:
+        if strict_fixture:
+            return None  # Never reaccept a contradicted/unknown NBA Cross fixture by day alone.
         # Fallback gegen falsche Spielzuordnung des Quoten-Feeds: wenn weder
         # game_id noch die startzeit-verifizierte Datumssuche greifen (z.B. der
         # Feed haengt einen Spieler ans falsche Spiel: falsche game_id UND
@@ -513,6 +529,9 @@ def _espn_fallback_gamelog(pick: Dict[str, Any], stat: str) -> Optional[Dict[str
     settlement source so feed mis-assignments don't strand a pick as pending.
     Returns a dict shaped for stat_value(), or None. Fail-soft.
     """
+    if pick.get("_require_exact_settlement_fixture") is True:
+        # This backup takes player + date, not a source-verified fixture.
+        return None
     if os.getenv("PH_ESPN_FALLBACK", "1").lower() not in {"1", "true", "yes", "on"}:
         return None
     try:

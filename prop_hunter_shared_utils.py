@@ -576,6 +576,9 @@ def select_settlement_picks(limit: int = 5000) -> List[Dict[str, Any]]:
                 leg.setdefault("date", entry.get("date"))
                 leg.setdefault("league", leg.get("sport"))
                 _history_leg_clock(leg, context_rows)
+                if not allow_parent and str(leg.get("league") or leg.get("sport") or "").upper() == "NBA":
+                    # A Cross leg must never settle from a player + day guess downstream.
+                    leg["_require_exact_settlement_fixture"] = True
                 # Virtual legs must never mirror their status onto a parent row.
                 leg = _normalise_pick_row(leg, "history_leg")
                 leg["_source_tables"] = []
