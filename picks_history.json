@@ -555445,7 +555445,7 @@
             "source_market": "points",
             "direction": "under",
             "point": 11.5,
-            "odds": 1.3571,
+            "odds": 1.36,
             "probability": 0.8013,
             "edge_pct": 8.7,
             "gamelog_l15_hits": 14,
@@ -555489,7 +555489,12 @@
               "gamelog_n": 15,
               "venue": "Target Center|Minneapolis"
             },
-            "commence_time": "2026-12-17 02:30:00+00:00"
+            "commence_time": "2026-12-17 02:30:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-17",
+            "created_at": "2026-12-17T01:55:36.103004+00:00",
+            "result": "loss",
+            "actual_value": 21
           },
           {
             "player": "Trey Lyles",
@@ -555498,7 +555503,7 @@
             "source_market": "points",
             "direction": "under",
             "point": 10.5,
-            "odds": 1.4762,
+            "odds": 1.48,
             "probability": 0.7177,
             "edge_pct": 6.0,
             "gamelog_l15_hits": 13,
@@ -555542,7 +555547,12 @@
               "gamelog_n": 15,
               "venue": "Target Center|Minneapolis"
             },
-            "commence_time": "2026-12-17 02:30:00+00:00"
+            "commence_time": "2026-12-17 02:30:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-17",
+            "created_at": "2026-12-17T01:55:36.103004+00:00",
+            "result": "loss",
+            "actual_value": 21
           },
           {
             "player": "Trey Lyles",
@@ -555551,7 +555561,7 @@
             "source_market": "points",
             "direction": "under",
             "point": 9.5,
-            "odds": 1.6667,
+            "odds": 1.67,
             "probability": 0.7177,
             "edge_pct": 19.6,
             "gamelog_l15_hits": 13,
@@ -555595,7 +555605,12 @@
               "gamelog_n": 15,
               "venue": "Target Center|Minneapolis"
             },
-            "commence_time": "2026-12-17 02:30:00+00:00"
+            "commence_time": "2026-12-17 02:30:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-17",
+            "created_at": "2026-12-17T01:55:36.103004+00:00",
+            "result": "loss",
+            "actual_value": 21
           }
         ],
         "odds": 1.36,
@@ -555610,7 +555625,7 @@
         "commence_time": "2026-12-17T02:30:00+00:00",
         "event_id": null,
         "probability": 0.8013,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-17T01:55:36.103004+00:00",
         "ladder_legs": [
           {
@@ -555658,7 +555673,184 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-17"
+        "date": "2026-12-17",
+        "profit": -1.0,
+        "settlement_legs": [
+          {
+            "player": "Trey Lyles",
+            "sport": "NBA",
+            "market": "Points Under 11.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 11.5,
+            "odds": 1.36,
+            "probability": 0.8013,
+            "edge_pct": 8.7,
+            "gamelog_l15_hits": 14,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Los Angeles Lakers @ Minnesota Timberwolves",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-17",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 14,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 11.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 11.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 9.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 8.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 14,
+                  "avg": 7.4667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 10
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Target Center|Minneapolis"
+            },
+            "commence_time": "2026-12-17 02:30:00+00:00",
+            "stake": 0.34,
+            "date": "2026-12-17",
+            "created_at": "2026-12-17T01:55:36.103004+00:00",
+            "result": "loss",
+            "actual_value": 21
+          },
+          {
+            "player": "Trey Lyles",
+            "sport": "NBA",
+            "market": "Points Under 10.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 10.5,
+            "odds": 1.48,
+            "probability": 0.7177,
+            "edge_pct": 6.0,
+            "gamelog_l15_hits": 13,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Los Angeles Lakers @ Minnesota Timberwolves",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-17",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 13,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 10.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 10.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 9.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 8.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 13,
+                  "avg": 7.4667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 10
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Target Center|Minneapolis"
+            },
+            "commence_time": "2026-12-17 02:30:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-17",
+            "created_at": "2026-12-17T01:55:36.103004+00:00",
+            "result": "loss",
+            "actual_value": 21
+          },
+          {
+            "player": "Trey Lyles",
+            "sport": "NBA",
+            "market": "Points Under 9.5",
+            "source_market": "points",
+            "direction": "under",
+            "point": 9.5,
+            "odds": 1.67,
+            "probability": 0.7177,
+            "edge_pct": 19.6,
+            "gamelog_l15_hits": 13,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "Los Angeles Lakers @ Minnesota Timberwolves",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-17",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-06",
+              "gamelog_l15_hits": 13,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 9.5,
+              "gamelog_l15_direction": "under",
+              "recent_form": {
+                "version": 1,
+                "line": 9.5,
+                "direction": "under",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 9.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 8.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 13,
+                  "avg": 7.4667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 10
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Target Center|Minneapolis"
+            },
+            "commence_time": "2026-12-17 02:30:00+00:00",
+            "stake": 0.33,
+            "date": "2026-12-17",
+            "created_at": "2026-12-17T01:55:36.103004+00:00",
+            "result": "loss",
+            "actual_value": 21
+          }
+        ]
       },
       {
         "type": "betbuilder",
@@ -557789,7 +557981,7 @@
               "source_market": "points",
               "direction": "under",
               "point": 11.5,
-              "odds": 1.3571,
+              "odds": 1.36,
               "probability": 0.8013,
               "edge_pct": 8.7,
               "gamelog_l15_hits": 14,
@@ -557833,7 +558025,12 @@
                 "gamelog_n": 15,
                 "venue": "Target Center|Minneapolis"
               },
-              "commence_time": "2026-12-17 02:30:00+00:00"
+              "commence_time": "2026-12-17 02:30:00+00:00",
+              "stake": 0.34,
+              "date": "2026-12-17",
+              "created_at": "2026-12-17T01:55:36.103004+00:00",
+              "result": "loss",
+              "actual_value": 21
             },
             {
               "player": "Trey Lyles",
@@ -557842,7 +558039,7 @@
               "source_market": "points",
               "direction": "under",
               "point": 10.5,
-              "odds": 1.4762,
+              "odds": 1.48,
               "probability": 0.7177,
               "edge_pct": 6.0,
               "gamelog_l15_hits": 13,
@@ -557886,7 +558083,12 @@
                 "gamelog_n": 15,
                 "venue": "Target Center|Minneapolis"
               },
-              "commence_time": "2026-12-17 02:30:00+00:00"
+              "commence_time": "2026-12-17 02:30:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-17",
+              "created_at": "2026-12-17T01:55:36.103004+00:00",
+              "result": "loss",
+              "actual_value": 21
             },
             {
               "player": "Trey Lyles",
@@ -557895,7 +558097,7 @@
               "source_market": "points",
               "direction": "under",
               "point": 9.5,
-              "odds": 1.6667,
+              "odds": 1.67,
               "probability": 0.7177,
               "edge_pct": 19.6,
               "gamelog_l15_hits": 13,
@@ -557939,12 +558141,17 @@
                 "gamelog_n": 15,
                 "venue": "Target Center|Minneapolis"
               },
-              "commence_time": "2026-12-17 02:30:00+00:00"
+              "commence_time": "2026-12-17 02:30:00+00:00",
+              "stake": 0.33,
+              "date": "2026-12-17",
+              "created_at": "2026-12-17T01:55:36.103004+00:00",
+              "result": "loss",
+              "actual_value": 21
             }
           ],
-          "result": "pending",
+          "result": "loss",
           "actual_value": null,
-          "profit": null,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-17T02:30:00+00:00",
           "game_date": null,
@@ -558023,8 +558230,9 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 17.12.2026\n\n🏀 Trey Lyles\n🏟 Los Angeles Lakers @ Minnesota Timberwolves\n\n• Points Under 11.5 @1.36 → 0.34u\n  📈 Prob konservativ 80% · EV konservativ +8.7% · L15 14/15\n• Points Under 10.5 @1.48 → 0.33u\n  📈 Prob konservativ 72% · EV konservativ +6.0% · L15 13/15\n• Points Under 9.5 @1.67 → 0.33u\n  📈 Prob konservativ 72% · EV konservativ +19.6% · L15 13/15\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-17T16:42:15.650890+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 17.12.2026\n\n🏀 Trey Lyles\n🏟 Los Angeles Lakers @ Minnesota Timberwolves\n\n❌ Points Under 11.5 @1.36 → 0.34u · Ergebnis 21 · -0.34u\n  📈 Prob konservativ 80% · EV konservativ +8.7% · L15 14/15\n❌ Points Under 10.5 @1.48 → 0.33u · Ergebnis 21 · -0.33u\n  📈 Prob konservativ 72% · EV konservativ +6.0% · L15 13/15\n❌ Points Under 9.5 @1.67 → 0.33u · Ergebnis 21 · -0.33u\n  📈 Prob konservativ 72% · EV konservativ +19.6% · L15 13/15\n\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-17T23:27:33.733443+00:00",
+        "ladder_rung_version": 3
       },
       {
         "created_at": "2026-12-17T01:55:37.003309+00:00",
