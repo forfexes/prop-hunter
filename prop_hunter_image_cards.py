@@ -585,8 +585,15 @@ def render(kind: str, title: str, subtitle: str, sport: str, teams: List[Tuple[s
 # ----------------------------------------------------------------------------------------------------- Pick -> Karte
 def _result_text(detail):
     state=str(detail.get("result") or detail.get("status") or "").lower()
+    if state=="void" and str(detail.get("void_reason") or "").lower() in {"dnp","did_not_play"}:
+        # A player who did not play has no measured value; never show "Ist: 0".
+        return "NICHT EINGESETZT"
     label={"win":"GEWONNEN","won":"GEWONNEN","loss":"VERLOREN","lost":"VERLOREN","push":"PUSH","void":"VOID","withdrawn":"ZURÜCKGEZOGEN"}.get(state,"")
+    if not label:
+        return ""  # pending/unknown: show nothing, never a bare measured value
     actual=detail.get("actual_value")
+    if isinstance(actual,float) and actual.is_integer():
+        actual=int(actual)
     return (f"Ist: {actual} · " if actual is not None else "")+label
 
 def _result_color(detail):
