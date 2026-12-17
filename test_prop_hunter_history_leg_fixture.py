@@ -96,6 +96,17 @@ class HistoryLegBinding(unittest.TestCase):
         self.assertTrue(all(r["player"] == "One" and r["event_id"] == "game-a" for r in rows))
         self.assertEqual(len({U.pick_id(r) for r in rows}), 3)
 
+    def test_old_single_player_ladder_without_fixture_retains_rung(self):
+        rows = collect(dict(type="ladder", player="Only Ladder", sport="NBA",
+                            leg_details=[{"market": "3+ Threes", "point": 2.5, "odds": 4}],
+                            ladder_legs=[{"market": "3+ Threes", "point": 2.5, "stake": .15}]))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual((rows[0]["player"], rows[0]["stake"], rows[0]["_source_tables"]),
+                         ("Only Ladder", .15, []))
+        self.assertFalse(rows[0].get("_require_exact_settlement_fixture"))
+        self.assertEqual(collect(dict(type="ladder", player="One", sport="NBA",
+                                      ladder_legs=[leg("Two")])), [])
+
 
 
 class ProductionPathSmoke(unittest.TestCase):

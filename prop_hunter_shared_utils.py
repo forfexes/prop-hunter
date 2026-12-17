@@ -558,6 +558,17 @@ def select_settlement_picks(limit: int = 5000) -> List[Dict[str, Any]]:
             details = combo.get("leg_details") or combo.get("ladder_legs") or combo.get("legs") or []
             rungs = combo.get("ladder_legs") or []
             parent = _history_fixture_fields(combo)
+            features = combo.get("features") if isinstance(combo.get("features"), dict) else {}
+            scope = str(combo.get("combo_scope") or features.get("combo_scope") or "").strip().lower()
+            ladder_player = norm_name(combo.get("player") or combo.get("player_name"))
+            # Preserve old, single-player ladders without stored matchup IDs.
+            # They are not Cross legs and use the existing player/day settlement.
+            legacy_ladder = bool(combo.get("type") == "ladder" and ladder_player
+                                 and scope not in {"cross", "cross_game", "multi_game"}
+                                 and not parent and not _history_fixture_conflict(combo)
+                                 and all(not _history_fixture_fields(x) and not _history_fixture_conflict(x)
+                                         and norm_name(x.get("player") or x.get("player_name") or ladder_player) == ladder_player
+                                         for x in [*details, *rungs] if isinstance(x, dict)))
             allow_parent = _history_parent_fixture_allowed(
                 combo, [leg for leg in details if isinstance(leg, dict)]
                 + [rung for rung in rungs if isinstance(rung, dict)], parent)
@@ -590,7 +601,7 @@ def select_settlement_picks(limit: int = 5000) -> List[Dict[str, Any]]:
                             leg.setdefault(field, value)
                         if not leg.get("commence_time") and combo.get("commence_time"):
                             leg["commence_time"] = combo["commence_time"]
-                if not _history_fixture_fields(leg):
+                if not _history_fixture_fields(leg) and not legacy_ladder:
                     continue  # Never submit a sparse Cross leg under another game's ID.
                 for key in ("sport", "league", "created_at"):
                     if not leg.get(key) and combo.get(key):
@@ -600,7 +611,7 @@ def select_settlement_picks(limit: int = 5000) -> List[Dict[str, Any]]:
                 leg.setdefault("date", entry.get("date"))
                 leg.setdefault("league", leg.get("sport"))
                 _history_leg_clock(leg, context_rows)
-                if not allow_parent and str(leg.get("league") or leg.get("sport") or "").upper() == "NBA":
+                if not allow_parent and not legacy_ladder and str(leg.get("league") or leg.get("sport") or "").upper() == "NBA":
                     # A Cross leg must never settle from a player + day guess downstream.
                     leg["_require_exact_settlement_fixture"] = True
                 # Virtual legs must never mirror their status onto a parent row.
