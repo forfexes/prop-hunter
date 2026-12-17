@@ -1,10 +1,12 @@
 import ast
+from copy import deepcopy
 from datetime import datetime, timezone
 from pathlib import Path
 import re
 import unittest
 from types import SimpleNamespace as NS
 from typing import Any, Optional, Tuple
+from unittest.mock import patch
 
 
 class FormulaCaptionTests(unittest.TestCase):
@@ -162,3 +164,19 @@ class FormulaCaptionTests(unittest.TestCase):
         self.official["B"]["result"] = "void"
         self.linked["settlement_legs"][1]["result"] = "void"
         self.assertIsNone(self.caption())
+
+    def test_archive_inventory_is_read_only_and_does_not_claim_live_proof(self):
+        from prop_hunter_formula_caption_archive_audit import archive_audit
+        unknown = deepcopy(self.card)
+        unknown.pop("original_caption")
+        unknown["message_id"] = 3
+        history = [{"date":"2026-10-01", "picks":[], "kombis":[self.linked],
+                    "cards":[self.card, unknown]}]
+        before = deepcopy(history)
+        with patch("prop_hunter_formula_caption_archive_audit._card_visual_text", return_value="settled"):
+            result = archive_audit(history)
+        self.assertEqual(history, before)
+        self.assertEqual(result["counts"]["strict_nba_formula_photos"], 2)
+        self.assertEqual(result["counts"]["archive_prerequisites_only"], 1)
+        self.assertEqual(result["blocked"]["missing_exact_archived_handle_caption"], 1)
+        self.assertFalse(result["official_results_and_live_caption_verified"])
