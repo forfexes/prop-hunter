@@ -24,15 +24,20 @@ class NFLBackfillTest(unittest.TestCase):
                    special_teams_tds=1, def_tds=0, passing_interceptions=0)
         source = SimpleNamespace(load_player_stats=lambda **kw: Frame([
             row, dict(row, game_id="2026_09_SF_CHI"), dict(row, opponent_team="SF"),
-            dict(row, special_teams_tds=None), dict(row, player_id="")]),
+            dict(row, special_teams_tds=None, player_id="00-0099999",
+                 player_display_name="Different Player"), dict(row, player_id="")]),
             load_schedules=lambda **kw: Frame([fixture]))
         writes = []
+        flags = []
+        def capture(*a, **kw):
+            writes.extend(a[1]); flags.append(kw.get("ignore_duplicates"))
         with patch.dict("sys.modules", nflreadpy=source), patch.object(backfill, "CUTOFF", date(2026, 11, 1)), \
-                patch.object(backfill, "upsert_rows", side_effect=lambda *a, **kw: writes.extend(a[1])):
+                patch.object(backfill, "upsert_rows", side_effect=capture):
             backfill.nfl()
-        self.assertEqual(len(writes), 1)
-        self.assertEqual(writes[0]["touchdowns"], 2)
-        self.assertEqual(writes[0]["two_plus_td"], 1)
+        self.assertEqual(len(writes), 2)
+        self.assertEqual(flags, [True])
+        for result in writes:
+            self.assertFalse({"touchdowns", "anytime_td", "two_plus_td", "three_plus_td"} & result.keys())
         self.assertEqual(writes[0]["interceptions"], 0)
         self.assertEqual(writes[0]["raw"]["player_id"], "00-0039919")
 

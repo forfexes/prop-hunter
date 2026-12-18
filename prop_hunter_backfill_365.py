@@ -16,13 +16,14 @@ DAYS=max(1,int(os.getenv("PH_BACKFILL_DAYS","365")))
 CUTOFF=(datetime.now(timezone.utc).date()-timedelta(days=DAYS))
 BATCH=max(100,int(os.getenv("PH_BACKFILL_FLUSH_ROWS","1500")))
 
-def flush(rows):
+def flush(rows, *, insert_only=False):
     if rows:
         upsert_rows(
             "prop_hunter_player_gamelogs",
             rows,
             "sport,league,season,game_id,normalized_name",
             strict=True,
+            **({"ignore_duplicates": True} if insert_only else {}),
         )
         log(f"backfill flush rows={len(rows)}")
         rows.clear()
@@ -160,23 +161,17 @@ def nfl():
         gid,gd,opp=meta; name=r.get("player_display_name") or r.get("player_name") or r.get("name")
         pid=str(r.get("player_id") or "")
         if not isinstance(name,str) or not name.strip() or name.lower()=="nan" or not re.fullmatch(r"\d{2}-\d+",pid): continue
-        parts=[to_float(r.get(k)) for k in ("rushing_tds","receiving_tds","special_teams_tds","def_tds")]
-        if any(x is None or not (0<=x<100) or not float(x).is_integer() for x in parts): continue
-        rush,rec,_,_=parts
-        td=sum(parts)
         rows.append({"sport":"AMERICAN_FOOTBALL","league":"NFL","season":season,"week":week,
           "source":"nflreadpy_backfill","source_game_id":gid,"game_id":gid,"game_date":gd,
           "player_name":name,"normalized_name":norm_name(name),"team":team,"opponent":opp,
           "receptions":to_float(r.get("receptions")),"receiving_yards":to_float(r.get("receiving_yards")),
           "rushing_yards":to_float(r.get("rushing_yards")),"rushing_attempts":to_float(r.get("carries")),
           "passing_yards":to_float(r.get("passing_yards")),"passing_touchdowns":to_float(r.get("passing_tds")),
-          "interceptions":to_float(r.get("passing_interceptions")),"receiving_touchdowns":rec,"rushing_touchdowns":rush,
-          "touchdowns":td,"anytime_td":1.0 if td>=1 else 0.0,"two_plus_td":1.0 if td>=2 else 0.0,
-          "three_plus_td":1.0 if td>=3 else 0.0,"targets":to_float(r.get("targets")),
-          "raw":{"backfill_days":DAYS,"player_id":pid,"rushing_tds":rush,"receiving_tds":rec,
-                 "special_teams_tds":parts[2],"def_tds":parts[3]}})
-        if len(rows)>=BATCH: flush(rows)
-    flush(rows); return len(smap)//2
+          "interceptions":to_float(r.get("passing_interceptions")),"targets":to_float(r.get("targets")),
+          # Don't infer all-scoring TDs from a partial weekly player row.
+          "raw":{"backfill_days":DAYS,"player_id":pid}})
+        if len(rows)>=BATCH: flush(rows, insert_only=True)
+    flush(rows, insert_only=True); return len(smap)//2
 
 def nhl():
     """Official NHL schedule + boxscore, league-wide."""
