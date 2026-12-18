@@ -1,0 +1,23 @@
+name: Prop Hunter nflverse backfill offline QA
+"on":
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/prop_hunter_nfl_backfill_qa.yml
+      - prop_hunter_backfill_365.py
+      - prop_hunter_shared_utils.py
+      - test_prop_hunter_nfl_backfill.py
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install requests
+      - run: python -m py_compile prop_hunter_backfill_365.py prop_hunter_shared_utils.py test_prop_hunter_nfl_backfill.py
+      - run: python -m unittest -v test_prop_hunter_nfl_backfill
