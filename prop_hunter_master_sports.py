@@ -91,7 +91,7 @@ def nhl(kind, rows_in, assets, price, calculated, result, l10, l15, away_home_na
     prefix = "≈ " if kind == "builder" else ""
     footer = "" if kind in ("single", "ladder") else (
         f"FORMELQUOTE {prefix}{price} · KEINE BUCHMACHERQUOTE" if calculated else f"Quote {price}")
-    if calculated:
+    if calculated and kind != "cross":
         result = "NUR RICHTWERT" if kind == "builder" else "KEIN BUCHMACHER-TICKET"
     if kind in ("single", "ladder") and stake:
         footer = f"Einsatz {float(stake):g}u"

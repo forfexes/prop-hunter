@@ -792,7 +792,7 @@ def _usage_single_enabled(pick):
     return pinned if type(pinned) is bool else os.getenv("PH_NBA_USAGE_SINGLE_DISPLAY", "0") == "1"
 
 
-def build_for_pick(pick: Any, *, formula_preview=False) -> Optional[bytes]:
+def build_for_pick(pick: Any, *, formula_preview=False, settlement_caption=None) -> Optional[bytes]:
     """PNG-Bytes fuer einen Pick (single/ladder/betbuilder/kombi) oder None."""
     if not ON:
         return None
@@ -819,10 +819,14 @@ def build_for_pick(pick: Any, *, formula_preview=False) -> Optional[bytes]:
         # must never reach a photo, regardless of caller or workflow version.
         from prop_hunter_combo_prices import publishable_extra, formula_card_metadata, isolated_formula_qa
         from prop_hunter_combo_prices import calculated_combo_quote
+        from prop_hunter_cross_settlement_view import historical_cross_quote
         from prop_hunter_image_publication_gate import sport_card_enabled, formula_card_enabled
         league_enabled = sport_card_enabled(league) and not formula_preview
         formula_quote = calculated_combo_quote(pick) if formula_card_enabled(league) and not formula_preview else None
-        if league_enabled and formula_quote is not None:
+        archived_cross = historical_cross_quote(pick,settlement_caption) if settlement_caption is not None else None
+        if archived_cross is not None and formula_card_enabled(league) and not formula_preview:
+            formula_quote=archived_cross
+        elif league_enabled and formula_quote is not None:
             from datetime import datetime, timezone
             from prop_hunter_combo_prices import current_formula_quote
             formula_quote = current_formula_quote(pick, datetime.now(timezone.utc))
@@ -963,7 +967,8 @@ def build_for_pick(pick: Any, *, formula_preview=False) -> Optional[bytes]:
             try:
                 from prop_hunter_nba_premium_adapter import render_nba_pick
                 png = (render_nba_pick(pick, rows, teams, formula_preview=True)
-                       if formula_preview else (render_nba_pick(pick, rows, teams, formula_production=True)
+                       if formula_preview else (render_nba_pick(pick, rows, teams, formula_production=True,
+                                                                   settlement_caption=settlement_caption)
                                                 if formula_quote is not None else render_nba_pick(pick, rows, teams)))
                 print("NBA_PREMIUM_V2_RENDER_OK type=%s legs=%d" % (typ, len(rows)), flush=True)
                 return png
@@ -1030,4 +1035,4 @@ def settled_image(data, text):
     if (obj.get("type") not in ("single", "ladder")
             and not (feats.get("combined_odds_observed") is True and feats.get("combined_quote_id"))):
         obj["_repaint_existing_photo"] = True
-    return build_for_pick(SimpleNamespace(**obj))
+    return build_for_pick(SimpleNamespace(**obj), settlement_caption=text)
