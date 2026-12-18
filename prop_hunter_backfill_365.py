@@ -10,23 +10,38 @@ import os, re, time
 from prop_hunter_basketball_boxscore import official_gameday, observed_stats
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
-from prop_hunter_shared_utils import http_json, log, norm_name, to_float, upsert_rows, warn
+from prop_hunter_shared_utils import http_json, log, norm_name, to_float, upsert_rows, warn, table_supabase_client, _json_clean
 
 DAYS=max(1,int(os.getenv("PH_BACKFILL_DAYS","365")))
 CUTOFF=(datetime.now(timezone.utc).date()-timedelta(days=DAYS))
 BATCH=max(100,int(os.getenv("PH_BACKFILL_FLUSH_ROWS","1500")))
 
-def flush(rows, *, insert_only=False):
+def flush(rows):
     if rows:
         upsert_rows(
             "prop_hunter_player_gamelogs",
             rows,
             "sport,league,season,game_id,normalized_name",
             strict=True,
-            **({"ignore_duplicates": True} if insert_only else {}),
         )
         log(f"backfill flush rows={len(rows)}")
         rows.clear()
+
+
+def _insert_nfl_rows(rows):
+    if not rows:
+        return
+    table = "prop_hunter_player_gamelogs"
+    client = table_supabase_client(table)
+    if client is None:
+        raise RuntimeError(f"Supabase missing for {table}")
+    conflict = "sport,league,season,game_id,normalized_name"
+    limit = max(50,min(500,int(os.getenv("PH_SUPABASE_WRITE_BATCH","200"))))
+    for start in range(0,len(rows),limit):
+        batch = [_json_clean(row) for row in rows[start:start+limit]]
+        client.table(table).upsert(batch, on_conflict=conflict, ignore_duplicates=True).execute()
+        log(f"NFL backfill insert-only submitted rows={len(batch)}")
+
 
 def season_basketball(d):
     return f"{d.year if d.month>=9 else d.year-1}-{(d.year+1)%100:02d}" if d.month>=9 else f"{d.year-1}-{d.year%100:02d}"
@@ -180,8 +195,7 @@ def nfl():
           # Don't infer all-scoring TDs from a partial weekly player row.
           "raw":{"backfill_days":DAYS,"player_id":pid,"attribution":"nflverse weekly player stats and schedules"}})
     confirmed=[row for row in rows if len(identity_ids[(row["game_id"],row["normalized_name"])])==1]
-    for i in range(0,len(confirmed),BATCH):
-        flush(confirmed[i:i+BATCH], insert_only=True)
+    _insert_nfl_rows(confirmed)
     return len(smap)//2
 
 def nhl():

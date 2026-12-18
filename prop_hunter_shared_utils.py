@@ -215,7 +215,6 @@ def upsert_rows(
     conflict: Optional[str] = None,
     *,
     strict: bool = False,
-    ignore_duplicates: bool = False,
 ):
     """Write rows, optionally failing the caller on an unsuccessful batch."""
     if not rows:
@@ -239,7 +238,7 @@ def upsert_rows(
     write_batch = max(50, min(500, int(os.getenv("PH_SUPABASE_WRITE_BATCH", "200"))))
     if len(clean_rows) > write_batch:
         for start in range(0, len(clean_rows), write_batch):
-            upsert_rows(table, clean_rows[start:start + write_batch], conflict, strict=strict, ignore_duplicates=ignore_duplicates)
+            upsert_rows(table, clean_rows[start:start + write_batch], conflict, strict=strict)
         return
 
     # PostgreSQL rejects one UPSERT statement when the same conflict key occurs
@@ -263,8 +262,7 @@ def upsert_rows(
         return
 
     def _write(payload):
-        q = sb.table(table).upsert(payload, on_conflict=conflict,
-                                   **({"ignore_duplicates": True} if ignore_duplicates else {})) if conflict else sb.table(table).insert(payload)
+        q = sb.table(table).upsert(payload, on_conflict=conflict) if conflict else sb.table(table).insert(payload)
         return q.execute()
 
     payload = clean_rows

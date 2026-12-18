@@ -29,15 +29,21 @@ class NFLBackfillTest(unittest.TestCase):
             dict(row, player_id="00-0088123", player_display_name="Shared Alias"),
             dict(row, player_id="00-0088124", player_display_name="Shared Alias")]),
             load_schedules=lambda **kw: Frame([fixture]))
-        writes = []
-        flags = []
-        def capture(*a, **kw):
-            writes.extend(a[1]); flags.append(kw.get("ignore_duplicates"))
+        from unittest.mock import Mock
+        client = Mock()
         with patch.dict("sys.modules", nflreadpy=source), patch.object(backfill, "CUTOFF", date(2026, 11, 1)), \
-                patch.object(backfill, "upsert_rows", side_effect=capture):
+                patch.object(backfill, "table_supabase_client", return_value=client) as db:
             backfill.nfl()
+        db.assert_called_once_with("prop_hunter_player_gamelogs")
+        client.table.assert_called_once_with("prop_hunter_player_gamelogs")
+        query=client.table.return_value.upsert
+        query.return_value.execute.assert_called_once_with()
+        writes,=query.call_args.args
+        self.assertEqual(query.call_args.kwargs, {
+            "on_conflict":"sport,league,season,game_id,normalized_name",
+            "ignore_duplicates":True,
+        })
         self.assertEqual(len(writes), 2)
-        self.assertEqual(flags, [True])
         for result in writes:
             self.assertFalse({"touchdowns", "anytime_td", "two_plus_td", "three_plus_td"} & result.keys())
         self.assertEqual(writes[0]["interceptions"], 0)
