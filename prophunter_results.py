@@ -987,9 +987,29 @@ def _edit_card_settlement(card, text, linked, verified_keys, caption_targets=Non
     return _edit_message(card.get("message_id"), text, card.get("chat_id"), **kwargs)
 
 
+def _typed_transport_receipt(reply, *, target, message_id, method, expected_text, payload=None):
+    """Transport ACK only. This is not read-back or visual proof."""
+    row=reply.get("result") if isinstance(reply,dict) and reply.get("ok") is True else None
+    if not isinstance(row,dict) or not isinstance(row.get("chat"),dict):
+        return None
+    if str(row["chat"].get("id"))!=str(target) or str(row.get("message_id"))!=str(message_id):
+        return None
+    if method=="caption":
+        return {"method":method} if row.get("photo") and row.get("caption")==expected_text else None
+    if method=="image":
+        if not isinstance(payload,bytes) or not payload or not row.get("photo") or row.get("caption")!=expected_text:
+            return None
+        from hashlib import sha256
+        return {"method":method,"upload_sha256":sha256(payload).hexdigest()}
+    if method=="text" and row.get("text")==expected_text:
+        return {"method":method}
+    return None
+
+
 def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=None, fallback_pick=None) -> bool:
     _EDIT_STATE["reason"] = ""
     _EDIT_STATE["unchanged"] = False
+    _EDIT_STATE.pop("typed_receipt",None)
     if _EDIT_STATE.get("gateway_unavailable"):
         _EDIT_STATE["reason"] = "telegram_gateway_unavailable_5xx"
         return False
@@ -1083,8 +1103,15 @@ def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=No
                         f"result_type={type(result).__name__}")
                     print(f"Telegram edit unverified: message_id={message_id} {_EDIT_STATE['reason']}", flush=True)
                     return False
-                if image_pick:
-                    print(f"Telegram photo edit confirmed: message_id={message_id}", flush=True)
+                method="caption" if caption_only else "image" if image_pick else "text"
+                receipt=_typed_transport_receipt(reply,target=target,message_id=message_id,method=method,
+                                                expected_text="@prophunter" if method=="image" else str(text),
+                                                payload=media_payload[1] if method=="image" and media_payload else None)
+                if receipt:
+                    _EDIT_STATE["typed_receipt"]=receipt
+                    print(f"Telegram exact transport ACK: method={method}",flush=True)
+                elif image_pick:
+                    print("Telegram photo edit returned without exact method receipt",flush=True)
                 if base_delay:
                     time.sleep(base_delay)
                 return True
@@ -1573,6 +1600,8 @@ def main() -> int:
                 card["tg_gone"] = True
                 changed = True
             if _edit_ok:
+                if _EDIT_STATE.get("typed_receipt"):
+                    card["settlement_transport_receipt_v1"]=dict(_EDIT_STATE["typed_receipt"])
                 card["image_settlement_version"] = 1
                 if _is_graded_ladder:
                     card["ladder_rung_version"] = LADDER_RUNG_CARD_VERSION
