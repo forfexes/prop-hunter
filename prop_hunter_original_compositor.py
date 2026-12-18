@@ -711,7 +711,7 @@ def original_card(kind: str, title: str, subtitle: str, sport: str,
         from prop_hunter_owner_clean_lottery import render as render_clean_lottery
         return render_clean_lottery(
             _source('lottery'), rows=rows, footer=footer,
-            settlement=settlement)
+            settlement=settlement, cross=(title == "CROSS MIX"))
     if family == 'lottery' and len(rows) > 4:
         return _expanded_owner_lottery(title, subtitle, sport, teams, rows,
                                        footer, settlement, league_name=league_name)
