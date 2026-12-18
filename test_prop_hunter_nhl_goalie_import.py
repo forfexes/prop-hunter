@@ -206,3 +206,34 @@ class IsolatedTest(unittest.TestCase):
         self.assertEqual(stats["source_errors"],
                          sum(v for k,v in stats.items() if k.startswith("source_errors_")))
 
+
+    def test_dated_backfill_reads_all_games_for_target_day(self):
+        f=FakeSession([event(i) for i in range(1, 13)])
+        native_get=f.get
+        def fetch(url, **kwargs):
+            if "/schedule/" in url:
+                self.assertTrue(url.endswith("/2026-12-06"))
+                return Response({"gameWeek":[{"date":"2026-12-06","games":f.games},
+                                             {"date":"2026-12-07","games":[event(99)]}]})
+            return native_get(url, **kwargs)
+        with patch.object(f,"get",side_effect=fetch):
+            code,stats=self.entry(f,("--game-date","2026-12-06"))
+        self.assertEqual(code,0)
+        self.assertEqual(stats["game_date"],"2026-12-06")
+        self.assertEqual(stats["scheduled_final_games"],12)
+        self.assertEqual(stats["games_deferred"],0)
+        self.assertEqual(stats["boxscores_read"],12)
+        self.assertEqual(stats["planned_inserts"],12)
+        self.assertEqual([c[0] for c in f.calls if c[0] in {"PATCH","POST"}],[])
+
+    def test_dated_backfill_rejects_today_before_network(self):
+        f=FakeSession([])
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            self.entry(f,("--game-date","2026-12-07","--apply"))
+        self.assertEqual(f.calls,[])
+
+    def test_target_day_over_budget_fails_before_database_writes(self):
+        f=FakeSession([event(i) for i in range(1, 18)])
+        with self.assertRaisesRegex(RuntimeError,"fixture budget"):
+            self.entry(f,("--game-date","2026-12-06","--apply"))
+        self.assertEqual([c[0] for c in f.calls if c[0] in {"GET","POST","PATCH"}],[])

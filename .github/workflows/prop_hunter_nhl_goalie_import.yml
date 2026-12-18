@@ -6,8 +6,19 @@ on:
     paths:
       - 'prop_hunter_nhl_goalie_import.py'
       - '.github/workflows/prop_hunter_nhl_goalie_import.yml'
+  pull_request:
+    paths:
+      - 'prop_hunter_nhl_goalie_import.py'
+      - 'test_prop_hunter_nhl_goalie_import.py'
+      - '.github/workflows/prop_hunter_nhl_goalie_import.yml'
+  schedule:
+    - cron: '20 12 * * *'
   workflow_dispatch:
     inputs:
+      game_date:
+        description: 'Completed NHL schedule day (YYYY-MM-DD); blank uses existing recent window'
+        type: string
+        required: false
       apply:
         description: 'Write only verified missing NHL goalie saves to primary Supabase'
         type: boolean
@@ -19,12 +30,25 @@ permissions:
 
 # Share the existing writer group so this cannot race the standard results job.
 concurrency:
-  group: prop-hunter-history-writer
+  group: ${{ github.event_name == 'pull_request' && format('nhl-goalie-qa-{0}', github.event.pull_request.number) || 'prop-hunter-history-writer' }}
   cancel-in-progress: false
 
 jobs:
+  offline-qa:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'requests>=2.31.0,<3'
+      - run: python -m unittest -v test_prop_hunter_nhl_goalie_import
   isolated-goalie-import:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -43,9 +67,17 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           APPLY: ${{ github.event_name == 'workflow_dispatch' && inputs.apply }}
+          GAME_DATE: ${{ inputs.game_date }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
-          if [ "$APPLY" = "true" ]; then
-            python prop_hunter_nhl_goalie_import.py --apply
-          else
-            python prop_hunter_nhl_goalie_import.py
+          args=()
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            GAME_DATE=$(date -u -d yesterday +%F)
           fi
+          if [ -n "$GAME_DATE" ]; then
+            args+=(--game-date "$GAME_DATE")
+          fi
+          if [ "$APPLY" = "true" ]; then
+            args+=(--apply)
+          fi
+          python prop_hunter_nhl_goalie_import.py "${args[@]}"
