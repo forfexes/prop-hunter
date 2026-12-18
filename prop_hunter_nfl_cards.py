@@ -272,3 +272,4 @@ def render_nfl_pick(pick, details, cards, *, formula_quote=None):
     return S.render("nfl", mk, subtitle, teams, rows, footer,
                     "NUR RICHTWERT" if formula_quote is not None and mk == "builder" else
                     "KEIN BUCHMACHER-TICKET" if formula_quote is not None and mk != "cross" else result)
+

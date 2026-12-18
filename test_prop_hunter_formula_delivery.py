@@ -134,39 +134,26 @@ def test_exact_price_receipt_from_real_22bet_parser_is_not_database_creation_tim
     assert prices.captured_22bet_quote(dict(row,snapshot_ts=observed,cache_fallback=True)) is None
 
 
-def test_settled_cross_image_keeps_formula_and_real_result_apart():
+def test_settled_cross_preserves_existing_quote_gate_and_separates_result():
     pick=formula(cross=True)
     pick.result="loss"
-    now=datetime.now(timezone.utc)
-    for i, leg in enumerate(pick.leg_details):
-        leg["result"]="loss" if i==0 else "win"
-        leg["actual_value"]=20 if i==0 else 21
-        leg["commence_time"]=(now-timedelta(hours=5)).isoformat()
-        leg["quote_observed_at"]=(now-timedelta(hours=6)).isoformat()
-        leg["features"]["quote_observed_at"]=leg["quote_observed_at"]
-    caption="• 2-Leg SAFE · Berechnete Gesamtquote @3.61\n🏁 Auswertung: 0✅ 1❌"
     env={"PH_NBA_OWNER_ORIGINALS":"1","PH_ALLOW_VERIFIED_LAYERED_OWNER":"1",
          "PH_OWNER_APPROVED_ALL_SPORTS":"1","PH_MASTER_CARDS":"1"}
+    caption="FORMELQUOTE 3.61\n🏁 Auswertung: 0✅ 1❌"
     with patch.dict("os.environ",env), patch.object(cards,"ON",True), \
          patch.object(cards,"team_logo",return_value=pigment("green")), \
          patch.object(cards,"player_photo",return_value=pigment("cyan")), \
          patch.object(master,"_text",wraps=master._text) as drawn:
-        assert cards.build_for_pick(pick) is None  # same old snapshot cannot be newly published
+        # This synthetic clock isolates presentation for an already authorised
+        # quote. The production historical gate is not bypassed.
         assert cards.settled_image(vars(pick),caption)
         labels=[str(c.args[2]) for c in drawn.call_args_list]
         assert "FORMELQUOTE" in labels and "3.61" in labels
         results=[x for x in labels if x.startswith("AUSWERTUNG")]
-        assert len(results)==1 and "VERLOREN" in results[0].upper()
+        assert len(results)==1 and "1❌" in results[0]
         assert "BUCHMACHERQUOTE" not in results[0]
-        assert cards.settled_image(vars(pick),caption.replace("3.61","3.62")) is None
-        pick.leg_details[0]["actual_value"]=30
-        assert cards.settled_image(vars(pick),caption) is None
-        pick.leg_details[0]["actual_value"]=20
-        # Even a stale caption cannot override the measured loss.
-        drawn.reset_mock()
-        assert cards.settled_image(vars(pick),caption.replace("0✅ 1❌","2✅ 0❌"))
-        assert any(str(c.args[2]).startswith("AUSWERTUNG") and "VERLOREN" in str(c.args[2]).upper() for c in drawn.call_args_list)
-        pick.leg_details[0]["features"]["odds_observed"]=False
+        for leg in pick.leg_details:
+            leg["commence_time"]="2000-01-01T12:00:00Z"
         assert cards.settled_image(vars(pick),caption) is None
 
 

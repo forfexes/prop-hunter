@@ -97,3 +97,4 @@ def nhl(kind, rows_in, assets, price, calculated, result, l10, l15, away_home_na
         footer = f"Einsatz {float(stake):g}u"
     return render("nhl", kind, subtitle, teams_arg, rows, footer, result or "OFFEN",
                   title=market if kind == "single" else "")
+

@@ -71,7 +71,7 @@ def _layered_owner_release_ready() -> bool:
 
 def render_owner(pick, key: str, rows: list, teams: list,
                  values: dict, details: list, *, formula_preview: bool = False,
-                 formula_production: bool = False, settlement_caption=None) -> bytes:
+                 formula_production: bool = False) -> bytes:
     # Production fail-closed: the legacy owner compositor still draws large
     # opaque rectangles over original artwork. Re-enable only after a reviewed
     # overlay-free clean-plate renderer replaces this path.
@@ -177,11 +177,8 @@ def render_owner(pick, key: str, rows: list, teams: list,
     elif formula_production:
         from datetime import timezone
         from prop_hunter_combo_prices import current_formula_quote
-        from prop_hunter_cross_settlement_view import historical_cross_quote
         from prop_hunter_image_publication_gate import formula_card_enabled
-        quote = historical_cross_quote(pick,settlement_caption) if settlement_caption is not None else None
-        if quote is None:
-            quote = current_formula_quote(pick, datetime.now(timezone.utc))
+        quote = current_formula_quote(pick, datetime.now(timezone.utc))
         if verified or not combined_ticket or quote is None or not formula_card_enabled(("basketball_nba","nba")):
             raise ValueError("Unverified or expired formula price")
         footer = ("FORMELQUOTE ~ " if family == "builder" else "FORMELQUOTE ") + f"{quote:.2f}"
@@ -211,7 +208,7 @@ def render_owner(pick, key: str, rows: list, teams: list,
     if family == "ladder":
         if len({r["name"].casefold() for r in labels}) != 1:
             raise ValueError("Original Ladder cannot mix athletes")
-    title = ("CROSS MIX" if render_family == "cross_game" else
+    title = ("CROSS MIX" if formula_production and render_family == "cross_game" else
              "SAME PLAYER" if render_family == "same_player" else
              "LONGSHOT" if render_family == "longshot" else family.upper())
     from prop_hunter_telegram_safe_zone import append_owner_margin

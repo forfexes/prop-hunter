@@ -277,7 +277,7 @@ def _family_from_key(key):
     raise PremiumDataMissing("Unsupported NBA premium card master: " + key)
 
 
-def render_nba_pick(pick, rows, teams, *, formula_preview=False, formula_production=False, settlement_caption=None):
+def render_nba_pick(pick, rows, teams, *, formula_preview=False, formula_production=False):
     """Return a 1080×1440 PNG for a fully verified NBA pick, otherwise fail closed."""
     from importlib import import_module
     if str(MASTER_DIR) not in sys.path:
@@ -301,11 +301,8 @@ def render_nba_pick(pick, rows, teams, *, formula_preview=False, formula_product
     if formula_production:
         from datetime import datetime, timezone
         from prop_hunter_combo_prices import current_formula_quote
-        from prop_hunter_cross_settlement_view import historical_cross_quote
         from prop_hunter_image_publication_gate import formula_card_enabled
-        live_formula_quote = historical_cross_quote(pick,settlement_caption) if settlement_caption is not None else None
-        if live_formula_quote is None:
-            live_formula_quote = current_formula_quote(pick, datetime.now(timezone.utc))
+        live_formula_quote = current_formula_quote(pick, datetime.now(timezone.utc))
         if (formula_preview or family not in ("builder", "lottery", "combo", "cross_game")
                 or not formula_card_enabled(("basketball_nba","nba")) or live_formula_quote is None):
             raise PremiumDataMissing("Formula production needs an approved original and verified pre-match legs")
@@ -503,8 +500,7 @@ def render_nba_pick(pick, rows, teams, *, formula_preview=False, formula_product
         if formula_preview:
             return render_owner(pick,key,rows,teams,values,details,formula_preview=True)
         if formula_production:
-            return render_owner(pick,key,rows,teams,values,details,formula_production=True,
-                                settlement_caption=settlement_caption)
+            return render_owner(pick,key,rows,teams,values,details,formula_production=True)
         return render_owner(pick, key, rows, teams, values,
                             list(_get(pick, "leg_details") or []))
     return renderer.render_png(key, values, images, strict=True)
