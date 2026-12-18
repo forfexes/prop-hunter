@@ -5011,8 +5011,8 @@ def train_ml_model():
         return None
     from ml_validation import dataset, evaluate
     import json
-    X, y, days = dataset(load_history(), _pick_features)
-    report, model, scaler = evaluate(X, y, days)
+    X, y, days, timeline, rejected = dataset(load_history(), _pick_features, with_timeline=True)
+    report, model, scaler = evaluate(X, y, days, timeline=timeline, rejected=rejected)
     report["trained_at"] = datetime.now(timezone.utc).isoformat()
     log.info("ML validation: %s", json.dumps(report, sort_keys=True))
     payload = dict(report, model=model, scaler=scaler)
