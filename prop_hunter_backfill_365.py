@@ -151,6 +151,7 @@ def nfl():
             if key in smap: ambiguous.add(key)
             smap[key]=(gid,gd,opp)
     rows=[]
+    identity_ids={}
     for _,r in df.iterrows():
         season=str(r.get("season") or ""); week=str(r.get("week") or ""); team=str(r.get("recent_team") or r.get("team") or "")
         season_match=re.fullmatch(r"(\d{4})_(\d{2})_[A-Z]+_[A-Z]+",str(r.get("game_id") or ""))
@@ -161,17 +162,27 @@ def nfl():
         gid,gd,opp=meta; name=r.get("player_display_name") or r.get("player_name") or r.get("name")
         pid=str(r.get("player_id") or "")
         if not isinstance(name,str) or not name.strip() or name.lower()=="nan" or not re.fullmatch(r"\d{2}-\d+",pid): continue
+        normalized=norm_name(name)
+        if not normalized: continue
+        identity_ids.setdefault((gid,normalized),set()).add(pid)
+        def observed_td(key):
+            value=to_float(r.get(key))
+            return int(value) if value is not None and 0<=value<100 and float(value).is_integer() else None
         rows.append({"sport":"AMERICAN_FOOTBALL","league":"NFL","season":season,"week":week,
           "source":"nflreadpy_backfill","source_game_id":gid,"game_id":gid,"game_date":gd,
-          "player_name":name,"normalized_name":norm_name(name),"team":team,"opponent":opp,
+          "player_name":name,"normalized_name":normalized,"team":team,"opponent":opp,
           "receptions":to_float(r.get("receptions")),"receiving_yards":to_float(r.get("receiving_yards")),
           "rushing_yards":to_float(r.get("rushing_yards")),"rushing_attempts":to_float(r.get("carries")),
           "passing_yards":to_float(r.get("passing_yards")),"passing_touchdowns":to_float(r.get("passing_tds")),
           "interceptions":to_float(r.get("passing_interceptions")),"targets":to_float(r.get("targets")),
+          "rushing_touchdowns":observed_td("rushing_tds"),
+          "receiving_touchdowns":observed_td("receiving_tds"),
           # Don't infer all-scoring TDs from a partial weekly player row.
-          "raw":{"backfill_days":DAYS,"player_id":pid}})
-        if len(rows)>=BATCH: flush(rows, insert_only=True)
-    flush(rows, insert_only=True); return len(smap)//2
+          "raw":{"backfill_days":DAYS,"player_id":pid,"attribution":"nflverse weekly player stats and schedules"}})
+    confirmed=[row for row in rows if len(identity_ids[(row["game_id"],row["normalized_name"])])==1]
+    for i in range(0,len(confirmed),BATCH):
+        flush(confirmed[i:i+BATCH], insert_only=True)
+    return len(smap)//2
 
 def nhl():
     """Official NHL schedule + boxscore, league-wide."""
