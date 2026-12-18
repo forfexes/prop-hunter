@@ -1,4 +1,5 @@
 """Existing NFL/NHL Telegram photos settle without a renderer, unlike new masters."""
+import json
 import os
 import unittest
 from types import SimpleNamespace
@@ -15,11 +16,19 @@ class HistoricalSportsCaption(unittest.TestCase):
         self.caption = "Auswertung: 1 gewonnen\n@prophunter"
 
     def edit(self, card, *, text=None, hockey_master=False):
+        def telegram_reply(url, **kwargs):
+            payload = self.reply.json()
+            exact = payload["result"]
+            exact["chat"] = {"id": -1}
+            exact["caption"] = (json.loads(kwargs["data"]["media"])["caption"]
+                                if url.endswith("/editMessageMedia") else kwargs["json"]["caption"])
+            return SimpleNamespace(status_code=self.reply.status_code, json=lambda: payload)
+
         with patch.dict(os.environ, {"PH_MASTER_CARDS":"1", "PH_MASTER_SETTLE_IMAGE":"1",
              "PH_OWNER_PIXEL_QA":"1", "PH_TELEGRAM_EDIT_DELAY":"0",
              "PH_NHL_PREMIUM_CARDS":"1" if hockey_master else "0"}), \
              patch.object(R, "TG_TOKEN", "OFFLINE"), patch.dict(R._EDIT_STATE,{},clear=True), \
-             patch.object(R.requests,"post",return_value=self.reply) as post, \
+             patch.object(R.requests,"post",side_effect=telegram_reply) as post, \
              patch("prop_hunter_image_cards.settled_image",return_value=b"mock replaced image") as render, \
              patch("prop_hunter_owner_pixel_qa.owner_pixel_provenance",return_value=(True,"mock")):
             ok = R._edit_message(41, text if text is not None else self.caption, chat_id="-1", image_pick=card)
