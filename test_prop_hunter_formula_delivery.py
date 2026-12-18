@@ -150,7 +150,7 @@ def test_settled_cross_preserves_existing_quote_gate_and_separates_result():
         labels=[str(c.args[2]) for c in drawn.call_args_list]
         assert "FORMELQUOTE" in labels and "3.61" in labels
         results=[x for x in labels if x.startswith("AUSWERTUNG")]
-        assert len(results)==1 and "1❌" in results[0]
+        assert len(results)==1 and "1 VERLOREN" in results[0]
         assert "BUCHMACHERQUOTE" not in results[0]
         for leg in pick.leg_details:
             leg["commence_time"]="2000-01-01T12:00:00Z"
