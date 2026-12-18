@@ -79,7 +79,7 @@ def render(plate: Image.Image, *, rows: list,
         import os
         if os.getenv("PH_NBA_FORMULA_OFFLINE_QA") != "1" or settlement != "QA ONLY":
             raise ValueError("Formula preview requires isolated offline QA")
-        _text(d, (600, 188), "BERECHNET", size=13, max_width=160, color=GOLD)
+        _text(d, (600, 188), "FORMELQUOTE" if cross else "BERECHNET", size=13, max_width=160, color=GOLD)
         _text(d, (601, 220), formula.group(1), size=28, max_width=161, color=GOLD)
         _text(d, (600, 247), "KEINE BOOKIE-QUOTE", size=12, max_width=160, color=WHITE)
     elif formula_live:
@@ -152,3 +152,4 @@ def render(plate: Image.Image, *, rows: list,
     buf = io.BytesIO()
     output.save(buf, "PNG", optimize=True)
     return buf.getvalue()
+

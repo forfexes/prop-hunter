@@ -138,7 +138,9 @@ def test_settled_cross_image_keeps_formula_and_real_result_apart():
     pick=formula(cross=True)
     pick.result="loss"
     now=datetime.now(timezone.utc)
-    for leg in pick.leg_details:
+    for i, leg in enumerate(pick.leg_details):
+        leg["result"]="loss" if i==0 else "win"
+        leg["actual_value"]=20 if i==0 else 21
         leg["commence_time"]=(now-timedelta(hours=5)).isoformat()
         leg["quote_observed_at"]=(now-timedelta(hours=6)).isoformat()
         leg["features"]["quote_observed_at"]=leg["quote_observed_at"]
@@ -157,6 +159,13 @@ def test_settled_cross_image_keeps_formula_and_real_result_apart():
         assert len(results)==1 and "VERLOREN" in results[0].upper()
         assert "BUCHMACHERQUOTE" not in results[0]
         assert cards.settled_image(vars(pick),caption.replace("3.61","3.62")) is None
+        pick.leg_details[0]["actual_value"]=30
+        assert cards.settled_image(vars(pick),caption) is None
+        pick.leg_details[0]["actual_value"]=20
+        # Even a stale caption cannot override the measured loss.
+        drawn.reset_mock()
+        assert cards.settled_image(vars(pick),caption.replace("0✅ 1❌","2✅ 0❌"))
+        assert any(str(c.args[2]).startswith("AUSWERTUNG") and "VERLOREN" in str(c.args[2]).upper() for c in drawn.call_args_list)
         pick.leg_details[0]["features"]["odds_observed"]=False
         assert cards.settled_image(vars(pick),caption) is None
 
@@ -169,3 +178,4 @@ def test_cross_master_never_relabels_bookie_total_as_formula():
     labels=[str(c.args[2]) for c in drawn.call_args_list]
     assert {"FORMELQUOTE","—"}.issubset(labels) and "9.98" not in labels
     assert any(x.startswith("AUSWERTUNG") and "GEWONNEN" in x.upper() for x in labels)
+

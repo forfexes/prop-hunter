@@ -553,7 +553,8 @@ def render_list(kind, title, subtitle, teams, rows, footer="", settlement="OFFEN
         _panel(im, (40, 1200, 1040, 1280), GOLD, 20)
         dd = ImageDraw.Draw(im)
         _text(dd, (70, 1240), "GESAMTQUOTE" if real else ("FORMELQUOTE" if formula_live or cross else "BERECHNET"), 300, 30, WHITE, "lm")
-        shown = ("~ " if formula_live and "~" in total.group(0) else "") + f"{float(total.group(2).replace(',', '.')):.2f}" if total and (not cross or formula_live) else "—"
+        formula_qa = bool(total and total.group(1).lower() == "formel-qa" and settlement == "QA ONLY")
+        shown = ("~ " if formula_live and "~" in total.group(0) else "") + f"{float(total.group(2).replace(',', '.')):.2f}" if total and (not cross or formula_live or formula_qa) else "—"
         _text(dd, (1010, 1240), shown, 240, 48, GOLD, "rm")
         if not real:
             _text(dd, (540, 1240), "KEINE BUCHMACHERQUOTE" if formula_live or cross else "KEINE BOOKIE-QUOTE", 470, 23, CYAN)
@@ -609,3 +610,4 @@ def render_for_sport(sport, fn, *args, **kw):
         return fn(*args, **kw)
     finally:
         _SPORT.reset(token)
+
