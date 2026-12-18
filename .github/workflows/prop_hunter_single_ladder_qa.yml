@@ -1,0 +1,37 @@
+name: PROP HUNTER Single and Ladder Offline QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/prop_hunter_single_ladder_qa.yml'
+      - 'prophunter*.py'
+      - 'prop_hunter_*.py'
+      - 'test_prop_hunter_*.py'
+      - 'premium_joint_formula.py'
+permissions:
+  contents: read
+concurrency:
+  group: prop-hunter-single-ladder-qa-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install offline test dependencies
+        run: python -m pip install 'pydantic>=2,<3' 'Pillow>=10' 'requests>=2.31'
+      - name: Syntax, final gate, actual model and ledger
+        run: |
+          python -m py_compile prophunter_core_1391.py prophunter_core_1392.py prop_hunter_builder_engine.py prop_hunter_stake_policy.py prop_hunter_final_audit.py prop_hunter_image_publication_gate.py prop_hunter_owner_clean_ladder.py test_prop_hunter_final_audit.py test_prop_hunter_ladder_integration.py
+          python -m unittest -v test_prop_hunter_final_audit test_prop_hunter_ladder_integration test_prop_hunter_nhl_midnight_dedup test_prop_hunter_history_leg_fixture test_prop_hunter_combo_late_legs
+          python prop_hunter_stake_policy_test.py
+          python prop_hunter_card_history_integrity_test.py
+          python test_prop_hunter_premium_delivery.py
+          python prop_hunter_card_quality_test.py
+          python prop_hunter_settlement_backlog_test.py
