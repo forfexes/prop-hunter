@@ -10,7 +10,8 @@ from datetime import date, timedelta
 from prop_hunter_nba_usage_mirror_probe import SOURCE as MIRROR_SOURCE
 
 OFFICIAL_SOURCE = "nba_official_boxscore_usage_v3"
-WINDOWS = (5, 10, 15)
+WINDOWS = (5, 10, 15, 20)
+CARD_WINDOWS = (5, 10, 15)
 
 
 def player_key(name):
@@ -74,8 +75,6 @@ def load_nba_usage_form(client, page_size=1000, *, mirror=False):
                 raise ValueError("NBA usage form pagination did not advance")
             output[key] = row
         last_id = max(output)
-        if len(rows) < page_size:
-            break
     return output
 
 
@@ -92,7 +91,7 @@ def enrich_nba_usage(feature, player_id, official, mirror, *, today):
 
 def nba_usage_card_label(features):
     fields = []
-    for n in WINDOWS:
+    for n in CARD_WINDOWS:
         prefix = f"nba_usage_l{n}"
         if features.get(f"{prefix}_source") not in (OFFICIAL_SOURCE, MIRROR_SOURCE):
             continue
