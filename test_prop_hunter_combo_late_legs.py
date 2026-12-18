@@ -139,6 +139,14 @@ def test_nba_official_matchup_required_when_bookmaker_id_differs():
         assert card["result"] == "loss"
 
 
+def test_withdrawn_decisive_evidence_reopens_not_reuses_loss():
+    card = {"type":"betbuilder", "result":"pending", "stake":1, "leg_details":[FIRST,LATE]}
+    with patch.object(r, "_settlement_ready_time", return_value=True):
+        assert r._settle_combo(card, *r._index_results([evidence(FIRST,"loss",2)]))
+        assert r._settle_combo(card, *r._index_results([evidence(FIRST,"withdrawn",None), evidence(LATE,"win",22)]))
+        assert card["result"] == "pending" and card["profit"] is None
+
+
 # unittest discovery is used by the existing offline CI, no pytest dependency.
 def load_tests(loader, tests, pattern):
     suite = unittest.TestSuite()

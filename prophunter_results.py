@@ -474,6 +474,14 @@ def _late_official_fixture_verified(leg, row):
             return False
     else:
         evidence = {}
+    # Confirmed mixed Builders can contain team markets. Re-run their exact
+    # final-score proof rather than treating team data as a player boxscore.
+    if evidence.get("source") == "espn_final_team_score":
+        from prop_hunter_team_settler import match_final_score
+        event = evidence.get("event")
+        matched = match_final_score(leg, event) if isinstance(event, dict) else None
+        return bool(matched and str(matched.get("game_id")) == gid
+                    and _to_float(matched.get("actual_value")) == _to_float(row.get("actual_value")))
     start = _commence_dt(leg)
     raw = evidence.get("raw") if isinstance(evidence.get("raw"), dict) else {}
     official_start = raw.get("start_time_utc") or evidence.get("start_time_utc")
@@ -507,11 +515,12 @@ def _combo_leg_result(leg, by_dedup, by_signature, *, strict_fixture):
     row = _match_result(leg, by_dedup, by_signature)
     status = _result_status(row) if row else ""
     if row and strict_fixture and (not _late_leg_fixture_verified(leg, row)
-                                  or not _late_official_fixture_verified(leg, row)
                                   or _signature(leg) != _signature(_result_pick(row))):
         row, status = None, ""
     if status == "withdrawn":
         return row, status
+    if row and strict_fixture and not _late_official_fixture_verified(leg, row):
+        row, status = None, ""
     if status == "void":
         return (row, status) if _explicit_dnp(row) else (None, "")
     actual = _to_float(row.get("actual_value")) if row else None

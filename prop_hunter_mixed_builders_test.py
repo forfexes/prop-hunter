@@ -41,11 +41,27 @@ import prophunter_results as reporter
 combo=vars(picks[0]).copy()
 rows=[]
 for index,l in enumerate(combo['leg_details']):
- rows.append({'result':'win','actual_value':1 if index==0 else 25,'pick_raw':dict(l)})
+ evidence = match_final_score(l, event) if index == 0 else {
+     'source': 'espn_summary', 'game_id': event['id'], 'game_date': start[:10],
+     'raw': {'start_time_utc': start, 'fixture_teams': [['Lakers'], ['Celtics']]},
+ }
+ assert evidence
+ rows.append({'result_id': f'observed-{index}', 'game_id': event['id'],
+              'result':'win','actual_value':1 if index==0 else 25,'pick_raw':dict(l),
+              'result_raw':evidence})
 with patch.object(reporter,'_settlement_ready_time',return_value=True):
  by_dedup,by_signature=reporter._index_results(rows)
  assert reporter._settle_combo(combo,by_dedup,by_signature)
  assert combo['result']=='win' and abs(combo['profit']-.1)<1e-8
  assert all(l['result']=='win' for l in combo['leg_details'])
+ # A forged/wrong final team score must not be accepted merely as a result row.
+ bad_rows=deepcopy(rows)
+ bad_rows[0]['result_raw']['event']['competitions'][0]['competitors'][0]['team']['name']='Wrong Club'
+ fresh=vars(deepcopy(picks[0])).copy()
+ assert not reporter._settle_combo(fresh,*reporter._index_results(bad_rows))
+ bad_rows=deepcopy(rows)
+ bad_rows[0]['actual_value']=0
+ fresh=vars(deepcopy(picks[0])).copy()
+ assert not reporter._settle_combo(fresh,*reporter._index_results(bad_rows))
 assert all(len(l['selection_id'])==64 for l in picks[0].leg_details)
 print('MIXED BUILDER RESULT INDEX / COMBINED PRICE PROFIT TEST PASSED')
