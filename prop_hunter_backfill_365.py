@@ -137,33 +137,46 @@ def nfl():
     except Exception as e:
         warn(f"NFL backfill load failed: {e}"); return 0
     smap={}
+    ambiguous=set()
     for _,g in sdf.iterrows():
         gd=str(g.get("gameday") or g.get("game_date") or "")[:10]
-        if not gd or gd<CUTOFF.isoformat(): continue
+        gid=str(g.get("game_id") or "")
+        if not re.fullmatch(r"\d{4}_\d{2}_[A-Z]+_[A-Z]+",gid): continue
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}",gd) or gd<CUTOFF.isoformat(): continue
+        if any(to_float(g.get(k)) is None for k in ("home_score","away_score")): continue
         for team,opp in ((str(g.get("away_team") or ""),str(g.get("home_team") or "")),
                          (str(g.get("home_team") or ""),str(g.get("away_team") or ""))):
-            smap[(str(g.get("season") or ""),str(g.get("week") or ""),team)]=(str(g.get("game_id") or g.get("old_game_id") or ""),gd,opp)
+            key=(gid,team)
+            if key in smap: ambiguous.add(key)
+            smap[key]=(gid,gd,opp)
     rows=[]
     for _,r in df.iterrows():
         season=str(r.get("season") or ""); week=str(r.get("week") or ""); team=str(r.get("recent_team") or r.get("team") or "")
-        meta=smap.get((season,week,team))
-        if not meta: continue
+        season_match=re.fullmatch(r"(\d{4})_(\d{2})_[A-Z]+_[A-Z]+",str(r.get("game_id") or ""))
+        if not season_match or season_match.group(1)!=season or to_float(week)!=int(season_match.group(2)): continue
+        key=(season_match.group(0),team)
+        meta=smap.get(key) if key not in ambiguous else None
+        if not meta or str(r.get("opponent_team") or "")!=meta[2]: continue
         gid,gd,opp=meta; name=r.get("player_display_name") or r.get("player_name") or r.get("name")
-        if not name: continue
-        rush=to_float(r.get("rushing_tds"),0) or 0; rec=to_float(r.get("receiving_tds"),0) or 0
-        td=rush+rec
+        pid=str(r.get("player_id") or "")
+        if not isinstance(name,str) or not name.strip() or name.lower()=="nan" or not re.fullmatch(r"\d{2}-\d+",pid): continue
+        parts=[to_float(r.get(k)) for k in ("rushing_tds","receiving_tds","special_teams_tds","def_tds")]
+        if any(x is None or not (0<=x<100) or not float(x).is_integer() for x in parts): continue
+        rush,rec,_,_=parts
+        td=sum(parts)
         rows.append({"sport":"AMERICAN_FOOTBALL","league":"NFL","season":season,"week":week,
           "source":"nflreadpy_backfill","source_game_id":gid,"game_id":gid,"game_date":gd,
           "player_name":name,"normalized_name":norm_name(name),"team":team,"opponent":opp,
           "receptions":to_float(r.get("receptions")),"receiving_yards":to_float(r.get("receiving_yards")),
           "rushing_yards":to_float(r.get("rushing_yards")),"rushing_attempts":to_float(r.get("carries")),
           "passing_yards":to_float(r.get("passing_yards")),"passing_touchdowns":to_float(r.get("passing_tds")),
-          "interceptions":to_float(r.get("interceptions")),"receiving_touchdowns":rec,"rushing_touchdowns":rush,
+          "interceptions":to_float(r.get("passing_interceptions")),"receiving_touchdowns":rec,"rushing_touchdowns":rush,
           "touchdowns":td,"anytime_td":1.0 if td>=1 else 0.0,"two_plus_td":1.0 if td>=2 else 0.0,
           "three_plus_td":1.0 if td>=3 else 0.0,"targets":to_float(r.get("targets")),
-          "raw":{"backfill_days":DAYS}})
+          "raw":{"backfill_days":DAYS,"player_id":pid,"rushing_tds":rush,"receiving_tds":rec,
+                 "special_teams_tds":parts[2],"def_tds":parts[3]}})
         if len(rows)>=BATCH: flush(rows)
-    n=len(rows); flush(rows); return len(smap)//2
+    flush(rows); return len(smap)//2
 
 def nhl():
     """Official NHL schedule + boxscore, league-wide."""
