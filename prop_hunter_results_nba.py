@@ -213,7 +213,18 @@ def espn_summary_players(game_id, wanted):
     data, result_source = _espn_game_payload(game_id)
     wanted_n = {norm_name(x) for x in wanted if x}
     rows = []
-    start_time = ((data.get("header") or {}).get("competitions") or [{}])[0].get("date")
+    competition = ((data.get("header") or {}).get("competitions") or [{}])[0]
+    start_time = competition.get("date")
+    # Keep official matchup evidence with the observed boxscore, not the quote.
+    fixture_teams = []
+    for competitor in competition.get("competitors") or []:
+        team_info = competitor.get("team") or {}
+        names = [str(team_info[k]) for k in ("displayName", "shortDisplayName", "name", "abbreviation")
+                 if team_info.get(k)]
+        if names:
+            fixture_teams.append(names)
+    if len(fixture_teams) != 2:
+        fixture_teams = []
     game_date = official_gameday(start_time)
     for tb in ((data.get("boxscore") or {}).get("players") or []):
         team = ((tb.get("team") or {}).get("displayName") or (tb.get("team") or {}).get("abbreviation"))
@@ -239,7 +250,7 @@ def espn_summary_players(game_id, wanted):
                     "turnovers": to_float(sm.get("TO") or sm.get("TOV")),
                     "double_double": observed["double_double"],
                     "triple_double": observed["triple_double"],
-                    "raw": {"stat_map": sm, "athlete": info, "start_time_utc": start_time},
+                    "raw": {"stat_map": sm, "athlete": info, "start_time_utc": start_time, "fixture_teams": fixture_teams},
                 })
     return rows
 
