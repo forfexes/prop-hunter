@@ -706,12 +706,12 @@
       "raw_ratio": 0.6
     },
     "NBA:points:under|NBA:points:under": {
-      "factor": 0.85,
-      "n": 600,
-      "both_wins": 203,
-      "observed_joint": 0.33833,
-      "expected_joint": 0.4027,
-      "raw_ratio": 0.8402
+      "factor": 0.8649,
+      "n": 641,
+      "both_wins": 226,
+      "observed_joint": 0.35257,
+      "expected_joint": 0.40766,
+      "raw_ratio": 0.8649
     },
     "NBA:rebounds:under|NBA:rebounds:under": {
       "factor": 1.12,
@@ -1699,11 +1699,11 @@
     },
     "NBA:points:over|NBA:rebounds:over": {
       "factor": 1.0,
-      "n": 1,
+      "n": 3,
       "both_wins": 1,
-      "observed_joint": 1.0,
-      "expected_joint": 0.46894,
-      "raw_ratio": 1.35
+      "observed_joint": 0.33333,
+      "expected_joint": 0.64938,
+      "raw_ratio": 0.6
     },
     "NBA:assists:over|NBA:assists:over": {
       "factor": 1.0,
@@ -1736,8 +1736,16 @@
       "observed_joint": 0.0,
       "expected_joint": 0.47847,
       "raw_ratio": 0.6
+    },
+    "NBA:rebounds:over|NBA:rebounds:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 1,
+      "observed_joint": 1.0,
+      "expected_joint": 0.7396,
+      "raw_ratio": 1.35
     }
   },
   "profiles": {},
-  "updated_at": "2026-12-18T21:48:05.764505+00:00"
+  "updated_at": "2026-12-19T06:21:32.530713+00:00"
 }
