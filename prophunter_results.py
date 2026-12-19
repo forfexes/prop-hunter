@@ -704,6 +704,7 @@ def _decorate_card(card: dict, picks: list, combos: list) -> Optional[str]:
         return text if len(text) <= 4096 else None
 
     if (str(card.get("message_id")) == "3244" and len(selected_picks) == 1
+            and str(card.get("chat_id")) == "-1003861013124"
             and not selected_combos and not card.get("combo_ids")
             and card.get("media_type") == "photo" and card.get("image_pick")
             and selected_picks[0].get("result") == "void"
@@ -1024,6 +1025,7 @@ def _caption_target_pair(card):
 def _edit_card_settlement(card, text, linked, verified_keys, caption_targets=None):
     if linked and linked.get("reviewed_george_dnd") and (
             str(card.get("message_id")) != "3244" or card.get("media_type") != "photo"
+            or str(card.get("chat_id")) != "-1003861013124"
             or not card.get("image_pick") or "Nicht eingesetzt · Void" not in text):
         return None
     kwargs = ({"image_pick":card["image_pick"]} if card.get("media_type")=="photo" and card.get("image_pick")
