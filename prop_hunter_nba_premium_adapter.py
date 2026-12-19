@@ -277,7 +277,8 @@ def _family_from_key(key):
     raise PremiumDataMissing("Unsupported NBA premium card master: " + key)
 
 
-def render_nba_pick(pick, rows, teams, *, formula_preview=False, formula_production=False):
+def render_nba_pick(pick, rows, teams, *, formula_preview=False, formula_production=False,
+                    formula_settlement=None):
     """Return a 1080×1440 PNG for a fully verified NBA pick, otherwise fail closed."""
     from importlib import import_module
     if str(MASTER_DIR) not in sys.path:
@@ -298,7 +299,21 @@ def render_nba_pick(pick, rows, teams, *, formula_preview=False, formula_product
     family = _family_from_key(key)
     multi_game = family in ("lottery", "combo", "cross_game")
     live_formula_quote = None
-    if formula_production:
+    settlement_formula = False
+    if formula_settlement is not None:
+        # Already-sent card: archived pre-match quote + verified leg results.
+        from prop_hunter_combo_prices import archived_formula_settlement
+        from prop_hunter_image_publication_gate import formula_card_enabled
+        archive, _reason = archived_formula_settlement(pick)
+        if (formula_preview or formula_production or archive is None
+                or abs(archive["quote"] - float(formula_settlement)) > 1e-9
+                or family not in ("builder", "lottery", "combo", "cross_game")
+                or not formula_card_enabled(("basketball_nba","nba"))):
+            raise PremiumDataMissing("Formula settlement needs an archived quote and verified leg results")
+        live_formula_quote = archive["quote"]
+        settlement_formula = True
+        formula_production = True
+    if formula_production and not settlement_formula:
         from datetime import datetime, timezone
         from prop_hunter_combo_prices import current_formula_quote
         from prop_hunter_image_publication_gate import formula_card_enabled
@@ -499,6 +514,9 @@ def render_nba_pick(pick, rows, teams, *, formula_preview=False, formula_product
         from prop_hunter_nba_owner_bridge import render_owner
         if formula_preview:
             return render_owner(pick,key,rows,teams,values,details,formula_preview=True)
+        if settlement_formula:
+            return render_owner(pick,key,rows,teams,values,details,
+                                formula_settlement=live_formula_quote)
         if formula_production:
             return render_owner(pick,key,rows,teams,values,details,formula_production=True)
         return render_owner(pick, key, rows, teams, values,

@@ -585,8 +585,15 @@ def render(kind: str, title: str, subtitle: str, sport: str, teams: List[Tuple[s
 # ----------------------------------------------------------------------------------------------------- Pick -> Karte
 def _result_text(detail):
     state=str(detail.get("result") or detail.get("status") or "").lower()
+    if state=="void" and str(detail.get("void_reason") or "").lower() in {"dnp","did_not_play"}:
+        # A player who did not play has no measured value; never show "Ist: 0".
+        return "NICHT EINGESETZT"
     label={"win":"GEWONNEN","won":"GEWONNEN","loss":"VERLOREN","lost":"VERLOREN","push":"PUSH","void":"VOID","withdrawn":"ZURÜCKGEZOGEN"}.get(state,"")
+    if not label:
+        return ""  # pending/unknown: show nothing, never a bare measured value
     actual=detail.get("actual_value")
+    if isinstance(actual,float) and actual.is_integer():
+        actual=int(actual)
     return (f"Ist: {actual} · " if actual is not None else "")+label
 
 def _result_color(detail):
@@ -822,7 +829,18 @@ def build_for_pick(pick: Any, *, formula_preview=False) -> Optional[bytes]:
         from prop_hunter_image_publication_gate import sport_card_enabled, formula_card_enabled
         league_enabled = sport_card_enabled(league) and not formula_preview
         formula_quote = calculated_combo_quote(pick) if formula_card_enabled(league) and not formula_preview else None
-        if league_enabled and formula_quote is not None:
+        settlement_quote = None
+        if getattr(pick, "_formula_settlement_archive", False) and not formula_preview:
+            # In-place settlement of an ALREADY SENT formula card: the archived
+            # pre-match product may be shown beside the verified leg results.
+            # This never applies to a first send (no such flag is set there).
+            from prop_hunter_combo_prices import archived_formula_settlement
+            archive, reason = archived_formula_settlement(pick)
+            if archive is None or not league or league[1] != "nba" or not formula_card_enabled(league):
+                print("FORMULA_SETTLEMENT_BLOCKED reason=%s" % (reason or "nba_formula_cards_disabled"), flush=True)
+                return None
+            settlement_quote = formula_quote = archive["quote"]
+        elif league_enabled and formula_quote is not None:
             from datetime import datetime, timezone
             from prop_hunter_combo_prices import current_formula_quote
             formula_quote = current_formula_quote(pick, datetime.now(timezone.utc))
@@ -850,6 +868,9 @@ def build_for_pick(pick: Any, *, formula_preview=False) -> Optional[bytes]:
                 from prop_hunter_nfl_cards import render_nfl_pick as render_pick
             else:
                 from prop_hunter_nhl_cards import render_nhl_pick as render_pick
+            if settlement_quote is not None:
+                print("FORMULA_SETTLEMENT_BLOCKED reason=nba_only", flush=True)
+                return None
             return render_pick(pick, details, sys.modules[__name__], formula_quote=formula_quote)
         # Fail before any ESPN network/image fetch for sports without approved masters.
         # Other sports remain text-only until their own premium masters are approved.
@@ -950,6 +971,9 @@ def build_for_pick(pick: Any, *, formula_preview=False) -> Optional[bytes]:
             subtitle = f"{len(rows)} Legs" + (" · mehrere Spiele" if cross else (f" · {game[:40]}" if game else ""))
         if not rows:
             return None
+        if settlement_quote is not None:
+            for r in rows:
+                r["result"] = r.get("result") or "OFFEN"
         subtitle = _with_kickoff(subtitle, pick)
         odds = getattr(pick, "odds", None)
         # Combined bookmaker ticket values are never inferred or multiplied
@@ -963,7 +987,9 @@ def build_for_pick(pick: Any, *, formula_preview=False) -> Optional[bytes]:
             try:
                 from prop_hunter_nba_premium_adapter import render_nba_pick
                 png = (render_nba_pick(pick, rows, teams, formula_preview=True)
-                       if formula_preview else (render_nba_pick(pick, rows, teams, formula_production=True)
+                       if formula_preview else (render_nba_pick(pick, rows, teams, formula_settlement=settlement_quote)
+                                                if settlement_quote is not None else
+                                                render_nba_pick(pick, rows, teams, formula_production=True)
                                                 if formula_quote is not None else render_nba_pick(pick, rows, teams)))
                 print("NBA_PREMIUM_V2_RENDER_OK type=%s legs=%d" % (typ, len(rows)), flush=True)
                 return png
@@ -1030,4 +1056,12 @@ def settled_image(data, text):
     if (obj.get("type") not in ("single", "ladder")
             and not (feats.get("combined_odds_observed") is True and feats.get("combined_quote_id"))):
         obj["_repaint_existing_photo"] = True
+    # In-place settlement of an already-sent formula (Builder/Cross/Combo) card:
+    # only an archived, receipt-verified quote with per-leg results may be shown.
+    # Only this settlement entry point can set the flag; first sends never do.
+    if str(obj.get("type") or "").lower() not in ("single", "longshot", "ladder"):
+        from prop_hunter_combo_prices import archived_formula_settlement
+        archive, _reason = archived_formula_settlement(obj)
+        if archive is not None:
+            obj["_formula_settlement_archive"] = True
     return build_for_pick(SimpleNamespace(**obj))

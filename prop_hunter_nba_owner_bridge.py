@@ -71,7 +71,8 @@ def _layered_owner_release_ready() -> bool:
 
 def render_owner(pick, key: str, rows: list, teams: list,
                  values: dict, details: list, *, formula_preview: bool = False,
-                 formula_production: bool = False) -> bytes:
+                 formula_production: bool = False,
+                 formula_settlement=None) -> bytes:
     # Production fail-closed: the legacy owner compositor still draws large
     # opaque rectangles over original artwork. Re-enable only after a reviewed
     # overlay-free clean-plate renderer replaces this path.
@@ -90,6 +91,15 @@ def render_owner(pick, key: str, rows: list, teams: list,
             raise ValueError("owner_original_overpainted_compositor_blocked")
         if not _layered_owner_release_ready():
             raise ValueError("owner_layered_clean_plates_not_ready")
+    settlement_quote = None
+    if formula_settlement is not None:
+        from prop_hunter_combo_prices import archived_formula_settlement
+        archive, _reason = archived_formula_settlement(pick)
+        if (formula_preview or formula_production or archive is None
+                or abs(archive["quote"] - float(formula_settlement)) > 1e-9):
+            raise ValueError("Formula settlement needs an archived quote and verified leg results")
+        settlement_quote = archive["quote"]
+        formula_production = True
     if formula_preview:
         # Explicit disconnected QA API only. Existing send/settlement callers
         # cannot reach this branch merely by passing an estimated price.
@@ -178,10 +188,16 @@ def render_owner(pick, key: str, rows: list, teams: list,
         from datetime import timezone
         from prop_hunter_combo_prices import current_formula_quote
         from prop_hunter_image_publication_gate import formula_card_enabled
-        quote = current_formula_quote(pick, datetime.now(timezone.utc))
+        quote = (settlement_quote if settlement_quote is not None
+                 else current_formula_quote(pick, datetime.now(timezone.utc)))
         if verified or not combined_ticket or quote is None or not formula_card_enabled(("basketball_nba","nba")):
             raise ValueError("Unverified or expired formula price")
         footer = ("FORMELQUOTE ~ " if family == "builder" else "FORMELQUOTE ") + f"{quote:.2f}"
+        if settlement_quote is not None:
+            if os.getenv("PH_MASTER_CARDS", "1") == "0":
+                raise ValueError("formula_settlement_requires_reviewed_master_cards")
+            # The quote note is its own item; the result keeps its own slot.
+            footer += " · KEINE BUCHMACHERQUOTE"
     elif stake:
         footer += (" · " if footer else "") + "Einsatz " + str(stake)
     labels=[]
@@ -236,6 +252,9 @@ def render_owner(pick, key: str, rows: list, teams: list,
             centered_qa=centered_single_enabled(pick))
     else:
         owner_png = original_card(family, title, subtitle,"NBA",teams,
-                                  labels,footer,"QA ONLY" if formula_preview else ("KEINE BUCHMACHERQUOTE" if formula_production and render_family != "cross_game"
-                                  else values.get("settlement") or "OFFEN"))
+                                  labels,footer,"QA ONLY" if formula_preview else (
+                                      values.get("settlement") or "OFFEN"
+                                      if (settlement_quote is not None or not formula_production
+                                          or render_family == "cross_game")
+                                      else "KEINE BUCHMACHERQUOTE"))
     return append_owner_margin(owner_png)
