@@ -35,3 +35,44 @@ def test_reviewed_george_dnd():
 if __name__ == "__main__":
     test_reviewed_george_dnd()
     print("14 cases PASS")
+
+
+def test_reviewed_dnd_reporter_uses_only_original_message():
+    import sys
+    from types import SimpleNamespace
+    src = Path(__file__).with_name("prophunter_results.py").read_text()
+    names = {"_norm", "_to_float", "_result_status", "_profit_for", "_reviewed_george_card_proof",
+             "_merge_single", "_status_icon", "_decorate_card", "_card_visual_text", "_edit_card_settlement"}
+    result_raw = {"league": "NBA", "player_name": "Paul George", "game_id": "0022600368",
+                  "source": "official_nba_final_book", "participation": "DND"}
+    p = {"dedup_key": "paul george|blocks under 1.5|1.5|under", "date": "2026-12-16",
+         "player": "Paul George", "market": "blocks Under 1.5"}
+    pick_raw = dict(p)
+    result = dict(result="void", result_raw=result_raw, pick_raw=pick_raw, game_id="0022600368", actual_value=None)
+    calls = []
+    m = ast.parse(src)
+    ctx = dict(vars(typing), re=re, CLOSED={"void"}, _settlement_ready_time=lambda _: True,
+               _decorate_single=lambda *a: False, _decorate_combo=lambda *a: False,
+               _skip_unproven_historical_caption=lambda *a: False, _nfl_nhl_card_leagues=lambda _: False,
+               _edit_message=lambda *a, **k: calls.append((a, k)), _card_pick=lambda *a: p)
+    exec(compile(ast.Module(body=[n for n in m.body if isinstance(n, ast.FunctionDef) and n.name in names],
+                            type_ignores=[]), "reporter-entry", "exec"), ctx)
+    old = sys.modules.get("prop_hunter_settler")
+    sys.modules["prop_hunter_settler"] = SimpleNamespace(_reviewed_george_dnd=lambda value: result_raw if value == pick_raw else None)
+    try:
+        assert ctx["_merge_single"](p, result)
+        card = dict(text="Paul George\nBlocks Under 1.5", message_id=3244, media_type="photo",
+                    image_pick={"image_template_version": "existing"}, chat_id="stub", pick_keys=[p["dedup_key"]])
+        rendered = ctx["_card_visual_text"](card, [p], [])
+        assert rendered.endswith("Nicht eingesetzt · Void · 0.00u")
+        ctx["_edit_card_settlement"](card, rendered, p, set())
+        assert calls == [((3244, rendered, "stub"), {"image_pick": card["image_pick"]})]
+        assert ctx["_card_visual_text"](dict(card, message_id=3245), [p], []) is None
+        assert ctx["_card_visual_text"](dict(card, image_pick=None), [p], []) is None
+        assert ctx["_merge_single"](p, dict(result, result_raw=dict(result_raw, source="unverified")))
+        assert ctx["_card_visual_text"](card, [p], []) is None
+    finally:
+        if old is None:
+            sys.modules.pop("prop_hunter_settler", None)
+        else:
+            sys.modules["prop_hunter_settler"] = old
