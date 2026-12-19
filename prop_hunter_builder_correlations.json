@@ -1674,12 +1674,12 @@
       "raw_ratio": 0.6
     },
     "NBA:points:over|NBA:points:over": {
-      "factor": 0.9797,
-      "n": 31,
-      "both_wins": 19,
-      "observed_joint": 0.6129,
-      "expected_joint": 0.65449,
-      "raw_ratio": 0.9365
+      "factor": 0.9469,
+      "n": 46,
+      "both_wins": 26,
+      "observed_joint": 0.56522,
+      "expected_joint": 0.62849,
+      "raw_ratio": 0.8993
     },
     "NBA:3+_assists:over|NBA:5+_assists:over": {
       "factor": 1.0,
@@ -1690,19 +1690,19 @@
       "raw_ratio": 0.6
     },
     "NBA:assists:over|NBA:points:over": {
-      "factor": 0.9333,
-      "n": 20,
+      "factor": 0.9278,
+      "n": 21,
       "both_wins": 6,
-      "observed_joint": 0.3,
-      "expected_joint": 0.63143,
+      "observed_joint": 0.28571,
+      "expected_joint": 0.63658,
       "raw_ratio": 0.6
     },
     "NBA:points:over|NBA:rebounds:over": {
-      "factor": 1.0,
-      "n": 3,
-      "both_wins": 1,
-      "observed_joint": 0.33333,
-      "expected_joint": 0.64938,
+      "factor": 0.8944,
+      "n": 27,
+      "both_wins": 2,
+      "observed_joint": 0.07407,
+      "expected_joint": 0.62059,
       "raw_ratio": 0.6
     },
     "NBA:assists:over|NBA:assists:over": {
@@ -1720,6 +1720,14 @@
       "observed_joint": 0.0,
       "expected_joint": 0.14562,
       "raw_ratio": 0.6
+    },
+    "NBA:assists:over|NBA:rebounds:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 1,
+      "observed_joint": 1.0,
+      "expected_joint": 0.7396,
+      "raw_ratio": 1.35
     },
     "NBA:points:over|NBA:threes:over": {
       "factor": 1.0,
@@ -1739,13 +1747,13 @@
     },
     "NBA:rebounds:over|NBA:rebounds:over": {
       "factor": 1.0,
-      "n": 1,
+      "n": 4,
       "both_wins": 1,
-      "observed_joint": 1.0,
-      "expected_joint": 0.7396,
-      "raw_ratio": 1.35
+      "observed_joint": 0.25,
+      "expected_joint": 0.66304,
+      "raw_ratio": 0.6
     }
   },
   "profiles": {},
-  "updated_at": "2026-12-19T06:39:04.281376+00:00"
+  "updated_at": "2026-12-19T08:41:31.627618+00:00"
 }
