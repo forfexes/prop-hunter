@@ -240,6 +240,9 @@ jobs:
         env:
           PH_NBA_PREMIUM_V2: '1'  # use layered NBA masters for verified complete picks
           PH_NBA_PREMIUM_V2_REQUIRE: '1'  # strict premium-only; incomplete photo/odds never trigger legacy image
+          # Same-original result images for provenance-stamped NHL/NFL photos.
+          PH_NHL_PREMIUM_CARDS: '1'
+          PH_NFL_PREMIUM_CARDS: '1'
           PH_NBA_OWNER_ORIGINALS: '1'  # settle in the SAME approved original artwork as the posted tip
           PH_NBA_USER_SINGLE_20261122: '1'  # only source-tagged new Singles; historical originals retain old template
           PH_NBA_CENTERED_SINGLE_RELEASE: '1'  # Owner approved visual release 2026-11-25; existing photo/quote gates stay active
