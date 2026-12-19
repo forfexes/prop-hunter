@@ -139,3 +139,14 @@ def test_lost_ticket_keeps_unevidenced_leg_visibly_open_when_a_verified_leg_deci
     # a won ticket never gets an open leg
     data["result"] = "win"
     assert prices.archived_formula_settlement(data)[0] is None
+
+
+def test_results_visual_carries_decisive_leg_from_history():
+    import prophunter_results as results
+    linked = sent_card()
+    linked["leg_details"][0].pop("result"); linked["leg_details"][0]["actual_value"] = None
+    linked["settlement_decisive_leg"] = {"player": "Sengun", "actual_value": 6, "result_id": "r1"}
+    snapshot = {k: v for k, v in linked.items() if k not in ("leg_details", "settlement_decisive_leg", "result")}
+    visual = results._card_visual_with_history(snapshot, linked)
+    assert visual["settlement_decisive_leg"]["result_id"] == "r1"
+    assert prices.archived_formula_settlement(visual)[1] is None

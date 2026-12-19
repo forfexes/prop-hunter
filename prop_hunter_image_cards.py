@@ -1064,4 +1064,7 @@ def settled_image(data, text):
         archive, _reason = archived_formula_settlement(obj)
         if archive is not None:
             obj["_formula_settlement_archive"] = True
+        else:
+            print("FORMULA_ARCHIVE_UNAVAILABLE type=%s reason=%s legs=%d" % (
+                obj.get("type"), _reason, len(obj.get("leg_details") or [])), flush=True)
     return build_for_pick(SimpleNamespace(**obj))

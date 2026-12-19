@@ -1100,7 +1100,7 @@ def _card_pick(card,picks,combos):
 def _card_visual_with_history(image_pick: dict, linked: dict) -> dict:
     """Keep the original layout and use the linked, evidence-bearing legs."""
     visual = dict(image_pick)
-    for key in ("result", "actual_value", "profit", "leg_details", "ladder_legs"):
+    for key in ("result", "actual_value", "profit", "leg_details", "ladder_legs", "settlement_decisive_leg"):
         if key in linked:
             visual[key] = linked[key]
     for key in ("commence_time", "game_date", "date"):
