@@ -251,6 +251,24 @@ def _index_results(rows: Iterable[dict]):
     return by_dedup, by_signature
 
 
+def _safe_combo_only_rows(rows):
+    groups = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        pick = _result_pick(row)
+        if pick.get("_reporter_only") is not True:
+            continue
+        day,event = _result_context(pick)
+        actual = _to_float(row.get("actual_value"))
+        if not (day and event and row.get("game_id") and actual is not None):
+            continue
+        key = (_signature(pick), day, event)
+        fingerprint = (str(row["game_id"]), actual, _result_status(row))
+        groups.setdefault(key, {}).setdefault(fingerprint, row)
+    return [next(iter(candidates.values())) for candidates in groups.values() if len(candidates)==1]
+
+
 def _fixture_compatible(pick: dict, result_row: dict) -> bool:
     """Match only the original dated fixture, not another same-day appearance."""
     raw = _result_pick(result_row)
@@ -423,7 +441,10 @@ def _settle_proven_losing_accumulator(combo, legs, by_dedup, by_signature, conte
         status=_result_status(row) if row else ""
         if row and status in CLOSED and row.get("actual_value") is not None:
             leg.update(result=status,actual_value=row["actual_value"])
-            if status in {"loss","lost"}:
+            if _result_pick(row).get("_reporter_only") is True:
+                leg["settlement_official_game_id"] = row.get("game_id")
+                leg["settlement_result_id"] = row.get("result_id")
+            if status in {"loss","lost"} and decisive is None:
                 decisive={"player":leg.get("player"),"market":leg.get("market"),"actual_value":row["actual_value"],
                           "result_id":row.get("result_id"),"official_game_id":row.get("game_id")}
         prepared.append(leg)
@@ -1429,6 +1450,18 @@ def main() -> int:
     if not rows:
         print("No new settlement rows; checking existing Telegram card design")
     by_dedup, by_signature = _index_results(rows)
+    combo_rows = list(rows)
+    try:
+        # Only the preceding, exact official stats collector writes this file.
+        if not os.getenv("RUNNER_TEMP"):
+            raise FileNotFoundError
+        with open(os.path.join(os.environ["RUNNER_TEMP"], "prop_hunter_combo_leg_evidence.json"), encoding="utf-8") as evidence:
+            leg_rows = json.load(evidence)
+        if isinstance(leg_rows,list):
+            combo_rows.extend(_safe_combo_only_rows(leg_rows))
+    except (OSError,ValueError):
+        pass
+    combo_dedup, combo_signature = _index_results(combo_rows)
     cutoff = (datetime.now(timezone.utc).date() - timedelta(days=LOOKBACK_DAYS)).isoformat()
     merged = 0
     cards_edited = 0
@@ -1480,7 +1513,7 @@ def main() -> int:
                         combo["dedup_key"] = key
                         changed = True
             prior_legs = combo.get("settlement_legs")
-            if _settle_combo(combo, by_dedup, by_signature, context_picks=picks):
+            if _settle_combo(combo, combo_dedup, combo_signature, context_picks=picks):
                 changed = True
                 _sync_pick_table(combo)
             # Successful scoped grading always installs a fresh list of

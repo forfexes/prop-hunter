@@ -1,0 +1,23 @@
+name: NBA combo leg evidence offline QA
+"on":
+  pull_request:
+    branches: [main]
+    paths:
+      - prop_hunter_settler.py
+      - prophunter_results.py
+      - test_prop_hunter_nba_combo_leg_evidence.py
+      - .github/workflows/prop_hunter_nba_combo_leg_evidence_qa.yml
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install requests
+      - run: python -m py_compile prop_hunter_settler.py prophunter_results.py test_prop_hunter_nba_combo_leg_evidence.py
+      - run: python -m unittest -v test_prop_hunter_nba_combo_leg_evidence
