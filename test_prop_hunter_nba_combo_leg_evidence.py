@@ -41,3 +41,19 @@ class ComboLegEvidenceTest(unittest.TestCase):
             candidate = next(settler._nba_accumulator_legs([ticket]))
             self.assertIsNone(settler.find_gamelog(dict(candidate,game="CLE Cavaliers @ BOS Celtics"),[log]))
             self.assertIsNone(settler.find_gamelog(dict(candidate,commence_time="2026-12-19T02:00:00Z"),[log]))
+
+            after = [dict(x) for x in ticket["settlement_legs"]]
+            self.assertFalse(reporter._settle_combo(ticket,{},{}))
+            self.assertEqual(ticket["result"],"loss")
+            self.assertEqual(ticket["settlement_legs"],after)
+            ticket["status"] = "loss"
+            settler.main()
+            self.assertEqual(len(out["/unused/prop_hunter_combo_leg_evidence.json"]),1)
+            conflict = dict(evidence[0], actual_value=5)
+            self.assertEqual(reporter._safe_combo_only_rows(evidence+[conflict]),[])
+            self.assertEqual(len(reporter._safe_combo_only_rows(evidence+evidence)),1)
+            ticket["leg_details"] = [dict(leg,game_id="401910138")]
+            without_metadata = dict(log,raw={})
+            with patch.object(settler,"_load_relevant_gamelogs",return_value=[without_metadata]):
+                settler.main()
+            self.assertEqual(out["/unused/prop_hunter_combo_leg_evidence.json"],[])

@@ -331,7 +331,7 @@ def _strict_fixture_matchup(pick, raw_log) -> bool:
         names = {norm_name(name) for name in team if name}
         # ESPN supplies [display name, nickname, abbreviation]. Book odds can
         # publish abbreviation + nickname, e.g. 'CLE Cavaliers'.
-        if len(team) == 3 and re.fullmatch(r"[A-Z]{2,3}", str(team[2] or "")) and team[1]:
+        if pick.get("_reporter_only") is True and len(team) == 3 and re.fullmatch(r"[A-Z]{2,3}", str(team[2] or "")) and team[1]:
             names.add(norm_name(f"{team[2]} {team[1]}"))
         return names
     a, b = map(aliases, teams)
@@ -629,7 +629,11 @@ def _espn_fallback_gamelog(pick: Dict[str, Any], stat: str) -> Optional[Dict[str
 
 def _nba_accumulator_legs(picks):
     """Build read-only reporter subjects from original, separately scoped legs."""
+    floor = datetime.now(timezone.utc).date() - timedelta(days=5)
     for ticket in picks:
+        day = _date_only(ticket.get("sent_date") or ticket.get("date"))
+        if day is None or day < floor or ticket.get("quote_invalidated") or ticket.get("settlement_invalidated"):
+            continue
         if str(ticket.get("sport") or ticket.get("league") or "").upper() != "NBA":
             continue
         if str(ticket.get("pick_type") or ticket.get("type") or "").lower() not in {"betbuilder","kombi2","combo","cross_mix"}:
@@ -645,13 +649,13 @@ def _nba_accumulator_legs(picks):
 
 
 def main():
-    picks = load_picks()
+    all_picks = load_picks()
     pending_status = {"", "pending", "open", "none", "null", "unsettled"}
     picks = [
-        p for p in picks
+        p for p in all_picks
         if str(p.get("status") or p.get("result") or "pending").lower() in pending_status
     ]
-    picks += list(_nba_accumulator_legs(picks))
+    picks += list(_nba_accumulator_legs(all_picks))
     logs = _load_relevant_gamelogs(picks)
     settled = []
     reporter_only = []
@@ -677,10 +681,15 @@ def main():
         if status == "no_result":
             continue
         shadow = p.get("_reporter_only") is True
-        if shadow and (gl.get("source") != "espn_summary" or not gl.get("game_id")
-                       or not (to_float(gl.get("minutes"),0) > 0)
-                       or norm_name(p.get("player")) != norm_name(gl.get("player_name"))):
-            continue
+        if shadow:
+            official = gl.get("raw") if isinstance(gl.get("raw"),dict) else {}
+            start = _pick_commence_dt(p)
+            if (gl.get("source") != "espn_summary" or not gl.get("game_id")
+                    or not (to_float(gl.get("minutes"),0) > 0)
+                    or norm_name(p.get("player")) != norm_name(gl.get("player_name"))
+                    or not start or not _settlement_starts_match(start,official.get("start_time_utc"))
+                    or not _strict_fixture_date(p,gl,start) or not _strict_fixture_matchup(p,official)):
+                continue
         pid = pick_id(p)
         # actual_value ist in Supabase eine double-precision-Spalte. Fuer binaere
         # Maerkte (Anytime TD, To Score, Double Double ...) liefert stat_value()
