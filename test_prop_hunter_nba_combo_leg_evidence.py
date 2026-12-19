@@ -66,3 +66,12 @@ class ComboLegEvidenceTest(unittest.TestCase):
                 dict(candidate,game="UTA Jazz @ DET Pistons"),
                 {"fixture_teams":[["Utah Jazz","Jazz","UTAH"],
                                   ["Boston Celtics","Celtics","BOS"]]}))
+
+            self.assertTrue(settler._strict_fixture_matchup(
+                dict(candidate,game="LA Lakers @ MIN Timberwolves"),
+                {"fixture_teams":[["Los Angeles Lakers","Lakers","LAL"],
+                                  ["Minnesota Timberwolves","Timberwolves","MIN"]]}))
+            self.assertFalse(settler._strict_fixture_matchup(
+                dict(candidate,game="LA Lakers @ MIN Timberwolves"),
+                {"fixture_teams":[["Los Angeles Clippers","Clippers","LAC"],
+                                  ["Minnesota Timberwolves","Timberwolves","MIN"]]}))
