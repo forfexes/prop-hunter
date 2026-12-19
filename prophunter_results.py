@@ -228,11 +228,12 @@ def _result_context(p: dict) -> Tuple[str, str]:
     return d, event
 
 
-def _index_results(rows: Iterable[dict]):
+def _index_results(rows: Iterable[dict], *, preserve_explicit_dnp=False):
     by_dedup: Dict[Tuple[str, str, str], dict] = {}
     by_signature: Dict[Tuple[Tuple[str, str, Optional[float], str], str, str], dict] = {}
     for row in rows:
-        if unobserved_log(row.get("result_raw") or {}):
+        if (unobserved_log(row.get("result_raw") or {})
+                and not (preserve_explicit_dnp and _result_status(row) == "void" and _explicit_dnp(row))):
             row = dict(row, result="withdrawn", actual_value=None, profit=None)
         if _result_status(row) not in CLOSED | {"withdrawn"}:
             continue
@@ -381,6 +382,7 @@ def _reopen_unobserved(pick: dict) -> bool:
     changed = str(pick.get("result") or "pending") != "pending" or pick.get("profit") is not None or pick.get("actual_value") is not None or not pick.get("settlement_invalidated")
     pick.update(result="pending", status="pending", profit=None, actual_value=None, settlement_invalidated=True)
     pick.pop("settlement_legs", None)
+    pick.pop("settlement_decisive_leg", None)
     pick.pop("settled_at", None)
     return changed
 
@@ -441,45 +443,327 @@ def _leg_rows(combo: dict) -> list:
     return details
 
 
-def _settle_proven_losing_accumulator(combo, legs, by_dedup, by_signature, context_picks):
-    """One officially lost leg decides an accumulator, but never a ladder."""
-    if combo.get("type")=="ladder" or combo.get("quote_invalidated"):
+def _combo_leg_context(combo, source, all_legs, context_picks):
+    """Keep Cross fixtures independent, using the same guard as the collector."""
+    from prop_hunter_shared_utils import (
+        inherit_leg_context, _history_fixture_fields, _history_fixture_conflict,
+        _history_parent_fixture_allowed, _history_leg_clock,
+    )
+    leg = dict(source)
+    for key in ("date", "sent_date", "created_at"):
+        if not leg.get(key) and combo.get(key):
+            leg[key] = combo[key]
+    if not leg.get("date") and leg.get("created_at"):
+        leg["date"] = str(leg["created_at"])[:10]
+    if not (leg.get("sport") or leg.get("league")):
+        for key in ("sport", "league"):
+            if combo.get(key):
+                leg[key] = combo[key]
+    if combo.get("type") == "ladder":
+        for key in ("commence_time", "event_id", "game_id", "source_game_id", "game"):
+            if not leg.get(key) and combo.get(key):
+                leg[key] = combo[key]
+        return inherit_leg_context(leg, context_picks)
+    if _history_fixture_conflict(leg):
         return None
-    from prop_hunter_shared_utils import inherit_leg_context
-    prepared=[];decisive=None
+    raw = leg.get("raw") if isinstance(leg.get("raw"), dict) else {}
+    fixture = _history_fixture_fields(leg)
+    parent = _history_fixture_fields(combo)
+    if _history_parent_fixture_allowed(combo, all_legs, parent):
+        for key, val in parent.items():
+            fixture.setdefault(key, val)
+        if not leg.get("commence_time") and not raw.get("commence_time") and combo.get("commence_time"):
+            leg["commence_time"] = combo["commence_time"]
+    if not fixture:
+        return None
+    leg.update(fixture)
+    if not leg.get("commence_time") and raw.get("commence_time"):
+        leg["commence_time"] = raw["commence_time"]
+    _history_leg_clock(leg, context_picks or [])
+    return leg
+
+
+def _late_leg_fixture_verified(leg, row):
+    """Do not reuse another player's same-day or another game's actual."""
+    from prop_hunter_shared_utils import _history_fixture_fields, _history_fixture_conflict, _history_fixture_overlap
+    quoted = _result_pick(row)
+    if not quoted or _history_fixture_conflict(quoted) or not _fixture_compatible(leg, row):
+        return False
+    first, second = _history_fixture_fields(leg), _history_fixture_fields(quoted)
+    common, conflict = _history_fixture_overlap(first, second)
+    if not common or conflict:
+        return False
+    day, _ = _result_context(leg)
+    other_day, _ = _result_context(quoted)
+    if not day or day != other_day:
+        return False
+    if any(first.get(k) and first[k] == second.get(k) for k in ("event_id", "game_id", "source_game_id")):
+        return True
+    return bool(first.get("game") and second.get("game") and _commence_dt(leg) is not None
+                and _commence_dt(leg) == _commence_dt(quoted))
+
+
+def _late_official_fixture_verified(leg, row):
+    """NBA rows from different ID namespaces need their own official matchup."""
+    quoted = _result_pick(row)
+    leg_sport = str(leg.get("sport") or leg.get("league") or "").strip().lower()
+    row_sport = str(quoted.get("sport") or quoted.get("league") or row.get("sport") or row.get("league") or "").strip().lower()
+    def canonical(sport):
+        return {"basketball_nba": "nba"}.get(sport, sport)
+    if leg_sport and row_sport and canonical(leg_sport) != canonical(row_sport):
+        return False
+    if canonical(leg_sport or row_sport) != "nba":
+        return True
+    from prop_hunter_settler import _strict_fixture_matchup, _strict_fixture_date, _settlement_starts_match
+    evidence = row.get("result_raw")
+    gid = str(row.get("game_id") or "")
+    if not gid or not row.get("result_id"):
+        return False
+    official_id = ""
+    if isinstance(evidence, dict):
+        official_id = str(evidence.get("game_id") or evidence.get("source_game_id") or "")
+        if official_id and official_id != gid:
+            return False
+    else:
+        evidence = {}
+    # Confirmed mixed Builders can contain team markets. Re-run their exact
+    # final-score proof rather than treating team data as a player boxscore.
+    if evidence.get("source") == "espn_final_team_score":
+        from prop_hunter_team_settler import match_final_score
+        event = evidence.get("event")
+        matched = match_final_score(leg, event) if isinstance(event, dict) else None
+        return bool(matched and str(matched.get("game_id")) == gid
+                    and _to_float(matched.get("actual_value")) == _to_float(row.get("actual_value")))
+    start = _commence_dt(leg)
+    raw = evidence.get("raw") if isinstance(evidence.get("raw"), dict) else {}
+    official_start = raw.get("start_time_utc") or evidence.get("start_time_utc")
+    if official_start and start and not _settlement_starts_match(start, official_start):
+        return False
+    if evidence.get("game_date") and not _strict_fixture_date(leg, evidence, start):
+        return False
+    # Reporter-only evidence uses the narrow, official ESPN alias contract
+    # already deployed on main. Never extend that exception to ordinary rows.
+    fixture_leg = leg
+    if quoted.get("_reporter_only") is True:
+        from prop_hunter_settler import detect_stat, stat_value
+        from prop_hunter_shared_utils import norm_name
+        actual = _to_float(row.get("actual_value"))
+        stat = detect_stat(quoted.get("market") or quoted.get("prop_type"))
+        if (evidence.get("source") != "espn_summary" or not official_id
+                or norm_name(leg.get("player") or leg.get("player_name")) != norm_name(evidence.get("player_name"))
+                or not (_to_float(evidence.get("minutes"), 0) > 0) or not stat
+                or actual is None or _to_float(stat_value(evidence, stat)) != actual):
+            return False
+        fixture_leg = dict(leg, _reporter_only=True)
+        return bool(start and official_start and _settlement_starts_match(start, official_start)
+                    and _strict_fixture_date(fixture_leg, evidence, start)
+                    and _strict_fixture_matchup(fixture_leg, raw))
+    if raw.get("fixture_teams") and not _strict_fixture_matchup(fixture_leg, raw):
+        return False
+    if gid == _result_context(leg)[1]:
+        return True
+    return bool(start and official_start and _settlement_starts_match(start, official_start)
+                and _strict_fixture_matchup(fixture_leg, raw)
+                and evidence.get("source") in {"nba_api", "espn_summary", "espn_cdn_boxscore"})
+
+
+
+def _explicit_dnp(row):
+    """A void is valid only when the result itself documents nonparticipation."""
+    raw = row.get("result_raw") if isinstance(row.get("result_raw"), dict) else {}
+    inner = raw.get("raw") if isinstance(raw.get("raw"), dict) else {}
+    reason = str(row.get("void_reason") or raw.get("void_reason") or "").lower().strip()
+    return (reason in {"dnp", "did_not_play"} and row.get("actual_value") is None
+            and (raw.get("did_not_play") is True or inner.get("didNotPlay") is True)
+            and bool(row.get("game_id") or raw.get("game_id")))
+
+
+def _explicit_combo_side(leg):
+    values = {str(leg[key]).strip().lower() for key in ("direction", "side", "over_under", "pick_side")
+              if leg.get(key)}
+    text = str(leg.get("market") or leg.get("selection") or "")
+    values.update(re.findall(r"\b(over|under)\b", text.lower()))
+    binary = re.search(r"\b(yes|no)\s*$", text.lower())
+    if binary:
+        values.add(binary.group(1))
+    return next(iter(values)) if len(values) == 1 and values <= {"over", "under", "yes", "no"} else None
+
+
+def _combo_grade(leg, row):
+    import math
+    side = _explicit_combo_side(leg)
+    actual, line = _to_float(row.get("actual_value")), _line_of_pick(leg)
+    if actual is None or not math.isfinite(actual):
+        return None
+    if side in {"over", "under"} and line is not None and math.isfinite(line):
+        if abs(actual - line) < 1e-9:
+            return "push"
+        return "win" if (actual > line if side == "over" else actual < line) else "loss"
+    if side in {"yes", "no"} and actual in {0, 1}:
+        return "win" if (actual == 1) == (side == "yes") else "loss"
+    return None
+
+
+def _combo_leg_result(leg, by_dedup, by_signature, *, strict_fixture):
+    """Distinguish no new observation from a contradictory exact observation."""
+    import math
+    row = _match_result(leg, by_dedup, by_signature)
+    status = _result_status(row) if row else ""
+    if row and strict_fixture:
+        quoted = _result_pick(row)
+        if (not _late_leg_fixture_verified(leg, row)
+                or _signature(leg) != _signature(quoted)
+                or not _explicit_combo_side(leg)
+                or _explicit_combo_side(leg) != _explicit_combo_side(quoted)):
+            row, status = None, ""
+    if status == "withdrawn":
+        return row, status
+    if row and strict_fixture and not _late_official_fixture_verified(leg, row):
+        return row, "conflict"
+    if status == "void":
+        return (row, status) if _explicit_dnp(row) else (row, "conflict")
+    actual = _to_float(row.get("actual_value")) if row else None
+    if status in CLOSED:
+        if actual is None or not math.isfinite(actual):
+            return row, "conflict"
+        if strict_fixture and ({"won": "win", "lost": "loss"}.get(status, status)
+                               != _combo_grade(leg, row)):
+            return row, "conflict"
+        return row, status
+    row = _match_actual_stat(leg, by_signature)
+    if not row or (strict_fixture and (not _late_leg_fixture_verified(leg, row)
+                                      or not _late_official_fixture_verified(leg, row))):
+        return None, ""
+    actual, line = _to_float(row.get("actual_value")), _line_of_pick(leg)
+    if actual is None or line is None or not math.isfinite(actual) or not math.isfinite(line):
+        return None, ""
+    if strict_fixture:
+        if _explicit_combo_side(leg) not in {"over", "under"}:
+            return None, ""
+        # A conflicting alternate line cannot be a new independent observation.
+        if {"won": "win", "lost": "loss"}.get(_result_status(row), _result_status(row)) != _combo_grade(_result_pick(row), row):
+            return None, ""
+        status = _combo_grade(leg, row)
+    else:
+        status = _grade_from_actual(leg, row)
+    return (row, status) if status in CLOSED else (None, "")
+
+
+def _record_combo_leg(leg, row, status):
+    if status in {"withdrawn", "conflict"}:
+        # A rejected first observation supplies no evidence. Only clear a
+        # previously settled leg; untouched, unresolved legs remain sparse.
+        if leg.get("result") in CLOSED or leg.get("actual_value") is not None:
+            leg.update(result="pending", actual_value=None)
+        for key in ("void_reason", "settlement_official_game_id", "settlement_result_id"):
+            leg.pop(key, None)
+        return
+    leg.update(result=status, actual_value=row.get("actual_value"))
+    if status == "void":
+        leg["void_reason"] = "dnp"
+    else:
+        leg.pop("void_reason", None)
+    if _result_pick(row).get("_reporter_only") is True:
+        leg["settlement_official_game_id"] = row.get("game_id")
+        leg["settlement_result_id"] = row.get("result_id")
+    else:
+        # Keep a matching old receipt, but never attach a stale one to a correction.
+        if leg.get("settlement_result_id") != row.get("result_id") or leg.get("settlement_official_game_id") != row.get("game_id"):
+            leg.pop("settlement_result_id", None)
+            leg.pop("settlement_official_game_id", None)
+
+
+def _decisive_matches(leg, receipt):
+    return (leg.get("player") == receipt.get("player") and leg.get("market") == receipt.get("market")
+            and (receipt.get("fixture") == list(_result_context(leg))
+                 or (receipt.get("fixture") is None
+                     and leg.get("settlement_result_id") == receipt.get("result_id")
+                     and leg.get("settlement_official_game_id") == receipt.get("official_game_id")))
+            and (receipt.get("line") is None or receipt.get("line") == _line_of_pick(leg))
+            and (receipt.get("side") is None or receipt.get("side") == _explicit_combo_side(leg)))
+
+
+def _combo_snapshot(combo):
+    return json.dumps({k: combo.get(k) for k in (
+        "result", "profit", "settlement_legs", "leg_details", "ladder_legs",
+        "settlement_decisive_leg", "settlement_invalidated", "status")}, sort_keys=True, default=str)
+
+
+def _settle_proven_losing_accumulator(combo, legs, by_dedup, by_signature, context_picks):
+    """Retain a proven loss only while the decisive observation is still valid."""
+    if combo.get("type") == "ladder" or combo.get("quote_invalidated") or combo.get("quality_invalidated"):
+        return None
+    old = _combo_snapshot(combo)
+    prepared, receipts = [], []
+    old_decisive = combo.get("settlement_decisive_leg")
+    old_decisive = old_decisive if isinstance(old_decisive, dict) else {}
+    corrected_decisive = False
+    fresh = False
+    all_fresh = True
     for source in legs:
-        leg=dict(source)
-        for key in ("date","sent_date","created_at","commence_time","event_id","game_id","source_game_id","game"):
-            if not leg.get(key) and combo.get(key):leg[key]=combo[key]
-        if not leg.get("date") and leg.get("created_at"):
-            leg["date"]=str(leg["created_at"])[:10]
-        leg=inherit_leg_context(leg,context_picks)
-        row=_match_result(leg,by_dedup,by_signature) if _settlement_ready_time(leg) else None
-        if row:
-            quoted_game=_norm(leg.get("game"));result_game=_norm(_result_pick(row).get("game"))
-            if quoted_game and result_game and quoted_game!=result_game:row=None
-        status=_result_status(row) if row else ""
-        if row and status in CLOSED and row.get("actual_value") is not None:
-            leg.update(result=status,actual_value=row["actual_value"])
-            if _result_pick(row).get("_reporter_only") is True:
-                leg["settlement_official_game_id"] = row.get("game_id")
-                leg["settlement_result_id"] = row.get("result_id")
-            if status in {"loss","lost"} and decisive is None:
-                decisive={"player":leg.get("player"),"market":leg.get("market"),"actual_value":row["actual_value"],
-                          "result_id":row.get("result_id"),"official_game_id":row.get("game_id")}
+        leg = _combo_leg_context(combo, source, legs, context_picks)
+        if leg is None:
+            prepared.append(dict(source))
+            all_fresh = False
+            continue
+        row, status = (_combo_leg_result(leg, by_dedup, by_signature, strict_fixture=True)
+                       if _settlement_ready_time(leg) else (None, ""))
+        was_decisive = bool(old_decisive and (
+            _decisive_matches(leg, old_decisive)
+            or (old_decisive.get("fixture") is None
+                and leg.get("player") == old_decisive.get("player")
+                and leg.get("market") == old_decisive.get("market")
+                and leg.get("actual_value") == old_decisive.get("actual_value"))))
+        if row and (status in CLOSED or status in {"withdrawn", "conflict"}):
+            _record_combo_leg(leg, row, status)
+            fresh = True
+            if status in {"loss", "lost"}:
+                receipts.append({"player": leg.get("player"), "market": leg.get("market"),
+                                 "actual_value": row["actual_value"], "result_id": row.get("result_id"),
+                                 "official_game_id": row.get("game_id"), "fixture": list(_result_context(leg)),
+                                 "side": _explicit_combo_side(leg), "line": _line_of_pick(leg)})
+            elif was_decisive or (source.get("result") in {"loss", "lost"} and not old_decisive):
+                corrected_decisive = True
+        if status not in CLOSED:
+            all_fresh = False
         prepared.append(leg)
-    if decisive is None:return None
-    old=json.dumps({k:combo.get(k) for k in ("result","profit","settlement_legs","settlement_decisive_leg")},sort_keys=True,default=str)
-    combo.update(result="loss",profit=round(-(_to_float(combo.get("stake"),0.0) or 0.0),2),
-                 settlement_legs=prepared,settlement_decisive_leg=decisive)
-    if combo.get("leg_details"):combo["leg_details"]=prepared
-    new=json.dumps({k:combo.get(k) for k in ("result","profit","settlement_legs","settlement_decisive_leg")},sort_keys=True,default=str)
-    return old!=new
+    # A missing retrieval-window row is different from an explicit correction.
+    decisive = receipts[0] if receipts else None
+    if (decisive is None and str(combo.get("result") or "") in {"loss", "lost"}
+            and not combo.get("settlement_invalidated") and old_decisive.get("result_id")
+            and old_decisive.get("official_game_id") and not corrected_decisive):
+        matching = [leg for leg in prepared if _decisive_matches(leg, old_decisive)
+                    and leg.get("result") in {"loss", "lost"}
+                    and leg.get("actual_value") == old_decisive.get("actual_value")
+                    and _settlement_ready_time(leg)]
+        if len(matching) == 1:
+            decisive = dict(old_decisive, fixture=list(_result_context(matching[0])))
+    if decisive is None:
+        # Fully observed corrections can be regraded by the normal path; an
+        # incomplete corrected ticket must not keep an obsolete loss/profit.
+        if corrected_decisive and not all_fresh:
+            _reopen_unobserved(combo)
+            combo.pop("settlement_decisive_leg", None)
+            combo["settlement_legs"] = prepared
+            if combo.get("leg_details"):
+                combo["leg_details"] = prepared
+            return old != _combo_snapshot(combo)
+        return None
+    profit = None if combo.get("calculated_display_quote") is not None else round(-(_to_float(combo.get("stake"), 0.0) or 0.0), 2)
+    combo.update(result="loss", profit=profit, settlement_decisive_leg=decisive)
+    if "status" in combo:
+        combo["status"] = "loss"
+    combo.pop("settlement_invalidated", None)
+    if fresh:
+        combo["settlement_legs"] = prepared
+        if combo.get("leg_details"):
+            combo["leg_details"] = prepared
+    return old != _combo_snapshot(combo)
 
 
 def _settle_combo(combo: dict, by_dedup: dict, by_signature: dict, context_picks=None) -> bool:
     legs = _leg_rows(combo)
-    if not legs:
+    if not legs or combo.get("quote_invalidated") or combo.get("quality_invalidated"):
         return False
     decided=_settle_proven_losing_accumulator(combo,legs,by_dedup,by_signature,context_picks)
     if decided is not None:
@@ -489,40 +773,19 @@ def _settle_combo(combo: dict, by_dedup: dict, by_signature: dict, context_picks
     states = []
     profit = 0.0
     for i, leg in enumerate(legs):
-        # Combo/ladder legs are persisted without their own date/event context.
-        # Inherit the parent context so the strict result matcher can safely
-        # resolve the leg without falling back across dates or fixtures.
-        for key in ("date","sent_date","created_at","commence_time","event_id","game_id","source_game_id"):
-            if not leg.get(key) and combo.get(key):
-                leg[key] = combo.get(key)
-        if not leg.get("game") and combo.get("game"):
-            leg["game"] = combo.get("game")
-        # Older ladder records predate event/date persistence. created_at is the
-        # card creation date, so promote its calendar date to the pick date.
-        # This keeps strict day-scoped matching while allowing historical rungs
-        # to resolve against official result rows.
-        if not leg.get("date") and leg.get("created_at"):
-            leg["date"] = str(leg.get("created_at"))[:10]
-        from prop_hunter_shared_utils import inherit_leg_context
-        leg = inherit_leg_context(leg, context_picks)
+        leg = _combo_leg_context(combo, leg, legs, context_picks)
+        if leg is None:
+            return False
         legs[i] = leg
         if not _settlement_ready_time(leg):
             if str(combo.get("result") or "pending") in CLOSED:
-                combo["result"] = "pending"
-                combo["profit"] = None
-                combo.pop("settlement_legs", None)
-                return True
+                return _reopen_unobserved(combo)
             return False
-        row = _match_result(leg, by_dedup, by_signature)
-        status = _result_status(row) if row else ""
-        withdrawn = status == "withdrawn"
+        row, status = _combo_leg_result(leg, by_dedup, by_signature,
+                                        strict_fixture=combo.get("type") != "ladder")
         if not row or status not in CLOSED:
-            row = _match_actual_stat(leg, by_signature)
-            status = _grade_from_actual(leg, row) if row else None
-        if not row or status not in CLOSED:
-            return _reopen_unobserved(combo) if withdrawn else False
-        leg["result"] = status
-        leg["actual_value"] = row.get("actual_value")
+            return _reopen_unobserved(combo) if status in {"withdrawn", "conflict"} and str(combo.get("result") or "") in CLOSED else False
+        _record_combo_leg(leg, row, status)
         states.append(status)
         if combo.get("type") == "ladder":
             profit += _profit_for(leg, status)
@@ -548,11 +811,25 @@ def _settle_combo(combo: dict, by_dedup: dict, by_signature: dict, context_picks
             scope = combo.get("combo_scope") or features.get("combo_scope")
             if scope != "cross_game":
                 # Same-game void-leg repricing requires the bookmaker's price.
+                if str(combo.get("result") or "") in CLOSED:
+                    changed = _reopen_unobserved(combo)
+                    combo.pop("settlement_decisive_leg", None)
+                    combo["settlement_legs"] = legs
+                    if combo.get("leg_details"):
+                        combo["leg_details"] = legs
+                    return changed
                 return False
             odds = 1.0
             for leg in winners:
                 price = _to_float(leg.get("odds"))
                 if price is None or price <= 1:
+                    if str(combo.get("result") or "") in CLOSED:
+                        changed = _reopen_unobserved(combo)
+                        combo.pop("settlement_decisive_leg", None)
+                        combo["settlement_legs"] = legs
+                        if combo.get("leg_details"):
+                            combo["leg_details"] = legs
+                        return changed
                     return False
                 odds *= price
             final = "win"
@@ -560,13 +837,17 @@ def _settle_combo(combo: dict, by_dedup: dict, by_signature: dict, context_picks
         else:
             final = "push"
             profit = 0.0
-    old = (combo.get("result"), combo.get("profit"))
+    old = _combo_snapshot(combo)
     combo.pop("settlement_invalidated", None)
     combo["result"] = final
+    if "status" in combo:
+        combo["status"] = final
+    if final != "loss":
+        combo.pop("settlement_decisive_leg", None)
     combo["profit"] = round(profit, 2) if profit is not None else None
     combo["leg_details"] = legs if combo.get("leg_details") else combo.get("leg_details", [])
     combo["settlement_legs"] = legs
-    return old != (combo["result"], combo["profit"])
+    return old != _combo_snapshot(combo)
 
 
 def _status_icon(status: Any) -> str:
@@ -1496,7 +1777,7 @@ def main() -> int:
             combo_rows.extend(_safe_combo_only_rows(leg_rows))
     except (OSError,ValueError):
         pass
-    combo_dedup, combo_signature = _index_results(combo_rows)
+    combo_dedup, combo_signature = _index_results(combo_rows, preserve_explicit_dnp=True)
     cutoff = (datetime.now(timezone.utc).date() - timedelta(days=LOOKBACK_DAYS)).isoformat()
     merged = 0
     cards_edited = 0
