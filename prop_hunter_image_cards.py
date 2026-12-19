@@ -971,6 +971,9 @@ def build_for_pick(pick: Any, *, formula_preview=False) -> Optional[bytes]:
             subtitle = f"{len(rows)} Legs" + (" · mehrere Spiele" if cross else (f" · {game[:40]}" if game else ""))
         if not rows:
             return None
+        if settlement_quote is not None:
+            for r in rows:
+                r["result"] = r.get("result") or "OFFEN"
         subtitle = _with_kickoff(subtitle, pick)
         odds = getattr(pick, "odds", None)
         # Combined bookmaker ticket values are never inferred or multiplied

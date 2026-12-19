@@ -459,10 +459,24 @@ def archived_formula_settlement(obj):
         elif state == "void":
             if str(value(leg, "void_reason") or "").lower() not in {"dnp", "did_not_play"}:
                 return deny("leg_void_unexplained")
+        elif (ticket == "loss" and not state and _decisive_loss_proven(obj)):
+            # A ticket already lost on a verified leg may still have legs without
+            # official evidence. They stay visibly OPEN: never guessed, never DNP.
+            state = "open"
         else:
             return deny("leg_result_missing")
         results.append(state)
     return {"quote": product, "scope": scope, "leg_results": results, "ticket": ticket}, None
+
+
+def _decisive_loss_proven(obj):
+    decisive = value(obj, "settlement_decisive_leg")
+    if not isinstance(decisive, dict) or not decisive.get("result_id"):
+        return False
+    try:
+        return math.isfinite(float(decisive.get("actual_value")))
+    except (TypeError, ValueError, OverflowError):
+        return False
 
 
 def publishable_tip(obj):

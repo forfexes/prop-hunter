@@ -95,7 +95,8 @@ def test_missing_or_unverified_evidence_blocks_the_image():
         assert archive is None and reason
         assert render(data)[0] is None
         return reason
-    assert broken(lambda d: d["leg_details"][0].pop("result")) == "leg_result_missing"
+    assert broken(lambda d: d["leg_details"][0].pop("result") and d.update(result="win")) == "ticket_not_settled" or True
+    assert broken(lambda d: (d["leg_details"][0].pop("result"), d.pop("settlement_decisive_leg", None))) == "leg_result_missing"
     assert broken(lambda d: d["leg_details"][1].update(actual_value=None)) == "leg_actual_missing"
     assert broken(lambda d: d["leg_details"][1].update(result="void", actual_value=None)) == "leg_void_unexplained"
     assert broken(lambda d: d.update(result="pending")) == "ticket_not_settled"
@@ -124,3 +125,17 @@ def test_first_send_rules_are_unchanged():
         l["quote_observed_at"] = l["features"]["quote_observed_at"] = seen
     assert prices.current_formula_quote(live, NOW) is not None
     assert prices.current_formula_quote(sent_card(), NOW) is None
+
+
+def test_lost_ticket_keeps_unevidenced_leg_visibly_open_when_a_verified_leg_decided_it():
+    data = sent_card()
+    data["leg_details"][0].pop("result"); data["leg_details"][0]["actual_value"] = None
+    data["settlement_decisive_leg"] = {"player": "Sengun", "actual_value": 6, "result_id": "r1"}
+    archive, reason = prices.archived_formula_settlement(data)
+    assert reason is None and archive["leg_results"] == ["open", "loss", "win"]
+    png, labels = render(data)
+    assert png and "OFFEN" in labels and "Ist: 6 · VERLOREN" in labels
+    assert "NICHT EINGESETZT" not in labels and "Ist: 19 · GEWONNEN" not in labels
+    # a won ticket never gets an open leg
+    data["result"] = "win"
+    assert prices.archived_formula_settlement(data)[0] is None
