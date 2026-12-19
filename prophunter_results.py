@@ -385,6 +385,21 @@ def _reopen_unobserved(pick: dict) -> bool:
     return changed
 
 
+def _reviewed_george_card_proof(pick, result):
+    from prop_hunter_settler import _reviewed_george_dnd
+    result_pick = result.get("pick_raw") or {}
+    source = result.get("result_raw") or {}
+    if not isinstance(result_pick, dict) or not isinstance(source, dict):
+        return False
+    expected = _reviewed_george_dnd(result_pick)
+    return bool(expected and source == expected and result.get("actual_value") is None
+                and str(result.get("game_id")) == expected["game_id"]
+                and str(pick.get("dedup_key")) == result_pick.get("dedup_key")
+                and str(pick.get("sent_date") or pick.get("date"))[:10] == "2026-12-16"
+                and _norm(pick.get("player") or pick.get("player_name")) == "paul george"
+                and _norm(pick.get("market")) == _norm("blocks Under 1.5"))
+
+
 def _merge_single(pick: dict, result_row: dict) -> bool:
     status = _result_status(result_row)
     if status == "withdrawn":
@@ -392,6 +407,11 @@ def _merge_single(pick: dict, result_row: dict) -> bool:
     if status not in CLOSED or not _settlement_ready_time(pick):
         return False
     actual = result_row.get("actual_value")
+    reviewed = status == "void" and _reviewed_george_card_proof(pick, result_row)
+    proof_changed = bool(pick.get("reviewed_george_dnd")) != reviewed
+    pick.pop("reviewed_george_dnd", None)
+    if reviewed:
+        pick["reviewed_george_dnd"] = True
     profit = _profit_for(pick, status)
     changed = (
         str(pick.get("result") or "pending").lower() != status
@@ -404,7 +424,7 @@ def _merge_single(pick: dict, result_row: dict) -> bool:
     pick["profit"] = profit
     pick["settled_at"] = result_row.get("settled_at")
     pick["settlement_source"] = "prop_hunter_results"
-    return changed
+    return changed or proof_changed
 
 
 def _leg_rows(combo: dict) -> list:
@@ -682,6 +702,16 @@ def _decorate_card(card: dict, picks: list, combos: list) -> Optional[str]:
         warning = "⚠️ TIPP ZURÜCKGEZOGEN\n" + reasons + "\n" + names
         text = warning + "\n\n" + "\n".join(clean) + "\n🏁 Auswertung: zurückgezogen · von der Tippstatistik ausgeschlossen"
         return text if len(text) <= 4096 else None
+
+    if (str(card.get("message_id")) == "3244" and len(selected_picks) == 1
+            and str(card.get("chat_id")) == "-1003861013124"
+            and not selected_combos and not card.get("combo_ids")
+            and card.get("media_type") == "photo" and card.get("image_pick")
+            and selected_picks[0].get("result") == "void"
+            and selected_picks[0].get("reviewed_george_dnd") is True):
+        clean = [line for line in lines if not line.strip().startswith("🏁 Auswertung:")]
+        text = "\n".join(clean) + "\n🏁 Auswertung: Nicht eingesetzt · Void · 0.00u"
+        return text if len(text) <= 1024 else None
 
     edited = 0
     for p in selected_picks:
@@ -993,6 +1023,11 @@ def _caption_target_pair(card):
 
 
 def _edit_card_settlement(card, text, linked, verified_keys, caption_targets=None):
+    if linked and linked.get("reviewed_george_dnd") and (
+            str(card.get("message_id")) != "3244" or card.get("media_type") != "photo"
+            or str(card.get("chat_id")) != "-1003861013124"
+            or not card.get("image_pick") or "Nicht eingesetzt · Void" not in text):
+        return None
     kwargs = ({"image_pick":card["image_pick"]} if card.get("media_type")=="photo" and card.get("image_pick")
               else {"fallback_pick":linked} if linked else {})
     if _skip_unproven_historical_caption(card, text, linked, verified_keys):
