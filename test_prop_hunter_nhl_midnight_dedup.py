@@ -53,12 +53,13 @@ class MidnightNhlDedupTest(unittest.TestCase):
                 now=lambda tz: datetime.datetime(2026, 12, 17, 1, 55, tzinfo=tz)
             ),
             timezone=datetime.timezone,
+            timedelta=datetime.timedelta,
         )
         # Legacy date-skips these sends; the production 1392 entrypoint
         # overrides the global filter used by the 1391 run function.
         self.ns["datetime"].fromisoformat = datetime.datetime.fromisoformat
         load_functions(self.ns, "prophunter_core_1391.py",
-                       {"dedup_key", "already_posted", "_posted_combo_sigs", "filter_picks"})
+                       {"dedup_key", "already_posted", "_combo_sig", "_ladder_fixture_sig", "_posted_combo_sigs", "filter_picks"})
         self.ns["_filter_picks_1391"] = self.ns["filter_picks"]
         load_functions(self.ns, "prophunter_core_1392.py",
                        {"_nhl_single_fixture_pick", "filter_picks"})

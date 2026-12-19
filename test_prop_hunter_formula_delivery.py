@@ -132,3 +132,37 @@ def test_exact_price_receipt_from_real_22bet_parser_is_not_database_creation_tim
     assert prices.captured_22bet_quote(dict(row,created_at=observed)) is None
     assert prices.captured_22bet_quote(dict(row,snapshot_ts=observed))==observed
     assert prices.captured_22bet_quote(dict(row,snapshot_ts=observed,cache_fallback=True)) is None
+
+
+def test_settled_cross_preserves_existing_quote_gate_and_separates_result():
+    pick=formula(cross=True)
+    pick.result="loss"
+    env={"PH_NBA_OWNER_ORIGINALS":"1","PH_ALLOW_VERIFIED_LAYERED_OWNER":"1",
+         "PH_OWNER_APPROVED_ALL_SPORTS":"1","PH_MASTER_CARDS":"1"}
+    caption="FORMELQUOTE 3.61\n🏁 Auswertung: 0✅ 1❌"
+    with patch.dict("os.environ",env), patch.object(cards,"ON",True), \
+         patch.object(cards,"team_logo",return_value=pigment("green")), \
+         patch.object(cards,"player_photo",return_value=pigment("cyan")), \
+         patch.object(master,"_text",wraps=master._text) as drawn:
+        # This synthetic clock isolates presentation for an already authorised
+        # quote. The production historical gate is not bypassed.
+        assert cards.settled_image(vars(pick),caption)
+        labels=[str(c.args[2]) for c in drawn.call_args_list]
+        assert "FORMELQUOTE" in labels and "3.61" in labels
+        results=[x for x in labels if x.startswith("AUSWERTUNG")]
+        assert len(results)==1 and "1 VERLOREN" in results[0]
+        assert "BUCHMACHERQUOTE" not in results[0]
+        for leg in pick.leg_details:
+            leg["commence_time"]="2000-01-01T12:00:00Z"
+        assert cards.settled_image(vars(pick),caption) is None
+
+
+def test_cross_master_never_relabels_bookie_total_as_formula():
+    rows=[{"name":"Player A","label":"Over 8.5","odds":1.6},
+          {"name":"Player B","label":"Under 7.5","odds":1.7}]
+    with patch.object(master,"_text",wraps=master._text) as drawn:
+        assert master.render_list("cross","CROSS MIX","",[],rows,"Quote 9.98","Gewonnen")
+    labels=[str(c.args[2]) for c in drawn.call_args_list]
+    assert {"FORMELQUOTE","—"}.issubset(labels) and "9.98" not in labels
+    assert any(x.startswith("AUSWERTUNG") and "GEWONNEN" in x.upper() for x in labels)
+

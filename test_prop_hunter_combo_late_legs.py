@@ -147,6 +147,106 @@ def test_withdrawn_decisive_evidence_reopens_not_reuses_loss():
         assert card["result"] == "pending" and card["profit"] is None
 
 
+def test_corrected_loss_with_unresolved_leg_reopens_and_keeps_correction():
+    card = {"type":"betbuilder", "result":"pending", "stake":1, "leg_details":[LATE,FIRST]}
+    with patch.object(r, "_settlement_ready_time", return_value=True):
+        assert r._settle_combo(card, *r._index_results([evidence(FIRST,"loss",2)]))
+        assert card["result"] == "loss"
+        assert r._settle_combo(card, *r._index_results([evidence(FIRST,"win",22)]))
+        assert card["result"] == "pending" and card["profit"] is None
+        assert "settlement_decisive_leg" not in card
+        assert card["settlement_legs"][1]["result"] == "win"
+        assert not r._settle_combo(card, *r._index_results([evidence(FIRST,"win",22)]))
+        assert r._settle_combo(card, *r._index_results([evidence(FIRST,"win",22), evidence(LATE,"win",25)]))
+        assert card["result"] == "win" and not card.get("settlement_invalidated")
+
+
+def test_contradictory_current_result_is_not_a_missing_result():
+    card = {"type":"betbuilder", "result":"pending", "stake":1, "leg_details":[FIRST,LATE]}
+    with patch.object(r, "_settlement_ready_time", return_value=True):
+        assert r._settle_combo(card, *r._index_results([evidence(FIRST,"loss",2)]))
+        assert r._settle_combo(card, *r._index_results([evidence(FIRST,"loss",22)]))
+        assert card["result"] == "pending" and card["profit"] is None
+        assert card["settlement_legs"][0]["result"] == "pending"
+        assert "settlement_decisive_leg" not in card
+
+
+def test_withdrawn_loss_does_not_hide_another_current_verified_loss():
+    card = {"type":"betbuilder", "result":"pending", "stake":1, "leg_details":[FIRST,LATE]}
+    with patch.object(r, "_settlement_ready_time", return_value=True):
+        assert r._settle_combo(card, *r._index_results([evidence(FIRST,"loss",2)]))
+        feed = r._index_results([evidence(FIRST,"withdrawn",None), evidence(LATE,"loss",2)])
+        assert r._settle_combo(card, *feed)
+        assert card["result"] == "loss" and card["settlement_decisive_leg"]["player"] == LATE["player"]
+        assert card["settlement_legs"][0]["result"] == "pending"
+        assert not r._settle_combo(card, *feed)
+
+
+def test_historical_market_text_and_parent_sport_are_used_without_guessing():
+    leg = dict(FIRST, market="Points Under 10.5")
+    for key in ("sport", "direction"):
+        leg.pop(key)
+    card = {"type":"betbuilder", "sport":"NBA", "result":"pending", "stake":1, "leg_details":[leg,LATE]}
+    wrong = evidence(leg,"loss",20)
+    wrong.update(game_id="official", result_raw={"source":"espn_summary", "game_id":"official",
+                 "raw":{"start_time_utc":leg["commence_time"],"fixture_teams":[["X"],["Y"]]}})
+    with patch.object(r, "_settlement_ready_time", return_value=True):
+        assert not r._settle_combo(card, *r._index_results([wrong]))
+        wrong["result_raw"]["raw"]["fixture_teams"] = [["A"],["B"]]
+        assert r._settle_combo(card, *r._index_results([wrong]))
+        assert card["settlement_legs"][0]["sport"] == "NBA"
+        assert card["result"] == "loss"
+        ambiguous = dict(leg,direction="over")
+        card = {"type":"betbuilder", "sport":"NBA", "result":"pending", "stake":1, "leg_details":[ambiguous,LATE]}
+        assert not r._settle_combo(card, *r._index_results([evidence(ambiguous,"loss",20)]))
+
+
+def test_reporter_only_receipts_survive_legacy_main_marker_and_reject_wrong_actual():
+    leg = dict(FIRST,game="CLE Cavaliers @ DET Pistons",market="Points Over 10.5")
+    card = {"type":"betbuilder", "sport":"NBA", "result":"pending", "stake":1, "leg_details":[leg,LATE]}
+    row = evidence(dict(leg,_reporter_only=True),"loss",2)
+    row.update(game_id="official",result_raw={"source":"espn_summary","game_id":"official",
+               "player_name":leg["player"],"minutes":20,"points":2,"game_date":"2026-12-14",
+               "raw":{"start_time_utc":leg["commence_time"],"fixture_teams":[["Cleveland Cavaliers","Cavaliers","CLE"],
+                       ["Detroit Pistons","Pistons","DET"]]}})
+    with patch.object(r, "_settlement_ready_time", return_value=True):
+        assert r._settle_combo(card, *r._index_results([row]))
+        saved = card["settlement_legs"][0]
+        assert saved["settlement_result_id"] == row["result_id"]
+        assert saved["settlement_official_game_id"] == "official"
+        # Current main's receipt predates the new fixture/line/side keys.
+        for key in ("fixture","line","side"):
+            card["settlement_decisive_leg"].pop(key)
+        assert r._settle_combo(card, *r._index_results([evidence(LATE,"win",25)]))
+        assert card["result"] == "loss" and card["settlement_legs"][1]["result"] == "win"
+        assert not r._settle_combo(card, *r._index_results([evidence(LATE,"win",25)]))
+        forged = dict(row, actual_value=5)
+        assert r._settle_combo(card, *r._index_results([forged]))
+        assert card["result"] == "pending" and card["profit"] is None
+
+
+def test_invalidated_combination_cannot_be_settled_again():
+    for key in ("quality_invalidated", "quote_invalidated"):
+        card = {"type":"betbuilder", "result":"pending", "stake":1, key:True, "leg_details":[FIRST,LATE]}
+        with patch.object(r, "_settlement_ready_time", return_value=True):
+            assert not r._settle_combo(card, *r._index_results([evidence(FIRST,"loss",2),evidence(LATE,"win",22)]))
+        assert card["result"] == "pending"
+
+
+def test_explicit_dnp_is_not_an_unobserved_empty_boxscore_on_combo_path():
+    card = {"type":"betbuilder","result":"pending","stake":1,"leg_details":[FIRST,DNP]}
+    dnp = dict(evidence(DNP,"void",None), void_reason="dnp",
+               result_raw={"source":"espn_summary","game_id":"book",
+                           "raw":{"didNotPlay":True,"stat_map":{}}})
+    with patch.object(r, "_settlement_ready_time", return_value=True):
+        feed = [evidence(FIRST,"loss",2), dnp]
+        assert r._settle_combo(card, *r._index_results(feed,preserve_explicit_dnp=True))
+        assert card["settlement_legs"][1]["result"] == "void"
+        assert card["settlement_legs"][1]["actual_value"] is None
+        assert card["settlement_legs"][1]["void_reason"] == "dnp"
+        assert r._result_status(r._match_result(DNP,*r._index_results(feed))) == "withdrawn"
+
+
 # unittest discovery is used by the existing offline CI, no pytest dependency.
 def load_tests(loader, tests, pattern):
     suite = unittest.TestSuite()

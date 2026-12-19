@@ -327,7 +327,25 @@ def _strict_fixture_matchup(pick, raw_log) -> bool:
         return False
     if not all(isinstance(team, list) for team in teams):
         return False
-    a, b = ({norm_name(name) for name in team if name} for team in teams)
+    def aliases(team):
+        names = {norm_name(name) for name in team if name}
+        # ESPN supplies [display name, nickname, abbreviation]. Book odds can
+        # publish abbreviation + nickname, e.g. 'CLE Cavaliers'.
+        if pick.get("_reporter_only") is True and len(team) == 3 and re.fullmatch(r"[A-Z]{2,4}", str(team[2] or "")) and team[1]:
+            abbreviation, nickname = team[2], team[1]
+            names.add(norm_name(f"{abbreviation} {nickname}"))
+            alternate = {
+                "utah jazz": ("UTA", "UTAH"),
+                "new orleans pelicans": ("NO", "NOP"),
+                "san antonio spurs": ("SA", "SAS"),
+                "los angeles clippers": ("LA", "LAC"),
+                "la clippers": ("LA", "LAC"),
+                "los angeles lakers": ("LA", "LAL"),
+            }
+            names.update(norm_name(f"{short} {nickname}") for short in
+                         alternate.get(norm_name(team[0]), ()))
+        return names
+    a, b = map(aliases, teams)
     left, right = map(norm_name, sides)
     return bool(left and right and left != right and ((left in a and right in b) or (left in b and right in a)))
 
@@ -551,7 +569,9 @@ def mark_source_pick_settled(pick: Dict[str, Any], status: str) -> None:
     Match by date + dedup_key so merged legacy/canonical rows are both updated
     without relying on colliding numeric IDs.
     """
-    if status not in {"win", "won", "loss", "lost", "push"}:
+    if status == "void" and _reviewed_george_dnd(pick) is None:
+        return
+    if status not in {"win", "won", "loss", "lost", "push", "void"}:
         return
     sb = supabase_client()
     if sb is None:
@@ -620,22 +640,72 @@ def _espn_fallback_gamelog(pick: Dict[str, Any], stat: str) -> Optional[Dict[str
     return probe
 
 
+def _nba_accumulator_legs(picks):
+    """Build read-only reporter subjects from original, separately scoped legs."""
+    floor = datetime.now(timezone.utc).date() - timedelta(days=5)
+    for ticket in picks:
+        day = _date_only(ticket.get("sent_date") or ticket.get("date"))
+        if day is None or day < floor or ticket.get("quote_invalidated") or ticket.get("settlement_invalidated"):
+            continue
+        if str(ticket.get("sport") or ticket.get("league") or "").upper() != "NBA":
+            continue
+        if str(ticket.get("pick_type") or ticket.get("type") or "").lower() not in {"betbuilder","kombi2","combo","cross_mix"}:
+            continue
+        for leg in ticket.get("leg_details") or []:
+            if not isinstance(leg, dict) or not all(leg.get(key) for key in
+                    ("player","market","game","event_id","commence_time")):
+                continue
+            if line_of_pick(leg) is None:
+                continue
+            yield {**leg, "league":"NBA", "sport":"NBA", "_require_exact_settlement_fixture":True,
+                   "_reporter_only":True, "sent_date":ticket.get("sent_date") or ticket.get("date")}
+
+
+def _reviewed_george_dnd(pick: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """One historical single; the official NBA final book lists George DND."""
+    raw = pick.get("raw") if isinstance(pick.get("raw"), dict) else {}
+    if (str(pick.get("id")) != "2284"
+            or pick.get("pick_type") != "single"
+            or str(pick.get("sent_date") or pick.get("date") or "") != "2026-12-16"
+            or pick.get("dedup_key") != "paul george|blocks under 1.5|1.5|under"
+            or (pick.get("game") and str(pick.get("game")).strip().casefold() !=
+                "washington wizards @ boston celtics")
+            or pick.get("legs") or pick.get("leg_details")
+            or str(pick.get("league") or pick.get("sport") or "").upper() != "NBA"
+            or norm_name(pick.get("player_name") or pick.get("player") or "") != "paul george"
+            or str(raw.get("source_event_id")) != "1028754357"
+            or str(pick.get("source_game_id") or pick.get("event_id") or pick.get("game_id")) != "1028754357"
+            or str(raw.get("game") or "").strip().casefold() != "washington wizards @ boston celtics"
+            or _pick_commence_dt(pick) != datetime.fromisoformat("2026-12-17T00:00:00+00:00")
+            or detect_stat(pick.get("market")) != "blocks"
+            or any(str(pick.get(field) or "under").lower() != "under" for field in ("side", "direction"))
+            or side_of_pick(pick) != "under" or line_of_pick(pick) != 1.5
+            or not _pick_ready_for_settlement(pick)):
+        return None
+    return {"league": "NBA", "player_name": "Paul George", "game_id": "0022600368",
+            "source": "official_nba_final_book", "participation": "DND",
+            "official_url": "https://www.nba.com/wizards/game/0022600368-wizards-vs-celtics-boston-ma-12-16-2026"}
+
+
 def main():
-    picks = load_picks()
+    all_picks = load_picks()
     pending_status = {"", "pending", "open", "none", "null", "unsettled"}
     picks = [
-        p for p in picks
+        p for p in all_picks
         if str(p.get("status") or p.get("result") or "pending").lower() in pending_status
     ]
+    picks += list(_nba_accumulator_legs(all_picks))
     logs = _load_relevant_gamelogs(picks)
     settled = []
+    reporter_only = []
     aliases = learn_aliases(list(picks) + list(logs))
     log_index = build_log_index(logs)
     for p in picks:
         stat = detect_stat(p.get("market") or p.get("prop_type") or p.get("selection"))
         if not stat:
             continue
-        gl = find_gamelog(p, logs, aliases=aliases, log_index=log_index)
+        dnd = _reviewed_george_dnd(p)
+        gl = dnd or find_gamelog(p, logs, aliases=aliases, log_index=log_index)
         if not gl:
             # ESPN-Fallback (NETRATTLER-Resolver-Muster): die primaere Quelle
             # (nba_api / Sport-Collector) hat keinen Gamelog — z.B. weil der Feed
@@ -644,12 +714,22 @@ def main():
             gl = _espn_fallback_gamelog(p, stat)
             if not gl:
                 continue
-        value = stat_value(gl, stat)
+        value = None if dnd else stat_value(gl, stat)
         side = side_of_pick(p)
         line = line_of_pick(p)
-        status = result_for_value(value, line, side)
+        status = "void" if dnd else result_for_value(value, line, side)
         if status == "no_result":
             continue
+        shadow = p.get("_reporter_only") is True
+        if shadow:
+            official = gl.get("raw") if isinstance(gl.get("raw"),dict) else {}
+            start = _pick_commence_dt(p)
+            if (gl.get("source") != "espn_summary" or not gl.get("game_id")
+                    or not (to_float(gl.get("minutes"),0) > 0)
+                    or norm_name(p.get("player")) != norm_name(gl.get("player_name"))
+                    or not start or not _settlement_starts_match(start,official.get("start_time_utc"))
+                    or not _strict_fixture_date(p,gl,start) or not _strict_fixture_matchup(p,official)):
+                continue
         pid = pick_id(p)
         # actual_value ist in Supabase eine double-precision-Spalte. Fuer binaere
         # Maerkte (Anytime TD, To Score, Double Double ...) liefert stat_value()
@@ -657,7 +737,7 @@ def main():
         # den ganzen Settlement-Upsert mit "invalid input syntax for type double
         # precision" abbrechen laesst (blockte ALLE Settlements). Bool -> 1.0/0.0.
         actual_num = float(value) if isinstance(value, bool) else value
-        settled.append({
+        (reporter_only if shadow else settled).append({
             "result_id": hash_key("pick", pid),
             "pick_id": pid,
             "sport": p.get("sport") or gl.get("sport"),
@@ -676,6 +756,8 @@ def main():
             "result_raw": gl,
         })
     safe_json_write(OUT, settled)
+    if os.getenv("RUNNER_TEMP"):
+        safe_json_write(os.path.join(os.environ["RUNNER_TEMP"], "prop_hunter_combo_leg_evidence.json"), reporter_only)
     persist_settlements(settled)
     log(f"settler done: picks={len(picks)} logs={len(logs)} settled={len(settled)}")
 

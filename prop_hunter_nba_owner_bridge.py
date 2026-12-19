@@ -236,6 +236,6 @@ def render_owner(pick, key: str, rows: list, teams: list,
             centered_qa=centered_single_enabled(pick))
     else:
         owner_png = original_card(family, title, subtitle,"NBA",teams,
-                                  labels,footer,"QA ONLY" if formula_preview else ("KEINE BUCHMACHERQUOTE" if formula_production
+                                  labels,footer,"QA ONLY" if formula_preview else ("KEINE BUCHMACHERQUOTE" if formula_production and render_family != "cross_game"
                                   else values.get("settlement") or "OFFEN"))
     return append_owner_margin(owner_png)

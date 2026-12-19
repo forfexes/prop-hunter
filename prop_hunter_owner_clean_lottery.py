@@ -43,7 +43,7 @@ def _extended(plate: Image.Image, n: int):
 
 
 def render(plate: Image.Image, *, rows: list,
-           footer: str, settlement: str) -> bytes:
+           footer: str, settlement: str, cross: bool = False) -> bytes:
     if plate.size != (691, 753) or not 2 <= len(rows) <= 12:
         raise ValueError("Original Lottery requires clean plate and 2-12 legs")
     for i, row in enumerate(rows, 1):
@@ -73,19 +73,22 @@ def render(plate: Image.Image, *, rows: list,
           size=23, max_width=158, color=WHITE)
     formula = re.fullmatch(r"FORMEL-QA ([\d.]+)", str(footer or ""))
     formula_live = re.fullmatch(r"FORMELQUOTE\s+(~\s+)?([\d.]+)", str(footer or ""))
-    if formula_live and settlement != "KEINE BUCHMACHERQUOTE":
+    if formula_live and not cross and settlement != "KEINE BUCHMACHERQUOTE":
         raise ValueError("Formula price lacks non-wager status")
     if formula:
         import os
         if os.getenv("PH_NBA_FORMULA_OFFLINE_QA") != "1" or settlement != "QA ONLY":
             raise ValueError("Formula preview requires isolated offline QA")
-        _text(d, (600, 188), "BERECHNET", size=13, max_width=160, color=GOLD)
+        _text(d, (600, 188), "FORMELQUOTE" if cross else "BERECHNET", size=13, max_width=160, color=GOLD)
         _text(d, (601, 220), formula.group(1), size=28, max_width=161, color=GOLD)
         _text(d, (600, 247), "KEINE BOOKIE-QUOTE", size=12, max_width=160, color=WHITE)
     elif formula_live:
         _text(d, (600, 188), "FORMELQUOTE", size=13, max_width=160, color=GOLD)
         _text(d, (601, 220), (formula_live.group(1) or "") + formula_live.group(2), size=28, max_width=161, color=GOLD)
         _text(d, (600, 247), "KEINE BUCHMACHERQUOTE", size=10, max_width=168, color=WHITE)
+    elif cross:
+        _text(d, (600, 188), "FORMELQUOTE", size=13, max_width=160, color=GOLD)
+        _text(d, (601, 220), "—", size=28, max_width=161, color=GOLD)
     else:
         _text(d, (600, 188), "BUCHMACHER-QUOTE",
               size=13, max_width=160, color=GOLD)
@@ -137,8 +140,9 @@ def render(plate: Image.Image, *, rows: list,
           "EINSATZ " + stake.group(1) if stake else "",
           size=18, max_width=183, color=GOLD)
     state, color = owner_settlement_state(
-        settlement, green=GREEN, red=RED, white=WHITE)
-    _text(d, (405, 673 + extra), "" if formula_live else state,
+        "OFFEN" if cross and str(settlement or "").strip().upper() in {"", "KEINE BUCHMACHERQUOTE", "KEIN BUCHMACHER-TICKET", "NUR RICHTWERT"} else settlement,
+        green=GREEN, red=RED, white=WHITE)
+    _text(d, (405, 673 + extra), "" if formula_live and not cross else state,
           size=20, max_width=150, color=color)
 
     output = im.convert("RGB").resize(
@@ -148,3 +152,4 @@ def render(plate: Image.Image, *, rows: list,
     buf = io.BytesIO()
     output.save(buf, "PNG", optimize=True)
     return buf.getvalue()
+
