@@ -1,11 +1,52 @@
 {
-  "generated_at": "2026-12-19T13:12:58.225393+00:00",
-  "unresolved": 29,
+  "generated_at": "2026-12-19T15:40:54.289278+00:00",
+  "unresolved": 33,
   "counts": {
+    "awaiting_game_completion": 4,
     "awaiting_combo_legs": 16,
     "no_unique_official_game": 13
   },
   "picks": [
+    {
+      "pick_id": "1e9c1dbcb0808c1278ab65ebda98dfad",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-19",
+      "league": "NBA",
+      "player": "Donovan Clingan",
+      "market": "double_double Over 0.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "21521198fc487f3fad329a17a09cbb5d",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-19",
+      "league": "NBA",
+      "player": "Nickeil Alexander-Walker",
+      "market": "points Under 23.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "0e81103de849d795ac274467a15600b6",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-19",
+      "league": "NBA",
+      "player": "Goga Bitadze",
+      "market": "assists Under 1.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "0e9c7b1db9caeeef1c303f72f162358b",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-19",
+      "league": "NBA",
+      "player": "Jrue Holiday",
+      "market": "points Over 9.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
     {
       "pick_id": "aa82c95d48cb830b513eac39d29a7b8a",
       "source": "prop_hunter_picks",
@@ -520,9 +561,10 @@
     }
   ],
   "history_pending_counts": {
-    "kombis": 20
+    "kombis": 20,
+    "picks": 4
   },
-  "history_pending_total": 20,
+  "history_pending_total": 24,
   "history_pending": [
     {
       "group": "kombis",
@@ -662,6 +704,34 @@
       "date": "2026-12-16",
       "player": "Saddiq Bey + Alperen Sengun + RJ Barrett",
       "market": "3-Leg SAFE ACCA",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-19",
+      "player": "Jrue Holiday",
+      "market": "points Over 9.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-19",
+      "player": "Goga Bitadze",
+      "market": "assists Under 1.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-19",
+      "player": "Nickeil Alexander-Walker",
+      "market": "points Under 23.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-19",
+      "player": "Donovan Clingan",
+      "market": "double_double Over 0.5",
       "id": null
     }
   ]
