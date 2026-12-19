@@ -568,7 +568,9 @@ def mark_source_pick_settled(pick: Dict[str, Any], status: str) -> None:
     Match by date + dedup_key so merged legacy/canonical rows are both updated
     without relying on colliding numeric IDs.
     """
-    if status not in {"win", "won", "loss", "lost", "push"}:
+    if status == "void" and _reviewed_george_dnd(pick) is None:
+        return
+    if status not in {"win", "won", "loss", "lost", "push", "void"}:
         return
     sb = supabase_client()
     if sb is None:
@@ -658,6 +660,32 @@ def _nba_accumulator_legs(picks):
                    "_reporter_only":True, "sent_date":ticket.get("sent_date") or ticket.get("date")}
 
 
+def _reviewed_george_dnd(pick: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """One historical single; the official NBA final book lists George DND."""
+    raw = pick.get("raw") if isinstance(pick.get("raw"), dict) else {}
+    if (str(pick.get("id")) != "2284"
+            or pick.get("pick_type") != "single"
+            or str(pick.get("sent_date") or pick.get("date") or "") != "2026-12-16"
+            or pick.get("dedup_key") != "paul george|blocks under 1.5|1.5|under"
+            or (pick.get("game") and str(pick.get("game")).strip().casefold() !=
+                "washington wizards @ boston celtics")
+            or pick.get("legs") or pick.get("leg_details")
+            or str(pick.get("league") or pick.get("sport") or "").upper() != "NBA"
+            or norm_name(pick.get("player_name") or pick.get("player") or "") != "paul george"
+            or str(raw.get("source_event_id")) != "1028754357"
+            or str(pick.get("source_game_id") or pick.get("event_id") or pick.get("game_id")) != "1028754357"
+            or str(raw.get("game") or "").strip().casefold() != "washington wizards @ boston celtics"
+            or _pick_commence_dt(pick) != datetime.fromisoformat("2026-12-17T00:00:00+00:00")
+            or detect_stat(pick.get("market")) != "blocks"
+            or any(str(pick.get(field) or "under").lower() != "under" for field in ("side", "direction"))
+            or side_of_pick(pick) != "under" or line_of_pick(pick) != 1.5
+            or not _pick_ready_for_settlement(pick)):
+        return None
+    return {"league": "NBA", "player_name": "Paul George", "game_id": "0022600368",
+            "source": "official_nba_final_book", "participation": "DND",
+            "official_url": "https://www.nba.com/wizards/game/0022600368-wizards-vs-celtics-boston-ma-12-16-2026"}
+
+
 def main():
     all_picks = load_picks()
     pending_status = {"", "pending", "open", "none", "null", "unsettled"}
@@ -675,7 +703,8 @@ def main():
         stat = detect_stat(p.get("market") or p.get("prop_type") or p.get("selection"))
         if not stat:
             continue
-        gl = find_gamelog(p, logs, aliases=aliases, log_index=log_index)
+        dnd = _reviewed_george_dnd(p)
+        gl = dnd or find_gamelog(p, logs, aliases=aliases, log_index=log_index)
         if not gl:
             # ESPN-Fallback (NETRATTLER-Resolver-Muster): die primaere Quelle
             # (nba_api / Sport-Collector) hat keinen Gamelog — z.B. weil der Feed
@@ -684,10 +713,10 @@ def main():
             gl = _espn_fallback_gamelog(p, stat)
             if not gl:
                 continue
-        value = stat_value(gl, stat)
+        value = None if dnd else stat_value(gl, stat)
         side = side_of_pick(p)
         line = line_of_pick(p)
-        status = result_for_value(value, line, side)
+        status = "void" if dnd else result_for_value(value, line, side)
         if status == "no_result":
             continue
         shadow = p.get("_reporter_only") is True
