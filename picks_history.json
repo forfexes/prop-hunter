@@ -533960,8 +533960,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-16T18:27:39.809407+00:00",
@@ -534000,7 +534000,11 @@
           },
           "gamelog_n": 15,
           "venue": "TD Garden|Boston"
-        }
+        },
+        "reviewed_george_dnd": true,
+        "actual_value": null,
+        "settled_at": "2026-12-19T08:48:57.667974+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-16",
@@ -551387,9 +551391,9 @@
             "venue": "TD Garden|Boston"
           },
           "leg_details": null,
-          "result": "pending",
+          "result": "void",
           "actual_value": null,
-          "profit": null,
+          "profit": 0.0,
           "stake": 1.0,
           "commence_time": "2026-12-17T00:00:00+00:00",
           "game_date": null,
@@ -551408,8 +551412,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 Paul George\n🏟 Washington Wizards @ Boston Celtics\n\n• blocks Under 1.5 @2.25 → 1.0u\n📈 Prob 68% · Edge +23.4% · Confidence 88/100\n💡 src:kambi_ub | Form L5 5/5 · L15 avg 0.3, 93% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-16T23:54:27.034829+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 16.12.2026\n\n🏀 Paul George\n🏟 Washington Wizards @ Boston Celtics\n\n• blocks Under 1.5 @2.25 → 1.0u\n📈 Prob 68% · Edge +23.4% · Confidence 88/100\n💡 src:kambi_ub | Form L5 5/5 · L15 avg 0.3, 93% unter Linie\n\n@prophunter\n🏁 Auswertung: Nicht eingesetzt · Void · 0.00u",
+        "settlement_updated_at": "2026-12-19T08:52:54.416922+00:00"
       },
       {
         "created_at": "2026-12-16T18:27:43.263701+00:00",
@@ -568751,7 +568755,11 @@
             "commence_time": "2026-12-19 01:10:00+00:00",
             "market_family": "rebounds",
             "date": "2026-12-18",
-            "created_at": "2026-12-18T14:31:34.931911+00:00"
+            "created_at": "2026-12-18T14:31:34.931911+00:00",
+            "result": "win",
+            "actual_value": 8,
+            "settlement_official_game_id": "401910142",
+            "settlement_result_id": "868238a811daa369025ce9fb4e7b3e24"
           }
         ],
         "odds": 275.4307,
@@ -569339,7 +569347,11 @@
             "commence_time": "2026-12-19 01:10:00+00:00",
             "market_family": "rebounds",
             "date": "2026-12-18",
-            "created_at": "2026-12-18T14:31:34.931911+00:00"
+            "created_at": "2026-12-18T14:31:34.931911+00:00",
+            "result": "win",
+            "actual_value": 8,
+            "settlement_official_game_id": "401910142",
+            "settlement_result_id": "868238a811daa369025ce9fb4e7b3e24"
           }
         ],
         "settlement_decisive_leg": {
@@ -576149,7 +576161,11 @@
               "commence_time": "2026-12-19 01:10:00+00:00",
               "market_family": "rebounds",
               "date": "2026-12-18",
-              "created_at": "2026-12-18T14:31:34.931911+00:00"
+              "created_at": "2026-12-18T14:31:34.931911+00:00",
+              "result": "win",
+              "actual_value": 8,
+              "settlement_official_game_id": "401910142",
+              "settlement_result_id": "868238a811daa369025ce9fb4e7b3e24"
             }
           ],
           "result": "loss",
