@@ -4922,14 +4922,53 @@ def _combo_sig(obj):
     return (str(get("type") or ""),frozenset(parts))
 
 
+def _ladder_fixture_sig(obj):
+    """Match an exact NBA ladder across UTC card-date rollover."""
+    get = obj.get if isinstance(obj, dict) else lambda k: getattr(obj, k, None)
+    if get("type") != "ladder":
+        return None
+    legs = get("leg_details") or []
+    signature = _combo_sig(obj)
+    if not signature or not legs:
+        return None
+    fixtures = set()
+    for leg in legs:
+        try:
+            if str(leg.get("sport") or "").strip().upper() != "NBA":
+                return None
+            game = " ".join(str(leg.get("game") or "").casefold().split())
+            at = datetime.fromisoformat(str(leg.get("commence_time") or "").replace("Z", "+00:00"))
+            if not game or at.utcoffset() is None:
+                return None
+            fixtures.add((game, at.astimezone(timezone.utc)))
+        except (AttributeError, TypeError, ValueError, OverflowError):
+            return None
+    if len(fixtures) != 1:
+        return None
+    return ("nba_ladder_fixture", next(iter(fixtures)), signature)
+
+
 def _posted_combo_sigs():
-    today=datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    sigs=set()
+    now = datetime.now(timezone.utc)
+    today = now.strftime("%Y-%m-%d")
+    yesterday = (now - timedelta(days=1)).strftime("%Y-%m-%d")
+    sigs = set()
     for entry in load_history():
-        if entry.get("date")!=today: continue
-        for k in entry.get("kombis",[]) or []:
-            s=_combo_sig(k)
-            if s: sigs.add(s)
+        day = entry.get("date")
+        if day not in (today, yesterday):
+            continue
+        receipt_ids = {str(cid) for card in entry.get("cards", []) or []
+                       if card.get("message_id") and not card.get("withdrawn")
+                       for cid in card.get("combo_ids", []) or []}
+        for k in entry.get("kombis", []) or []:
+            if day == today:
+                s = _combo_sig(k)
+            elif str(k.get("combo_id")) in receipt_ids:
+                s = _ladder_fixture_sig(k)
+            else:
+                continue
+            if s:
+                sigs.add(s)
     return sigs
 
 
@@ -4947,7 +4986,7 @@ def filter_picks(picks):
         else:
             s=_combo_sig(p)
             if s:
-                if s in combo_sigs or s in batch_sigs: continue
+                if s in combo_sigs or s in batch_sigs or _ladder_fixture_sig(p) in combo_sigs: continue
                 batch_sigs.add(s)
         out.append(p)
     log.info("dedup: %d → %d",before,len(out))
