@@ -1673,14 +1673,6 @@
       "expected_joint": 0.07496,
       "raw_ratio": 0.6
     },
-    "NBA:points:over|NBA:points:over": {
-      "factor": 0.9469,
-      "n": 46,
-      "both_wins": 26,
-      "observed_joint": 0.56522,
-      "expected_joint": 0.62849,
-      "raw_ratio": 0.8993
-    },
     "NBA:3+_assists:over|NBA:5+_assists:over": {
       "factor": 1.0,
       "n": 1,
@@ -1689,36 +1681,36 @@
       "expected_joint": 0.55152,
       "raw_ratio": 0.6
     },
-    "NBA:assists:over|NBA:points:over": {
-      "factor": 0.9278,
-      "n": 21,
-      "both_wins": 6,
-      "observed_joint": 0.28571,
-      "expected_joint": 0.63658,
-      "raw_ratio": 0.6
-    },
-    "NBA:points:over|NBA:rebounds:over": {
-      "factor": 0.8667,
-      "n": 32,
-      "both_wins": 5,
-      "observed_joint": 0.15625,
-      "expected_joint": 0.60292,
-      "raw_ratio": 0.6
-    },
-    "NBA:assists:over|NBA:assists:over": {
-      "factor": 1.0,
-      "n": 3,
-      "both_wins": 0,
-      "observed_joint": 0.0,
-      "expected_joint": 0.62679,
-      "raw_ratio": 0.6
-    },
     "NBA:2+_rebounds:over|NBA:4+_rebounds:over": {
       "factor": 1.0,
       "n": 1,
       "both_wins": 0,
       "observed_joint": 0.0,
       "expected_joint": 0.14562,
+      "raw_ratio": 0.6
+    },
+    "NBA:points:over|NBA:points:over": {
+      "factor": 0.9721,
+      "n": 16,
+      "both_wins": 7,
+      "observed_joint": 0.4375,
+      "expected_joint": 0.58419,
+      "raw_ratio": 0.7489
+    },
+    "NBA:assists:over|NBA:points:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.7396,
+      "raw_ratio": 0.6
+    },
+    "NBA:points:over|NBA:rebounds:over": {
+      "factor": 0.8722,
+      "n": 31,
+      "both_wins": 4,
+      "observed_joint": 0.12903,
+      "expected_joint": 0.60724,
       "raw_ratio": 0.6
     },
     "NBA:assists:over|NBA:rebounds:over": {
@@ -1755,5 +1747,5 @@
     }
   },
   "profiles": {},
-  "updated_at": "2026-12-19T08:53:20.983040+00:00"
+  "updated_at": "2026-12-19T09:52:18.063372+00:00"
 }

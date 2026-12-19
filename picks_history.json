@@ -80922,7 +80922,13 @@
           "market": "points Over 112.5",
           "actual_value": 103,
           "result_id": "8ebfb1d50646c6c526afc99903f821d7",
-          "official_game_id": "34936999"
+          "official_game_id": "34936999",
+          "fixture": [
+            "2026-11-04",
+            "34936999"
+          ],
+          "side": "over",
+          "line": 112.5
         }
       },
       {
@@ -329020,7 +329026,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.6974,
-        "result": "win",
+        "result": "pending",
         "created_at": "2026-11-16T21:30:04.048817+00:00",
         "dedup_key": "f3aed5819778f551acfcc9b646537c3c4901aaf5",
         "combo_id": "fbe7d1fce9a939d2",
@@ -329035,113 +329041,10 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-11-16",
-        "profit": 0.37,
-        "settlement_legs": [
-          {
-            "player": "Jrue Holiday",
-            "sport": "NBA",
-            "market": "Rebounds Over 3.5",
-            "direction": "over",
-            "point": 3.5,
-            "odds": 1.98,
-            "bookmaker": "draftkings",
-            "game": "POR Trail Blazers @ MIN Timberwolves",
-            "features": {
-              "form_window_policy": "current_season",
-              "form_reference_date": "2026-11-17",
-              "form_season_start": "2026-10-20",
-              "form_last_game_date": "2026-11-13",
-              "gamelog_l15_hits": 13,
-              "gamelog_l15_n": 15,
-              "gamelog_l15_line": 3.5,
-              "gamelog_l15_direction": "over",
-              "recent_form": {
-                "version": 1,
-                "line": 3.5,
-                "direction": "over",
-                "l5": {
-                  "n": 5,
-                  "hits": 4,
-                  "avg": 4.4
-                },
-                "l10": {
-                  "n": 10,
-                  "hits": 8,
-                  "avg": 4.4
-                },
-                "l15": {
-                  "n": 15,
-                  "hits": 13,
-                  "avg": 4.7333
-                },
-                "previous": {
-                  "n": 10,
-                  "hits": 9
-                }
-              },
-              "gamelog_n": 15
-            },
-            "commence_time": "2026-11-17T01:10:00+00:00",
-            "date": "2026-11-16",
-            "created_at": "2026-11-16T21:30:04.048817+00:00",
-            "event_id": "35020951",
-            "game_id": "35020951",
-            "result": "win",
-            "actual_value": 4
-          },
-          {
-            "player": "Gui Santos",
-            "sport": "NBA",
-            "market": "Points Over 6.5",
-            "direction": "over",
-            "point": 6.5,
-            "odds": 1.85,
-            "bookmaker": "draftkings",
-            "game": "GS Warriors @ NO Pelicans",
-            "features": {
-              "form_window_policy": "current_season",
-              "form_reference_date": "2026-11-17",
-              "form_season_start": "2026-10-20",
-              "form_last_game_date": "2026-11-11",
-              "gamelog_l15_hits": 12,
-              "gamelog_l15_n": 14,
-              "gamelog_l15_line": 6.5,
-              "gamelog_l15_direction": "over",
-              "recent_form": {
-                "version": 1,
-                "line": 6.5,
-                "direction": "over",
-                "l5": {
-                  "n": 5,
-                  "hits": 3,
-                  "avg": 6.2
-                },
-                "l10": {
-                  "n": 10,
-                  "hits": 8,
-                  "avg": 8.1
-                },
-                "l15": {
-                  "n": 14,
-                  "hits": 12,
-                  "avg": 9.2857
-                },
-                "previous": {
-                  "n": 9,
-                  "hits": 9
-                }
-              },
-              "gamelog_n": 14
-            },
-            "commence_time": "2026-11-17T01:10:00+00:00",
-            "date": "2026-11-16",
-            "created_at": "2026-11-16T21:30:04.048817+00:00",
-            "event_id": "36319060",
-            "game_id": "36319060",
-            "result": "win",
-            "actual_value": 12
-          }
-        ]
+        "profit": null,
+        "status": "pending",
+        "actual_value": null,
+        "settlement_invalidated": true
       }
     ],
     "cards": [
@@ -341980,9 +341883,9 @@
               "actual_value": 12
             }
           ],
-          "result": "win",
+          "result": "pending",
           "actual_value": null,
-          "profit": 0.37,
+          "profit": null,
           "stake": 0.14,
           "commence_time": null,
           "game_date": null,
@@ -517275,8 +517178,8 @@
             "market_family": "points",
             "date": "2026-12-14",
             "created_at": "2026-12-14T06:54:27.302078+00:00",
-            "result": "loss",
-            "actual_value": 5
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Desmond Bane",
@@ -517334,8 +517237,8 @@
             "market_family": "points",
             "date": "2026-12-14",
             "created_at": "2026-12-14T06:54:27.302078+00:00",
-            "result": "loss",
-            "actual_value": 18
+            "result": "pending",
+            "actual_value": null
           }
         ],
         "odds": 3.8016,
@@ -517363,7 +517266,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.34321,
-        "result": "loss",
+        "result": "pending",
         "created_at": "2026-12-14T06:54:27.302078+00:00",
         "dedup_key": "f09f6ad13bd0dc004fb0dc10fb1e10c7e5a4a04f",
         "combo_id": "09e515d26ffd4a47",
@@ -517378,7 +517281,10 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-12-14",
-        "profit": -0.0,
+        "profit": null,
+        "status": "pending",
+        "actual_value": null,
+        "settlement_invalidated": true,
         "settlement_legs": [
           {
             "player": "Kyshawn George",
@@ -517437,8 +517343,8 @@
             "market_family": "points",
             "date": "2026-12-14",
             "created_at": "2026-12-14T06:54:27.302078+00:00",
-            "result": "loss",
-            "actual_value": 5
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Desmond Bane",
@@ -517496,17 +517402,10 @@
             "market_family": "points",
             "date": "2026-12-14",
             "created_at": "2026-12-14T06:54:27.302078+00:00",
-            "result": "loss",
-            "actual_value": 18
+            "result": "pending",
+            "actual_value": null
           }
-        ],
-        "settlement_decisive_leg": {
-          "player": "Kyshawn George",
-          "market": "Points Over 14.5",
-          "actual_value": 5,
-          "result_id": "14a58241a10f4582c1b1bb8945aa4679",
-          "official_game_id": null
-        }
+        ]
       },
       {
         "type": "ladder",
@@ -519348,7 +519247,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.689,
-        "result": "win",
+        "result": "pending",
         "created_at": "2026-12-14T09:34:27.800146+00:00",
         "dedup_key": "b4f4c8b04ec7b574e590f6e673b7a47c6fc70cd1",
         "combo_id": "dfc016b9b51998a3",
@@ -519363,127 +519262,10 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-12-14",
-        "profit": 0.0,
-        "settlement_legs": [
-          {
-            "player": "Alperen Sengun",
-            "team": "",
-            "sport": "NBA",
-            "market": "Points Over 18.5",
-            "direction": "over",
-            "point": 18.5,
-            "odds": 1.83,
-            "probability": 0.86,
-            "bookmaker": "draftkings",
-            "game": "NY Knicks @ HOU Rockets",
-            "features": {
-              "form_window_policy": "current_season",
-              "form_reference_date": "2026-12-15",
-              "form_season_start": "2026-10-20",
-              "form_last_game_date": "2026-12-06",
-              "gamelog_l15_hits": 13,
-              "gamelog_l15_n": 15,
-              "gamelog_l15_line": 18.5,
-              "gamelog_l15_direction": "over",
-              "recent_form": {
-                "version": 1,
-                "line": 18.5,
-                "direction": "over",
-                "l5": {
-                  "n": 5,
-                  "hits": 5,
-                  "avg": 25.0
-                },
-                "l10": {
-                  "n": 10,
-                  "hits": 9,
-                  "avg": 22.2
-                },
-                "l15": {
-                  "n": 15,
-                  "hits": 13,
-                  "avg": 23.5333
-                },
-                "previous": {
-                  "n": 10,
-                  "hits": 8
-                }
-              },
-              "gamelog_n": 15,
-              "venue": "Toyota Center (Houston)|Houston",
-              "odds_observed": true,
-              "price_type": "bookmaker",
-              "bookmaker": "draftkings",
-              "source": "draftkings_direct",
-              "quote_observed_at": "2026-12-14T09:26:48.586364+00:00"
-            },
-            "event_id": "35183913",
-            "commence_time": "2026-12-15 01:40:00+00:00",
-            "date": "2026-12-14",
-            "created_at": "2026-12-14T09:34:27.800146+00:00",
-            "result": "void",
-            "actual_value": null
-          },
-          {
-            "player": "Zion Williamson",
-            "team": "",
-            "sport": "NBA",
-            "market": "Points Over 21.5",
-            "direction": "over",
-            "point": 21.5,
-            "odds": 1.88,
-            "probability": 0.8012,
-            "bookmaker": "draftkings",
-            "game": "NO Pelicans @ LA Lakers",
-            "features": {
-              "form_window_policy": "current_season",
-              "form_reference_date": "2026-12-15",
-              "form_season_start": "2026-10-20",
-              "form_last_game_date": "2026-12-10",
-              "gamelog_l15_hits": 12,
-              "gamelog_l15_n": 15,
-              "gamelog_l15_line": 21.5,
-              "gamelog_l15_direction": "over",
-              "recent_form": {
-                "version": 1,
-                "line": 21.5,
-                "direction": "over",
-                "l5": {
-                  "n": 5,
-                  "hits": 4,
-                  "avg": 27.4
-                },
-                "l10": {
-                  "n": 10,
-                  "hits": 8,
-                  "avg": 24.8
-                },
-                "l15": {
-                  "n": 15,
-                  "hits": 12,
-                  "avg": 24.2
-                },
-                "previous": {
-                  "n": 10,
-                  "hits": 8
-                }
-              },
-              "gamelog_n": 15,
-              "venue": "Golden 1 Center|Sacramento",
-              "odds_observed": true,
-              "price_type": "bookmaker",
-              "bookmaker": "draftkings",
-              "source": "draftkings_direct",
-              "quote_observed_at": "2026-12-14T09:26:48.586364+00:00"
-            },
-            "event_id": "35183921",
-            "commence_time": "2026-12-15 03:10:00+00:00",
-            "date": "2026-12-14",
-            "created_at": "2026-12-14T09:34:27.800146+00:00",
-            "result": "win",
-            "actual_value": 24
-          }
-        ]
+        "profit": null,
+        "status": "pending",
+        "actual_value": null,
+        "settlement_invalidated": true
       },
       {
         "type": "betbuilder",
@@ -519611,8 +519393,8 @@
             "market_family": "points",
             "date": "2026-12-14",
             "created_at": "2026-12-14T09:34:28.140662+00:00",
-            "result": "loss",
-            "actual_value": 3
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Naz Reid",
@@ -519670,8 +519452,8 @@
             "market_family": "assists",
             "date": "2026-12-14",
             "created_at": "2026-12-14T09:34:28.140662+00:00",
-            "result": "win",
-            "actual_value": 3
+            "result": "pending",
+            "actual_value": null
           }
         ],
         "odds": 4.9512,
@@ -519699,7 +519481,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.48919,
-        "result": "loss",
+        "result": "pending",
         "created_at": "2026-12-14T09:34:28.140662+00:00",
         "dedup_key": "a5a627aaadfa52df131ef5a8777ae29c633eb36e",
         "combo_id": "c22bcaa60b2bb885",
@@ -519714,7 +519496,10 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-12-14",
-        "profit": -0.0,
+        "profit": null,
+        "status": "pending",
+        "actual_value": null,
+        "settlement_invalidated": true,
         "settlement_legs": [
           {
             "player": "Alperen Sengun",
@@ -519830,8 +519615,8 @@
             "market_family": "points",
             "date": "2026-12-14",
             "created_at": "2026-12-14T09:34:28.140662+00:00",
-            "result": "loss",
-            "actual_value": 3
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Naz Reid",
@@ -519889,17 +519674,10 @@
             "market_family": "assists",
             "date": "2026-12-14",
             "created_at": "2026-12-14T09:34:28.140662+00:00",
-            "result": "win",
-            "actual_value": 3
+            "result": "pending",
+            "actual_value": null
           }
-        ],
-        "settlement_decisive_leg": {
-          "player": "Bobby Portis",
-          "market": "Points Over 6.5",
-          "actual_value": 3,
-          "result_id": "00b7549bcf4289f5591fef4eb92fd393",
-          "official_game_id": "401910108"
-        }
+        ]
       },
       {
         "type": "betbuilder",
@@ -520029,8 +519807,8 @@
             "market_family": "points",
             "date": "2026-12-14",
             "created_at": "2026-12-14T09:34:28.453460+00:00",
-            "result": "win",
-            "actual_value": 24
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Bobby Portis",
@@ -520088,8 +519866,8 @@
             "market_family": "points",
             "date": "2026-12-14",
             "created_at": "2026-12-14T09:34:28.453460+00:00",
-            "result": "loss",
-            "actual_value": 3
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Scottie Barnes",
@@ -520147,8 +519925,8 @@
             "market_family": "points",
             "date": "2026-12-14",
             "created_at": "2026-12-14T09:34:28.453460+00:00",
-            "result": "win",
-            "actual_value": 29
+            "result": "pending",
+            "actual_value": null
           }
         ],
         "odds": 12.0641,
@@ -520176,7 +519954,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.34708,
-        "result": "loss",
+        "result": "pending",
         "created_at": "2026-12-14T09:34:28.453460+00:00",
         "dedup_key": "bb21f2ae3db384a39bd94abb243d521ee46ae3ca",
         "combo_id": "19c3e24fe56498e5",
@@ -520191,7 +519969,10 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-12-14",
-        "profit": -0.0,
+        "profit": null,
+        "status": "pending",
+        "actual_value": null,
+        "settlement_invalidated": true,
         "settlement_legs": [
           {
             "player": "Alperen Sengun",
@@ -520308,8 +520089,8 @@
             "market_family": "points",
             "date": "2026-12-14",
             "created_at": "2026-12-14T09:34:28.453460+00:00",
-            "result": "win",
-            "actual_value": 24
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Bobby Portis",
@@ -520367,8 +520148,8 @@
             "market_family": "points",
             "date": "2026-12-14",
             "created_at": "2026-12-14T09:34:28.453460+00:00",
-            "result": "loss",
-            "actual_value": 3
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Scottie Barnes",
@@ -520426,17 +520207,10 @@
             "market_family": "points",
             "date": "2026-12-14",
             "created_at": "2026-12-14T09:34:28.453460+00:00",
-            "result": "win",
-            "actual_value": 29
+            "result": "pending",
+            "actual_value": null
           }
-        ],
-        "settlement_decisive_leg": {
-          "player": "Bobby Portis",
-          "market": "Points Over 6.5",
-          "actual_value": 3,
-          "result_id": "00b7549bcf4289f5591fef4eb92fd393",
-          "official_game_id": "401910108"
-        }
+        ]
       },
       {
         "type": "betbuilder",
@@ -520568,8 +520342,8 @@
             "market_family": "points",
             "date": "2026-12-14",
             "created_at": "2026-12-14T09:34:28.764587+00:00",
-            "result": "win",
-            "actual_value": 24
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Julius Randle",
@@ -520627,8 +520401,8 @@
             "market_family": "assists",
             "date": "2026-12-14",
             "created_at": "2026-12-14T09:34:28.764587+00:00",
-            "result": "loss",
-            "actual_value": 1
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Bobby Portis",
@@ -520686,8 +520460,8 @@
             "market_family": "points",
             "date": "2026-12-14",
             "created_at": "2026-12-14T09:34:28.764587+00:00",
-            "result": "loss",
-            "actual_value": 3
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Scottie Barnes",
@@ -520745,8 +520519,8 @@
             "market_family": "points",
             "date": "2026-12-14",
             "created_at": "2026-12-14T09:34:28.764587+00:00",
-            "result": "win",
-            "actual_value": 29
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Darryn Peterson",
@@ -520832,7 +520606,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.17584,
-        "result": "loss",
+        "result": "pending",
         "created_at": "2026-12-14T09:34:28.764587+00:00",
         "dedup_key": "73e6b6351e9a5e3eeabccb8cfe072a69aaa5ba4e",
         "combo_id": "d9511d96ca205725",
@@ -520847,7 +520621,10 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-12-14",
-        "profit": -0.0,
+        "profit": null,
+        "status": "pending",
+        "actual_value": null,
+        "settlement_invalidated": true,
         "settlement_legs": [
           {
             "player": "Alperen Sengun",
@@ -520964,8 +520741,8 @@
             "market_family": "points",
             "date": "2026-12-14",
             "created_at": "2026-12-14T09:34:28.764587+00:00",
-            "result": "win",
-            "actual_value": 24
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Julius Randle",
@@ -521023,8 +520800,8 @@
             "market_family": "assists",
             "date": "2026-12-14",
             "created_at": "2026-12-14T09:34:28.764587+00:00",
-            "result": "loss",
-            "actual_value": 1
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Bobby Portis",
@@ -521082,8 +520859,8 @@
             "market_family": "points",
             "date": "2026-12-14",
             "created_at": "2026-12-14T09:34:28.764587+00:00",
-            "result": "loss",
-            "actual_value": 3
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Scottie Barnes",
@@ -521141,8 +520918,8 @@
             "market_family": "points",
             "date": "2026-12-14",
             "created_at": "2026-12-14T09:34:28.764587+00:00",
-            "result": "win",
-            "actual_value": 29
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Darryn Peterson",
@@ -521202,14 +520979,7 @@
             "date": "2026-12-14",
             "created_at": "2026-12-14T09:34:28.764587+00:00"
           }
-        ],
-        "settlement_decisive_leg": {
-          "player": "Julius Randle",
-          "market": "Assists Over 3.5",
-          "actual_value": 1,
-          "result_id": "f49ded229a52ec308a556e9c0702dffe",
-          "official_game_id": null
-        }
+        ]
       }
     ],
     "cards": [
@@ -523757,8 +523527,8 @@
               "market_family": "points",
               "date": "2026-12-14",
               "created_at": "2026-12-14T06:54:27.302078+00:00",
-              "result": "loss",
-              "actual_value": 5
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "Desmond Bane",
@@ -523816,13 +523586,13 @@
               "market_family": "points",
               "date": "2026-12-14",
               "created_at": "2026-12-14T06:54:27.302078+00:00",
-              "result": "loss",
-              "actual_value": 18
+              "result": "pending",
+              "actual_value": null
             }
           ],
-          "result": "loss",
+          "result": "pending",
           "actual_value": null,
-          "profit": -0.0,
+          "profit": null,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
@@ -526115,8 +525885,8 @@
               "market_family": "points",
               "date": "2026-12-14",
               "created_at": "2026-12-14T09:34:28.140662+00:00",
-              "result": "loss",
-              "actual_value": 3
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "Naz Reid",
@@ -526174,13 +525944,13 @@
               "market_family": "assists",
               "date": "2026-12-14",
               "created_at": "2026-12-14T09:34:28.140662+00:00",
-              "result": "win",
-              "actual_value": 3
+              "result": "pending",
+              "actual_value": null
             }
           ],
-          "result": "loss",
+          "result": "pending",
           "actual_value": null,
-          "profit": -0.0,
+          "profit": null,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
@@ -526352,8 +526122,8 @@
               "market_family": "points",
               "date": "2026-12-14",
               "created_at": "2026-12-14T09:34:28.453460+00:00",
-              "result": "win",
-              "actual_value": 24
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "Bobby Portis",
@@ -526411,8 +526181,8 @@
               "market_family": "points",
               "date": "2026-12-14",
               "created_at": "2026-12-14T09:34:28.453460+00:00",
-              "result": "loss",
-              "actual_value": 3
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "Scottie Barnes",
@@ -526470,13 +526240,13 @@
               "market_family": "points",
               "date": "2026-12-14",
               "created_at": "2026-12-14T09:34:28.453460+00:00",
-              "result": "win",
-              "actual_value": 29
+              "result": "pending",
+              "actual_value": null
             }
           ],
-          "result": "loss",
+          "result": "pending",
           "actual_value": null,
-          "profit": -0.0,
+          "profit": null,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
@@ -526648,8 +526418,8 @@
               "market_family": "points",
               "date": "2026-12-14",
               "created_at": "2026-12-14T09:34:28.764587+00:00",
-              "result": "win",
-              "actual_value": 24
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "Julius Randle",
@@ -526707,8 +526477,8 @@
               "market_family": "assists",
               "date": "2026-12-14",
               "created_at": "2026-12-14T09:34:28.764587+00:00",
-              "result": "loss",
-              "actual_value": 1
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "Bobby Portis",
@@ -526766,8 +526536,8 @@
               "market_family": "points",
               "date": "2026-12-14",
               "created_at": "2026-12-14T09:34:28.764587+00:00",
-              "result": "loss",
-              "actual_value": 3
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "Scottie Barnes",
@@ -526825,8 +526595,8 @@
               "market_family": "points",
               "date": "2026-12-14",
               "created_at": "2026-12-14T09:34:28.764587+00:00",
-              "result": "win",
-              "actual_value": 29
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "Darryn Peterson",
@@ -526887,9 +526657,9 @@
               "created_at": "2026-12-14T09:34:28.764587+00:00"
             }
           ],
-          "result": "loss",
+          "result": "pending",
           "actual_value": null,
-          "profit": -0.0,
+          "profit": null,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
@@ -528767,7 +528537,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.45487,
-        "result": "win",
+        "result": "pending",
         "created_at": "2026-12-15T13:09:59.898215+00:00",
         "dedup_key": "c81b839c2bdd70b50527d68d74c8d402a5b5a2e7",
         "combo_id": "11a32df996c22fb8",
@@ -528782,128 +528552,10 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-12-15",
-        "profit": 0.0,
-        "settlement_legs": [
-          {
-            "player": "Jarrett Allen",
-            "team": "",
-            "sport": "NBA",
-            "market": "Rebounds Over 7.5",
-            "direction": "over",
-            "point": 7.5,
-            "odds": 1.96,
-            "probability": 0.7167,
-            "bookmaker": "fanduel",
-            "game": "San Antonio Spurs @ Cleveland Cavaliers",
-            "features": {
-              "form_window_policy": "current_season",
-              "form_reference_date": "2026-12-16",
-              "form_season_start": "2026-10-20",
-              "form_last_game_date": "2026-12-10",
-              "gamelog_l15_hits": 11,
-              "gamelog_l15_n": 15,
-              "gamelog_l15_line": 7.5,
-              "gamelog_l15_direction": "over",
-              "recent_form": {
-                "version": 1,
-                "line": 7.5,
-                "direction": "over",
-                "l5": {
-                  "n": 5,
-                  "hits": 4,
-                  "avg": 9.6
-                },
-                "l10": {
-                  "n": 10,
-                  "hits": 7,
-                  "avg": 8.8
-                },
-                "l15": {
-                  "n": 15,
-                  "hits": 11,
-                  "avg": 9.1333
-                },
-                "previous": {
-                  "n": 10,
-                  "hits": 7
-                }
-              },
-              "gamelog_n": 15,
-              "venue": "Rocket Arena|Cleveland",
-              "odds_observed": true,
-              "price_type": "bookmaker",
-              "bookmaker": "fanduel",
-              "source": "fanduel_direct",
-              "quote_observed_at": "2026-12-15T13:01:43.310565+00:00"
-            },
-            "event_id": "36433829",
-            "commence_time": "2026-12-16 01:11:00+00:00",
-            "market_family": "rebounds",
-            "date": "2026-12-15",
-            "created_at": "2026-12-15T13:09:59.898215+00:00",
-            "result": "win",
-            "actual_value": 12
-          },
-          {
-            "player": "Julian Strawther",
-            "team": "",
-            "sport": "NBA",
-            "market": "Points Over 8.5",
-            "direction": "over",
-            "point": 8.5,
-            "odds": 1.94,
-            "probability": 0.6543,
-            "bookmaker": "fanduel",
-            "game": "Denver Nuggets @ Portland Trail Blazers",
-            "features": {
-              "form_window_policy": "current_season",
-              "form_reference_date": "2026-12-16",
-              "form_season_start": "2026-10-20",
-              "form_last_game_date": "2026-12-12",
-              "gamelog_l15_hits": 10,
-              "gamelog_l15_n": 15,
-              "gamelog_l15_line": 8.5,
-              "gamelog_l15_direction": "over",
-              "recent_form": {
-                "version": 1,
-                "line": 8.5,
-                "direction": "over",
-                "l5": {
-                  "n": 5,
-                  "hits": 3,
-                  "avg": 11.2
-                },
-                "l10": {
-                  "n": 10,
-                  "hits": 7,
-                  "avg": 11.4
-                },
-                "l15": {
-                  "n": 15,
-                  "hits": 10,
-                  "avg": 11.8
-                },
-                "previous": {
-                  "n": 10,
-                  "hits": 7
-                }
-              },
-              "gamelog_n": 15,
-              "odds_observed": true,
-              "price_type": "bookmaker",
-              "bookmaker": "fanduel",
-              "source": "fanduel_direct",
-              "quote_observed_at": "2026-12-15T13:01:43.440800+00:00"
-            },
-            "event_id": "36433830",
-            "commence_time": "2026-12-16 04:10:00+00:00",
-            "market_family": "points",
-            "date": "2026-12-15",
-            "created_at": "2026-12-15T13:09:59.898215+00:00",
-            "result": "win",
-            "actual_value": 10
-          }
-        ]
+        "profit": null,
+        "status": "pending",
+        "actual_value": null,
+        "settlement_invalidated": true
       }
     ],
     "cards": [
@@ -530486,9 +530138,9 @@
               "actual_value": 10
             }
           ],
-          "result": "win",
+          "result": "pending",
           "actual_value": null,
-          "profit": 0.0,
+          "profit": null,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
@@ -534001,10 +533653,10 @@
           "gamelog_n": 15,
           "venue": "TD Garden|Boston"
         },
-        "reviewed_george_dnd": true,
         "actual_value": null,
         "settled_at": "2026-12-19T08:48:57.667974+00:00",
-        "settlement_source": "prop_hunter_results"
+        "settlement_source": "prop_hunter_results",
+        "reviewed_george_dnd": true
       },
       {
         "date": "2026-12-16",
@@ -537524,7 +537176,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.68,
-        "result": "win",
+        "result": "pending",
         "created_at": "2026-12-16T09:40:19.587970+00:00",
         "dedup_key": "45c34a0718045b801eba9bb662f9dc5fd0995fe3",
         "combo_id": "2983b27ffc62c01c",
@@ -537539,127 +537191,10 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-12-16",
-        "profit": 0.0,
-        "settlement_legs": [
-          {
-            "player": "Zion Williamson",
-            "team": "",
-            "sport": "NBA",
-            "market": "Points Over 20.5",
-            "direction": "over",
-            "point": 20.5,
-            "odds": 1.97,
-            "probability": 0.86,
-            "bookmaker": "draftkings",
-            "game": "NY Knicks @ NO Pelicans",
-            "features": {
-              "form_window_policy": "current_season",
-              "form_reference_date": "2026-12-17",
-              "form_season_start": "2026-10-20",
-              "form_last_game_date": "2026-12-14",
-              "gamelog_l15_hits": 13,
-              "gamelog_l15_n": 15,
-              "gamelog_l15_line": 20.5,
-              "gamelog_l15_direction": "over",
-              "recent_form": {
-                "version": 1,
-                "line": 20.5,
-                "direction": "over",
-                "l5": {
-                  "n": 5,
-                  "hits": 4,
-                  "avg": 27.2
-                },
-                "l10": {
-                  "n": 10,
-                  "hits": 8,
-                  "avg": 24.8
-                },
-                "l15": {
-                  "n": 15,
-                  "hits": 13,
-                  "avg": 24.6667
-                },
-                "previous": {
-                  "n": 10,
-                  "hits": 9
-                }
-              },
-              "gamelog_n": 15,
-              "venue": "Smoothie King Center|New Orleans",
-              "odds_observed": true,
-              "price_type": "bookmaker",
-              "bookmaker": "draftkings",
-              "source": "draftkings_direct",
-              "quote_observed_at": "2026-12-16T09:31:51.216660+00:00"
-            },
-            "event_id": "35194791",
-            "commence_time": "2026-12-17 01:10:00+00:00",
-            "date": "2026-12-16",
-            "created_at": "2026-12-16T09:40:19.587970+00:00",
-            "result": "win",
-            "actual_value": 28
-          },
-          {
-            "player": "Brandon Williams",
-            "team": "",
-            "sport": "NBA",
-            "market": "Points Over 8.5",
-            "direction": "over",
-            "point": 8.5,
-            "odds": 1.83,
-            "probability": 0.7907,
-            "bookmaker": "draftkings",
-            "game": "GS Warriors @ IND Pacers",
-            "features": {
-              "form_window_policy": "current_season",
-              "form_reference_date": "2026-12-17",
-              "form_season_start": "2026-10-20",
-              "form_last_game_date": "2026-12-07",
-              "gamelog_l15_hits": 12,
-              "gamelog_l15_n": 15,
-              "gamelog_l15_line": 8.5,
-              "gamelog_l15_direction": "over",
-              "recent_form": {
-                "version": 1,
-                "line": 8.5,
-                "direction": "over",
-                "l5": {
-                  "n": 5,
-                  "hits": 4,
-                  "avg": 11.4
-                },
-                "l10": {
-                  "n": 10,
-                  "hits": 7,
-                  "avg": 11.8
-                },
-                "l15": {
-                  "n": 15,
-                  "hits": 12,
-                  "avg": 12.5333
-                },
-                "previous": {
-                  "n": 10,
-                  "hits": 8
-                }
-              },
-              "gamelog_n": 15,
-              "venue": "Gainbridge Fieldhouse|Indianapolis",
-              "odds_observed": true,
-              "price_type": "bookmaker",
-              "bookmaker": "draftkings",
-              "source": "draftkings_direct",
-              "quote_observed_at": "2026-12-16T09:31:51.216660+00:00"
-            },
-            "event_id": "35194785",
-            "commence_time": "2026-12-17 00:10:00+00:00",
-            "date": "2026-12-16",
-            "created_at": "2026-12-16T09:40:19.587970+00:00",
-            "result": "win",
-            "actual_value": 11
-          }
-        ]
+        "profit": null,
+        "status": "pending",
+        "actual_value": null,
+        "settlement_invalidated": true
       },
       {
         "type": "kombi3",
@@ -537873,7 +537408,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.5181,
-        "result": "win",
+        "result": "pending",
         "created_at": "2026-12-16T09:40:20.335324+00:00",
         "dedup_key": "9f2c9ee0eaf3d2b9ec2e8af451eebfb048ab35ab",
         "combo_id": "4c8e86231e75b966",
@@ -537888,186 +537423,10 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-12-16",
-        "profit": 0.0,
-        "settlement_legs": [
-          {
-            "player": "Zion Williamson",
-            "team": "",
-            "sport": "NBA",
-            "market": "Points Over 20.5",
-            "direction": "over",
-            "point": 20.5,
-            "odds": 1.97,
-            "probability": 0.86,
-            "bookmaker": "draftkings",
-            "game": "NY Knicks @ NO Pelicans",
-            "features": {
-              "form_window_policy": "current_season",
-              "form_reference_date": "2026-12-17",
-              "form_season_start": "2026-10-20",
-              "form_last_game_date": "2026-12-14",
-              "gamelog_l15_hits": 13,
-              "gamelog_l15_n": 15,
-              "gamelog_l15_line": 20.5,
-              "gamelog_l15_direction": "over",
-              "recent_form": {
-                "version": 1,
-                "line": 20.5,
-                "direction": "over",
-                "l5": {
-                  "n": 5,
-                  "hits": 4,
-                  "avg": 27.2
-                },
-                "l10": {
-                  "n": 10,
-                  "hits": 8,
-                  "avg": 24.8
-                },
-                "l15": {
-                  "n": 15,
-                  "hits": 13,
-                  "avg": 24.6667
-                },
-                "previous": {
-                  "n": 10,
-                  "hits": 9
-                }
-              },
-              "gamelog_n": 15,
-              "venue": "Smoothie King Center|New Orleans",
-              "odds_observed": true,
-              "price_type": "bookmaker",
-              "bookmaker": "draftkings",
-              "source": "draftkings_direct",
-              "quote_observed_at": "2026-12-16T09:31:51.216660+00:00"
-            },
-            "event_id": "35194791",
-            "commence_time": "2026-12-17 01:10:00+00:00",
-            "date": "2026-12-16",
-            "created_at": "2026-12-16T09:40:20.335324+00:00",
-            "result": "win",
-            "actual_value": 28
-          },
-          {
-            "player": "Brandon Williams",
-            "team": "",
-            "sport": "NBA",
-            "market": "Points Over 8.5",
-            "direction": "over",
-            "point": 8.5,
-            "odds": 1.83,
-            "probability": 0.7907,
-            "bookmaker": "draftkings",
-            "game": "GS Warriors @ IND Pacers",
-            "features": {
-              "form_window_policy": "current_season",
-              "form_reference_date": "2026-12-17",
-              "form_season_start": "2026-10-20",
-              "form_last_game_date": "2026-12-07",
-              "gamelog_l15_hits": 12,
-              "gamelog_l15_n": 15,
-              "gamelog_l15_line": 8.5,
-              "gamelog_l15_direction": "over",
-              "recent_form": {
-                "version": 1,
-                "line": 8.5,
-                "direction": "over",
-                "l5": {
-                  "n": 5,
-                  "hits": 4,
-                  "avg": 11.4
-                },
-                "l10": {
-                  "n": 10,
-                  "hits": 7,
-                  "avg": 11.8
-                },
-                "l15": {
-                  "n": 15,
-                  "hits": 12,
-                  "avg": 12.5333
-                },
-                "previous": {
-                  "n": 10,
-                  "hits": 8
-                }
-              },
-              "gamelog_n": 15,
-              "venue": "Gainbridge Fieldhouse|Indianapolis",
-              "odds_observed": true,
-              "price_type": "bookmaker",
-              "bookmaker": "draftkings",
-              "source": "draftkings_direct",
-              "quote_observed_at": "2026-12-16T09:31:51.216660+00:00"
-            },
-            "event_id": "35194785",
-            "commence_time": "2026-12-17 00:10:00+00:00",
-            "date": "2026-12-16",
-            "created_at": "2026-12-16T09:40:20.335324+00:00",
-            "result": "win",
-            "actual_value": 11
-          },
-          {
-            "player": "AJ Dybantsa",
-            "team": "",
-            "sport": "NBA",
-            "market": "Points Over 15.5",
-            "direction": "over",
-            "point": 15.5,
-            "odds": 1.83,
-            "probability": 0.7619,
-            "bookmaker": "draftkings",
-            "game": "WAS Wizards @ BOS Celtics",
-            "features": {
-              "form_window_policy": "current_season",
-              "form_reference_date": "2026-12-17",
-              "form_season_start": "2026-10-20",
-              "form_last_game_date": "2026-12-10",
-              "gamelog_l15_hits": 11,
-              "gamelog_l15_n": 15,
-              "gamelog_l15_line": 15.5,
-              "gamelog_l15_direction": "over",
-              "recent_form": {
-                "version": 1,
-                "line": 15.5,
-                "direction": "over",
-                "l5": {
-                  "n": 5,
-                  "hits": 5,
-                  "avg": 19.2
-                },
-                "l10": {
-                  "n": 10,
-                  "hits": 10,
-                  "avg": 19.6
-                },
-                "l15": {
-                  "n": 15,
-                  "hits": 11,
-                  "avg": 17.0667
-                },
-                "previous": {
-                  "n": 10,
-                  "hits": 6
-                }
-              },
-              "gamelog_n": 15,
-              "venue": "TD Garden|Boston",
-              "odds_observed": true,
-              "price_type": "bookmaker",
-              "bookmaker": "draftkings",
-              "source": "draftkings_direct",
-              "quote_observed_at": "2026-12-16T09:31:51.216660+00:00"
-            },
-            "event_id": "35194782",
-            "commence_time": "2026-12-17 00:10:00+00:00",
-            "date": "2026-12-16",
-            "created_at": "2026-12-16T09:40:20.335324+00:00",
-            "result": "win",
-            "actual_value": 19
-          }
-        ]
+        "profit": null,
+        "status": "pending",
+        "actual_value": null,
+        "settlement_invalidated": true
       },
       {
         "type": "betbuilder",
@@ -538286,7 +537645,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.55024,
-        "result": "win",
+        "result": "pending",
         "created_at": "2026-12-16T09:40:21.034035+00:00",
         "dedup_key": "3414b33d1f1325c375248c5249e6baf5ffb6523c",
         "combo_id": "5170b20cf9a2ab9d",
@@ -538301,188 +537660,10 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-12-16",
-        "profit": 0.0,
-        "settlement_legs": [
-          {
-            "player": "Zion Williamson",
-            "team": "",
-            "sport": "NBA",
-            "market": "Points Over 20.5",
-            "direction": "over",
-            "point": 20.5,
-            "odds": 1.97,
-            "probability": 0.86,
-            "bookmaker": "draftkings",
-            "game": "NY Knicks @ NO Pelicans",
-            "features": {
-              "form_window_policy": "current_season",
-              "form_reference_date": "2026-12-17",
-              "form_season_start": "2026-10-20",
-              "form_last_game_date": "2026-12-14",
-              "gamelog_l15_hits": 13,
-              "gamelog_l15_n": 15,
-              "gamelog_l15_line": 20.5,
-              "gamelog_l15_direction": "over",
-              "recent_form": {
-                "version": 1,
-                "line": 20.5,
-                "direction": "over",
-                "l5": {
-                  "n": 5,
-                  "hits": 4,
-                  "avg": 27.2
-                },
-                "l10": {
-                  "n": 10,
-                  "hits": 8,
-                  "avg": 24.8
-                },
-                "l15": {
-                  "n": 15,
-                  "hits": 13,
-                  "avg": 24.6667
-                },
-                "previous": {
-                  "n": 10,
-                  "hits": 9
-                }
-              },
-              "gamelog_n": 15,
-              "venue": "Smoothie King Center|New Orleans",
-              "odds_observed": true,
-              "price_type": "bookmaker",
-              "bookmaker": "draftkings",
-              "source": "draftkings_direct",
-              "quote_observed_at": "2026-12-16T09:31:51.216660+00:00"
-            },
-            "event_id": "35194791",
-            "commence_time": "2026-12-17 01:10:00+00:00",
-            "market_family": "points",
-            "date": "2026-12-16",
-            "created_at": "2026-12-16T09:40:21.034035+00:00",
-            "result": "win",
-            "actual_value": 28
-          },
-          {
-            "player": "Davion Mitchell",
-            "team": "",
-            "sport": "NBA",
-            "market": "Points Over 9.5",
-            "direction": "over",
-            "point": 9.5,
-            "odds": 1.37,
-            "probability": 0.86,
-            "bookmaker": "draftkings",
-            "game": "MIA Heat @ MEM Grizzlies",
-            "features": {
-              "form_window_policy": "current_season",
-              "form_reference_date": "2026-12-17",
-              "form_season_start": "2026-10-20",
-              "form_last_game_date": "2026-12-10",
-              "gamelog_l15_hits": 13,
-              "gamelog_l15_n": 15,
-              "gamelog_l15_line": 9.5,
-              "gamelog_l15_direction": "over",
-              "recent_form": {
-                "version": 1,
-                "line": 9.5,
-                "direction": "over",
-                "l5": {
-                  "n": 5,
-                  "hits": 4,
-                  "avg": 12.8
-                },
-                "l10": {
-                  "n": 10,
-                  "hits": 9,
-                  "avg": 15.0
-                },
-                "l15": {
-                  "n": 15,
-                  "hits": 13,
-                  "avg": 14.5333
-                },
-                "previous": {
-                  "n": 10,
-                  "hits": 9
-                }
-              },
-              "gamelog_n": 15,
-              "odds_observed": true,
-              "price_type": "bookmaker",
-              "bookmaker": "draftkings",
-              "source": "draftkings_direct",
-              "quote_observed_at": "2026-12-16T07:48:29.195354+00:00"
-            },
-            "event_id": "35194790",
-            "commence_time": "2026-12-17 01:10:00+00:00",
-            "market_family": "points",
-            "date": "2026-12-16",
-            "created_at": "2026-12-16T09:40:21.034035+00:00",
-            "result": "win",
-            "actual_value": 16
-          },
-          {
-            "player": "Brandon Williams",
-            "team": "",
-            "sport": "NBA",
-            "market": "Points Over 8.5",
-            "direction": "over",
-            "point": 8.5,
-            "odds": 1.83,
-            "probability": 0.7907,
-            "bookmaker": "draftkings",
-            "game": "GS Warriors @ IND Pacers",
-            "features": {
-              "form_window_policy": "current_season",
-              "form_reference_date": "2026-12-17",
-              "form_season_start": "2026-10-20",
-              "form_last_game_date": "2026-12-07",
-              "gamelog_l15_hits": 12,
-              "gamelog_l15_n": 15,
-              "gamelog_l15_line": 8.5,
-              "gamelog_l15_direction": "over",
-              "recent_form": {
-                "version": 1,
-                "line": 8.5,
-                "direction": "over",
-                "l5": {
-                  "n": 5,
-                  "hits": 4,
-                  "avg": 11.4
-                },
-                "l10": {
-                  "n": 10,
-                  "hits": 7,
-                  "avg": 11.8
-                },
-                "l15": {
-                  "n": 15,
-                  "hits": 12,
-                  "avg": 12.5333
-                },
-                "previous": {
-                  "n": 10,
-                  "hits": 8
-                }
-              },
-              "gamelog_n": 15,
-              "venue": "Gainbridge Fieldhouse|Indianapolis",
-              "odds_observed": true,
-              "price_type": "bookmaker",
-              "bookmaker": "draftkings",
-              "source": "draftkings_direct",
-              "quote_observed_at": "2026-12-16T09:31:51.216660+00:00"
-            },
-            "event_id": "35194785",
-            "commence_time": "2026-12-17 00:10:00+00:00",
-            "market_family": "points",
-            "date": "2026-12-16",
-            "created_at": "2026-12-16T09:40:21.034035+00:00",
-            "result": "win",
-            "actual_value": 11
-          }
-        ]
+        "profit": null,
+        "status": "pending",
+        "actual_value": null,
+        "settlement_invalidated": true
       },
       {
         "type": "betbuilder",
@@ -538555,8 +537736,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.434706+00:00",
-            "result": "win",
-            "actual_value": 28
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Grayson Allen",
@@ -538614,8 +537795,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.434706+00:00",
-            "result": "loss",
-            "actual_value": 7
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Julius Randle",
@@ -538673,8 +537854,8 @@
             "market_family": "assists",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.434706+00:00",
-            "result": "loss",
-            "actual_value": 3
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Brandon Williams",
@@ -538733,8 +537914,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.434706+00:00",
-            "result": "win",
-            "actual_value": 11
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "LaMelo Ball",
@@ -538793,8 +537974,8 @@
             "market_family": "assists",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.434706+00:00",
-            "result": "win",
-            "actual_value": 17
+            "result": "pending",
+            "actual_value": null
           }
         ],
         "odds": 14.3904,
@@ -538822,7 +538003,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.2953,
-        "result": "loss",
+        "result": "pending",
         "created_at": "2026-12-16T09:40:21.434706+00:00",
         "dedup_key": "ea596c2adc8f85095d815b5c30152fe680c1355f",
         "combo_id": "3bee9f72f8e6c102",
@@ -538837,7 +538018,10 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-12-16",
-        "profit": -0.0,
+        "profit": null,
+        "status": "pending",
+        "actual_value": null,
+        "settlement_invalidated": true,
         "settlement_legs": [
           {
             "player": "Zion Williamson",
@@ -538896,8 +538080,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.434706+00:00",
-            "result": "win",
-            "actual_value": 28
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Grayson Allen",
@@ -538955,8 +538139,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.434706+00:00",
-            "result": "loss",
-            "actual_value": 7
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Julius Randle",
@@ -539014,8 +538198,8 @@
             "market_family": "assists",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.434706+00:00",
-            "result": "loss",
-            "actual_value": 3
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Brandon Williams",
@@ -539074,8 +538258,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.434706+00:00",
-            "result": "win",
-            "actual_value": 11
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "LaMelo Ball",
@@ -539134,17 +538318,10 @@
             "market_family": "assists",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.434706+00:00",
-            "result": "win",
-            "actual_value": 17
+            "result": "pending",
+            "actual_value": null
           }
-        ],
-        "settlement_decisive_leg": {
-          "player": "Grayson Allen",
-          "market": "Points Over 9.5",
-          "actual_value": 7,
-          "result_id": "936a265d47948304697538d15f66cc35",
-          "official_game_id": "401910118"
-        }
+        ]
       },
       {
         "type": "betbuilder",
@@ -539218,8 +538395,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.819005+00:00",
-            "result": "win",
-            "actual_value": 28
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Ryan Conwell",
@@ -539277,8 +538454,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.819005+00:00",
-            "result": "win",
-            "actual_value": 14
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Julius Randle",
@@ -539336,8 +538513,8 @@
             "market_family": "assists",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.819005+00:00",
-            "result": "loss",
-            "actual_value": 3
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Brandon Williams",
@@ -539396,8 +538573,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.819005+00:00",
-            "result": "win",
-            "actual_value": 11
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Coby White",
@@ -539455,8 +538632,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.819005+00:00",
-            "result": "win",
-            "actual_value": 21
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "LaMelo Ball",
@@ -539515,8 +538692,8 @@
             "market_family": "assists",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.819005+00:00",
-            "result": "win",
-            "actual_value": 17
+            "result": "pending",
+            "actual_value": null
           }
         ],
         "odds": 21.1539,
@@ -539544,7 +538721,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.21426,
-        "result": "loss",
+        "result": "pending",
         "created_at": "2026-12-16T09:40:21.819005+00:00",
         "dedup_key": "4900fe6f675ca3678bb5707ed71d063d93c2a4b0",
         "combo_id": "30bd577fec6c4ca2",
@@ -539559,7 +538736,10 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-12-16",
-        "profit": -0.0,
+        "profit": null,
+        "status": "pending",
+        "actual_value": null,
+        "settlement_invalidated": true,
         "settlement_legs": [
           {
             "player": "Zion Williamson",
@@ -539618,8 +538798,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.819005+00:00",
-            "result": "win",
-            "actual_value": 28
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Ryan Conwell",
@@ -539677,8 +538857,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.819005+00:00",
-            "result": "win",
-            "actual_value": 14
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Julius Randle",
@@ -539736,8 +538916,8 @@
             "market_family": "assists",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.819005+00:00",
-            "result": "loss",
-            "actual_value": 3
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Brandon Williams",
@@ -539796,8 +538976,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.819005+00:00",
-            "result": "win",
-            "actual_value": 11
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Coby White",
@@ -539855,8 +539035,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.819005+00:00",
-            "result": "win",
-            "actual_value": 21
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "LaMelo Ball",
@@ -539915,17 +539095,10 @@
             "market_family": "assists",
             "date": "2026-12-16",
             "created_at": "2026-12-16T09:40:21.819005+00:00",
-            "result": "win",
-            "actual_value": 17
+            "result": "pending",
+            "actual_value": null
           }
-        ],
-        "settlement_decisive_leg": {
-          "player": "Julius Randle",
-          "market": "Assists Over 3.5",
-          "actual_value": 3,
-          "result_id": "a7816ffe30d60b8878e900ceec58e9e7",
-          "official_game_id": "401910122"
-        }
+        ]
       },
       {
         "type": "kombi2",
@@ -540079,7 +539252,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.7077,
-        "result": "win",
+        "result": "pending",
         "created_at": "2026-12-16T18:27:40.797798+00:00",
         "dedup_key": "d160a0da0561b578984bb47ecee9d37e10a58e36",
         "combo_id": "206cc2785fb0b162",
@@ -540094,127 +539267,10 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-12-16",
-        "profit": 0.0,
-        "settlement_legs": [
-          {
-            "player": "Zion Williamson",
-            "team": "",
-            "sport": "NBA",
-            "market": "Points Over 21.5",
-            "direction": "over",
-            "point": 21.5,
-            "odds": 1.93,
-            "probability": 0.86,
-            "bookmaker": "draftkings",
-            "game": "NY Knicks @ NO Pelicans",
-            "features": {
-              "form_window_policy": "current_season",
-              "form_reference_date": "2026-12-17",
-              "form_season_start": "2026-10-20",
-              "form_last_game_date": "2026-12-14",
-              "gamelog_l15_hits": 13,
-              "gamelog_l15_n": 15,
-              "gamelog_l15_line": 21.5,
-              "gamelog_l15_direction": "over",
-              "recent_form": {
-                "version": 1,
-                "line": 21.5,
-                "direction": "over",
-                "l5": {
-                  "n": 5,
-                  "hits": 4,
-                  "avg": 27.2
-                },
-                "l10": {
-                  "n": 10,
-                  "hits": 8,
-                  "avg": 24.8
-                },
-                "l15": {
-                  "n": 15,
-                  "hits": 13,
-                  "avg": 24.6667
-                },
-                "previous": {
-                  "n": 10,
-                  "hits": 9
-                }
-              },
-              "gamelog_n": 15,
-              "venue": "Smoothie King Center|New Orleans",
-              "odds_observed": true,
-              "price_type": "bookmaker",
-              "bookmaker": "draftkings",
-              "source": "draftkings_direct",
-              "quote_observed_at": "2026-12-16T18:15:45.402438+00:00"
-            },
-            "event_id": "35194791",
-            "commence_time": "2026-12-17 01:10:00+00:00",
-            "date": "2026-12-16",
-            "created_at": "2026-12-16T18:27:40.797798+00:00",
-            "result": "win",
-            "actual_value": 28
-          },
-          {
-            "player": "Kelly Oubre Jr.",
-            "team": "",
-            "sport": "NBA",
-            "market": "Points Over 12.5",
-            "direction": "over",
-            "point": 12.5,
-            "odds": 1.91,
-            "probability": 0.8229,
-            "bookmaker": "draftkings",
-            "game": "GS Warriors @ IND Pacers",
-            "features": {
-              "form_window_policy": "current_season",
-              "form_reference_date": "2026-12-17",
-              "form_season_start": "2026-10-20",
-              "form_last_game_date": "2026-12-10",
-              "gamelog_l15_hits": 12,
-              "gamelog_l15_n": 15,
-              "gamelog_l15_line": 12.5,
-              "gamelog_l15_direction": "over",
-              "recent_form": {
-                "version": 1,
-                "line": 12.5,
-                "direction": "over",
-                "l5": {
-                  "n": 5,
-                  "hits": 5,
-                  "avg": 16.0
-                },
-                "l10": {
-                  "n": 10,
-                  "hits": 9,
-                  "avg": 15.7
-                },
-                "l15": {
-                  "n": 15,
-                  "hits": 12,
-                  "avg": 14.4
-                },
-                "previous": {
-                  "n": 10,
-                  "hits": 7
-                }
-              },
-              "gamelog_n": 15,
-              "venue": "Gainbridge Fieldhouse|Indianapolis",
-              "odds_observed": true,
-              "price_type": "bookmaker",
-              "bookmaker": "draftkings",
-              "source": "draftkings_direct",
-              "quote_observed_at": "2026-12-16T18:15:45.402438+00:00"
-            },
-            "event_id": "35194785",
-            "commence_time": "2026-12-17 00:10:00+00:00",
-            "date": "2026-12-16",
-            "created_at": "2026-12-16T18:27:40.797798+00:00",
-            "result": "win",
-            "actual_value": 33
-          }
-        ]
+        "profit": null,
+        "status": "pending",
+        "actual_value": null,
+        "settlement_invalidated": true
       },
       {
         "type": "kombi3",
@@ -540284,8 +539340,8 @@
             "commence_time": "2026-12-17 01:10:00+00:00",
             "date": "2026-12-16",
             "created_at": "2026-12-16T18:27:41.291534+00:00",
-            "result": "win",
-            "actual_value": 28
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Kelly Oubre Jr.",
@@ -540343,8 +539399,8 @@
             "commence_time": "2026-12-17 00:10:00+00:00",
             "date": "2026-12-16",
             "created_at": "2026-12-16T18:27:41.291534+00:00",
-            "result": "win",
-            "actual_value": 33
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Jaren Jackson Jr.",
@@ -540402,8 +539458,8 @@
             "commence_time": "2026-12-17 01:10:00+00:00",
             "date": "2026-12-16",
             "created_at": "2026-12-16T18:27:41.291534+00:00",
-            "result": "loss",
-            "actual_value": 12
+            "result": "pending",
+            "actual_value": null
           }
         ],
         "odds": 7.2989,
@@ -540428,7 +539484,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.5517,
-        "result": "loss",
+        "result": "pending",
         "created_at": "2026-12-16T18:27:41.291534+00:00",
         "dedup_key": "983c5b67ad4cfc1467b7bd53c3312deed242125a",
         "combo_id": "fc89f64ff44a0bb7",
@@ -540443,7 +539499,10 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-12-16",
-        "profit": -0.0,
+        "profit": null,
+        "status": "pending",
+        "actual_value": null,
+        "settlement_invalidated": true,
         "settlement_legs": [
           {
             "player": "Zion Williamson",
@@ -540501,8 +539560,8 @@
             "commence_time": "2026-12-17 01:10:00+00:00",
             "date": "2026-12-16",
             "created_at": "2026-12-16T18:27:41.291534+00:00",
-            "result": "win",
-            "actual_value": 28
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Kelly Oubre Jr.",
@@ -540560,8 +539619,8 @@
             "commence_time": "2026-12-17 00:10:00+00:00",
             "date": "2026-12-16",
             "created_at": "2026-12-16T18:27:41.291534+00:00",
-            "result": "win",
-            "actual_value": 33
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Jaren Jackson Jr.",
@@ -540619,17 +539678,10 @@
             "commence_time": "2026-12-17 01:10:00+00:00",
             "date": "2026-12-16",
             "created_at": "2026-12-16T18:27:41.291534+00:00",
-            "result": "loss",
-            "actual_value": 12
+            "result": "pending",
+            "actual_value": null
           }
-        ],
-        "settlement_decisive_leg": {
-          "player": "Jaren Jackson Jr.",
-          "market": "Points Over 12.5",
-          "actual_value": 12,
-          "result_id": "81c744e2f87ebb199432098d548e62fc",
-          "official_game_id": "401910124"
-        }
+        ]
       },
       {
         "type": "betbuilder",
@@ -541386,8 +540438,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T18:27:42.745813+00:00",
-            "result": "win",
-            "actual_value": 28
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Alperen Sengun",
@@ -541446,8 +540498,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T18:27:42.745813+00:00",
-            "result": "loss",
-            "actual_value": 15
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "RJ Barrett",
@@ -541506,8 +540558,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T18:27:42.745813+00:00",
-            "result": "win",
-            "actual_value": 17
+            "result": "pending",
+            "actual_value": null
           }
         ],
         "odds": 4.7376,
@@ -541535,7 +540587,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.58991,
-        "result": "loss",
+        "result": "pending",
         "created_at": "2026-12-16T18:27:42.745813+00:00",
         "dedup_key": "34d5a678a45633a886a626d1c0fe0176484ccd6a",
         "combo_id": "7692aacd1d342245",
@@ -541550,7 +540602,10 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-12-16",
-        "profit": -0.0,
+        "profit": null,
+        "status": "pending",
+        "actual_value": null,
+        "settlement_invalidated": true,
         "settlement_legs": [
           {
             "player": "Zion Williamson",
@@ -541609,8 +540664,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T18:27:42.745813+00:00",
-            "result": "win",
-            "actual_value": 28
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Alperen Sengun",
@@ -541669,8 +540724,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T18:27:42.745813+00:00",
-            "result": "loss",
-            "actual_value": 15
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "RJ Barrett",
@@ -541729,17 +540784,10 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T18:27:42.745813+00:00",
-            "result": "win",
-            "actual_value": 17
+            "result": "pending",
+            "actual_value": null
           }
-        ],
-        "settlement_decisive_leg": {
-          "player": "Alperen Sengun",
-          "market": "Points Over 18.5",
-          "actual_value": 15,
-          "result_id": "7cbe713c5d34a3dce3896c40a60d63ce",
-          "official_game_id": "401910128"
-        }
+        ]
       },
       {
         "type": "ladder",
@@ -542826,8 +541874,8 @@
             "market_family": "assists",
             "date": "2026-12-16",
             "created_at": "2026-12-16T23:26:15.080570+00:00",
-            "result": "loss",
-            "actual_value": 1
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Alperen Sengun",
@@ -542886,8 +541934,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T23:26:15.080570+00:00",
-            "result": "loss",
-            "actual_value": 15
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "RJ Barrett",
@@ -542946,8 +541994,8 @@
             "market_family": "assists",
             "date": "2026-12-16",
             "created_at": "2026-12-16T23:26:15.080570+00:00",
-            "result": "loss",
-            "actual_value": 2
+            "result": "pending",
+            "actual_value": null
           }
         ],
         "odds": 4.3964,
@@ -542975,7 +542023,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.59847,
-        "result": "loss",
+        "result": "pending",
         "created_at": "2026-12-16T23:26:15.080570+00:00",
         "dedup_key": "0f24b8dcaffda72c682555905bf83f4f9cc92b02",
         "combo_id": "4ca951e8fb475530",
@@ -542990,7 +542038,10 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-12-16",
-        "profit": -0.0,
+        "profit": null,
+        "status": "pending",
+        "actual_value": null,
+        "settlement_invalidated": true,
         "settlement_legs": [
           {
             "player": "Saddiq Bey",
@@ -543049,8 +542100,8 @@
             "market_family": "assists",
             "date": "2026-12-16",
             "created_at": "2026-12-16T23:26:15.080570+00:00",
-            "result": "loss",
-            "actual_value": 1
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "Alperen Sengun",
@@ -543109,8 +542160,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T23:26:15.080570+00:00",
-            "result": "loss",
-            "actual_value": 15
+            "result": "pending",
+            "actual_value": null
           },
           {
             "player": "RJ Barrett",
@@ -543169,17 +542220,10 @@
             "market_family": "assists",
             "date": "2026-12-16",
             "created_at": "2026-12-16T23:26:15.080570+00:00",
-            "result": "loss",
-            "actual_value": 2
+            "result": "pending",
+            "actual_value": null
           }
-        ],
-        "settlement_decisive_leg": {
-          "player": "Saddiq Bey",
-          "market": "Assists Over 1.5",
-          "actual_value": 1,
-          "result_id": "1052785793194a9f98649be871db8828",
-          "official_game_id": "401910126"
-        }
+        ]
       }
     ],
     "cards": [
@@ -549334,8 +548378,8 @@
               "market_family": "points",
               "date": "2026-12-16",
               "created_at": "2026-12-16T09:40:21.434706+00:00",
-              "result": "win",
-              "actual_value": 28
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "Grayson Allen",
@@ -549393,8 +548437,8 @@
               "market_family": "points",
               "date": "2026-12-16",
               "created_at": "2026-12-16T09:40:21.434706+00:00",
-              "result": "loss",
-              "actual_value": 7
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "Julius Randle",
@@ -549452,8 +548496,8 @@
               "market_family": "assists",
               "date": "2026-12-16",
               "created_at": "2026-12-16T09:40:21.434706+00:00",
-              "result": "loss",
-              "actual_value": 3
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "Brandon Williams",
@@ -549512,8 +548556,8 @@
               "market_family": "points",
               "date": "2026-12-16",
               "created_at": "2026-12-16T09:40:21.434706+00:00",
-              "result": "win",
-              "actual_value": 11
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "LaMelo Ball",
@@ -549572,13 +548616,13 @@
               "market_family": "assists",
               "date": "2026-12-16",
               "created_at": "2026-12-16T09:40:21.434706+00:00",
-              "result": "win",
-              "actual_value": 17
+              "result": "pending",
+              "actual_value": null
             }
           ],
-          "result": "loss",
+          "result": "pending",
           "actual_value": null,
-          "profit": -0.0,
+          "profit": null,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
@@ -549692,8 +548736,8 @@
               "market_family": "points",
               "date": "2026-12-16",
               "created_at": "2026-12-16T09:40:21.819005+00:00",
-              "result": "win",
-              "actual_value": 28
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "Ryan Conwell",
@@ -549751,8 +548795,8 @@
               "market_family": "points",
               "date": "2026-12-16",
               "created_at": "2026-12-16T09:40:21.819005+00:00",
-              "result": "win",
-              "actual_value": 14
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "Julius Randle",
@@ -549810,8 +548854,8 @@
               "market_family": "assists",
               "date": "2026-12-16",
               "created_at": "2026-12-16T09:40:21.819005+00:00",
-              "result": "loss",
-              "actual_value": 3
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "Brandon Williams",
@@ -549870,8 +548914,8 @@
               "market_family": "points",
               "date": "2026-12-16",
               "created_at": "2026-12-16T09:40:21.819005+00:00",
-              "result": "win",
-              "actual_value": 11
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "Coby White",
@@ -549929,8 +548973,8 @@
               "market_family": "points",
               "date": "2026-12-16",
               "created_at": "2026-12-16T09:40:21.819005+00:00",
-              "result": "win",
-              "actual_value": 21
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "LaMelo Ball",
@@ -549989,13 +549033,13 @@
               "market_family": "assists",
               "date": "2026-12-16",
               "created_at": "2026-12-16T09:40:21.819005+00:00",
-              "result": "win",
-              "actual_value": 17
+              "result": "pending",
+              "actual_value": null
             }
           ],
-          "result": "loss",
+          "result": "pending",
           "actual_value": null,
-          "profit": -0.0,
+          "profit": null,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
@@ -551692,9 +550736,9 @@
               "actual_value": 33
             }
           ],
-          "result": "win",
+          "result": "pending",
           "actual_value": null,
-          "profit": 0.0,
+          "profit": null,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
@@ -551807,8 +550851,8 @@
               "commence_time": "2026-12-17 01:10:00+00:00",
               "date": "2026-12-16",
               "created_at": "2026-12-16T18:27:41.291534+00:00",
-              "result": "win",
-              "actual_value": 28
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "Kelly Oubre Jr.",
@@ -551866,8 +550910,8 @@
               "commence_time": "2026-12-17 00:10:00+00:00",
               "date": "2026-12-16",
               "created_at": "2026-12-16T18:27:41.291534+00:00",
-              "result": "win",
-              "actual_value": 33
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "Jaren Jackson Jr.",
@@ -551925,13 +550969,13 @@
               "commence_time": "2026-12-17 01:10:00+00:00",
               "date": "2026-12-16",
               "created_at": "2026-12-16T18:27:41.291534+00:00",
-              "result": "loss",
-              "actual_value": 12
+              "result": "pending",
+              "actual_value": null
             }
           ],
-          "result": "loss",
+          "result": "pending",
           "actual_value": null,
-          "profit": -0.0,
+          "profit": null,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
@@ -552734,8 +551778,8 @@
               "market_family": "points",
               "date": "2026-12-16",
               "created_at": "2026-12-16T18:27:42.745813+00:00",
-              "result": "win",
-              "actual_value": 28
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "Alperen Sengun",
@@ -552794,8 +551838,8 @@
               "market_family": "points",
               "date": "2026-12-16",
               "created_at": "2026-12-16T18:27:42.745813+00:00",
-              "result": "loss",
-              "actual_value": 15
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "RJ Barrett",
@@ -552854,13 +551898,13 @@
               "market_family": "points",
               "date": "2026-12-16",
               "created_at": "2026-12-16T18:27:42.745813+00:00",
-              "result": "win",
-              "actual_value": 17
+              "result": "pending",
+              "actual_value": null
             }
           ],
-          "result": "loss",
+          "result": "pending",
           "actual_value": null,
-          "profit": -0.0,
+          "profit": null,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
@@ -554361,8 +553405,8 @@
               "market_family": "assists",
               "date": "2026-12-16",
               "created_at": "2026-12-16T23:26:15.080570+00:00",
-              "result": "loss",
-              "actual_value": 1
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "Alperen Sengun",
@@ -554421,8 +553465,8 @@
               "market_family": "points",
               "date": "2026-12-16",
               "created_at": "2026-12-16T23:26:15.080570+00:00",
-              "result": "loss",
-              "actual_value": 15
+              "result": "pending",
+              "actual_value": null
             },
             {
               "player": "RJ Barrett",
@@ -554481,13 +553525,13 @@
               "market_family": "assists",
               "date": "2026-12-16",
               "created_at": "2026-12-16T23:26:15.080570+00:00",
-              "result": "loss",
-              "actual_value": 2
+              "result": "pending",
+              "actual_value": null
             }
           ],
-          "result": "loss",
+          "result": "pending",
           "actual_value": null,
-          "profit": -0.0,
+          "profit": null,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
@@ -558007,7 +557051,13 @@
           "market": "Points Over 16.5",
           "actual_value": 6,
           "result_id": "5bfe2337c933e7a824d9355367c57f85",
-          "official_game_id": "401910131"
+          "official_game_id": "401910131",
+          "fixture": [
+            "2026-12-17",
+            "35200572"
+          ],
+          "side": "over",
+          "line": 16.5
         }
       },
       {
@@ -558425,7 +557475,13 @@
           "market": "Points Over 15.5",
           "actual_value": 6,
           "result_id": "5d57ac95a0f215a67b70b90a0b187b16",
-          "official_game_id": "401910131"
+          "official_game_id": "401910131",
+          "fixture": [
+            "2026-12-17",
+            "36440233"
+          ],
+          "side": "over",
+          "line": 15.5
         }
       }
     ],
@@ -566016,7 +565072,13 @@
           "market": "Rebounds Over 3.5",
           "actual_value": 3,
           "result_id": "6e041a92c7377627b60b6b5c3bf0c610",
-          "official_game_id": "401910138"
+          "official_game_id": "401910138",
+          "fixture": [
+            "2026-12-18",
+            "35206244"
+          ],
+          "side": "over",
+          "line": 3.5
         }
       },
       {
@@ -566841,7 +565903,13 @@
           "market": "Points Over 21.5",
           "actual_value": 20,
           "result_id": "c24a35a6e640a545dff46fba9274f1b7",
-          "official_game_id": "401910143"
+          "official_game_id": "401910143",
+          "fixture": [
+            "2026-12-18",
+            "34856248"
+          ],
+          "side": "over",
+          "line": 21.5
         }
       },
       {
@@ -567396,7 +566464,13 @@
           "market": "Rebounds Over 9.5",
           "actual_value": 5,
           "result_id": "03caa2634915169c7fa26f6cbdc2abb8",
-          "official_game_id": "401910133"
+          "official_game_id": "401910133",
+          "fixture": [
+            "2026-12-18",
+            "35206236"
+          ],
+          "side": "over",
+          "line": 9.5
         }
       },
       {
@@ -568191,7 +567265,13 @@
           "market": "Rebounds Over 9.5",
           "actual_value": 5,
           "result_id": "03caa2634915169c7fa26f6cbdc2abb8",
-          "official_game_id": "401910133"
+          "official_game_id": "401910133",
+          "fixture": [
+            "2026-12-18",
+            "35206236"
+          ],
+          "side": "over",
+          "line": 9.5
         }
       },
       {
@@ -569359,7 +568439,13 @@
           "market": "Rebounds Over 9.5",
           "actual_value": 5,
           "result_id": "03caa2634915169c7fa26f6cbdc2abb8",
-          "official_game_id": "401910133"
+          "official_game_id": "401910133",
+          "fixture": [
+            "2026-12-18",
+            "35206236"
+          ],
+          "side": "over",
+          "line": 9.5
         }
       },
       {
