@@ -62,12 +62,15 @@ def test_reviewed_dnd_reporter_uses_only_original_message():
     try:
         assert ctx["_merge_single"](p, result)
         card = dict(text="Paul George\nBlocks Under 1.5", message_id=3244, media_type="photo",
-                    image_pick={"image_template_version": "existing"}, chat_id="stub", pick_keys=[p["dedup_key"]])
+                    image_pick={"image_template_version": "existing"}, chat_id="-1003861013124", pick_keys=[p["dedup_key"]])
         rendered = ctx["_card_visual_text"](card, [p], [])
         assert rendered.endswith("Nicht eingesetzt · Void · 0.00u")
         ctx["_edit_card_settlement"](card, rendered, p, set())
-        assert calls == [((3244, rendered, "stub"), {"image_pick": card["image_pick"]})]
+        assert calls == [((3244, rendered, "-1003861013124"), {"image_pick": card["image_pick"]})]
         assert ctx["_card_visual_text"](dict(card, message_id=3245), [p], []) is None
+        assert ctx["_card_visual_text"](dict(card, chat_id="-999"), [p], []) is None
+        ctx["_edit_card_settlement"](dict(card, chat_id="-999"), rendered, p, set())
+        assert len(calls) == 1
         assert ctx["_card_visual_text"](dict(card, image_pick=None), [p], []) is None
         assert ctx["_merge_single"](p, dict(result, result_raw=dict(result_raw, source="unverified")))
         assert ctx["_card_visual_text"](card, [p], []) is None
