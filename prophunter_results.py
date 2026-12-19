@@ -1294,7 +1294,7 @@ def _skip_unproven_historical_caption(card, text, linked, verified_keys):
 def _approved_caption_targets():
     """Exact Telegram chat/message pairs, enabled only with a bounded manual input."""
     tokens = [token.strip() for token in os.getenv("PH_NFL_NHL_CAPTION_TARGETS", "").split(",") if token.strip()]
-    if not 1 <= len(tokens) <= 5 or any(not re.fullmatch(r"-?\d+:[1-9]\d*", token) for token in tokens):
+    if not 1 <= len(tokens) <= 20 or any(not re.fullmatch(r"-?\d+:[1-9]\d*", token) for token in tokens):
         return set()
     return {tuple(token.split(":", 1)) for token in tokens}
 

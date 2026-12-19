@@ -4,7 +4,7 @@ name: Prop Hunter Results Autonomous
   workflow_dispatch:
     inputs:
       nfl_nhl_caption_targets:
-        description: 'Optional: up to five exact chat_id:message_id pairs, comma-separated. Verified NFL/NHL results only.'
+        description: 'Optional: up to twenty exact chat_id:message_id pairs, comma-separated. Verified NFL/NHL results only.'
         required: false
         type: string
         default: ''
