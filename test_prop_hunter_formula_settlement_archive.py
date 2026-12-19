@@ -150,3 +150,13 @@ def test_results_visual_carries_decisive_leg_from_history():
     visual = results._card_visual_with_history(snapshot, linked)
     assert visual["settlement_decisive_leg"]["result_id"] == "r1"
     assert prices.archived_formula_settlement(visual)[1] is None
+
+
+def test_formula_image_targets_are_bounded_and_exact(monkeypatch):
+    import prophunter_results as results
+    monkeypatch.setenv("PH_FORMULA_IMAGE_TARGETS", "-100:3284, -100:3309")
+    assert results._approved_formula_image_targets() == {("-100", "3284"), ("-100", "3309")}
+    monkeypatch.setenv("PH_FORMULA_IMAGE_TARGETS", ",".join(f"-1:{i}" for i in range(1, 7)))
+    assert results._approved_formula_image_targets() == set()
+    monkeypatch.setenv("PH_FORMULA_IMAGE_TARGETS", "-1:abc")
+    assert results._approved_formula_image_targets() == set()

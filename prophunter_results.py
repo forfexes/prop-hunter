@@ -1299,6 +1299,14 @@ def _approved_caption_targets():
     return {tuple(token.split(":", 1)) for token in tokens}
 
 
+def _approved_formula_image_targets():
+    """Exact chat:message pairs (max 5) whose settled Cross/Builder photo is re-rendered once."""
+    tokens = [t.strip() for t in os.getenv("PH_FORMULA_IMAGE_TARGETS", "").split(",") if t.strip()]
+    if not 1 <= len(tokens) <= 5 or any(not re.fullmatch(r"-?\d+:[1-9]\d*", t) for t in tokens):
+        return set()
+    return {tuple(t.split(":", 1)) for t in tokens}
+
+
 def _caption_target_pair(card):
     return str(card.get("chat_id") or TG_CHAT or ""), str(card.get("message_id") or "")
 
@@ -1790,6 +1798,7 @@ def main() -> int:
     # Refresh latest cards first; the migration limit must not be exhausted
     # by historical cards before this week's user-visible tips.
     caption_targets = _approved_caption_targets()
+    formula_image_targets = _approved_formula_image_targets()
     for entry in sorted(history, key=lambda e: str(e.get("date") or ""), reverse=True):
         day = str(entry.get("date") or "")[:10]
         # Retained history can still contain unresolved ladders older than the
@@ -1892,14 +1901,21 @@ def main() -> int:
                 and os.getenv("PH_CARD_TEXT_UPGRADE","0")=="1"
                 and int(card.get("card_design_version") or 0)<CARD_DESIGN_VERSION
                 and day>=_visual_age)
-            if text == card.get("settlement_text") and not _rung_upgrade_due and not _time_upgrade_due and not _design_due and not _text_design_due:
+            _formula_target_due=bool(
+                _caption_target_pair(card) in formula_image_targets
+                and card.get("media_type")=="photo" and isinstance(card.get("image_pick"),dict)
+                and legacy_source and str(legacy_source.get("type") or "").lower() not in ("single","longshot","ladder")
+                and str(legacy_source.get("result") or "").lower() in ("win","loss","push","void"))
+            if _formula_target_due:
+                formula_image_targets.discard(_caption_target_pair(card))  # one attempt per target
+            if text == card.get("settlement_text") and not _rung_upgrade_due and not _time_upgrade_due and not _design_due and not _text_design_due and not _formula_target_due:
                 # Today-only preview must NEVER use the broad legacy-photo migration on older dates.
                 if os.getenv("PH_CARD_VISUAL_MIGRATIONS","0")=="today":
                     continue
                 if not legacy_source or not _image_upgrade_due(card,day) or image_migrations>=migration_limit:
                     continue
                 image_migrations += 1
-            elif (_time_upgrade_due or _design_due) and text == card.get("settlement_text"):
+            elif (_time_upgrade_due or _design_due or _formula_target_due) and text == card.get("settlement_text"):
                 # Visual-only refresh (time or design) counts against migration limit.
                 image_migrations += 1
             if card.get("image_pick") and legacy_source:
