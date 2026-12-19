@@ -1429,6 +1429,20 @@ def main() -> int:
     if not rows:
         print("No new settlement rows; checking existing Telegram card design")
     by_dedup, by_signature = _index_results(rows)
+    combo_rows = list(rows)
+    try:
+        # Only the preceding, exact official stats collector writes this file.
+        if not os.getenv("RUNNER_TEMP"):
+            raise FileNotFoundError
+        with open(os.path.join(os.environ["RUNNER_TEMP"], "prop_hunter_combo_leg_evidence.json"), encoding="utf-8") as evidence:
+            leg_rows = json.load(evidence)
+        if isinstance(leg_rows,list):
+            combo_rows.extend(row for row in leg_rows if isinstance(row,dict)
+                              and _result_pick(row).get("_reporter_only") is True
+                              and row.get("actual_value") is not None)
+    except (OSError,ValueError):
+        pass
+    combo_dedup, combo_signature = _index_results(combo_rows)
     cutoff = (datetime.now(timezone.utc).date() - timedelta(days=LOOKBACK_DAYS)).isoformat()
     merged = 0
     cards_edited = 0
@@ -1480,7 +1494,7 @@ def main() -> int:
                         combo["dedup_key"] = key
                         changed = True
             prior_legs = combo.get("settlement_legs")
-            if _settle_combo(combo, by_dedup, by_signature, context_picks=picks):
+            if _settle_combo(combo, combo_dedup, combo_signature, context_picks=picks):
                 changed = True
                 _sync_pick_table(combo)
             # Successful scoped grading always installs a fresh list of
