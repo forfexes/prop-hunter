@@ -1285,6 +1285,20 @@ def _historical_caption_has_new_result(card, text, linked, verified_keys):
                  and current_details != previous_details)))
 
 
+def _caption_skip_reason(card, text, linked, verified_keys):
+    if not linked:
+        return "no_linked_history_object"
+    if not _status_icon(linked.get("result")):
+        return "linked_result_not_closed"
+    if linked.get("quality_invalidated") or linked.get("quote_invalidated") or linked.get("settlement_invalidated"):
+        return "invalidated"
+    key = (("pick", str(linked.get("dedup_key") or "")) if linked.get("type") == "single"
+           else ("combo", str(linked.get("combo_id") or "")))
+    if not key[1] or key not in verified_keys:
+        return "not_verified_in_this_run_no_result_row_or_actual"
+    return "caption_text_unchanged_or_no_new_outcome"
+
+
 def _skip_unproven_historical_caption(card, text, linked, verified_keys):
     image = card.get("image_pick") if card.get("media_type") == "photo" else None
     return bool(_nfl_nhl_card_leagues(image) and _original_photo_caption_only(image)
@@ -1320,6 +1334,9 @@ def _edit_card_settlement(card, text, linked, verified_keys, caption_targets=Non
     kwargs = ({"image_pick":card["image_pick"]} if card.get("media_type")=="photo" and card.get("image_pick")
               else {"fallback_pick":linked} if linked else {})
     if _skip_unproven_historical_caption(card, text, linked, verified_keys):
+        if _caption_target_pair(card) in _approved_caption_targets():
+            print("CAPTION_TARGET_SKIPPED id=%s reason=%s" % (
+                card.get("message_id"), _caption_skip_reason(card, text, linked, verified_keys)), flush=True)
         return None
     image = kwargs.get("image_pick")
     if _nfl_nhl_card_leagues(image) and _original_photo_caption_only(image):
