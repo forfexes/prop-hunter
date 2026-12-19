@@ -57,3 +57,12 @@ class ComboLegEvidenceTest(unittest.TestCase):
             with patch.object(settler,"_load_relevant_gamelogs",return_value=[without_metadata]):
                 settler.main()
             self.assertEqual(out["/unused/prop_hunter_combo_leg_evidence.json"],[])
+
+            self.assertTrue(settler._strict_fixture_matchup(
+                dict(candidate,game="UTA Jazz @ BOS Celtics"),
+                {"fixture_teams":[["Utah Jazz","Jazz","UTAH"],
+                                  ["Boston Celtics","Celtics","BOS"]]}))
+            self.assertFalse(settler._strict_fixture_matchup(
+                dict(candidate,game="UTA Jazz @ DET Pistons"),
+                {"fixture_teams":[["Utah Jazz","Jazz","UTAH"],
+                                  ["Boston Celtics","Celtics","BOS"]]}))

@@ -331,8 +331,18 @@ def _strict_fixture_matchup(pick, raw_log) -> bool:
         names = {norm_name(name) for name in team if name}
         # ESPN supplies [display name, nickname, abbreviation]. Book odds can
         # publish abbreviation + nickname, e.g. 'CLE Cavaliers'.
-        if pick.get("_reporter_only") is True and len(team) == 3 and re.fullmatch(r"[A-Z]{2,3}", str(team[2] or "")) and team[1]:
-            names.add(norm_name(f"{team[2]} {team[1]}"))
+        if pick.get("_reporter_only") is True and len(team) == 3 and re.fullmatch(r"[A-Z]{2,4}", str(team[2] or "")) and team[1]:
+            abbreviation, nickname = team[2], team[1]
+            names.add(norm_name(f"{abbreviation} {nickname}"))
+            alternate = {
+                "utah jazz": ("UTA", "UTAH"),
+                "new orleans pelicans": ("NO", "NOP"),
+                "san antonio spurs": ("SA", "SAS"),
+                "los angeles clippers": ("LA", "LAC"),
+                "la clippers": ("LA", "LAC"),
+            }
+            names.update(norm_name(f"{short} {nickname}") for short in
+                         alternate.get(norm_name(team[0]), ()))
         return names
     a, b = map(aliases, teams)
     left, right = map(norm_name, sides)
