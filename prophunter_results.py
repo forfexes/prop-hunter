@@ -1324,7 +1324,94 @@ def _edit_card_settlement(card, text, linked, verified_keys, caption_targets=Non
     return _edit_message(card.get("message_id"), text, card.get("chat_id"), **kwargs)
 
 
-def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=None, fallback_pick=None) -> bool:
+def _nba_formula_photo(card, linked):
+    image = card.get("image_pick")
+    if (card.get("media_type") != "photo" or not isinstance(image, dict)
+            or not linked or linked.get("type") not in {"betbuilder", "kombi2", "kombi3", "big", "super", "lottery"}):
+        return False
+    # The linked archive must explicitly identify the formula. Never infer
+    # a formula (or change a bookmaker ticket) from a stale image snapshot.
+    import math
+    quote = _to_float(linked.get("calculated_display_quote"))
+    if quote is None or not math.isfinite(quote) or quote <= 1:
+        return False
+    shown = image.get("calculated_display_quote")
+    if shown is not None:
+        shown = _to_float(shown)
+        if shown is None or not math.isfinite(shown) or abs(shown - quote) > 1e-9:
+            return False
+    legs = image.get("leg_details") or []
+    return bool(legs and all(isinstance(leg, dict) and
+                _norm(leg.get("sport")) in {"nba", "basketball nba"} for leg in legs))
+
+
+def _nba_formula_caption(card, linked, verified_keys, by_dedup, by_signature):
+    """Only replace the caption of the exact originally posted Formula photo."""
+    import math
+    if not _nba_formula_photo(card, linked) or card.get("original_caption") != "@prophunter":
+        return None
+    source_id = str(linked.get("combo_id") or "")
+    if (not re.fullmatch(r"-?\d+", str(card.get("chat_id") or ""))
+            or not re.fullmatch(r"[1-9]\d*", str(card.get("message_id") or ""))
+            or not source_id or not isinstance(card.get("combo_ids"), list)
+            or list(map(str, card["combo_ids"])) != [source_id]
+            or card.get("pick_keys") or ("combo", source_id) not in verified_keys
+            or any(linked.get(k) for k in ("quality_invalidated", "quote_invalidated", "settlement_invalidated"))
+            or not _status_icon(linked.get("result"))):
+        return None
+    original = card["image_pick"].get("leg_details") or []
+    settled = linked.get("settlement_legs") or []
+    if not 2 <= len(original) == len(settled) <= 12:
+        return None
+    outcomes, states, seen = [], [], set()
+    def exact_side(row):
+        # _side_of_pick defaults to over for missing input; do not use that
+        # default as historical proof of the published selection.
+        sides = {str(row.get(key)).strip().lower() for key in
+                 ("direction", "side", "over_under") if row.get(key)}
+        return next(iter(sides)) if len(sides) == 1 and sides <= {"over", "under"} else None
+    for a, leg in zip(original, settled):
+        if not isinstance(leg, dict):
+            return None
+        fixture = _norm(a.get("game"))
+        start = _commence_dt(a)
+        identity = _signature(a)
+        direction = exact_side(a)
+        leg_key = (fixture, start, identity)
+        if (not fixture or fixture != _norm(leg.get("game")) or start is None
+                or start != _commence_dt(leg) or not all(identity[:2]) or identity[2] is None
+                or not math.isfinite(identity[2]) or not direction or exact_side(leg) != direction
+                or identity != _signature(leg) or leg_key in seen):
+            return None
+        seen.add(leg_key)
+        row = _match_result(leg, by_dedup, by_signature)
+        evidence = row.get("result_raw") if row else None
+        result_pick = _result_pick(row) if row else {}
+        value = _to_float(row.get("actual_value")) if row else None
+        status = _result_status(row) if row else ""
+        if (not isinstance(evidence, dict) or evidence.get("source") not in
+                {"nba_api", "espn_summary", "espn_cdn_boxscore"}
+                or not (evidence.get("game_id") or evidence.get("source_game_id"))
+                or _norm(result_pick.get("game")) != fixture or _commence_dt(result_pick) != start
+                or exact_side(result_pick) != direction
+                or _signature(result_pick) != identity or value is None or not math.isfinite(value)
+                or value != _to_float(leg.get("actual_value")) or status not in CLOSED
+                or not _status_icon(status) or _status_icon(status) != _status_icon(leg.get("result"))
+                or _status_icon(_grade_from_actual(leg, row)) != _status_icon(status)):
+            return None
+        states.append(_status_icon(status))
+        outcomes.append(f"{_status_icon(status)} {a.get('player') or a.get('player_name')} "
+                        f"{a.get('market')} · Ist: {value:g}")
+    # The archived formula is not a placed bookmaker ticket. Its parent
+    # outcome must agree with the individually verified terminal legs.
+    expected = "❌" if "❌" in states else "✅" if "✅" in states else "↔️"
+    if _status_icon(linked.get("result")) != expected:
+        return None
+    caption = "@prophunter\n" + f"🏁 Auswertung: {expected}\n" + "\n".join(outcomes)
+    return caption if len(caption.encode("utf-16-le")) // 2 <= 1024 else None
+
+
+def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=None, fallback_pick=None, force_original_caption=False) -> bool:
     _EDIT_STATE["reason"] = ""
     _EDIT_STATE["unchanged"] = False
     if _EDIT_STATE.get("gateway_unavailable"):
@@ -1332,6 +1419,10 @@ def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=No
         return False
     if not TG_TOKEN or not message_id:
         _EDIT_STATE["reason"] = "missing_telegram_token_or_message_id"
+        return False
+    if force_original_caption and (not re.fullmatch(r"-?\d+", str(chat_id or ""))
+            or not re.fullmatch(r"[1-9]\d*", str(message_id))):
+        _EDIT_STATE["reason"] = "formula_caption_exact_target_required"
         return False
     target = str(chat_id or TG_CHAT or "").strip()
     if not target:
@@ -1342,12 +1433,12 @@ def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=No
     media_payload = None
     for attempt in range(retries+1):
         try:
-            caption_only=bool(image_pick and _original_photo_caption_only(image_pick))
+            caption_only=force_original_caption or bool(image_pick and _original_photo_caption_only(image_pick))
             if caption_only:
                 # Existing non-NBA legacy photo is still the user's original
                 # Telegram message. Do not re-render old example artwork or
                 # silently truncate their tip just to force the result.
-                if len(str(text)) > 1024:
+                if (len(str(text).encode("utf-16-le")) // 2 if force_original_caption else len(str(text))) > 1024:
                     _EDIT_STATE["reason"]="original_photo_caption_exceeds_1024_no_truncation"
                     return False
                 r=requests.post(
@@ -1413,14 +1504,20 @@ def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=No
                 result = reply.get("result")
                 same_message = isinstance(result, dict) and str(result.get("message_id")) == str(message_id)
                 has_photo = bool(result.get("photo")) if isinstance(result, dict) else False
-                if reply.get("ok") is not True or not same_message or (image_pick and not has_photo):
+                same_chat = (isinstance(result, dict) and isinstance(result.get("chat"), dict)
+                             and str(result["chat"].get("id")) == target)
+                if (reply.get("ok") is not True or not same_message
+                        or ((image_pick or force_original_caption) and not has_photo)
+                        or (force_original_caption and (not same_chat or result.get("caption") != str(text)))):
                     _EDIT_STATE["reason"] = (
                         f"telegram_ack_invalid:ok={reply.get('ok')},"
                         f"id_match={same_message},photo={has_photo},"
                         f"result_type={type(result).__name__}")
                     print(f"Telegram edit unverified: message_id={message_id} {_EDIT_STATE['reason']}", flush=True)
                     return False
-                if image_pick:
+                if force_original_caption:
+                    print(f"Telegram formula caption edit confirmed: message_id={message_id}", flush=True)
+                elif image_pick:
                     print(f"Telegram photo edit confirmed: message_id={message_id}", flush=True)
                 if base_delay:
                     time.sleep(base_delay)
@@ -1428,6 +1525,9 @@ def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=No
             if r.status_code == 400 and "message is not modified" in r.text.lower():
                 # The request was accepted, but NO Telegram image was changed.
                 # Do not count a no-op as a confirmed replacement.
+                if force_original_caption:
+                    _EDIT_STATE["reason"] = "telegram_caption_ack_unverified"
+                    return False
                 _EDIT_STATE["unchanged"] = True
                 _EDIT_STATE["reason"] = "telegram_media_already_identical"
                 print(f"Telegram photo unchanged: message_id={message_id}", flush=True)
@@ -1902,8 +2002,9 @@ def main() -> int:
             elif (_time_upgrade_due or _design_due) and text == card.get("settlement_text"):
                 # Visual-only refresh (time or design) counts against migration limit.
                 image_migrations += 1
-            if card.get("image_pick") and legacy_source:
-                card["image_pick"] = _card_visual_with_history(card["image_pick"], legacy_source)
+            original_image = card.get("image_pick")
+            if original_image and legacy_source:
+                card["image_pick"] = _card_visual_with_history(original_image, legacy_source)
             # Text messages cannot be converted by editMessageMedia. For recent
             # bot-owned cards only, replace text atomically: send new image, then
             # delete original, with rollback if deletion fails.
@@ -1915,6 +2016,28 @@ def main() -> int:
                 continue
             _EDIT_STATE["gone"] = False
             _edit_ok = _edit_card_settlement(card, text, legacy_source, verified_caption_keys, caption_targets)
+            if _edit_ok is False and _EDIT_STATE.get("reason") == "image_render_failed":
+                original_card = {**card, "image_pick": original_image}
+                if _nba_formula_photo(original_card, legacy_source):
+                    card["image_pick"] = original_image
+                    caption = _nba_formula_caption(original_card, legacy_source, verified_caption_keys, by_dedup, by_signature)
+                    if caption and caption != card.get("formula_caption_settlement"):
+                        if _edit_message(card["message_id"], caption, card["chat_id"], force_original_caption=True):
+                            card["formula_caption_settlement"] = caption
+                            # Exact caption transport was acknowledged; it is
+                            # NOT a replacement photo or a visual QA receipt.
+                            card["formula_caption_receipt"] = {
+                                "chat_id": str(card["chat_id"]), "message_id": str(card["message_id"]),
+                                "method": "editMessageCaption", "caption": caption,
+                            }
+                            card["settlement_text"] = text
+                            card["settlement_updated_at"] = datetime.now(timezone.utc).isoformat()
+                            cards_edited += 1
+                            changed = True
+                    if _EDIT_STATE["gone"]:
+                        card["tg_gone"] = True
+                        changed = True
+                    continue
             if _edit_ok is None:
                 continue
             if not _edit_ok and _EDIT_STATE["gone"]:
