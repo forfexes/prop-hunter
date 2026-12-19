@@ -71,9 +71,11 @@ class HistoricalSportsVerifiedCaption(unittest.TestCase):
                 render.assert_not_called()
 
     def test_allowlist_bounds_and_rejects_bad_tokens(self):
-        for env in ("", "-1:41,all", ",".join(f"-1:{i}" for i in range(40,46))):
+        for env in ("", "-1:41,all", ",".join(f"-1:{i}" for i in range(40,61))):
             with self.subTest(env=env), patch.dict(os.environ,{"PH_NFL_NHL_CAPTION_TARGETS":env}):
                 self.assertEqual(R._approved_caption_targets(),set())
+        with patch.dict(os.environ,{"PH_NFL_NHL_CAPTION_TARGETS":",".join(f"-1:{i}" for i in range(40,60))}):
+            self.assertEqual(len(R._approved_caption_targets()),20)
         with patch.dict(os.environ,{"PH_NFL_NHL_CAPTION_TARGETS":"-1:41,-3:7,-1:41"}):
             self.assertEqual(R._approved_caption_targets(),{("-1","41"),("-3","7")})
 
