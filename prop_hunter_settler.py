@@ -340,6 +340,7 @@ def _strict_fixture_matchup(pick, raw_log) -> bool:
                 "san antonio spurs": ("SA", "SAS"),
                 "los angeles clippers": ("LA", "LAC"),
                 "la clippers": ("LA", "LAC"),
+                "los angeles lakers": ("LA", "LAL"),
             }
             names.update(norm_name(f"{short} {nickname}") for short in
                          alternate.get(norm_name(team[0]), ()))
