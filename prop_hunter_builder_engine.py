@@ -215,6 +215,29 @@ def _candidate_key(obj: Any) -> Tuple[str, str, str, str, str]:
     )
 
 
+_MILESTONE_MARKETS = ("rebound", "assist", "three", "3 point", "3pt", "triple")
+
+
+def _milestone_over_proven(prop: Any) -> bool:
+    """Over milestone leg whose exact line hit >=60% of >=10 recent games (Wilson-90 >=45%)."""
+    if _direction(prop) != "over" or _is_hr(prop):
+        return False
+    if not any(m in _base_market(getattr(prop, "market", "")) for m in _MILESTONE_MARKETS):
+        return False
+    feats = _features(prop)
+    if str(feats.get("gamelog_l15_direction") or "over").lower() != "over":
+        return False
+    point = _point(prop)
+    line = to_float(feats.get("gamelog_l15_line"))
+    if point is None or line is None or abs(float(point) - float(line)) > 1e-9:
+        return False
+    hits = to_float(feats.get("gamelog_l15_hits"))
+    games = to_float(feats.get("gamelog_l15_n"))
+    if hits is None or games is None or games < 10 or hits < 0 or hits > games:
+        return False
+    return hits / games >= 0.60 and _wilson_l15_lower_bound(int(hits), int(games)) >= 0.45
+
+
 def _candidate_from_prop(prop: Any, PickCls: Any) -> Optional[Any]:
     """Create a positive-EV candidate only from a verified bookmaker row."""
     probability = _candidate_probability(prop)
@@ -236,6 +259,10 @@ def _candidate_from_prop(prop: Any, PickCls: Any) -> Optional[Any]:
             and not _is_hr(prop)
             and _direction(prop) == "over"):
         _over_cap = float(os.getenv("PH_OVER_ODDS_CAP", "2.0"))
+        if _milestone_over_proven(prop):
+            # bet365-style "X+" milestone legs (rebounds / assists / threes): a
+            # higher price is allowed ONLY with line-specific L15 evidence.
+            _over_cap = max(_over_cap, float(os.getenv("PH_MILESTONE_OVER_CAP", "3.5")))
         if odds >= _over_cap:
             return None
 
