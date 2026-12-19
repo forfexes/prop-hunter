@@ -389,6 +389,35 @@ def _merge_single(pick: dict, result_row: dict) -> bool:
     return changed
 
 
+_DATE_KEYS = ("date", "sent_date", "created_at")
+_FIXTURE_KEYS = ("commence_time", "event_id", "game_id", "source_game_id", "game")
+
+
+def _combo_inherits_fixture(combo: dict, legs: list) -> bool:
+    """Only one-fixture tickets may lend their game/event/kickoff to a leg.
+
+    A cross-game combo's top-level game/event describes just one leg. Copying
+    it into a late-added or sparse leg would attach that leg to the wrong
+    official game (and could grade it from another fixture's box score).
+    """
+    if combo.get("type") == "ladder":
+        return True
+    features = combo.get("features") if isinstance(combo.get("features"), dict) else {}
+    scope = str(combo.get("combo_scope") or features.get("combo_scope") or "").lower()
+    if scope in {"cross_game", "cross"}:
+        return False
+    if scope in {"same_game", "sgp"}:
+        return True
+    games = {_norm(l.get("game")) for l in legs if isinstance(l, dict) and l.get("game")}
+    return len(games) <= 1
+
+
+def _fixtureless_leg(leg: dict, inherit_fixture: bool) -> bool:
+    """A cross-game leg with no fixture of its own cannot be graded safely."""
+    return not inherit_fixture and not any(
+        leg.get(k) for k in ("game", "event_id", "game_id", "source_game_id"))
+
+
 def _leg_rows(combo: dict) -> list:
     rows = combo.get("leg_details") or combo.get("ladder_legs") or combo.get("legs") or []
     details = [dict(x) for x in rows if isinstance(x, dict)]
@@ -409,14 +438,16 @@ def _settle_proven_losing_accumulator(combo, legs, by_dedup, by_signature, conte
         return None
     from prop_hunter_shared_utils import inherit_leg_context
     prepared=[];decisive=None
+    inherit_fixture=_combo_inherits_fixture(combo,legs)
     for source in legs:
         leg=dict(source)
-        for key in ("date","sent_date","created_at","commence_time","event_id","game_id","source_game_id","game"):
+        for key in _DATE_KEYS + (_FIXTURE_KEYS if inherit_fixture else ()):
             if not leg.get(key) and combo.get(key):leg[key]=combo[key]
         if not leg.get("date") and leg.get("created_at"):
             leg["date"]=str(leg["created_at"])[:10]
         leg=inherit_leg_context(leg,context_picks)
-        row=_match_result(leg,by_dedup,by_signature) if _settlement_ready_time(leg) else None
+        row=(_match_result(leg,by_dedup,by_signature)
+             if _settlement_ready_time(leg) and not _fixtureless_leg(leg,inherit_fixture) else None)
         if row:
             quoted_game=_norm(leg.get("game"));result_game=_norm(_result_pick(row).get("game"))
             if quoted_game and result_game and quoted_game!=result_game:row=None
@@ -447,15 +478,14 @@ def _settle_combo(combo: dict, by_dedup: dict, by_signature: dict, context_picks
         return decided
     states = []
     profit = 0.0
+    inherit_fixture = _combo_inherits_fixture(combo, legs)
     for i, leg in enumerate(legs):
         # Combo/ladder legs are persisted without their own date/event context.
         # Inherit the parent context so the strict result matcher can safely
         # resolve the leg without falling back across dates or fixtures.
-        for key in ("date","sent_date","created_at","commence_time","event_id","game_id","source_game_id"):
+        for key in _DATE_KEYS + (_FIXTURE_KEYS if inherit_fixture else ()):
             if not leg.get(key) and combo.get(key):
                 leg[key] = combo.get(key)
-        if not leg.get("game") and combo.get("game"):
-            leg["game"] = combo.get("game")
         # Older ladder records predate event/date persistence. created_at is the
         # card creation date, so promote its calendar date to the pick date.
         # This keeps strict day-scoped matching while allowing historical rungs
@@ -465,6 +495,9 @@ def _settle_combo(combo: dict, by_dedup: dict, by_signature: dict, context_picks
         from prop_hunter_shared_utils import inherit_leg_context
         leg = inherit_leg_context(leg, context_picks)
         legs[i] = leg
+        if _fixtureless_leg(leg, inherit_fixture):
+            # Keep the ticket open until the leg's own fixture is known.
+            return False
         if not _settlement_ready_time(leg):
             if str(combo.get("result") or "pending") in CLOSED:
                 combo["result"] = "pending"
@@ -482,6 +515,10 @@ def _settle_combo(combo: dict, by_dedup: dict, by_signature: dict, context_picks
             return _reopen_unobserved(combo) if withdrawn else False
         leg["result"] = status
         leg["actual_value"] = row.get("actual_value")
+        if status == "void" and str(row.get("void_reason") or "").lower() in {"dnp", "did_not_play"}:
+            # Explicit upstream evidence only; never infer DNP from a zero.
+            leg["void_reason"] = "dnp"
+            leg["actual_value"] = None
         states.append(status)
         if combo.get("type") == "ladder":
             profit += _profit_for(leg, status)
