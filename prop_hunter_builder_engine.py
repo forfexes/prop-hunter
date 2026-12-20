@@ -365,7 +365,13 @@ def _valid_combo(legs: Sequence[Any]) -> bool:
         return False
     players = [_player(x).lower() for x in legs]
     if len(set(players)) != len(players):
-        return False
+        # bet365-style same-game builders stack several markets of one player
+        # (e.g. Doncic 5+ Ast + 25+ Pts). Allowed only inside ONE game with
+        # different markets per player; cross-game combos stay one leg/player.
+        _games_all = {_game(x) for x in legs}
+        if (os.getenv("PH_SGB_SAME_PLAYER", "1").lower() not in {"1", "true", "yes", "on"}
+                or len(_games_all) != 1 or "" in _games_all):
+            return False
     keys = [(_player(x).lower(), _base_market(getattr(x, "market", "")), _direction(x)) for x in legs]
     if len(set(keys)) != len(keys):
         return False
