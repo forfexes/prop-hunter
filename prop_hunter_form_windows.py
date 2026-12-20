@@ -110,6 +110,9 @@ def select_prev_season_rows(rows,league,reference=None,limit=15):
         if str(row.get('league') or '').upper()!=str(league or '').upper():continue
         try:day=date.fromisoformat(str(row.get('game_date') or '')[:10])
         except ValueError:continue
+        if str(league).upper()=='NFL':
+            # NFL rows from July onward may include preseason: regular season only.
+            if not date(prev_floor.year,9,1)<=day<floor:continue
         if prev_floor<=day<floor:out.append(row)
     out.sort(key=lambda x:(str(x.get('game_date')),str(x.get('game_id') or '')),reverse=True)
     return out[:limit]
