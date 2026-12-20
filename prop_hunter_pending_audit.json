@@ -1,11 +1,42 @@
 {
-  "generated_at": "2026-12-20T12:00:59.661671+00:00",
-  "unresolved": 16,
+  "generated_at": "2026-12-20T14:48:24.248238+00:00",
+  "unresolved": 22,
   "counts": {
+    "awaiting_game_completion": 6,
     "awaiting_combo_legs": 4,
     "no_unique_official_game": 12
   },
   "picks": [
+    {
+      "pick_id": "68f0c39728c5d2549a6da96bee64f1c7",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-20",
+      "league": "NBA",
+      "player": "Corey Kispert",
+      "market": "Points Ladder",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "7129fbbc5aca4a0fe128e3a4eb142c2a",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-20",
+      "league": "NBA",
+      "player": "Trae Young",
+      "market": "double_double Over 0.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "a07f27ad7d0509b6d7a42e3ae5888d52",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-20",
+      "league": "NHL",
+      "player": "Trevor Zegras",
+      "market": "points Under 1",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
     {
       "pick_id": "a33aefe12e9c65e61eb678a8ba1d420b",
       "source": "prop_hunter_picks",
@@ -369,12 +400,43 @@
           "2026-12-08"
         ]
       }
+    },
+    {
+      "pick_id": "320be47820566544a5944fd59b3d3516",
+      "source": "history_leg",
+      "date": "2026-12-20",
+      "league": "NBA",
+      "player": "Corey Kispert",
+      "market": "Points Under 11.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "8234774f085861f83509222e3e02a6a9",
+      "source": "history_leg",
+      "date": "2026-12-20",
+      "league": "NBA",
+      "player": "Corey Kispert",
+      "market": "Points Under 15.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "3afe7658fb4a46c358687861f6ada0ab",
+      "source": "history_leg",
+      "date": "2026-12-20",
+      "league": "NBA",
+      "player": "Corey Kispert",
+      "market": "Points Under 17.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
     }
   ],
   "history_pending_counts": {
-    "kombis": 8
+    "kombis": 9,
+    "picks": 2
   },
-  "history_pending_total": 8,
+  "history_pending_total": 11,
   "history_pending": [
     {
       "group": "kombis",
@@ -430,6 +492,27 @@
       "date": "2026-12-16",
       "player": "Zion Williamson + Brandon Williams + AJ Dybantsa",
       "market": "3-Leg VALUE",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-20",
+      "player": "Trevor Zegras",
+      "market": "points Under 1",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-20",
+      "player": "Trae Young",
+      "market": "double_double Over 0.5",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2026-12-20",
+      "player": "Corey Kispert",
+      "market": "Points Ladder",
       "id": null
     }
   ]
