@@ -1874,6 +1874,12 @@ def main() -> int:
             # Skip network call when identical to the last successful in-place settlement.
             legacy_source = _card_pick(card,picks,combos)
             if _skip_unproven_historical_caption(card, text, legacy_source, verified_caption_keys):
+                if _caption_target_pair(card) in caption_targets:
+                    _d, _ev = _result_context(legacy_source or {})
+                    _dk = str((legacy_source or {}).get("dedup_key") or "")
+                    print("CAPTION_TARGET_NO_ROW id=%s reason=%s result_ctx_date=%s dedup_rows=%d same_day_rows=%d total_rows=%d" % (
+                        card.get("message_id"), _caption_skip_reason(card, text, legacy_source, verified_caption_keys),
+                        _d, sum(1 for k in by_dedup if k[0] == _dk), sum(1 for k in by_dedup if k[1] == _d), len(rows)), flush=True)
                 continue
             historical_photo = card.get("image_pick") if card.get("media_type") == "photo" else None
             if (_nfl_nhl_card_leagues(historical_photo) and _original_photo_caption_only(historical_photo)
