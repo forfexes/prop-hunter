@@ -503,6 +503,46 @@ def _late_leg_fixture_verified(leg, row):
                 and _commence_dt(leg) == _commence_dt(quoted))
 
 
+_OFFICIAL_FIXTURE_TEAMS_CACHE = {}
+
+
+def _official_fixture_teams(game_id, expected_start):
+    """Official ESPN matchup for a stored espn_summary row that predates fixture_teams.
+
+    The game id is the one already stored with the observed boxscore; the fetched
+    header must carry the same start time. Any failure returns None (never a guess).
+    """
+    key = str(game_id)
+    if key not in _OFFICIAL_FIXTURE_TEAMS_CACHE:
+        teams = None
+        try:
+            from prop_hunter_results_nba import _espn_game_payload
+            from prop_hunter_settler import _settlement_starts_match
+            data, _source = _espn_game_payload(key)
+            competition = (((data or {}).get("header") or {}).get("competitions") or [{}])[0]
+            names = []
+            for competitor in competition.get("competitors") or []:
+                info = competitor.get("team") or {}
+                row = [str(info[k]) for k in ("displayName", "shortDisplayName", "name", "abbreviation") if info.get(k)]
+                if row:
+                    names.append(row)
+            start = competition.get("date")
+            if len(names) == 2 and start:
+                teams = (names, start)
+        except Exception:
+            teams = None
+        _OFFICIAL_FIXTURE_TEAMS_CACHE[key] = teams
+    cached = _OFFICIAL_FIXTURE_TEAMS_CACHE[key]
+    if not cached:
+        return None
+    from prop_hunter_settler import _settlement_starts_match
+    try:
+        start = datetime.fromisoformat(str(cached[1]).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return cached[0] if expected_start and _settlement_starts_match(start, expected_start) else None
+
+
 def _late_official_fixture_verified(leg, row):
     """NBA rows from different ID namespaces need their own official matchup."""
     quoted = _result_pick(row)
@@ -558,6 +598,11 @@ def _late_official_fixture_verified(leg, row):
         return bool(start and official_start and _settlement_starts_match(start, official_start)
                     and _strict_fixture_date(fixture_leg, evidence, start)
                     and _strict_fixture_matchup(fixture_leg, raw))
+    if (not raw.get("fixture_teams") and evidence.get("source") == "espn_summary" and official_start
+            and gid != _result_context(leg)[1]):
+        official_teams = _official_fixture_teams(gid, official_start)
+        if official_teams:
+            raw = dict(raw, fixture_teams=official_teams)
     if raw.get("fixture_teams") and not _strict_fixture_matchup(fixture_leg, raw):
         return False
     if gid == _result_context(leg)[1]:
