@@ -606,6 +606,10 @@ def _late_official_fixture_verified(leg, row):
         official_teams = _official_fixture_teams(gid, official_start)
         if official_teams:
             raw = dict(raw, fixture_teams=official_teams)
+            # Official ESPN [name, nickname, abbreviation] triples: books quote
+            # "GS Warriors"; allow abbreviation+nickname exactly like the
+            # reporter-only contract, still requiring both separate teams.
+            fixture_leg = dict(leg, _reporter_only=True)
     if raw.get("fixture_teams") and not _strict_fixture_matchup(fixture_leg, raw):
         return False
     if gid == _result_context(leg)[1]:
