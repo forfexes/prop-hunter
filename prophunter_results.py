@@ -604,6 +604,37 @@ def _combo_grade(leg, row):
     return None
 
 
+def _fixture_guard_reason(leg, row):
+    """Log-only mirror of _late_official_fixture_verified naming the first failing guard."""
+    try:
+        quoted = _result_pick(row)
+        evidence = row.get("result_raw")
+        gid = str(row.get("game_id") or "")
+        if not gid or not row.get("result_id"):
+            return "no_game_id_or_result_id gid=%s rid=%s" % (bool(gid), bool(row.get("result_id")))
+        if not isinstance(evidence, dict):
+            return "no_result_raw"
+        official_id = str(evidence.get("game_id") or evidence.get("source_game_id") or "")
+        if official_id and official_id != gid:
+            return "official_id_differs"
+        from prop_hunter_settler import _strict_fixture_matchup, _strict_fixture_date, _settlement_starts_match
+        start = _commence_dt(leg)
+        raw = evidence.get("raw") if isinstance(evidence.get("raw"), dict) else {}
+        official_start = raw.get("start_time_utc") or evidence.get("start_time_utc")
+        if official_start and start and not _settlement_starts_match(start, official_start):
+            return "start_mismatch leg=%s official=%s" % (start, official_start)
+        if evidence.get("game_date") and not _strict_fixture_date(leg, evidence, start):
+            return "date_mismatch leg_start=%s game_date=%s" % (start, evidence.get("game_date"))
+        if quoted.get("_reporter_only") is True:
+            return "reporter_only_contract source=%s" % evidence.get("source")
+        if raw.get("fixture_teams") and not _strict_fixture_matchup(leg, raw):
+            return "matchup_mismatch teams=%s leg_teams=%s/%s" % (raw.get("fixture_teams"), leg.get("home_team"), leg.get("away_team"))
+        return "final_clause source=%s start=%s official_start=%s teams=%s" % (
+            evidence.get("source"), bool(start), bool(official_start), bool(raw.get("fixture_teams")))
+    except Exception as exc:
+        return "reason_failed_%s" % type(exc).__name__
+
+
 def _conflict_reason(leg, row, strict_fixture):
     """Log-only: which exact guard turned a matched official row into a conflict."""
     import math
@@ -611,8 +642,7 @@ def _conflict_reason(leg, row, strict_fixture):
         return "no_row"
     status = _result_status(row)
     if strict_fixture and not _late_official_fixture_verified(leg, row):
-        return "official_fixture_not_verified leg_ev=%s row_ev=%s leg_day=%s row_day=%s" % (
-            _result_context(leg)[1], _result_context(row)[1], _result_context(leg)[0], _result_context(row)[0])
+        return "official_fixture_not_verified %s" % _fixture_guard_reason(leg, row)
     if status == "void" and not _explicit_dnp(row):
         return "void_without_explicit_dnp"
     actual = _to_float(row.get("actual_value"))
