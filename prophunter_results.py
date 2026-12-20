@@ -1855,6 +1855,20 @@ def main() -> int:
                         combo["dedup_key"] = key
                         changed = True
             prior_legs = combo.get("settlement_legs")
+            if (str(combo.get("result") or "pending").lower() not in CLOSED and day
+                    and day < (datetime.now(timezone.utc).date() - timedelta(days=1)).isoformat()):
+                try:
+                    _diag = []
+                    for _l in _leg_rows(combo):
+                        _c = _combo_leg_context(combo, dict(_l), _leg_rows(combo), picks)
+                        if _c is None:
+                            _diag.append("ctx_none"); continue
+                        _r, _st = _combo_leg_result(_c, combo_dedup, combo_signature,
+                                                    strict_fixture=combo.get("type") != "ladder")
+                        _diag.append("row=%s/%s" % ("y" if _r else "n", _st))
+                    print("OPEN_COMBO day=%s id=%s type=%s legs=%s" % (day, str(combo.get("combo_id"))[:10], combo.get("type"), ",".join(_diag)), flush=True)
+                except Exception as exc:  # diagnostics must never affect settlement
+                    print("OPEN_COMBO_DIAG_FAILED %s" % type(exc).__name__, flush=True)
             if _settle_combo(combo, combo_dedup, combo_signature, context_picks=picks):
                 changed = True
                 _sync_pick_table(combo)
