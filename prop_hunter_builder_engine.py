@@ -130,6 +130,11 @@ def _sport(obj: Any) -> str:
     ).upper()
 
 
+def _is_dd_yes(obj: Any) -> bool:
+    return (_direction(obj) == "yes"
+            and "double double" in _base_market(getattr(obj, "market", "")).replace("_", " "))
+
+
 def _is_hr(obj: Any) -> bool:
     market = _base_market(getattr(obj, "market", ""))
     return "home run" in market or bool(re.search(r"\bhr\b", market))
@@ -215,7 +220,7 @@ def _candidate_key(obj: Any) -> Tuple[str, str, str, str, str]:
     )
 
 
-_MILESTONE_MARKETS = ("rebound", "assist", "three", "3 point", "3pt", "triple")
+_MILESTONE_MARKETS = ("point", "rebound", "assist", "three", "3 point", "3pt", "triple")
 
 
 def _milestone_over_proven(prop: Any) -> bool:
@@ -278,7 +283,9 @@ def _candidate_from_prop(prop: Any, PickCls: Any) -> Optional[Any]:
     point = _point(prop)
     direction = _direction(prop)
     market = _base_market(getattr(prop, "market", "")).title()
-    if point is not None and not _is_hr(prop):
+    if _is_dd_yes(prop):
+        market = "Double Double"
+    elif point is not None and not _is_hr(prop):
         market = f"{market} {direction.title()} {point:g}"
     elif _is_hr(prop):
         if point is not None and float(point) > 0.5:
@@ -329,6 +336,8 @@ def _leg_text(p: Any) -> str:
     direction = _direction(p).title()
     market = _base_market(getattr(p, "market", "")).title()
     suffix = f" {direction} {line:g}" if line is not None else ""
+    if _is_dd_yes(p):
+        suffix = ""
     return f"{_player(p)} {market}{suffix} @{_odds(p):.2f}".strip()
 
 
@@ -361,11 +370,18 @@ def _joint_probability(legs: Sequence[Any], pairs: Dict[str, Any]) -> Tuple[floa
 def _valid_combo(legs: Sequence[Any]) -> bool:
     # Temporary product rule: builders are OVER-only until explicitly re-enabled.
     # Singles/ladders keep their normal observed-side logic.
-    if any(_direction(x) != "over" for x in legs):
+    # Missing variant: NBA/WNBA "Double Double Yes" is the binary Over equivalent.
+    if any(not (_direction(x) == "over" or _is_dd_yes(x)) for x in legs):
         return False
     players = [_player(x).lower() for x in legs]
     if len(set(players)) != len(players):
-        return False
+        # bet365-style same-game builders stack several markets of ONE player
+        # (e.g. Doncic 5+ Ast + 25+ Pts). Only inside one game, different
+        # markets; cross-game combos stay one leg per player.
+        _games_all = {_game(x) for x in legs}
+        if (os.getenv("PH_SGB_SAME_PLAYER", "1").lower() not in {"1", "true", "yes", "on"}
+                or len(_games_all) != 1 or "" in _games_all):
+            return False
     keys = [(_player(x).lower(), _base_market(getattr(x, "market", "")), _direction(x)) for x in legs]
     if len(set(keys)) != len(keys):
         return False
