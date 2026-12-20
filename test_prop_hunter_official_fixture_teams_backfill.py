@@ -31,3 +31,12 @@ def test_no_official_header_means_still_unverified(monkeypatch):
 def test_wrong_official_matchup_is_rejected(monkeypatch):
     monkeypatch.setattr(R, "_official_fixture_teams", lambda gid, start: [["Boston Celtics"], ["Miami Heat"]])
     assert not R._late_official_fixture_verified(leg(), row())
+
+
+def test_book_abbreviation_nicknames_match_official_triples(monkeypatch):
+    monkeypatch.setattr(R, "_official_fixture_teams",
+                        lambda gid, start: [["Golden State Warriors", "Warriors", "GS"], ["Indiana Pacers", "Pacers", "IND"]])
+    quoted = dict(leg(), game="GS Warriors @ IND Pacers")
+    assert R._late_official_fixture_verified(quoted, row())
+    wrong = dict(leg(), game="GS Warriors @ BOS Celtics")
+    assert not R._late_official_fixture_verified(wrong, row())
