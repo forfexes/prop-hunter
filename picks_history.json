@@ -581620,7 +581620,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-19"
       }
     ],
     "cards": [
@@ -586453,13 +586454,13 @@
             "venue": "Target Center|Minneapolis"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-20T02:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-19",
           "team": "",
           "combo_scope": null,
           "probability": 0.6878,
@@ -586472,7 +586473,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 19.12.2026\n\n🏀 Collin Sexton\n🏟 Los Angeles Lakers @ Denver Nuggets\n\n• points Under 13.5 @1.91 → 1.0u\n📈 Prob 69% · Edge +16.4% · Confidence 86/100\n💡 src:bovada | Form L5 5/5 · L15(+1 Vorsaison) avg 10.1, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-20T01:01:24.278255+00:00"
       },
       {
         "created_at": "2026-12-19T23:59:40.663899+00:00",
@@ -586578,13 +586582,13 @@
             "venue": "Frost Bank Center|San Antonio"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
-          "commence_time": null,
+          "commence_time": "2026-12-20T01:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-19",
           "team": "",
           "combo_scope": null,
           "probability": 0.6853,
@@ -586597,7 +586601,10 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 19.12.2026\n\n🏀 Cooper Flagg\n🏟 Chicago Bulls @ Dallas Mavericks\n\n• blocks Under 2.5 @1.89 → 1.0u\n📈 Prob 69% · Edge +15.6% · Confidence 85/100\n💡 src:kambi_ub | Form L5 4/5 · L15 avg 1.1, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-20T01:01:30.184370+00:00"
       },
       {
         "created_at": "2026-12-19T23:59:40.663905+00:00",
@@ -586697,13 +586704,13 @@
             "venue": "KeyBank Center|Buffalo"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-20 00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-19",
           "team": "",
           "combo_scope": null,
           "probability": 0.661,
@@ -586714,7 +586721,10 @@
           "_nba_usage_single_v1": false,
           "_verified_nfl_nhl_master_photo_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 19.12.2026\n\n🏒 Cole Caufield\n🏟 Montreal Canadiens @ Minnesota Wild\n\n• points Under 1 @2.02 → 1.0u\n📈 Prob 66% · Edge +16.6% · Confidence 85/100\n💡 src:kambi_ub | Form L5 2/5 · L15 avg 0.3, 66% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-20T01:01:35.971898+00:00"
       },
       {
         "created_at": "2026-12-19T23:59:40.663910+00:00",
@@ -586853,13 +586863,13 @@
               "stake": 1.0
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 2.0,
           "commence_time": "2026-12-20T01:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-19",
           "team": "",
           "combo_scope": null,
           "probability": 0.86,
@@ -586888,9 +586898,34 @@
               "bookmaker": "betrivers"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "Rebounds Under 7.5",
+              "odds": 1.86,
+              "stake": 1.0,
+              "point": 7.5,
+              "direction": "under",
+              "probability": 0.86,
+              "edge_pct": 60.0,
+              "bookmaker": "betrivers"
+            },
+            {
+              "market": "Rebounds Under 6.5",
+              "odds": 1.98,
+              "stake": 1.0,
+              "point": 6.5,
+              "direction": "under",
+              "probability": 0.7177,
+              "edge_pct": 42.1,
+              "bookmaker": "betrivers"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "image_settlement_version": 1,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 19.12.2026\n\n🏀 Nic Claxton\n🏟 CHI Bulls @ DAL Mavericks\n\n• Rebounds Under 7.5 @1.86 → 1.0u\n  📈 Prob konservativ 86% · EV konservativ +60.0% · L15 15/15\n• Rebounds Under 6.5 @1.98 → 1.0u\n  📈 Prob konservativ 72% · EV konservativ +42.1% · L15 13/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-20T01:01:41.379638+00:00"
       }
     ]
   }

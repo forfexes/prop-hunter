@@ -1,12 +1,52 @@
 {
-  "generated_at": "2026-12-19T21:04:47.469217+00:00",
-  "unresolved": 41,
+  "generated_at": "2026-12-20T01:01:59.160740+00:00",
+  "unresolved": 47,
   "counts": {
-    "awaiting_game_completion": 12,
+    "awaiting_game_completion": 18,
     "awaiting_combo_legs": 16,
     "no_unique_official_game": 13
   },
   "picks": [
+    {
+      "pick_id": "b9290909ec9018f77db8c5731c607c4a",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-19",
+      "league": "NBA",
+      "player": "Nic Claxton",
+      "market": "Rebounds Ladder",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "f9ea8475d91197045057ca3a5d9cbf87",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-19",
+      "league": "NHL",
+      "player": "Cole Caufield",
+      "market": "points Under 1",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "8a8173a2c6a8fc611650b9361efa3350",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-19",
+      "league": "NBA",
+      "player": "Cooper Flagg",
+      "market": "blocks Under 2.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "4e33bb6c8b3ac965678c0e7ff9e3125c",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-19",
+      "league": "NBA",
+      "player": "Collin Sexton",
+      "market": "points Under 13.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
     {
       "pick_id": "42e3b4dbf30c9f8e86e6efaf6662d862",
       "source": "prop_hunter_picks",
@@ -638,13 +678,33 @@
           "2026-12-06"
         ]
       }
+    },
+    {
+      "pick_id": "5b5acee217dd688fa182b30a4b2dae20",
+      "source": "history_leg",
+      "date": "2026-12-19",
+      "league": "NBA",
+      "player": "Nic Claxton",
+      "market": "Rebounds Under 7.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "c2005abe463466b2118524e10ac3227e",
+      "source": "history_leg",
+      "date": "2026-12-19",
+      "league": "NBA",
+      "player": "Nic Claxton",
+      "market": "Rebounds Under 6.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
     }
   ],
   "history_pending_counts": {
-    "kombis": 20,
-    "picks": 12
+    "kombis": 21,
+    "picks": 15
   },
-  "history_pending_total": 32,
+  "history_pending_total": 36,
   "history_pending": [
     {
       "group": "kombis",
@@ -868,6 +928,34 @@
       "date": "2026-12-19",
       "player": "Zaccharie Risacher",
       "market": "blocks Under 1.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-19",
+      "player": "Collin Sexton",
+      "market": "points Under 13.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-19",
+      "player": "Cooper Flagg",
+      "market": "blocks Under 2.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-19",
+      "player": "Cole Caufield",
+      "market": "points Under 1",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2026-12-19",
+      "player": "Nic Claxton",
+      "market": "Rebounds Ladder",
       "id": null
     }
   ]
