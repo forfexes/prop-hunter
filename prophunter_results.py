@@ -516,7 +516,7 @@ def _official_fixture_teams(game_id, expected_start):
     if key not in _OFFICIAL_FIXTURE_TEAMS_CACHE:
         teams = None
         try:
-            from prop_hunter_results_nba import _espn_game_payload
+            from prop_hunter_results_nba import _espn_game_payload  # noqa
             from prop_hunter_settler import _settlement_starts_match
             data, _source = _espn_game_payload(key)
             competition = (((data or {}).get("header") or {}).get("competitions") or [{}])[0]
@@ -529,9 +529,12 @@ def _official_fixture_teams(game_id, expected_start):
             start = competition.get("date")
             if len(names) == 2 and start:
                 teams = (names, start)
-        except Exception:
+        except Exception as exc:
+            print("OFFICIAL_FIXTURE_TEAMS_FETCH_FAILED game=%s %s" % (key, type(exc).__name__), flush=True)
             teams = None
         _OFFICIAL_FIXTURE_TEAMS_CACHE[key] = teams
+        print("OFFICIAL_FIXTURE_TEAMS game=%s teams=%s start=%s" % (
+            key, "n/a" if not teams else "|".join("/".join(t) for t in teams[0]), teams[1] if teams else None), flush=True)
     cached = _OFFICIAL_FIXTURE_TEAMS_CACHE[key]
     if not cached:
         return None
@@ -674,6 +677,11 @@ def _fixture_guard_reason(leg, row):
             return "reporter_only_contract source=%s" % evidence.get("source")
         if raw.get("fixture_teams") and not _strict_fixture_matchup(leg, raw):
             return "matchup_mismatch teams=%s leg_teams=%s/%s" % (raw.get("fixture_teams"), leg.get("home_team"), leg.get("away_team"))
+        if not raw.get("fixture_teams") and official_start:
+            _t = _official_fixture_teams(gid, official_start)
+            if _t:
+                return "backfilled_teams_but_matchup_mismatch game=%s teams=%s" % (leg.get("game"), _t)
+            return "backfill_unavailable"
         return "final_clause source=%s start=%s official_start=%s teams=%s" % (
             evidence.get("source"), bool(start), bool(official_start), bool(raw.get("fixture_teams")))
     except Exception as exc:
