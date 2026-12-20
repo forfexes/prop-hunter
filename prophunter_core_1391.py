@@ -1408,7 +1408,7 @@ def enrich_gamelogs_fairprob(props: list) -> list:
             prev_used = 0
             # Thin early-season sample: pad (never replace) with the previous
             # regular season, clearly flagged. Preseason is never used.
-            if sport_label == "NBA" and 3 <= n_current < 15:
+            if sport_label in ("NBA", "NFL") and 3 <= n_current < 15:
                 from prop_hunter_form_windows import select_prev_season_rows
                 prev_rows = select_prev_season_rows(rows0, sport_label, reference, 15 - n_current)
                 prev_used = len(prev_rows)

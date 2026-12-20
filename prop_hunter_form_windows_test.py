@@ -258,3 +258,7 @@ test_ahl_alias_copies_do_not_turn_eight_games_into_l15()
 test_ahl_alias_duplicates_are_removed_before_limit()
 test_ahl_conflicting_observations_do_not_yield_a_verified_window()
 test_deduplication_is_scoped_to_exact_provider_and_athlete()
+
+# NFL: a full L15 needs previous-season regular-season games; preseason never counts.
+_nfl=[dict(league='NFL',game_id=str(i),game_date=d) for i,d in enumerate(['2025-08-10','2025-08-24','2025-09-07','2025-12-28','2026-01-04'])]
+assert [r['game_date'] for r in select_prev_season_rows(_nfl,'NFL','2026-12-20')]==['2026-01-04','2025-12-28','2025-09-07']
