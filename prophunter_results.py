@@ -604,6 +604,29 @@ def _combo_grade(leg, row):
     return None
 
 
+def _conflict_reason(leg, row, strict_fixture):
+    """Log-only: which exact guard turned a matched official row into a conflict."""
+    import math
+    if not row:
+        return "no_row"
+    status = _result_status(row)
+    if strict_fixture and not _late_official_fixture_verified(leg, row):
+        return "official_fixture_not_verified leg_ev=%s row_ev=%s leg_day=%s row_day=%s" % (
+            _result_context(leg)[1], _result_context(row)[1], _result_context(leg)[0], _result_context(row)[0])
+    if status == "void" and not _explicit_dnp(row):
+        return "void_without_explicit_dnp"
+    actual = _to_float(row.get("actual_value"))
+    if status in CLOSED and (actual is None or not math.isfinite(actual)):
+        return "actual_missing"
+    try:
+        if strict_fixture and status in CLOSED and (
+                {"won": "win", "lost": "loss"}.get(status, status) != _combo_grade(leg, row)):
+            return "grade_mismatch row=%s actual=%s line=%s side=%s" % (status, actual, _line_of_pick(leg), _explicit_combo_side(leg))
+    except Exception:
+        return "grade_check_failed"
+    return "other"
+
+
 def _combo_leg_result(leg, by_dedup, by_signature, *, strict_fixture):
     """Distinguish no new observation from a contradictory exact observation."""
     import math
@@ -1865,8 +1888,9 @@ def main() -> int:
                             _diag.append("ctx_none"); continue
                         _r, _st = _combo_leg_result(_c, combo_dedup, combo_signature,
                                                     strict_fixture=combo.get("type") != "ladder")
-                        _diag.append("row=%s/%s" % ("y" if _r else "n", _st))
-                    print("OPEN_COMBO day=%s id=%s type=%s legs=%s" % (day, str(combo.get("combo_id"))[:10], combo.get("type"), ",".join(_diag)), flush=True)
+                        _diag.append("row=%s/%s%s" % ("y" if _r else "n", _st,
+                            ("[" + _conflict_reason(_c, _r, combo.get("type") != "ladder") + "]") if _st == "conflict" else ""))
+                    print("OPEN_COMBO day=%s id=%s type=%s legs=%s" % (day, str(combo.get("combo_id"))[:10], combo.get("type"), " ; ".join(_diag)), flush=True)
                 except Exception as exc:  # diagnostics must never affect settlement
                     print("OPEN_COMBO_DIAG_FAILED %s" % type(exc).__name__, flush=True)
             if _settle_combo(combo, combo_dedup, combo_signature, context_picks=picks):
