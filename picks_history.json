@@ -528601,7 +528601,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.45487,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-15T13:09:59.898215+00:00",
         "dedup_key": "c81b839c2bdd70b50527d68d74c8d402a5b5a2e7",
         "combo_id": "11a32df996c22fb8",
@@ -528616,10 +528616,130 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-12-15",
-        "profit": null,
-        "status": "pending",
+        "profit": 0.0,
+        "status": "win",
         "actual_value": null,
-        "settlement_invalidated": true
+        "settlement_legs": [
+          {
+            "player": "Jarrett Allen",
+            "team": "",
+            "sport": "NBA",
+            "market": "Rebounds Over 7.5",
+            "direction": "over",
+            "point": 7.5,
+            "odds": 1.96,
+            "probability": 0.7167,
+            "bookmaker": "fanduel",
+            "game": "San Antonio Spurs @ Cleveland Cavaliers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-16",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 7.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 7.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 9.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 8.8
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 9.1333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Rocket Arena|Cleveland",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "fanduel",
+              "source": "fanduel_direct",
+              "quote_observed_at": "2026-12-15T13:01:43.310565+00:00"
+            },
+            "event_id": "36433829",
+            "commence_time": "2026-12-16 01:11:00+00:00",
+            "market_family": "rebounds",
+            "date": "2026-12-15",
+            "created_at": "2026-12-15T13:09:59.898215+00:00",
+            "result": "win",
+            "actual_value": 12
+          },
+          {
+            "player": "Julian Strawther",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 8.5",
+            "direction": "over",
+            "point": 8.5,
+            "odds": 1.94,
+            "probability": 0.6543,
+            "bookmaker": "fanduel",
+            "game": "Denver Nuggets @ Portland Trail Blazers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-16",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-12",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 8.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 8.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 11.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 11.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 11.8
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "fanduel",
+              "source": "fanduel_direct",
+              "quote_observed_at": "2026-12-15T13:01:43.440800+00:00"
+            },
+            "event_id": "36433830",
+            "commence_time": "2026-12-16 04:10:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-15",
+            "created_at": "2026-12-15T13:09:59.898215+00:00",
+            "result": "win",
+            "actual_value": 10
+          }
+        ]
       }
     ],
     "cards": [
@@ -530202,9 +530322,9 @@
               "actual_value": 10
             }
           ],
-          "result": "pending",
+          "result": "win",
           "actual_value": null,
-          "profit": null,
+          "profit": 0.0,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
@@ -530220,8 +530340,8 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🌐 PROP HUNTER PRO TIP — CROSS MIX — 15.12.2026\n\n🏟 MULTI-GAME\n• 2-Leg SAFE ACCA · Berechnete Gesamtquote @3.80\n  ├ Jarrett Allen Rebounds Over 7.5 @1.96\n  └ Julian Strawther Points Over 8.5 @1.94\n🌐 Cross-Game\nEinzelquoten multipliziert · keine Buchmacherquote\n\n@prophunter",
-        "settlement_updated_at": "2026-12-15T13:48:20.530148+00:00"
+        "settlement_text": "🌐 PROP HUNTER PRO TIP — CROSS MIX — 15.12.2026\n\n🏟 MULTI-GAME\n✅ 2-Leg SAFE ACCA · Berechnete Gesamtquote @3.80 · +0.00u\n  ├ Jarrett Allen Rebounds Over 7.5 @1.96\n  └ Julian Strawther Points Over 8.5 @1.94\n🌐 Cross-Game\nEinzelquoten multipliziert · keine Buchmacherquote\n\n🏁 Auswertung: 1✅ 0❌ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-20T10:32:41.884289+00:00"
       },
       {
         "created_at": "2026-12-15T15:32:38.990932+00:00",
@@ -540502,8 +540622,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T18:27:42.745813+00:00",
-            "result": "pending",
-            "actual_value": null
+            "result": "win",
+            "actual_value": 28
           },
           {
             "player": "Alperen Sengun",
@@ -540562,8 +540682,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T18:27:42.745813+00:00",
-            "result": "pending",
-            "actual_value": null
+            "result": "loss",
+            "actual_value": 15
           },
           {
             "player": "RJ Barrett",
@@ -540622,8 +540742,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T18:27:42.745813+00:00",
-            "result": "pending",
-            "actual_value": null
+            "result": "win",
+            "actual_value": 17
           }
         ],
         "odds": 4.7376,
@@ -540651,7 +540771,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.58991,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-16T18:27:42.745813+00:00",
         "dedup_key": "34d5a678a45633a886a626d1c0fe0176484ccd6a",
         "combo_id": "7692aacd1d342245",
@@ -540666,10 +540786,9 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-12-16",
-        "profit": null,
-        "status": "pending",
+        "profit": -0.0,
+        "status": "loss",
         "actual_value": null,
-        "settlement_invalidated": true,
         "settlement_legs": [
           {
             "player": "Zion Williamson",
@@ -540728,8 +540847,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T18:27:42.745813+00:00",
-            "result": "pending",
-            "actual_value": null
+            "result": "win",
+            "actual_value": 28
           },
           {
             "player": "Alperen Sengun",
@@ -540788,8 +540907,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T18:27:42.745813+00:00",
-            "result": "pending",
-            "actual_value": null
+            "result": "loss",
+            "actual_value": 15
           },
           {
             "player": "RJ Barrett",
@@ -540848,10 +540967,23 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T18:27:42.745813+00:00",
-            "result": "pending",
-            "actual_value": null
+            "result": "win",
+            "actual_value": 17
           }
-        ]
+        ],
+        "settlement_decisive_leg": {
+          "player": "Alperen Sengun",
+          "market": "Points Over 18.5",
+          "actual_value": 15,
+          "result_id": "7cbe713c5d34a3dce3896c40a60d63ce",
+          "official_game_id": "401910128",
+          "fixture": [
+            "2026-12-16",
+            "34774807"
+          ],
+          "side": "over",
+          "line": 18.5
+        }
       },
       {
         "type": "ladder",
@@ -541938,8 +542070,8 @@
             "market_family": "assists",
             "date": "2026-12-16",
             "created_at": "2026-12-16T23:26:15.080570+00:00",
-            "result": "pending",
-            "actual_value": null
+            "result": "loss",
+            "actual_value": 1
           },
           {
             "player": "Alperen Sengun",
@@ -541998,8 +542130,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T23:26:15.080570+00:00",
-            "result": "pending",
-            "actual_value": null
+            "result": "loss",
+            "actual_value": 15
           },
           {
             "player": "RJ Barrett",
@@ -542058,8 +542190,8 @@
             "market_family": "assists",
             "date": "2026-12-16",
             "created_at": "2026-12-16T23:26:15.080570+00:00",
-            "result": "pending",
-            "actual_value": null
+            "result": "loss",
+            "actual_value": 2
           }
         ],
         "odds": 4.3964,
@@ -542087,7 +542219,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.59847,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-16T23:26:15.080570+00:00",
         "dedup_key": "0f24b8dcaffda72c682555905bf83f4f9cc92b02",
         "combo_id": "4ca951e8fb475530",
@@ -542102,10 +542234,9 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-12-16",
-        "profit": null,
-        "status": "pending",
+        "profit": -0.0,
+        "status": "loss",
         "actual_value": null,
-        "settlement_invalidated": true,
         "settlement_legs": [
           {
             "player": "Saddiq Bey",
@@ -542164,8 +542295,8 @@
             "market_family": "assists",
             "date": "2026-12-16",
             "created_at": "2026-12-16T23:26:15.080570+00:00",
-            "result": "pending",
-            "actual_value": null
+            "result": "loss",
+            "actual_value": 1
           },
           {
             "player": "Alperen Sengun",
@@ -542224,8 +542355,8 @@
             "market_family": "points",
             "date": "2026-12-16",
             "created_at": "2026-12-16T23:26:15.080570+00:00",
-            "result": "pending",
-            "actual_value": null
+            "result": "loss",
+            "actual_value": 15
           },
           {
             "player": "RJ Barrett",
@@ -542284,10 +542415,23 @@
             "market_family": "assists",
             "date": "2026-12-16",
             "created_at": "2026-12-16T23:26:15.080570+00:00",
-            "result": "pending",
-            "actual_value": null
+            "result": "loss",
+            "actual_value": 2
           }
-        ]
+        ],
+        "settlement_decisive_leg": {
+          "player": "Saddiq Bey",
+          "market": "Assists Over 1.5",
+          "actual_value": 1,
+          "result_id": "1052785793194a9f98649be871db8828",
+          "official_game_id": "401910126",
+          "fixture": [
+            "2026-12-16",
+            "34774815"
+          ],
+          "side": "over",
+          "line": 1.5
+        }
       }
     ],
     "cards": [
@@ -551842,8 +551986,8 @@
               "market_family": "points",
               "date": "2026-12-16",
               "created_at": "2026-12-16T18:27:42.745813+00:00",
-              "result": "pending",
-              "actual_value": null
+              "result": "win",
+              "actual_value": 28
             },
             {
               "player": "Alperen Sengun",
@@ -551902,8 +552046,8 @@
               "market_family": "points",
               "date": "2026-12-16",
               "created_at": "2026-12-16T18:27:42.745813+00:00",
-              "result": "pending",
-              "actual_value": null
+              "result": "loss",
+              "actual_value": 15
             },
             {
               "player": "RJ Barrett",
@@ -551962,13 +552106,13 @@
               "market_family": "points",
               "date": "2026-12-16",
               "created_at": "2026-12-16T18:27:42.745813+00:00",
-              "result": "pending",
-              "actual_value": null
+              "result": "win",
+              "actual_value": 17
             }
           ],
-          "result": "pending",
+          "result": "loss",
           "actual_value": null,
-          "profit": null,
+          "profit": -0.0,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
@@ -551980,12 +552124,25 @@
           "confidence_score": null,
           "model_confidence": null,
           "picks": [],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "settlement_decisive_leg": {
+            "player": "Alperen Sengun",
+            "market": "Points Over 18.5",
+            "actual_value": 15,
+            "result_id": "7cbe713c5d34a3dce3896c40a60d63ce",
+            "official_game_id": "401910128",
+            "fixture": [
+              "2026-12-16",
+              "34774807"
+            ],
+            "side": "over",
+            "line": 18.5
+          }
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🌐 PROP HUNTER PRO TIP — CROSS MIX — 16.12.2026\n\n🏟 MULTI-GAME\n• 3-Leg SAFE ACCA · Berechnete Gesamtquote @4.74\n  ├ Zion Williamson Points Over 21.5 @1.91\n  ├ Alperen Sengun Points Over 18.5 @1.56\n  └ RJ Barrett Points Over 15.5 @1.59\n🌐 Cross-Game\nEinzelquoten multipliziert · keine Buchmacherquote\n\n@prophunter",
-        "settlement_updated_at": "2026-12-16T20:06:09.483767+00:00"
+        "settlement_text": "🌐 PROP HUNTER PRO TIP — CROSS MIX — 16.12.2026\n\n🏟 MULTI-GAME\n❌ 3-Leg SAFE ACCA · Berechnete Gesamtquote @4.74 · +0.00u\n  ├ Zion Williamson Points Over 21.5 @1.91\n  ├ Alperen Sengun Points Over 18.5 @1.56\n  └ RJ Barrett Points Over 15.5 @1.59\n🌐 Cross-Game\nEinzelquoten multipliziert · keine Buchmacherquote\n\n🏁 Auswertung: 0✅ 1❌ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-20T10:32:31.694417+00:00"
       },
       {
         "created_at": "2026-12-16T23:26:15.785343+00:00",
@@ -553469,8 +553626,8 @@
               "market_family": "assists",
               "date": "2026-12-16",
               "created_at": "2026-12-16T23:26:15.080570+00:00",
-              "result": "pending",
-              "actual_value": null
+              "result": "loss",
+              "actual_value": 1
             },
             {
               "player": "Alperen Sengun",
@@ -553529,8 +553686,8 @@
               "market_family": "points",
               "date": "2026-12-16",
               "created_at": "2026-12-16T23:26:15.080570+00:00",
-              "result": "pending",
-              "actual_value": null
+              "result": "loss",
+              "actual_value": 15
             },
             {
               "player": "RJ Barrett",
@@ -553589,13 +553746,13 @@
               "market_family": "assists",
               "date": "2026-12-16",
               "created_at": "2026-12-16T23:26:15.080570+00:00",
-              "result": "pending",
-              "actual_value": null
+              "result": "loss",
+              "actual_value": 2
             }
           ],
-          "result": "pending",
+          "result": "loss",
           "actual_value": null,
-          "profit": null,
+          "profit": -0.0,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
@@ -553607,12 +553764,25 @@
           "confidence_score": null,
           "model_confidence": null,
           "picks": [],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "settlement_decisive_leg": {
+            "player": "Saddiq Bey",
+            "market": "Assists Over 1.5",
+            "actual_value": 1,
+            "result_id": "1052785793194a9f98649be871db8828",
+            "official_game_id": "401910126",
+            "fixture": [
+              "2026-12-16",
+              "34774815"
+            ],
+            "side": "over",
+            "line": 1.5
+          }
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🌐 PROP HUNTER PRO TIP — CROSS MIX — 16.12.2026\n\n🏟 MULTI-GAME\n• 3-Leg SAFE ACCA · Berechnete Gesamtquote @4.40\n  ├ Saddiq Bey Assists Over 1.5 @1.83\n  ├ Alperen Sengun Points Over 18.5 @1.56\n  └ RJ Barrett Assists Over 2.5 @1.54\n🌐 Cross-Game\nEinzelquoten multipliziert · keine Buchmacherquote\n\n@prophunter",
-        "settlement_updated_at": "2026-12-16T23:55:08.723404+00:00"
+        "settlement_text": "🌐 PROP HUNTER PRO TIP — CROSS MIX — 16.12.2026\n\n🏟 MULTI-GAME\n❌ 3-Leg SAFE ACCA · Berechnete Gesamtquote @4.40 · +0.00u\n  ├ Saddiq Bey Assists Over 1.5 @1.83\n  ├ Alperen Sengun Points Over 18.5 @1.56\n  └ RJ Barrett Assists Over 2.5 @1.54\n🌐 Cross-Game\nEinzelquoten multipliziert · keine Buchmacherquote\n\n🏁 Auswertung: 0✅ 1❌ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-20T10:32:36.286820+00:00"
       }
     ]
   },
