@@ -18,5 +18,7 @@ def test_unproven_or_other_markets_keep_default_cap():
     assert not B._milestone_over_proven(prop(hits=8))                 # 53% < 60%
     assert not B._milestone_over_proven(prop(hits=3, n=3))            # tiny sample
     assert not B._milestone_over_proven(prop(line=8.5))               # other line
-    assert not B._milestone_over_proven(prop("Points Over 20.5", 20.5, 12, 15, 20.5))
+    assert B._milestone_over_proven(prop("Points Over 20.5", 20.5, 12, 15, 20.5))  # points milestones now covered
+    assert not B._milestone_over_proven(prop("Points Over 20.5", 20.5, 8, 15, 20.5))
+    assert not B._milestone_over_proven(prop("Total Bases Over 1.5", 1.5, 12, 15, 1.5))
     assert not B._milestone_over_proven(prop(direction="under"))
