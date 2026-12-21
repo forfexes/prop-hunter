@@ -16,7 +16,7 @@ def _normalise(row,source):
         clean=sanitize_row(out)
         # 22bet's parser already captured the timestamp of this exact
         # observed book outcome. Store it separately from DB ingestion time.
-        if clean and clean.get("source") == "22bet_linefeed":
+        if clean and clean.get("source") in ("22bet_linefeed","megapari_linefeed","betandyou_linefeed"):
             observed=captured_22bet_quote(clean,direct_payload=True)
             if observed:
                 clean["snapshot_ts"]=observed
@@ -102,6 +102,8 @@ def _direct_jobs(sports):
                                  lambda: bet22all.fetch_22bet_all(
                                      max_events_per_sport=int(os.getenv('PH_22BET_ALL_MAX_EVENTS','3')))))
                     break  # fetch_22bet_all sweeps all sports itself; schedule once
+        for _book in bet22all.group_hosts():
+            jobs.append((f'{_book}_all',lambda b=_book:bet22all.fetch_group_all(b,max_events_per_sport=int(os.getenv('PH_22BET_ALL_MAX_EVENTS','3')))))
     except Exception as exc:warn(f'22bet all-sport adapter unavailable: {exc}')
     try:
         import prop_hunter_sgo as sgo

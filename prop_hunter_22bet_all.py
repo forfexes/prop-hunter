@@ -39,7 +39,38 @@ def _retry_game(host, gid, tries=2):
     return payload
 
 
-def fetch_22bet_all(max_events_per_sport=3):
+GROUP_HOSTS = {
+    "megapari": "https://megapari.com/service-api/LineFeed",
+    "betandyou": "https://betandyou.com/service-api/LineFeed",
+}
+
+
+def group_hosts():
+    """Same 1xBet-platform LineFeed: 22bet is the reference, Megapari/BetAndYou share it."""
+    raw = os.getenv("PH_XBET_GROUP", "")
+    if not raw.strip():
+        return dict(GROUP_HOSTS)
+    out = {}
+    for part in raw.split(","):
+        name, _, host = part.partition("=")
+        if name.strip() and host.strip():
+            out[name.strip().lower()] = host.strip().rstrip("/")
+    return out
+
+
+def fetch_group_all(book, max_events_per_sport=3):
+    host = group_hosts().get(str(book).lower())
+    if not host:
+        return []
+    rows = fetch_22bet_all(max_events_per_sport, host=host)
+    for r in rows:
+        r["bookmaker"] = book
+        r["source"] = f"{book}_linefeed"
+    return rows
+
+
+def fetch_22bet_all(max_events_per_sport=3, host=None):
+    HOST_ = host or HOST
     if not configured():
         return []
     cap = max(1, min(int(os.getenv("PH_22BET_ALL_MAX_EVENTS", str(max_events_per_sport))), 8))
@@ -52,7 +83,7 @@ def fetch_22bet_all(max_events_per_sport=3):
         if not sid:
             continue
         try:
-            events = _list_events(HOST, sid)
+            events = _list_events(HOST_, sid)
         except Exception:
             continue
         candidates = [e for e in events if isinstance(e, dict) and _league_ok(sport, e)]
@@ -60,7 +91,7 @@ def fetch_22bet_all(max_events_per_sport=3):
             eid = ev.get("I") or ev.get("CI")
             if not eid:
                 continue
-            payload = _retry_game(HOST, eid)
+            payload = _retry_game(HOST_, eid)
             val = (payload or {}).get("Value") if isinstance(payload, dict) else None
             if not isinstance(val, dict):
                 continue
@@ -74,9 +105,9 @@ def fetch_22bet_all(max_events_per_sport=3):
                 sid2 = sub.get("CI") or sub.get("I")
                 if not sid2:
                     continue
-                sub_payload = _retry_game(HOST, sid2)
+                sub_payload = _retry_game(HOST_, sid2)
                 try:
-                    rows.extend(parse_players_stats(sub_payload, ev, sport, HOST))
+                    rows.extend(parse_players_stats(sub_payload, ev, sport, HOST_))
                 except Exception:
                     pass
                 seen_sub += 1
