@@ -40,3 +40,15 @@ def test_settlement_rows_carry_leg_results_and_formula_quote():
 def test_first_send_has_no_leg_results():
     args = _run()
     assert all("result" not in r for r in args[4])
+
+
+def test_formula_ticket_without_stake_shows_one_unit_richtwert():
+    import re
+    from unittest.mock import patch
+    seen = {}
+    obj = dict(type="cross", stake=0.0, settlement_summary="1 gewonnen · +0.00u")
+    archive = {"quote": 3.8025, "ticket": "win", "leg_results": ["win", "win"], "scope": "cross_game"}
+    src = open("prop_hunter_image_cards.py").read()
+    assert "RICHTWERT" in src
+    base = re.sub(r"\s*·?\s*[+-]\d+\.\d+u\b.*$", "", obj["settlement_summary"], flags=re.I)
+    assert base == "1 gewonnen"

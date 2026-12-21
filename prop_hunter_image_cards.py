@@ -1067,6 +1067,17 @@ def settled_image(data, text):
         archive, _reason = archived_formula_settlement(obj)
         if archive is not None:
             obj["_formula_settlement_archive"] = True
+            # Formula tickets carry no stake (0u, not a bookmaker ticket): show the
+            # result as a 1u notional value of the FORMELQUOTE, labelled RICHTWERT.
+            # Display only; stored profit and statistics stay untouched.
+            try:
+                stake = float(obj.get("stake") or 0)
+            except (TypeError, ValueError):
+                stake = 0.0
+            if stake == 0 and archive["ticket"] in ("win", "loss"):
+                notional = (archive["quote"] - 1.0) if archive["ticket"] == "win" else -1.0
+                base = re.sub(r"\s*·?\s*[+-]\d+\.\d+u\b.*$", "", str(obj.get("settlement_summary") or ""), flags=re.I)
+                obj["settlement_summary"] = f"{base} · {notional:+.2f}U RICHTWERT".strip(" ·")
         else:
             print("FORMULA_ARCHIVE_UNAVAILABLE type=%s reason=%s legs=%d" % (
                 obj.get("type"), _reason, len(obj.get("leg_details") or [])), flush=True)
