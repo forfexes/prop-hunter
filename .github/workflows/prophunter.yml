@@ -161,6 +161,7 @@ jobs:
           PH_22BET_ENABLED: '1'
           PH_22BET_NFL_ENABLED: '1'
           PH_22BET_ALL_ENABLED: '1'
+          PH_PUBLISH_BOOKS: '22bet,1xbet'
           PH_1XBET_MAX_EVENTS: '2'
           PH_1XBET_TIMEOUT: '4'
           PH_SGO_MAX_EVENTS: '4'
@@ -262,6 +263,7 @@ jobs:
           PH_22BET_ENABLED: '1'
           PH_22BET_NFL_ENABLED: '1'
           PH_22BET_ALL_ENABLED: '1'
+          PH_PUBLISH_BOOKS: '22bet,1xbet'
           PH_ESTIMATED_SAME_GAME_BUILDERS: '0'  # no calculated bookmaker tickets in live Telegram
           PH_FLAT_SINGLE_STAKE: '1.0'
           PH_SGO_DIRECT: '0'

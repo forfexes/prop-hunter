@@ -157,7 +157,8 @@ def _coverage(rows,sport):
 def collect(sport_filter=None,mode='fast'):
     sports=[sport_filter.upper()] if sport_filter else list(SPORTS);sports=[s for s in sports if s in {'MLB','NBA','WNBA','NFL','NHL','NCAAB','NCAAF','EUROLEAGUE'}];max_cache_age=8 if mode=='fast' else 30;all_rows=[];audits=[]
     row_target=max(1,int(os.getenv('PH_DIRECT_ROWS_PER_SPORT_TARGET','50')));book_target=max(1,int(os.getenv('PH_DIRECT_BOOK_TARGET','5')));pair_target=max(1,int(os.getenv('PH_DIRECT_PAIR_TARGET','15')));source_budget=max(30,int(os.getenv('PH_SOURCE_BUDGET_SEC','165')));started=time.monotonic()
-    fallback_prefixes=('1xbet_','sportsgameodds_','opticodds_','oddspapi_','parlayapi_','propline_','oddsapi_io_')
+    _pub_books={x.strip().lower() for x in os.getenv('PH_PUBLISH_BOOKS','').split(',') if x.strip()}
+    fallback_prefixes=(() if _pub_books else ('1xbet_',))+('sportsgameodds_','opticodds_','oddspapi_','parlayapi_','propline_','oddsapi_io_')
     for source,fn in _direct_jobs(sports):
         if time.monotonic()-started>source_budget:
             audits.append(_audit('source_budget','budget_exhausted',[],time.monotonic()-started,f'budget={source_budget}s'));print(f'source budget exhausted after {source_budget}s',flush=True);break
@@ -180,6 +181,11 @@ def collect(sport_filter=None,mode='fast'):
         from prop_hunter_market_consensus import enrich as _enrich
         rows=_enrich(rows)
     except Exception as exc:warn(f'market consensus skipped: {exc}')
+    if _pub_books:
+        # Veroeffentlichte Quoten nur von der 1xBet-Gruppe (1xbet/22bet/...). Die uebrigen
+        # Buecher haben die Konsensus-Felder oben bereits geliefert und fallen jetzt weg.
+        before=len(rows);rows=[r for r in rows if str(r.get('bookmaker') or '').lower() in _pub_books]
+        print(f'PH_PUBLISH_BOOKS={sorted(_pub_books)}: {len(rows)}/{before} rows kept',flush=True)
     safe_json_write(OUT_FILE,rows);safe_json_write('prop_hunter_source_health.json',audits);_upsert_chunks('prop_hunter_prop_snapshots',_snapshot_rows_for_db(rows),conflict='snapshot_id',size=200)
     audit_db=[{'source_name':a.get('item_key'),'sport':','.join((a.get('payload') or {}).get('sports',[])),'check_type':'source_health','status':a.get('status'),'message':a.get('message'),'latency_ms':int(float((a.get('payload') or {}).get('elapsed_s',0))*1000),'raw':a.get('payload') or {}} for a in audits];_upsert_chunks('prop_hunter_source_audit',audit_db,conflict=None,size=100);persist_registry();print(f'ALL SOURCES 13.10.1: {len(rows)} unique rows from {len(audits)} checks',flush=True);return rows
 
