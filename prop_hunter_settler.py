@@ -341,6 +341,25 @@ def _strict_fixture_matchup(pick, raw_log) -> bool:
                 "los angeles clippers": ("LA", "LAC"),
                 "la clippers": ("LA", "LAC"),
                 "los angeles lakers": ("LA", "LAL"),
+                # Book vs ESPN abbreviation differences (reporter-only, both
+                # teams must still match separately, so no loosening of identity).
+                "washington wizards": ("WAS", "WSH"),
+                "washington capitals": ("WAS", "WSH"),
+                "washington commanders": ("WAS", "WSH"),
+                "golden state warriors": ("GS", "GSW"),
+                "new york knicks": ("NY", "NYK"),
+                "new york jets": ("NYJ", "NY"),
+                "new york giants": ("NYG", "NY"),
+                "brooklyn nets": ("BKN", "BK"),
+                "phoenix suns": ("PHX", "PHO"),
+                "charlotte hornets": ("CHA", "CHO"),
+                "tampa bay lightning": ("TB", "TBL"),
+                "los angeles rams": ("LA", "LAR"),
+                "los angeles kings": ("LA", "LAK"),
+                "new jersey devils": ("NJ", "NJD"),
+                "san jose sharks": ("SJ", "SJS"),
+                "vegas golden knights": ("VGK", "VEG", "LV"),
+                "montreal canadiens": ("MTL", "MON"),
             }
             names.update(norm_name(f"{short} {nickname}") for short in
                          alternate.get(norm_name(team[0]), ()))
