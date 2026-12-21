@@ -243,11 +243,31 @@ def _milestone_over_proven(prop: Any) -> bool:
     return hits / games >= 0.60 and _wilson_l15_lower_bound(int(hits), int(games)) >= 0.45
 
 
+def _price_contradicts_l15(prop: Any, odds: float) -> bool:
+    """A price far longer than the exact-line L15 hit rate allows is a market mismatch.
+
+    Example: Doncic Over 5.5 Points hit 15/15 but priced 2.75 (implied 36%) means the
+    feed row belongs to another market (period/alt line), not a real full-game price.
+    """
+    if _direction(prop) != "over" or _is_hr(prop) or odds <= 1.01:
+        return False
+    feats = _features(prop)
+    point = _point(prop)
+    line = to_float(feats.get("gamelog_l15_line"))
+    hits = to_float(feats.get("gamelog_l15_hits"))
+    games = to_float(feats.get("gamelog_l15_n"))
+    if None in (point, line, hits, games) or not games or abs(float(point) - float(line)) > 1e-9:
+        return False
+    return hits / games - 1.0 / odds > float(os.getenv("PH_L15_PRICE_GAP", "0.35"))
+
+
 def _candidate_from_prop(prop: Any, PickCls: Any) -> Optional[Any]:
     """Create a positive-EV candidate only from a verified bookmaker row."""
     probability = _candidate_probability(prop)
     odds = _odds(prop)
     if probability is None or odds <= 1.01:
+        return None
+    if _price_contradicts_l15(prop, odds):
         return None
 
     edge = probability * odds - 1.0
