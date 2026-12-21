@@ -23,3 +23,12 @@ def test_bovada_period_markets_skipped():
                {"description": "Total Points 1st Quarter - Luka Doncic", "outcomes": [{"description": "Over", "price": {"handicap": "5.5", "american": "+175"}}]},
                {"description": "Total Points 2nd Half - Luka Doncic", "outcomes": [{"description": "Over", "price": {"handicap": "12.5", "american": "-110"}}]}]}]}]
     assert K.parse_bovada_events(ev, "NBA") == []
+
+
+def test_two_way_filter_drops_lone_and_insane_pairs():
+    import prop_hunter_keyless_books as K
+    def row(d, odds, line=20.5, player="A"):
+        return dict(event_id="1", player_name=player, market="points", line=line, direction=d, odds_decimal=odds)
+    rows = [row("over", 1.91), row("under", 1.91), row("over", 2.75, 5.5), row("over", 1.95, 0.5, "B"), row("under", 1.05, 0.5, "B")]
+    kept = K._two_way_only(rows)
+    assert {(r["player_name"], r["line"]) for r in kept} == {("A", 20.5)}
