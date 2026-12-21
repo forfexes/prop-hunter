@@ -524,7 +524,7 @@ def render_list(kind, title, subtitle, teams, rows, footer="", settlement="OFFEN
         _teams(im, teams, 342 if dense else 380, 105 if dense else 135)
         _when(im, subtitle, 448 if dense else 502)
         top = 530 if dense else 590
-    total = re.search(r"\b(Quote|Berechnet|FORMEL-QA|FORMELQUOTE)\s+(?:~\s+)?(\d+(?:[.,]\d+)?)", str(footer or ""), re.I)
+    total = re.search(r"\b(Quote|Berechnet|FORMEL-QA|FORMELQUOTE)\s+(?:[~≈]\s+)?(\d+(?:[.,]\d+)?)", str(footer or ""), re.I)
     bottom = 1190 if total or cross else 1250
     rh = min(130, (bottom - top) // n)
     for i, r in enumerate(rows):
@@ -562,7 +562,7 @@ def render_list(kind, title, subtitle, teams, rows, footer="", settlement="OFFEN
         dd = ImageDraw.Draw(im)
         _text(dd, (70, 1240), "GESAMTQUOTE" if real else ("FORMELQUOTE" if formula_live or cross else "BERECHNET"), 300, 30, WHITE, "lm")
         formula_qa = bool(total and total.group(1).lower() == "formel-qa" and settlement == "QA ONLY")
-        shown = ("~ " if formula_live and "~" in total.group(0) else "") + f"{float(total.group(2).replace(',', '.')):.2f}" if total and (not cross or formula_live or formula_qa) else "—"
+        shown = ("~ " if formula_live and re.search(r"[~≈]", total.group(0)) else "") + f"{float(total.group(2).replace(',', '.')):.2f}" if total and (not cross or formula_live or formula_qa) else "—"
         _text(dd, (1010, 1240), shown, 240, 48, GOLD, "rm")
         if not real:
             _text(dd, (540, 1240), "KEINE BUCHMACHERQUOTE" if (formula_live or cross) and not formula_qa else "KEINE BOOKIE-QUOTE", 470, 23, CYAN)
