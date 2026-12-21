@@ -148,6 +148,36 @@ def _direct_jobs(sports):
         for sport in active:jobs.append((f'prizepicks_{sport.lower()}',lambda s=sport:ppud.fetch_prizepicks(s)))
     return jobs
 
+def _main_lines_only(rows):
+    """Per book/event/player/market keep only the MAIN line, never alt/low lines.
+
+    With an Over/Under pair on several lines, the main line is the one whose Over
+    implied probability is closest to 50%. A line seen with only one side is kept only
+    if its Over price is near-even (1.50-2.60); a long-priced low line (e.g. Over 5.5
+    at 2.75) is a mislabeled market, not the main line.
+    """
+    groups={}
+    for r in rows:
+        key=(r.get('bookmaker'),r.get('event_id') or r.get('source_event_id'),r.get('player_name'),r.get('market_key') or r.get('market'))
+        groups.setdefault(key,[]).append(r)
+    keep=[]
+    for items in groups.values():
+        by_line={}
+        for r in items:
+            by_line.setdefault(r.get('line'),{})[str(r.get('direction'))]=r
+        paired={ln:sd for ln,sd in by_line.items() if 'over' in sd and 'under' in sd}
+        if paired:
+            def dist(ln):
+                o=to_float(paired[ln]['over'].get('odds_decimal')) or 0
+                return abs((1/o if o>1 else 1)-0.5)
+            best=min(paired,key=dist);keep+=list(paired[best].values())
+            continue
+        for ln,sd in by_line.items():
+            for r in sd.values():
+                o=to_float(r.get('odds_decimal')) or 0
+                if str(r.get('direction'))=='over' and 1.50<=o<=2.60:keep.append(r)
+    return keep
+
 def _coverage(rows,sport):
     sport=str(sport or '').upper();priced=[r for r in rows if str(r.get('sport') or r.get('league') or '').upper()==sport and (to_float(r.get('odds_decimal')) or 0)>1];books={str(r.get('bookmaker') or r.get('source') or '').lower() for r in priced};pairs={}
     for r in priced:
@@ -186,7 +216,7 @@ def collect(sport_filter=None,mode='fast'):
     if _pub_books:
         # Veroeffentlichte Quoten nur von der 1xBet-Gruppe (1xbet/22bet/...). Die uebrigen
         # Buecher haben die Konsensus-Felder oben bereits geliefert und fallen jetzt weg.
-        before=len(rows);rows=[r for r in rows if str(r.get('bookmaker') or '').lower() in _pub_books]
+        before=len(rows);rows=_main_lines_only([r for r in rows if str(r.get('bookmaker') or '').lower() in _pub_books])
         print(f'PH_PUBLISH_BOOKS={sorted(_pub_books)}: {len(rows)}/{before} rows kept',flush=True)
     safe_json_write(OUT_FILE,rows);safe_json_write('prop_hunter_source_health.json',audits);_upsert_chunks('prop_hunter_prop_snapshots',_snapshot_rows_for_db(rows),conflict='snapshot_id',size=200)
     audit_db=[{'source_name':a.get('item_key'),'sport':','.join((a.get('payload') or {}).get('sports',[])),'check_type':'source_health','status':a.get('status'),'message':a.get('message'),'latency_ms':int(float((a.get('payload') or {}).get('elapsed_s',0))*1000),'raw':a.get('payload') or {}} for a in audits];_upsert_chunks('prop_hunter_source_audit',audit_db,conflict=None,size=100);persist_registry();print(f'ALL SOURCES 13.10.1: {len(rows)} unique rows from {len(audits)} checks',flush=True);return rows

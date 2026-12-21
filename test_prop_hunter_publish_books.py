@@ -17,3 +17,15 @@ def test_only_publish_books_survive():
          patch.object(O, "_snapshot_rows_for_db", return_value=[]):
         out = O.collect("NBA", mode="fast")
     assert {r["bookmaker"] for r in out} == {"22bet", "1xbet"}
+
+
+def test_main_line_only_drops_low_alt_lines():
+    def r(d, odds, line, player="A"):
+        return dict(bookmaker="22bet", event_id="1", player_name=player, market="points", direction=d, line=line, odds_decimal=odds)
+    rows = [r("over", 1.9, 25.5), r("under", 1.9, 25.5),      # main line
+            r("over", 1.1, 15.5), r("under", 6.0, 15.5),      # low alt pair
+            r("over", 2.75, 5.5, "B"),                         # lone long price
+            r("over", 1.85, 20.5, "C")]                        # lone near-even
+    kept = O._main_lines_only(rows)
+    assert sorted((x["player_name"], x["line"], x["direction"]) for x in kept) == [
+        ("A", 25.5, "over"), ("A", 25.5, "under"), ("C", 20.5, "over")]
