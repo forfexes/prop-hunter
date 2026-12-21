@@ -211,6 +211,7 @@ def parse_bovada_events(events,sport):
             for m in dg.get("markets") or []:
                 desc=str(m.get("description") or "") if isinstance(m,dict) else ""
                 if " - " not in desc:continue
+                if re.search(r"\b(1st|2nd|3rd|4th|first|second|third|fourth|quarter|half|period|inning|milestone)\b",desc,re.I):continue  # nur Vollspiel-Maerkte
                 base,player=desc.split(" - ",1);player=re.sub(r"\s*\([^)]*\)\s*$","",player).strip();mk=_mk(base)
                 for o in m.get("outcomes") or []:
                     lab=str(o.get("description") or "");low=lab.lower();side="over" if low=="yes" or low.startswith("over") else "under" if low=="no" or low.startswith("under") else ""
