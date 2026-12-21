@@ -218,7 +218,25 @@ def parse_bovada_events(events,sport):
                     if not side:continue
                     price=o.get("price") or {}; row=_safe({"source":"bovada_direct","bookmaker":"bovada","sport":sport,"league":sport,"source_event_id":eid,"event_id":eid,"commence_time":_iso(ev.get("startTime")),"home_team":home,"away_team":away,"player_name":player,"market":mk,"market_key":mk,"direction":side,"line":_f(price.get("handicap")) if isinstance(price,dict) else None,"odds_decimal":_dec(price.get("american")) if isinstance(price,dict) else None,"selection":lab,"raw":{"market_name":desc}})
                     if row:out.append(row)
-    return out
+    return _two_way_only(out)
+def _two_way_only(rows):
+    """Keep only Over/Under pairs on the same line with a sane overround (1.00-1.20).
+
+    A lone side, or a pair whose implied probabilities sum outside that band, is a
+    mislabeled/alt/period price and must never become a published quote.
+    """
+    groups={}
+    for r in rows:
+        key=(r.get("event_id"),r.get("player_name"),r.get("market"),r.get("line"))
+        groups.setdefault(key,{})[r.get("direction")]=r
+    keep=[]
+    for sides in groups.values():
+        o,u=sides.get("over"),sides.get("under")
+        if not o or not u:continue
+        try:total=1/float(o["odds_decimal"])+1/float(u["odds_decimal"])
+        except (TypeError,ValueError,ZeroDivisionError):continue
+        if 1.0<=total<=1.20:keep+=[o,u]
+    return keep
 def fetch_bovada_props(sport):
     sport=str(sport or "").upper();path=BOV_PATH.get(sport)
     if not ENABLED or "bovada" not in BOOKS or not path:return []
