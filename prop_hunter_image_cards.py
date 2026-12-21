@@ -836,7 +836,7 @@ def build_for_pick(pick: Any, *, formula_preview=False) -> Optional[bytes]:
             # This never applies to a first send (no such flag is set there).
             from prop_hunter_combo_prices import archived_formula_settlement
             archive, reason = archived_formula_settlement(pick)
-            if archive is None or not league or league[1] != "nba" or not formula_card_enabled(league):
+            if archive is None or not league or league[1] not in ("nba", "nfl") or not formula_card_enabled(league):
                 print("FORMULA_SETTLEMENT_BLOCKED reason=%s" % (reason or "nba_formula_cards_disabled"), flush=True)
                 return None
             settlement_quote = formula_quote = archive["quote"]
@@ -868,9 +868,12 @@ def build_for_pick(pick: Any, *, formula_preview=False) -> Optional[bytes]:
                 from prop_hunter_nfl_cards import render_nfl_pick as render_pick
             else:
                 from prop_hunter_nhl_cards import render_nhl_pick as render_pick
-            if settlement_quote is not None:
-                print("FORMULA_SETTLEMENT_BLOCKED reason=nba_only", flush=True)
+            if settlement_quote is not None and league[1] != "nfl":
+                print("FORMULA_SETTLEMENT_BLOCKED reason=nba_nfl_only", flush=True)
                 return None
+            if settlement_quote is not None:
+                return render_pick(pick, details, sys.modules[__name__], formula_quote=formula_quote,
+                                   settlement_legs=archive["leg_results"])
             return render_pick(pick, details, sys.modules[__name__], formula_quote=formula_quote)
         # Fail before any ESPN network/image fetch for sports without approved masters.
         # Other sports remain text-only until their own premium masters are approved.
