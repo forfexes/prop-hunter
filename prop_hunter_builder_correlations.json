@@ -706,12 +706,12 @@
       "raw_ratio": 0.6
     },
     "NBA:points:under|NBA:points:under": {
-      "factor": 0.8649,
-      "n": 641,
-      "both_wins": 226,
-      "observed_joint": 0.35257,
-      "expected_joint": 0.40766,
-      "raw_ratio": 0.8649
+      "factor": 0.8746,
+      "n": 646,
+      "both_wins": 231,
+      "observed_joint": 0.35759,
+      "expected_joint": 0.40886,
+      "raw_ratio": 0.8746
     },
     "NBA:rebounds:under|NBA:rebounds:under": {
       "factor": 1.12,
@@ -1290,11 +1290,11 @@
       "raw_ratio": 1.35
     },
     "NFL:rushing_yards:under|NFL:rushing_yards:under": {
-      "factor": 0.9556,
-      "n": 16,
+      "factor": 0.8556,
+      "n": 34,
       "both_wins": 2,
-      "observed_joint": 0.125,
-      "expected_joint": 0.28114,
+      "observed_joint": 0.05882,
+      "expected_joint": 0.40452,
       "raw_ratio": 0.6
     },
     "NFL:30+_receiving_yards:over|NFL:40+_receiving_yards:over": {
@@ -1602,11 +1602,11 @@
       "raw_ratio": 0.6
     },
     "NFL:receiving_yards:under|NFL:receiving_yards:under": {
-      "factor": 1.0,
-      "n": 3,
-      "both_wins": 0,
-      "observed_joint": 0.0,
-      "expected_joint": 0.16112,
+      "factor": 0.9944,
+      "n": 9,
+      "both_wins": 1,
+      "observed_joint": 0.11111,
+      "expected_joint": 0.37883,
       "raw_ratio": 0.6
     },
     "NBA:13+_points:over|NBA:15+_points:over": {
@@ -1690,12 +1690,12 @@
       "raw_ratio": 0.6
     },
     "NBA:points:over|NBA:points:over": {
-      "factor": 0.9358,
-      "n": 42,
-      "both_wins": 23,
-      "observed_joint": 0.54762,
-      "expected_joint": 0.63378,
-      "raw_ratio": 0.864
+      "factor": 0.954,
+      "n": 45,
+      "both_wins": 26,
+      "observed_joint": 0.57778,
+      "expected_joint": 0.63459,
+      "raw_ratio": 0.9105
     },
     "NBA:points:over|NBA:rebounds:over": {
       "factor": 0.8667,
@@ -1752,8 +1752,128 @@
       "observed_joint": 0.16667,
       "expected_joint": 0.61984,
       "raw_ratio": 0.6
+    },
+    "NFL:receiving_yards:over|NFL:rushing_yards:over": {
+      "factor": 1.0583,
+      "n": 20,
+      "both_wins": 20,
+      "observed_joint": 1.0,
+      "expected_joint": 0.7396,
+      "raw_ratio": 1.35
+    },
+    "NFL:receiving_yards:over|NFL:receiving_yards:over": {
+      "factor": 1.0778,
+      "n": 24,
+      "both_wins": 24,
+      "observed_joint": 1.0,
+      "expected_joint": 0.7396,
+      "raw_ratio": 1.35
+    },
+    "NFL:rushing_yards:over|NFL:rushing_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 1,
+      "observed_joint": 1.0,
+      "expected_joint": 0.7396,
+      "raw_ratio": 1.35
+    },
+    "NFL:249+_passing_yards:over|NFL:46+_passing_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.55152,
+      "raw_ratio": 0.6
+    },
+    "NFL:269+_passing_yards:over|NFL:46+_passing_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.43103,
+      "raw_ratio": 0.6
+    },
+    "NFL:271+_passing_yards:over|NFL:46+_passing_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.37487,
+      "raw_ratio": 0.6
+    },
+    "NFL:249+_passing_yards:over|NFL:269+_passing_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.32142,
+      "raw_ratio": 0.6
+    },
+    "NFL:249+_passing_yards:over|NFL:271+_passing_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.27954,
+      "raw_ratio": 0.6
+    },
+    "NFL:269+_passing_yards:over|NFL:271+_passing_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.21847,
+      "raw_ratio": 0.6
+    },
+    "NFL:37+_rushing_yards:over|NFL:6+_rushing_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.61722,
+      "raw_ratio": 0.6
+    },
+    "NFL:38+_rushing_yards:over|NFL:6+_rushing_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.61722,
+      "raw_ratio": 0.6
+    },
+    "NFL:43+_rushing_yards:over|NFL:6+_rushing_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.48977,
+      "raw_ratio": 0.6
+    },
+    "NFL:37+_rushing_yards:over|NFL:38+_rushing_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.51509,
+      "raw_ratio": 0.6
+    },
+    "NFL:37+_rushing_yards:over|NFL:43+_rushing_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.40873,
+      "raw_ratio": 0.6
+    },
+    "NFL:38+_rushing_yards:over|NFL:43+_rushing_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.40873,
+      "raw_ratio": 0.6
     }
   },
   "profiles": {},
-  "updated_at": "2026-12-20T21:13:34.664197+00:00"
+  "updated_at": "2026-12-21T08:29:31.617949+00:00"
 }
