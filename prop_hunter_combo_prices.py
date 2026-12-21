@@ -234,7 +234,8 @@ def _formula_datetime(raw):
 
 def captured_22bet_quote(row, *, direct_payload=False):
     """Return a captured receipt timestamp for this exact, uncached observed offer."""
-    if (value(row,"source") != "22bet_linefeed" or value(row,"bookmaker") != "22bet"
+    book = value(row,"bookmaker")
+    if (book not in ("22bet", "megapari", "betandyou") or value(row,"source") != f"{book}_linefeed"
             or value(row,"odds_observed") is not True or not value(row,"source_event_id")
             or value(row,"cache_fallback") is True):
         return None
