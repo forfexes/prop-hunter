@@ -206,7 +206,7 @@ def _legacy_render_nfl_pick(pick, details, cards, *, formula_quote=None):
     return output.getvalue()
 
 
-def render_nfl_pick(pick, details, cards, *, formula_quote=None):
+def render_nfl_pick(pick, details, cards, *, formula_quote=None, settlement_legs=None):
     """Validate with the strict legacy path, then draw on the shared master design."""
     legacy = _legacy_render_nfl_pick(pick, details, cards, formula_quote=formula_quote)
     import prop_hunter_master_sports as S
@@ -263,12 +263,18 @@ def render_nfl_pick(pick, details, cards, *, formula_quote=None):
         key = (name, teams_for_leg)
         if key not in portraits:
             portraits[key] = _fixture_portrait(name, teams_for_leg, cards)
-        rows.append(dict(name=name, label=cards._label(d), odds=d["odds"],
-                         photo=portraits[key], form=cards._form_text(d.get("features") or {})))
+        row = dict(name=name, label=cards._label(d), odds=d["odds"],
+                   photo=portraits[key], form=cards._form_text(d.get("features") or {}))
+        if settlement_legs is not None:
+            # Archived formula settlement: each leg shows its own verified result.
+            row["result"] = cards._result_text(d) or "OFFEN"
+        rows.append(row)
     teams = team_pair(pick.game) if mk == "builder" else []
     prefix = "≈ " if mk == "builder" else ""
     footer = (f"FORMELQUOTE {prefix}{formula_quote:.2f} · KEINE BUCHMACHERQUOTE"
               if formula_quote is not None else f"Quote {float(pick.odds):.2f}")
+    if settlement_legs is not None:
+        return S.render("nfl", mk, subtitle, teams, rows, footer, result)
     return S.render("nfl", mk, subtitle, teams, rows, footer,
                     "NUR RICHTWERT" if formula_quote is not None and mk == "builder" else
                     "KEIN BUCHMACHER-TICKET" if formula_quote is not None and mk != "cross" else result)
