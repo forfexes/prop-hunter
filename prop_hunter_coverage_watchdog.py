@@ -30,7 +30,7 @@ def main():
     rows=select_rows("prop_hunter_prop_snapshots", limit=15000,
                      columns="created_at,sport,league,source,bookmaker,market_key,market",
                      minimums={"created_at":cutoff.isoformat()}, order_by="snapshot_id",
-                     strict=True)
+                     strict=True, cache_ttl_seconds=30)
     bysport=defaultdict(lambda:{"rows":0,"sources":set(),"markets":set(),"latest":None})
     for r in rows:
         d=_dt(r.get("created_at") or r.get("created_at_utc"))
