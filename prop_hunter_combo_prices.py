@@ -457,6 +457,14 @@ def archived_formula_settlement(obj):
                     return deny("leg_actual_missing")
             except (TypeError, ValueError, OverflowError):
                 return deny("leg_actual_missing")
+            # An old closed touchdown result (possibly from a synthetic zero) is never re-used
+            # as archive evidence: the leg must carry the explicit read-time touchdown proof.
+            from prop_hunter_td_parse import receipt_problem, td_market
+            if td_market(leg if isinstance(leg, dict) else getattr(leg, "__dict__", {})):
+                problem = receipt_problem(leg if isinstance(leg, dict) else getattr(leg, "__dict__", {}),
+                                          value(leg, "settlement_td_receipt_v1"))
+                if problem:
+                    return deny("nfl_td_leg_unproven")
         elif state == "void":
             if str(value(leg, "void_reason") or "").lower() not in {"dnp", "did_not_play"}:
                 return deny("leg_void_unexplained")

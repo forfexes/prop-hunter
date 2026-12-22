@@ -22,6 +22,7 @@ NHL: goals, assists, points, shots_on_goal, goalie_saves, blocked_shots, power_p
 
 from __future__ import annotations
 
+import math
 import os
 from prop_hunter_basketball_boxscore import unobserved_log
 import re
@@ -63,7 +64,20 @@ MARKET_STAT_MAP = {
     "singles": "singles", "single": "singles",
     "rbi": "rbi", "hits": "hits", "hit": "hits", "runs": "runs",
     # NFL / NCAAF
-    "passing touchdowns": "passing_touchdowns", "pass tds": "passing_touchdowns", "pass td": "passing_touchdowns",
+    "passing touchdowns": "passing_touchdowns", "passing touchdown": "passing_touchdowns",
+    "passing tds": "passing_touchdowns", "passing td": "passing_touchdowns",
+    "pass touchdowns": "passing_touchdowns", "pass touchdown": "passing_touchdowns",
+    "pass tds": "passing_touchdowns", "pass td": "passing_touchdowns",
+    "receiving touchdowns": "receiving_touchdowns", "receiving touchdown": "receiving_touchdowns",
+    "receiving tds": "receiving_touchdowns", "receiving td": "receiving_touchdowns",
+    "rushing touchdowns": "rushing_touchdowns", "rushing touchdown": "rushing_touchdowns",
+    "rushing tds": "rushing_touchdowns", "rushing td": "rushing_touchdowns",
+    "rush touchdowns": "rushing_touchdowns", "rush touchdown": "rushing_touchdowns",
+    "rush tds": "rushing_touchdowns", "rush td": "rushing_touchdowns",
+    "anytime touchdown scorer": "anytime_td", "anytime touchdown": "anytime_td", "touchdown scorer": "anytime_td",
+    "3 plus touchdowns": "three_plus_td", "3 plus tds": "three_plus_td",
+    "2 plus touchdowns": "two_plus_td", "2 plus tds": "two_plus_td",
+    "1 plus touchdowns": "anytime_td", "1 plus tds": "anytime_td",
     "receiving yards": "receiving_yards", "rushing yards": "rushing_yards",
     "rushing attempts": "rushing_attempts", "rush attempts": "rushing_attempts",
     "carries": "rushing_attempts",
@@ -87,6 +101,11 @@ def detect_stat(market: Any) -> Optional[str]:
         return None
     if re.search(r"\b(season|fantasy|standings)\b", m):
         return None
+    # Period / first-or-last scorer / team-total touchdown markets are different bets
+    # (a half or a first scorer is not "anytime"): never grade them from full-game counts.
+    if re.search(r"\b(?:td|tds|touchdowns?)\b", m) and re.search(
+            r"\b(?:first|1st|last|second|2nd|half|quarter|q[1-4]|drive|team|longest)\b", m):
+        return None
     for short, full in (("pts", "points"), ("rebs", "rebounds"), ("asts", "assists")):
         m = re.sub(r"\b" + short + r"\b", full, m)
     m = re.sub(r"\b(points|rebounds|assists)\s+plus\s+", r"\1 ", m)
@@ -94,6 +113,19 @@ def detect_stat(market: Any) -> Optional[str]:
         if re.search(r"\b" + re.escape(k) + r"\b", m):
             return MARKET_STAT_MAP[k]
     return None
+
+
+from prop_hunter_td_parse import THRESHOLDS as _TD_THRESHOLDS, components as _td_components, decide as _td_decide, td_count as _td_component  # noqa: E402
+
+
+def _touchdown_result(gl: Dict[str, Any], stat: str) -> Optional[bool]:
+    """TD markets settle only from component evidence, never from stored aggregates.
+
+    Legacy nflreadpy / espn_nfl_summary rows are judged by their original raw
+    cells (see prop_hunter_td_parse.components); a forged or synthetic
+    anytime_td / touchdowns / normalized 0 is ignored. Unknown stays open.
+    """
+    return _td_decide(*_td_components(gl), stat)
 
 
 def stat_value(gl: Dict[str, Any], stat: str) -> Any:
@@ -107,6 +139,12 @@ def stat_value(gl: Dict[str, Any], stat: str) -> Any:
             return gl.get("kicking_points") if gl.get("kicking_points") is not None else kicking_stats(raw).get("kicking_points")
         if stat != "points" and gl.get(stat) is None:
             return kicking_stats(raw).get(stat)
+    if stat in _TD_THRESHOLDS:
+        return _touchdown_result(gl, stat)
+    if stat in ("receiving_touchdowns", "rushing_touchdowns", "passing_touchdowns"):
+        # Source-aware exact component; a stored direct column is not evidence by itself.
+        from prop_hunter_td_parse import row_value
+        return row_value(gl, stat)
     if stat in gl and gl.get(stat) is not None:
         return gl.get(stat)
     if stat == "hits_runs_rbis":
@@ -142,15 +180,6 @@ def stat_value(gl: Dict[str, Any], stat: str) -> Any:
         frac = round(inn - whole, 2)
         extra = 1 if 0.09 <= frac < 0.19 else 2 if 0.19 <= frac < 0.29 else 0
         return whole * 3 + extra
-    if stat == "anytime_td":
-        vals = [to_float(gl.get(x), 0.0) or 0.0 for x in ("receiving_touchdowns", "rushing_touchdowns")]
-        return bool(sum(vals) >= 1)
-    if stat == "two_plus_td":
-        vals = [to_float(gl.get(x), 0.0) or 0.0 for x in ("receiving_touchdowns", "rushing_touchdowns")]
-        return bool(sum(vals) >= 2)
-    if stat == "three_plus_td":
-        vals = [to_float(gl.get(x), 0.0) or 0.0 for x in ("receiving_touchdowns", "rushing_touchdowns")]
-        return bool(sum(vals) >= 3)
     aliases = {
         "passing_touchdowns": ("passing_touchdowns", "passing_tds"),
         "nhl_assists": ("assists", "nhl_assists", "assists_hockey"),

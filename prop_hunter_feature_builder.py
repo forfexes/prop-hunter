@@ -20,14 +20,15 @@ def _raw_mlb_stat(r,k):
     return None
 
 def val(r,k):
+    if k in {"receiving_touchdowns","rushing_touchdowns","passing_touchdowns"}:
+        from prop_hunter_td_parse import row_value
+        return row_value(r,k)
     if k in {"touchdowns","anytime_td","two_plus_td","three_plus_td"}:
-        rec=to_float(r.get("receiving_touchdowns"),0.0) or 0.0
-        rush=to_float(r.get("rushing_touchdowns"),0.0) or 0.0
-        total=rec+rush
-        if k == "touchdowns": return total
-        if k == "anytime_td": return 1.0 if total >= 1 else 0.0
-        if k == "two_plus_td": return 1.0 if total >= 2 else 0.0
-        if k == "three_plus_td": return 1.0 if total >= 3 else 0.0
+        from prop_hunter_td_parse import components, decide
+        rec,rush=components(r)
+        if k == "touchdowns": return None if rec is None or rush is None else float(rec+rush)
+        verdict=decide(rec,rush,k)
+        return None if verdict is None else float(verdict)
     if k == "pa":
         a,b=to_float(r.get("points")),to_float(r.get("assists"))
         return None if a is None or b is None else a+b

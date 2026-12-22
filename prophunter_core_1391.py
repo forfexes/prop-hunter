@@ -1437,6 +1437,13 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                             hits = sum(x is not None and float(x)>=10 for x in cats)
                             if hits>=need or all(x is not None for x in cats):
                                 vals0.append(float(hits>=need))
+                    elif stat in ("touchdowns", "receiving_touchdowns", "rushing_touchdowns", "passing_touchdowns"):
+                        # Exact, source-aware count only; an unevidenced game is not counted
+                        # (and the L15 window then stays below 15 real games).
+                        from prop_hunter_td_parse import row_value
+                        value = row_value(row, stat)
+                        if value is not None:
+                            vals0.append(value)
                     elif row.get(stat) is not None:
                         vals0.append(float(row[stat]))
                 _GAMELOG_CACHE[cache_k] = vals0

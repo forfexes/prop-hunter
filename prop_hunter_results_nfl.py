@@ -10,6 +10,7 @@ import os
 from datetime import datetime, timezone
 from typing import Any, Dict, List
 
+from prop_hunter_td_parse import producer_fields, td_count
 from prop_hunter_shared_utils import (
     log, norm_name, safe_json_write, select_settlement_picks as select_pick_rows, to_float, upsert_rows, warn
 )
@@ -97,10 +98,10 @@ def nflreadpy_weekly(seasons=None, players=None) -> List[Dict[str, Any]]:
         meta = schedules.get((season, week, team), {})
         gid = str(meta.get("game_id") or r.get("game_id") or f"{team}_{season}_{week}_{norm_name(name)}")
         game_date = meta.get("game_date") or str(r.get("gameday") or r.get("game_date") or "")[:10] or None
-        rush_td = to_float(r.get("rushing_tds"), 0) or 0
-        rec_td = to_float(r.get("receiving_tds"), 0) or 0
-        pass_td = to_float(r.get("passing_tds"), 0) or 0
-        total_td = rush_td + rec_td
+        # Missing/NaN/invalid TD cells are unknown, never 0: only two valid parts give
+        # an exact aggregate; partial evidence writes only a proven win flag.
+        td = producer_fields(r.get("receiving_tds"), r.get("rushing_tds"))
+        pass_td = td_count(r.get("passing_tds"))
         rows.append({
             "sport": "AMERICAN_FOOTBALL", "league": "NFL", "season": season, "week": week,
             "source": "nflreadpy", "source_game_id": gid, "game_id": gid, "game_date": game_date,
@@ -113,12 +114,7 @@ def nflreadpy_weekly(seasons=None, players=None) -> List[Dict[str, Any]]:
             "passing_yards": to_float(r.get("passing_yards")),
             "passing_touchdowns": pass_td,
             "interceptions": to_float(r.get("interceptions")),
-            "receiving_touchdowns": rec_td,
-            "rushing_touchdowns": rush_td,
-            "touchdowns": total_td,
-            "anytime_td": 1.0 if total_td >= 1 else 0.0,
-            "two_plus_td": 1.0 if total_td >= 2 else 0.0,
-            "three_plus_td": 1.0 if total_td >= 3 else 0.0,
+            **td,
             "targets": to_float(r.get("targets")),
             **kicking_stats(r),
             "raw": dict(r),

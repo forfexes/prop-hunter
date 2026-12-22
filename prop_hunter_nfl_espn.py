@@ -41,6 +41,8 @@ def event_matches(event,p):
                        {norm_name(str(team.get('abbreviation') or '')+' '+str(team.get('name') or ''))})
     return len(aliases)==2 and any(norm_name(parts[0]) in aliases[i] and norm_name(parts[1]) in aliases[1-i] for i in (0,1))
 
+from prop_hunter_td_parse import producer_fields, td_count
+
 def number(value):
     try:
         x=float(str(value).replace(',',''))
@@ -76,7 +78,8 @@ def summary_rows(summary,event,wanted):
                 row=athletes.setdefault(aid,dict(player_name=name,normalized_name=nk,team=(team.get('team') or {}).get('abbreviation'),raw={'athlete_id':aid,'start_time_utc':event.get('date'),'categories':{}}))
                 sm=dict(zip(labels,stats));row['raw']['categories'][category]=sm
                 for key,column in mapping.items():
-                    value=number(sm.get(key))
+                    # TD cells use the strict shared parser: "1,0" is not 10, "--" is unknown.
+                    value=td_count(sm.get(key)) if key=='TD' else number(sm.get(key))
                     if value is None:continue
                     if column in row and row[column]!=value:conflicts.add(aid)
                     row[column]=value
@@ -85,9 +88,9 @@ def summary_rows(summary,event,wanted):
         if aid in conflicts or len(names[row['normalized_name']])!=1:continue
         if not any(key in row for mapping in MAP.values() for key in mapping.values()):continue
         # Do not assume absent rushing/receiving categories imply zero TDs.
-        if 'rushing_touchdowns' in row and 'receiving_touchdowns' in row:
-            total=row['rushing_touchdowns']+row['receiving_touchdowns']
-            row.update(touchdowns=total,anytime_td=float(total>=1),two_plus_td=float(total>=2),three_plus_td=float(total>=3))
+        # Exact aggregate only from two valid parts; a partial part proves a win flag at most.
+        fields=producer_fields(row.get('receiving_touchdowns'),row.get('rushing_touchdowns'))
+        row.update({k:v for k,v in fields.items() if k in ('touchdowns','anytime_td','two_plus_td','three_plus_td') and v is not None})
         day=start.astimezone(ZoneInfo('America/New_York')).date()
         row.update(sport='AMERICAN_FOOTBALL',league='NFL',season=str(day.year if day.month>=8 else day.year-1),game_id=str(event['id']),source_game_id=str(event['id']),game_date=day.isoformat(),source='espn_nfl_summary')
         rows.append(row)
