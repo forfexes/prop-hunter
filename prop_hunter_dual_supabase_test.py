@@ -49,3 +49,44 @@ assert clean["date"]==iso[:10]
 assert clean["created_at"]=="2026-11-18T02:00:00+00:00"
 assert clean["raw"]=={"original_timestamp":stamp}
 print("SUPABASE SNAPSHOT UNIX TIMESTAMP NORMALIZATION: PASS")
+
+
+from types import SimpleNamespace
+class Query:
+    def __init__(self): self.calls=[]; self.failure=None
+    def select(self, columns): self.calls.append(("select",columns)); return self
+    def eq(self,k,v): self.calls.append(("eq",k,v)); return self
+    def gte(self,k,v): self.calls.append(("gte",k,v)); return self
+    def order(self,k,desc=False): self.calls.append(("order",k,desc)); return self
+    def range(self,a,b): self.calls.append(("range",a,b)); return self
+    def upsert(self,rows,*,on_conflict,returning): self.calls.append(("upsert",on_conflict,returning)); return self
+    def insert(self,rows,*,returning): self.calls.append(("insert",returning)); return self
+    def execute(self):
+        if self.failure: raise self.failure
+        return SimpleNamespace(data=[{"sport":"NBA"}])
+q=Query()
+client=SimpleNamespace(table=lambda name:q)
+with patch.object(u,"table_supabase_client",return_value=client) as factory_mock:
+    rows=u.select_rows("prop_hunter_prop_snapshots",limit=4,columns="sport",
+                       minimums={"created_at":"2026-12-20T00:00:00Z"},
+                       order_by="snapshot_id",strict=True)
+    assert rows==[{"sport":"NBA"}]
+    assert ("select","sport") in q.calls and ("gte","created_at","2026-12-20T00:00:00Z") in q.calls
+    u.upsert_rows("prop_hunter_picks",[{"id":1}],"id",strict=True)
+    u.upsert_rows("prop_hunter_picks",[{"id":2}],strict=True)
+    assert ("upsert","id","minimal") in q.calls and ("insert","minimal") in q.calls
+    q.failure=RuntimeError("exceed_egress_quota")
+    try:
+        u.select_rows("prop_hunter_prop_snapshots")
+        raise AssertionError("Quota error was treated as empty rows")
+    except u.SupabaseQuotaError:
+        pass
+    calls=factory_mock.call_count
+    try:
+        u.upsert_rows("prop_hunter_picks",[{"id":3}])
+        raise AssertionError("Quota latch did not stop subsequent writes")
+    except u.SupabaseQuotaError:
+        pass
+    assert factory_mock.call_count==calls
+u._SUPABASE_QUOTA_BLOCKED=False
+print("SUPABASE EGRESS READ/WRITE GUARDS: PASS")
