@@ -1435,6 +1435,16 @@ def _caption_target_pair(card):
     return str(card.get("chat_id") or TG_CHAT or ""), str(card.get("message_id") or "")
 
 
+def _bet_markup_data(image_pick, card=None):
+    """Edit ohne reply_markup wuerde den Wetten-Button entfernen: gleichen Button erneut senden."""
+    try:
+        from prop_hunter_bet_links import reply_markup
+        markup = reply_markup(image_pick) or reply_markup(card)
+        return {"reply_markup": markup} if markup else {}
+    except Exception:
+        return {}
+
+
 def _edit_card_settlement(card, text, linked, verified_keys, caption_targets=None):
     if linked and linked.get("reviewed_george_dnd") and (
             str(card.get("message_id")) != "3244" or card.get("media_type") != "photo"
@@ -1528,7 +1538,8 @@ def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=No
                         return False
                     print(f"Telegram photo upload payload: {len(media_payload[1])} bytes ({media_payload[2]})",flush=True)
                 r=requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/editMessageMedia",
-                    data={"chat_id":target,"message_id":int(message_id),"media":json.dumps({"type":"photo","media":"attach://card","caption":"@prophunter"})},
+                    data=dict({"chat_id":target,"message_id":int(message_id),"media":json.dumps({"type":"photo","media":"attach://card","caption":"@prophunter"})},
+                              **_bet_markup_data(image_pick, fallback_pick)),
                     files={"card":media_payload},timeout=max(TIMEOUT,30))
             else:
                 r = requests.post(
@@ -1646,7 +1657,7 @@ def _replace_recent_text_with_photo(card: dict, visual: dict, text: str) -> bool
         return False
     try:
         sent=requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendPhoto",
-            data={"chat_id":chat,"caption":"@prophunter"},files={"photo":("card-v3.png",png,"image/png")},
+            data=dict({"chat_id":chat,"caption":"@prophunter"},**_bet_markup_data(visual)),files={"photo":("card-v3.png",png,"image/png")},
             timeout=max(TIMEOUT,30))
         if sent.status_code!=200:
             print(f"Photo upgrade send rejected HTTP {sent.status_code}")

@@ -3627,6 +3627,11 @@ def _payload_card_image(payload,picks):
             pool=[p for p in all_picks if getattr(p,"type",None) in ("kombi2","kombi3","big","super","lottery","betbuilder","ladder")];idx=(payload.get("combo_indices") or [None])[0]
         if idx is None or idx>=len(pool):return None
         pick=pool[idx]
+        try:
+            from prop_hunter_bet_links import reply_markup as _bet_markup
+            payload["bet_markup"]=_bet_markup(pick)
+        except Exception:
+            payload["bet_markup"]=None
         # Do not render an attractive but false NBA tipoff time. Production
         # publication gate performs the same check before any Telegram call.
         feats=getattr(pick,"features",{}) or {}
@@ -3774,7 +3779,7 @@ def send_telegram(text,dry_run=False,picks=None):
                 if png:
                     # Bildkarte: nur "@prophunter" als Caption (Owner-Regel); message_id bleibt fuer Settlement gespeichert.
                     r=requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendPhoto",
-                        data={"chat_id":TG_CHAT,"caption":"@prophunter"},files={"photo":("card.png",png,"image/png")},timeout=max(TIMEOUT,30))
+                        data=dict({"chat_id":TG_CHAT,"caption":"@prophunter"},**({"reply_markup":payload["bet_markup"]} if payload.get("bet_markup") else {})),files={"photo":("card.png",png,"image/png")},timeout=max(TIMEOUT,30))
                     if r.status_code not in (200,429):
                         if payload.get("premium_required"):
                             log.error("NBA_OWNER_ORIGINAL_TRANSPORT_FAIL http=%d kind=%s; NEVER send text fallback",
