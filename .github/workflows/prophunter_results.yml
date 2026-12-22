@@ -76,23 +76,24 @@ jobs:
               f"{url}/rest/v1/prop_hunter_results?select=result_id&limit=1",
               headers={"apikey": key},
           )
-          last = None
           for attempt in range(3):
               try:
                   with urllib.request.urlopen(req, timeout=15) as response:
-                      if response.status == 200:
-                          print("Supabase preflight OK")
-                          break
-                      last = f"HTTP {response.status}"
+                      if response.status != 200:
+                          raise SystemExit(f"Supabase preflight failed: HTTP {response.status}")
+                  break
               except urllib.error.HTTPError as exc:
                   body = exc.read().decode("utf-8", "ignore")[:300]
-                  last = f"HTTP {exc.code} {body}"
-              except Exception as exc:
-                  last = str(exc)
-              if attempt < 2:
-                  time.sleep(3 * (attempt + 1))
-          else:
-              raise SystemExit(f"Supabase preflight failed after 3 attempts: {last}")
+                  transient = exc.code in (429, 500, 502, 503, 504)
+                  if not transient or attempt == 2:
+                      raise SystemExit(f"Supabase preflight failed: HTTP {exc.code} {body}")
+                  print(f"Supabase preflight transient HTTP {exc.code}; retry {attempt + 1}/2")
+              except (TimeoutError, urllib.error.URLError) as exc:
+                  if attempt == 2:
+                      raise SystemExit(f"Supabase preflight failed: {exc}")
+                  print(f"Supabase preflight network error; retry {attempt + 1}/2")
+              time.sleep(3 * (attempt + 1))
+          print("Supabase preflight OK")
           PY
 
       - name: Install
@@ -250,7 +251,8 @@ jobs:
           # Preserve freshly backfilled historical games until both settlers finish.
           if [ "$PH_SETTLEMENT_REPLAY" != "1" ] || [ "$PH_WNBA_REFRESH" = "1" ]; then
             PH_GAMELOG_KEEP_PER_PLAYER=15 python prop_hunter_gamelog_retention.py --apply
-            python prop_hunter_feature_builder.py
+            # Full-history feature materialization is kept in maintenance/manual/league jobs.
+            # Result settlement and learning read their own evidence; don't rescan all gamelogs here.
           fi
           python -u prophunter_results.py
           python prop_hunter_pending_audit.py

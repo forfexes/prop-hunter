@@ -8,6 +8,11 @@ on:
       - 'prop_hunter_dual_supabase_test.py'
       - 'prop_hunter_coverage_watchdog.py'
       - 'prop_hunter_market_discovery.py'
+      - '.github/workflows/prophunter_results.yml'
+      - '.github/workflows/prop_hunter_maintenance.yml'
+      - '.github/workflows/prop_hunter_feature_rebuild.yml'
+      - 'prop_hunter_daily_control.py'
+      - 'test_prop_hunter_results_egress.py'
 permissions:
   contents: read
 concurrency:
@@ -25,8 +30,9 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install offline test dependencies
-        run: python -m pip install 'requests>=2.31' 'supabase>=2,<3'
+        run: python -m pip install 'requests>=2.31' 'supabase>=2,<3' 'PyYAML>=6,<7'
       - name: Syntax and fake Supabase transport
         run: |
           python -m py_compile prop_hunter_shared_utils.py prop_hunter_dual_supabase_test.py prop_hunter_coverage_watchdog.py prop_hunter_market_discovery.py
           python prop_hunter_dual_supabase_test.py
+          python test_prop_hunter_results_egress.py
