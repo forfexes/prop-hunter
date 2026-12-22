@@ -85,6 +85,14 @@ def _band_ok(market_key: str, line) -> bool:
         return False
 
 
+def _bet_url(host, sport, event):
+    try:
+        from prop_hunter_bet_links import event_url
+        return event_url(host, sport, event)
+    except Exception:
+        return None
+
+
 def parse_players_stats(sub_value, event, sport, host="https://22bet.com"):
     """Parse one 'Players' stats' subgame into observed prop rows.
 
@@ -153,6 +161,6 @@ def parse_players_stats(sub_value, event, sport, host="https://22bet.com"):
                     "line": line, "odds_decimal": odds,
                     "selection": f"{player} {direction} {line} {market_label}",
                     "observed_at": observed_at, "odds_observed": True,
-                    "raw": {"host": host, "type": typ, "player_id": pl.get("I")},
+                    "raw": {"host": host, "type": typ, "player_id": pl.get("I"), "bet_url": _bet_url(host, sport, event)},
                 })
     return out

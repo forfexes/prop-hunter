@@ -31,3 +31,20 @@ def test_edit_keeps_button():
     data = R._bet_markup_data({"bookmaker": "1xbet"})
     assert _url(data["reply_markup"]) == "https://1xbet.com"
     assert R._bet_markup_data({"bookmaker": "bovada"}) == {}
+
+
+def test_event_url_for_1xbet_platform():
+    ev = {"I": 123456, "LI": 987, "LE": "USA. NBA", "O1E": "Los Angeles Lakers", "O2E": "Indiana Pacers"}
+    url = L.event_url("https://22bet.com/service-api/LineFeed", "NBA", ev)
+    assert url == "https://22bet.com/en/line/basketball/987-usa-nba/123456-los-angeles-lakers-indiana-pacers"
+    assert L.event_url("https://22bet.com/service-api/LineFeed", "NBA", {"I": 1}) is None          # keine Liga-ID
+    assert L.event_url("https://evil.example/service-api/LineFeed", "NBA", ev) is None           # fremder Host
+    assert L.event_url("https://22bet.com/service-api/LineFeed", "CRICKET", ev) is None
+
+
+def test_button_prefers_direct_link_for_same_book_only():
+    direct = "https://22bet.com/en/line/basketball/987-usa-nba/123456-x"
+    leg = {"bookmaker": "22bet", "features": {"bet_url": direct}}
+    assert _url(L.reply_markup({"leg_details": [leg]})) == direct
+    assert _url(L.reply_markup({"bookmaker": "megapari", "features": {"bet_url": direct}})) == "https://megapari.com"
+    assert _url(L.reply_markup({"bookmaker": "22bet", "features": {"bet_url": "https://evil.example/x"}})) == "https://22bet.com"
