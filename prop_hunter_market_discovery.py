@@ -14,7 +14,7 @@ def base(m):
 def main():
     rows=select_rows("prop_hunter_prop_snapshots", limit=15000,
                      columns="market_key,market,sport,league",
-                     order_by="snapshot_id", strict=True)
+                     order_by="snapshot_id", strict=True, cache_ttl_seconds=30)
     counts=Counter(); sports=defaultdict(Counter); samples={}
     for r in rows:
         m=base(r.get("market_key") or r.get("market"))
