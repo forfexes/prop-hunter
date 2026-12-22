@@ -1,0 +1,32 @@
+name: Prop Hunter Egress Offline QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/prop_hunter_egress_qa.yml'
+      - 'prop_hunter_shared_utils.py'
+      - 'prop_hunter_dual_supabase_test.py'
+      - 'prop_hunter_coverage_watchdog.py'
+      - 'prop_hunter_market_discovery.py'
+permissions:
+  contents: read
+concurrency:
+  group: prop-hunter-egress-qa-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install offline test dependencies
+        run: python -m pip install 'requests>=2.31' 'supabase>=2,<3'
+      - name: Syntax and fake Supabase transport
+        run: |
+          python -m py_compile prop_hunter_shared_utils.py prop_hunter_dual_supabase_test.py prop_hunter_coverage_watchdog.py prop_hunter_market_discovery.py
+          python prop_hunter_dual_supabase_test.py
