@@ -4,11 +4,6 @@ name: Prop Hunter SHL Data
   workflow_dispatch: {}
   schedule:
     - cron: '5 7 * * *'
-  push:
-    paths:
-      - 'prop_hunter_backfill_shl.py'
-      - 'prop_hunter_backfill_shl_test.py'
-      - '.github/shl-data-trigger'
 
 permissions:
   contents: read

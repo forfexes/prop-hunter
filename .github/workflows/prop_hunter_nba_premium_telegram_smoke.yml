@@ -1,8 +1,5 @@
 name: PROP HUNTER NBA Premium Telegram Smoke Test
 "on":
-  push:
-    paths:
-      - '.github/workflows/prop_hunter_nba_premium_telegram_smoke.yml'
   workflow_dispatch: {}
 permissions:
   contents: read

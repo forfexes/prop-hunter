@@ -4,12 +4,6 @@ name: Prop Hunter EuroLeague Data
   workflow_dispatch: {}
   schedule:
     - cron: '35 6 * * *'
-  push:
-    paths:
-      - 'prop_hunter_backfill_euroleague.py'
-      - 'prop_hunter_backfill_euroleague_test.py'
-      - 'prop_hunter_feature_builder.py'
-      - '.github/euroleague-data-trigger'
 
 permissions:
   contents: read

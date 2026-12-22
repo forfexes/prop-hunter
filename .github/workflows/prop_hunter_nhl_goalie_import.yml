@@ -1,11 +1,6 @@
 name: NHL Goalie Saves Import (data only)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'prop_hunter_nhl_goalie_import.py'
-      - '.github/workflows/prop_hunter_nhl_goalie_import.yml'
   workflow_dispatch:
     inputs:
       apply:

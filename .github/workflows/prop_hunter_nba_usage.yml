@@ -12,14 +12,6 @@ name: Prop Hunter NBA Usage Source Check
         type: string
   schedule:
     - cron: "35 10,14 * * *"
-  push:
-    paths:
-      - ".github/workflows/prop_hunter_nba_usage.yml"
-      - "prop_hunter_nba_usage.py"
-      - "prop_hunter_nba_usage_test.py"
-      - "prop_hunter_nba_usage_ingest.py"
-      - "prop_hunter_nba_usage_auto.py"
-      - "prop_hunter_nba_usage_auto_test.py"
 concurrency:
   group: nba-usage-import
   cancel-in-progress: false
