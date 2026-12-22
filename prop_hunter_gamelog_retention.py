@@ -9,7 +9,7 @@ from __future__ import annotations
 import argparse
 import os
 from collections import defaultdict
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from prop_hunter_shared_utils import log, supabase_client
 
@@ -69,13 +69,47 @@ def rank_delete_ids(rows: List[Dict]) -> List[int]:
 
 
 
+def count_rows() -> Optional[int]:
+    """Budget-aware size check: ONE request, no rows transferred (count=exact, limit 1, id only).
+
+    Returns None on any failure (including quota); callers must treat None as unsafe.
+    """
+    try:
+        sb = supabase_client()
+        if sb is None:
+            return None
+        res = sb.table(TABLE).select("id", count="exact").limit(1).execute()
+        total = getattr(res, "count", None)
+        return total if type(total) is int and total >= 0 else None
+    except Exception as exc:  # noqa: BLE001 - any failure is "unknown", never "ok"
+        log(f"gamelog capacity count failed: {type(exc).__name__}")
+        return None
+
+
+def capacity_check() -> dict:
+    from prop_hunter_retention_guard import capacity_status
+    status = capacity_status(count_rows())
+    log("gamelog capacity: " + status["message"])
+    if status["level"] in {"exceeded", "invalid", "unknown"}:
+        print(f"::error::gamelog capacity {status['level']}: no deletion is enabled; "
+              "archive validation and a capacity decision are required")
+    elif status["level"] == "warn":
+        print("::warning::gamelog table above 80% of capacity limit")
+    return status
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--apply", action="store_true", help="legacy compatibility; deletions are disabled")
     args = parser.parse_args()
 
+    # Always runs, also for --apply: a single count-only request. Never deletes.
+    status = capacity_check()
+    if os.getenv("PH_CAPACITY_STRICT") == "1" and status["level"] in {"exceeded", "invalid", "unknown"}:
+        raise SystemExit(2)
+
     if args.apply:
-        log("gamelog retention skipped: automatic history deletion disabled; no database access")
+        log("gamelog retention skipped: automatic history deletion disabled; no full scan, no delete")
         return
 
     rows = fetch_meta()

@@ -8,6 +8,10 @@ on:
       - 'prop_hunter_dual_supabase_test.py'
       - 'prop_hunter_coverage_watchdog.py'
       - 'prop_hunter_market_discovery.py'
+      - 'prop_hunter_retention_guard.py'
+      - 'prop_hunter_gamelog_retention.py'
+      - 'prop_hunter_gamelog_retention_test.py'
+      - 'test_prop_hunter_retention_guard.py'
 permissions:
   contents: read
 concurrency:
@@ -25,8 +29,13 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install offline test dependencies
-        run: python -m pip install 'requests>=2.31' 'supabase>=2,<3'
+        run: python -m pip install 'requests>=2.31' 'supabase>=2,<3' pytest
       - name: Syntax and fake Supabase transport
         run: |
           python -m py_compile prop_hunter_shared_utils.py prop_hunter_dual_supabase_test.py prop_hunter_coverage_watchdog.py prop_hunter_market_discovery.py
           python prop_hunter_dual_supabase_test.py
+      - name: Retention guard and count-only capacity alarm (no delete path)
+        run: |
+          python -m py_compile prop_hunter_retention_guard.py prop_hunter_gamelog_retention.py
+          python prop_hunter_gamelog_retention_test.py
+          python -m pytest -q -p no:cacheprovider test_prop_hunter_retention_guard.py
