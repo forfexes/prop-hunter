@@ -29,7 +29,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional
 
 DEFAULT_CAPACITY_ROWS = 400_000
 WARN_FRACTION = 0.8
-_SHA256 = re.compile(r"^[0-9a-f]{64}$")
+_SHA256 = re.compile(r"[0-9a-f]{64}")  # used with fullmatch: "$" would accept a trailing newline
 
 
 def _int_env(name: str, default: int) -> int:
@@ -105,23 +105,35 @@ def deletion_verdict(candidate_ids: Iterable[Any], proof: Optional[Mapping[str, 
     if not isinstance(entries, Mapping):
         reasons.append("archive proof has no per-id entries")
         entries = {}
-    missing = corrected = malformed = 0
+    missing = corrected = malformed = ambiguous = 0
     for i in ids:
-        entry = entries.get(i, entries.get(str(i)))
-        digest = entry.get("digest") if isinstance(entry, Mapping) else None
+        # Exactly one key per id: the int key XOR its string form, never both.
+        keys = [k for k in (i, str(i)) if k in entries]
+        if len(keys) > 1:
+            ambiguous += 1
+            continue
+        entry = entries[keys[0]] if keys else None
         if not isinstance(entry, Mapping):
             missing += 1
             continue
-        live = current_digests.get(i, current_digests.get(str(i)))
-        if not (isinstance(digest, str) and _SHA256.match(digest)
-                and isinstance(live, str) and _SHA256.match(live)):
+        digest = entry.get("digest")
+        version = entry.get("version")
+        live_keys = [k for k in (i, str(i)) if k in current_digests]
+        live = current_digests[live_keys[0]] if len(live_keys) == 1 else None
+        if len(live_keys) > 1:
+            ambiguous += 1
+        elif not (type(version) is int and version > 0
+                  and isinstance(digest, str) and _SHA256.fullmatch(digest)
+                  and isinstance(live, str) and _SHA256.fullmatch(live)):
             malformed += 1
         elif digest != live:
             corrected += 1
     if missing:
         reasons.append(f"{missing} candidate id(s) not in archive")
+    if ambiguous:
+        reasons.append(f"{ambiguous} candidate id(s) with ambiguous duplicate keys")
     if malformed:
-        reasons.append(f"{malformed} candidate id(s) with missing/invalid digest")
+        reasons.append(f"{malformed} candidate id(s) with missing/invalid version or digest")
     if corrected:
         reasons.append(f"{corrected} candidate id(s) changed since archive (payload digest differs)")
     return {"allowed": not reasons, "reasons": reasons}

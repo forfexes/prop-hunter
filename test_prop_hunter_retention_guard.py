@@ -35,7 +35,7 @@ def verdict(ids=(1, 2, 3), p=None, project=PROJ, digests=None):
 
 def test_allowed_only_with_exact_project_per_id_digests_fresh():
     assert verdict() == {"allowed": True, "reasons": []}
-    assert verdict(p=proof(entries={str(i): {"digest": d(f"p{i}")} for i in (1, 2, 3)}))["allowed"]
+    assert verdict(p=proof(entries={str(i): {"digest": d(f"p{i}"), "version": 1} for i in (1, 2, 3)}))["allowed"]
 
 
 def test_wrong_or_missing_source_project():
@@ -54,6 +54,42 @@ def test_count_and_max_id_are_not_evidence_sparse_proof_blocked():
     assert not verdict(p=unrelated)["allowed"]
     assert not verdict(p=proof(entries={}))["allowed"]
     assert not verdict(p=proof(entries=None))["allowed"]
+
+
+def _one(**entry):
+    base = {"digest": d("p1"), "version": 1}
+    base.update(entry)
+    return base
+
+
+def _v1(entry):
+    return G.deletion_verdict([1], proof(ids=(), entries={1: entry}), PROJ, {1: d("p1")}, now=NOW)
+
+
+def test_version_must_be_positive_int_not_bool():
+    assert _v1(_one())["allowed"]
+    assert _v1(_one(version=7))["allowed"]
+    missing = {"digest": d("p1")}
+    assert not _v1(missing)["allowed"]
+    for bad in (0, -1, True, False, 1.0, "1", None, [1]):
+        assert not _v1(_one(version=bad))["allowed"], bad
+
+
+def test_ambiguous_int_and_string_keys_blocked():
+    both = proof(ids=(), entries={1: _one(), "1": _one()})
+    out = G.deletion_verdict([1], both, PROJ, {1: d("p1")}, now=NOW)
+    assert not out["allowed"] and any("ambiguous" in r for r in out["reasons"])
+    out = G.deletion_verdict([1], proof(ids=(), entries={1: _one()}), PROJ,
+                             {1: d("p1"), "1": d("p1")}, now=NOW)
+    assert not out["allowed"] and any("ambiguous" in r for r in out["reasons"])
+
+
+def test_digest_must_fullmatch_no_trailing_newline_or_case_or_length():
+    good = d("p1")
+    for bad in (good + "\n", good.upper(), good[:-1], good + "0", " " + good, ""):
+        assert not _v1(_one(digest=bad))["allowed"], repr(bad)
+        assert not G.deletion_verdict([1], proof(ids=(), entries={1: _one()}), PROJ,
+                                      {1: bad}, now=NOW)["allowed"], repr(bad)
 
 
 def test_corrected_payload_blocks():
