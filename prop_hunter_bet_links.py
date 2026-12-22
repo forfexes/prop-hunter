@@ -17,6 +17,7 @@ DEFAULT_LINKS = {
     "megapari": "https://megapari.com",
     "betandyou": "https://betandyou.com",
 }
+SHOWN_BOOKS = ("22bet", "megapari", "betandyou")
 LABELS = {"22bet": "22bet", "1xbet": "1xBet", "megapari": "Megapari", "betandyou": "BetAndYou"}
 
 
@@ -109,10 +110,17 @@ def reply_markup(obj: Any) -> Optional[str]:
     if os.getenv("PH_BET_LINKS_ENABLED", "1").strip().lower() in ("0", "false", "no", "off"):
         return None
     book = bookmaker_of(obj)
-    url = _links().get(book)
-    if not url:
+    links = _links()
+    if book not in links:
         return None
     direct = bet_url_of(obj)
-    if direct and direct.split("/")[2].removeprefix("www.").startswith(book):
-        url = direct  # Direktlink zum Spiel, nur beim selben Buch wie die Quote
-    return json.dumps({"inline_keyboard": [[{"text": f"🔗 Jetzt bei {LABELS.get(book, book)} wetten", "url": url}]]})
+    buttons = []
+    # Buch der Quote zuerst (mit Direktlink zum Spiel), danach die Schwester-Buecher.
+    for name in [book] + [b for b in SHOWN_BOOKS if b != book]:
+        url = links.get(name)
+        if not url:
+            continue
+        if name == book and direct and direct.split("/")[2].removeprefix("www.").startswith(book):
+            url = direct
+        buttons.append({"text": f"🔗 {LABELS.get(name, name)}", "url": url})
+    return json.dumps({"inline_keyboard": [buttons]})
