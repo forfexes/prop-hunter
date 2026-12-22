@@ -13,6 +13,7 @@ import json
 import time
 import hashlib
 import math
+import copy
 from pathlib import Path
 from datetime import datetime, timezone, date, timedelta
 from typing import Any, Dict, List, Optional
@@ -214,6 +215,82 @@ class SupabaseQuotaError(RuntimeError):
 
 
 _SUPABASE_QUOTA_BLOCKED = False
+# Process-local only; these counters estimate serialized response rows, not billing.
+_EGRESS_BYTES = 0
+_MAX_EGRESS_ROW_BYTES = {}
+_DIAGNOSTIC_CACHE = {}
+
+
+class SupabaseBudgetError(RuntimeError):
+    """Configured local response-byte budget is exhausted."""
+
+
+def _egress_budget():
+    value = os.getenv("PH_SUPABASE_RUN_EGRESS_BYTES", "0").strip() or "0"
+    try:
+        budget = int(value)
+    except ValueError as exc:
+        raise SupabaseBudgetError("PH_SUPABASE_RUN_EGRESS_BYTES must be a nonnegative integer") from exc
+    if budget < 0:
+        raise SupabaseBudgetError("PH_SUPABASE_RUN_EGRESS_BYTES must be nonnegative")
+    return budget
+
+
+def _row_bytes(rows):
+    return len(json.dumps(rows, ensure_ascii=False, separators=(",", ":"), default=str).encode("utf-8"))
+
+
+def _reserve_read(table, columns, size):
+    budget = _egress_budget()
+    # Conservative initial allowance; previously measured larger pages raise it.
+    estimate = max(4096 if columns == "*" else 512,
+                   _MAX_EGRESS_ROW_BYTES.get((table, columns), 0)) * size
+    if budget and _EGRESS_BYTES + estimate > budget:
+        raise SupabaseBudgetError(
+            f"{table}: local estimated payload budget would be exceeded "
+            f"(used={_EGRESS_BYTES}, next_estimate={estimate}, cap={budget}); skipping read")
+
+
+def _measure_read(table, columns, rows):
+    global _EGRESS_BYTES
+    amount = _row_bytes(rows)
+    _EGRESS_BYTES += amount
+    if rows:
+        key = (table, columns)
+        _MAX_EGRESS_ROW_BYTES[key] = max(_MAX_EGRESS_ROW_BYTES.get(key, 0),
+                                         (amount + len(rows) - 1) // len(rows))
+    budget = _egress_budget()
+    if budget and _EGRESS_BYTES > budget:
+        raise SupabaseBudgetError(
+            f"{table}: local serialized payload budget exceeded "
+            f"(used={_EGRESS_BYTES}, cap={budget}); aborting without partial results")
+
+
+def _diagnostic_cache_key(table, columns, filters, minimums, wanted, order_by, desc, ttl):
+    # Never cache picks, results, gamelogs or full snapshot rows.
+    if not ttl or table != "prop_hunter_prop_snapshots" or columns == "*" or wanted is None:
+        return None
+    return (os.getenv("SUPABASE_SECONDARY_URL", ""), columns, wanted, order_by, desc,
+            json.dumps(filters or {}, sort_keys=True, default=str),
+            json.dumps(minimums or {}, sort_keys=True, default=str))
+
+
+def _cache_get(key, ttl):
+    if key is not None and key in _DIAGNOSTIC_CACHE:
+        added, rows = _DIAGNOSTIC_CACHE[key]
+        if time.monotonic() - added <= ttl:
+            log("Supabase: reused in-process diagnostic read")
+            return copy.deepcopy(rows)
+        _DIAGNOSTIC_CACHE.pop(key, None)
+    return None
+
+
+def _cache_put(key, rows):
+    if key is None or _row_bytes(rows) > 1024 * 1024:
+        return
+    if len(_DIAGNOSTIC_CACHE) >= 4:
+        _DIAGNOSTIC_CACHE.pop(next(iter(_DIAGNOSTIC_CACHE)))
+    _DIAGNOSTIC_CACHE[key] = (time.monotonic(), copy.deepcopy(rows))
 
 
 def _check_quota():
@@ -287,6 +364,7 @@ def upsert_rows(
         return
 
     def _write(payload):
+        _DIAGNOSTIC_CACHE.clear()
         q = sb.table(table).upsert(payload, on_conflict=conflict, returning="minimal") if conflict else sb.table(table).insert(payload, returning="minimal")
         return q.execute()
 
@@ -329,6 +407,7 @@ def select_rows(
     columns: str = "*",
     minimums: Optional[Dict[str, Any]] = None,
     strict: bool = False,
+    cache_ttl_seconds: float = 0,
 ) -> List[Dict[str, Any]]:
     """Read rows with stable paging around PostgREST per-request row caps.
 
@@ -337,13 +416,18 @@ def select_rows(
     cannot reshuffle pages and create duplicate/missing rows.
     """
     _check_quota()
+    wanted = None if limit is None else max(0, int(limit))
+    if wanted == 0:
+        return []
+    ttl = min(60.0, max(0.0, float(cache_ttl_seconds)))
+    key = _diagnostic_cache_key(table, columns, filters, minimums, wanted, order_by, desc, ttl)
+    cached = _cache_get(key, ttl)
+    if cached is not None:
+        return cached
     sb = table_supabase_client(table)
     if sb is None:
         if strict:
             raise RuntimeError(f"Supabase missing for {table}")
-        return []
-    wanted = None if limit is None else max(0, int(limit))
-    if wanted == 0:
         return []
     page_size = 1000 if wanted is None else min(1000, wanted)
     rows: List[Dict[str, Any]] = []
@@ -359,13 +443,21 @@ def select_rows(
                 q = q.gte(k, v)
             if order_by:
                 q = q.order(order_by, desc=desc)
+            _reserve_read(table, columns, size)
             res = q.range(start, end).execute()
             batch = res.data or []
+            _measure_read(table, columns, batch)
             rows.extend(batch)
             if len(batch) < size:
                 break
             start = end + 1
-        return rows if wanted is None else rows[:wanted]
+        result = rows if wanted is None else rows[:wanted]
+        _cache_put(key, result)
+        if _egress_budget():
+            log(f"Supabase local payload estimate: used={_EGRESS_BYTES}, cap={_egress_budget()}")
+        return result
+    except SupabaseBudgetError:
+        raise
     except Exception as e:
         _raise_on_quota(e)
         if strict:
