@@ -90,3 +90,36 @@ with patch.object(u,"table_supabase_client",return_value=client) as factory_mock
     assert factory_mock.call_count==calls
 u._SUPABASE_QUOTA_BLOCKED=False
 print("SUPABASE EGRESS READ/WRITE GUARDS: PASS")
+
+
+# Configured budget stops a read before query execution; disabled default does not.
+q.failure=None
+u._EGRESS_BYTES=0
+u._MAX_EGRESS_ROW_BYTES.clear()
+u._DIAGNOSTIC_CACHE.clear()
+with patch.object(u,"table_supabase_client",return_value=client):
+    with patch.dict(os.environ,{"PH_SUPABASE_RUN_EGRESS_BYTES":"1024"}):
+        try:
+            u.select_rows("prop_hunter_prop_snapshots",limit=3,columns="sport")
+            raise AssertionError("Budget did not prevent estimated 1536-byte read")
+        except u.SupabaseBudgetError:
+            pass
+        assert u._EGRESS_BYTES==0
+    with patch.dict(os.environ,{"PH_SUPABASE_RUN_EGRESS_BYTES":"0"}):
+        calls=len(q.calls)
+        kwargs=dict(limit=4,columns="sport",cache_ttl_seconds=30)
+        first=u.select_rows("prop_hunter_prop_snapshots",**kwargs)
+        returned=len(q.calls)
+        assert returned>calls
+        first[0]["sport"]="MUTATED"
+        second=u.select_rows("prop_hunter_prop_snapshots",**kwargs)
+        assert second==[{"sport":"NBA"}] and len(q.calls)==returned
+        u.select_rows("prop_hunter_picks",**kwargs)
+        before=len(q.calls)
+        u.select_rows("prop_hunter_picks",**kwargs)
+        assert len(q.calls)>before
+        u.upsert_rows("prop_hunter_picks",[{"id":4}],"id")
+        before=len(q.calls)
+        u.select_rows("prop_hunter_prop_snapshots",**kwargs)
+        assert len(q.calls)>before
+print("SUPABASE LOCAL BUDGET AND DIAGNOSTIC CACHE: PASS")
