@@ -110,7 +110,8 @@ def _subgame_rows(subval, event):
                     "direction": direction, "line": line, "odds_decimal": odds,
                     "selection": f"{player} {direction} {line} {market_label.lower()}",
                     "observed_at": observed_at, "odds_observed": True,
-                    "raw": {"host": HOST, "type": typ, "player_id": pl.get("I") if isinstance(pl, dict) else None},
+                    "raw": {"host": HOST, "type": typ, "player_id": pl.get("I") if isinstance(pl, dict) else None,
+                            "bet_url": __import__("prop_hunter_bet_links").event_url(HOST, "NFL", event)},
                 })
     return rows
 

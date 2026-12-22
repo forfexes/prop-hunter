@@ -658,7 +658,7 @@ def _real_ladders(props: Iterable[Any], PickCls: Any, LadderLegCls: Any, selecte
                 "gamelog_l15_hits": item["gamelog_l15_hits"],
                 "gamelog_l15_n": item["gamelog_l15_n"],
                 "probability_method": "min(model,one_sided_90pct_wilson_l15)",
-                "bookmaker": book, "game": game,
+                "bookmaker": book, "game": game, "bet_url": _features(row).get("bet_url"),
                 "features": __import__("prop_hunter_form_quality").evidence(_features(row)),
                 "commence_time": getattr(row,"commence_time",None),
             })
@@ -775,7 +775,7 @@ def formula_leg_detail(p):
     f = _features(p)
     details = evidence(f)
     details.update({k:f[k] for k in (
-        "odds_observed","price_type","bookmaker","source","quote_observed_at","cache_fallback","estimated","synthetic",
+        "odds_observed","price_type","bookmaker","source","bet_url","quote_observed_at","cache_fallback","estimated","synthetic",
         "_synthetic","_no_real_odds","estimated_odds","odds_calculated","price_calculated",
         "model_odds") if k in f})
     if f.get("formula_origin_observed") is False:

@@ -134,6 +134,14 @@ def _is_player_market(group: Dict[str, Any], e: Dict[str, Any]) -> bool:
             "home run","hits","bases","shots","saves","goals","blocks","steals")
     return any(t in text for t in tokens)
 
+def _bet_url(host, sport, event):
+    try:
+        from prop_hunter_bet_links import event_url
+        return event_url(host if str(host).startswith("https://") else "https://" + str(host).split("/")[0] + "/service-api/LineFeed", sport, event)
+    except Exception:
+        return None
+
+
 def parse_game(payload: Any, sport: str, event: Dict[str, Any], host: str="1xbet") -> List[Dict[str, Any]]:
     value=(payload or {}).get("Value") if isinstance(payload,dict) else None
     if not isinstance(value,dict):
@@ -168,7 +176,7 @@ def parse_game(payload: Any, sport: str, event: Dict[str, Any], host: str="1xbet
                 "market":market,"market_key":market,"direction":direction,
                 "line":float(line),"odds_decimal":round(float(odds),4),
                 "selection":str(e.get("PL") or e.get("N") or direction.title()),
-                "raw":{"group":str(group.get("GS") or group.get("Name") or ""),"type":e.get("T"),"host":host},
+                "raw":{"group":str(group.get("GS") or group.get("Name") or ""),"type":e.get("T"),"host":host,"bet_url":_bet_url(host,sport,event)},
             })
     return rows
 
