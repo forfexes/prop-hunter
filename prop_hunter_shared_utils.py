@@ -266,11 +266,11 @@ def _measure_read(table, columns, rows):
             f"(used={_EGRESS_BYTES}, cap={budget}); aborting without partial results")
 
 
-def _diagnostic_cache_key(table, columns, filters, minimums, wanted, order_by, desc, ttl):
+def _diagnostic_cache_key(table, columns, filters, minimums, wanted, order_by, desc, ttl, tie_breaker):
     # Never cache picks, results, gamelogs or full snapshot rows.
     if not ttl or table != "prop_hunter_prop_snapshots" or columns == "*" or wanted is None:
         return None
-    return (os.getenv("SUPABASE_SECONDARY_URL", ""), columns, wanted, order_by, desc,
+    return (os.getenv("SUPABASE_SECONDARY_URL", ""), columns, wanted, order_by, desc, tie_breaker,
             json.dumps(filters or {}, sort_keys=True, default=str),
             json.dumps(minimums or {}, sort_keys=True, default=str))
 
@@ -308,6 +308,19 @@ def _raise_on_quota(exc):
             or status == "402" or "payment required" in msg):
         _SUPABASE_QUOTA_BLOCKED = True
         raise SupabaseQuotaError("Supabase quota response; aborting current job") from exc
+
+
+def execute_supabase_read(query, table: str, columns: str, max_rows: int):
+    """Apply the same quota latch and local budget to a direct SDK read."""
+    _check_quota()
+    _reserve_read(table, columns, max_rows)
+    try:
+        result = query.execute()
+    except Exception as exc:
+        _raise_on_quota(exc)
+        raise
+    _measure_read(table, columns, result.data or [])
+    return result
 
 
 def upsert_rows(
@@ -408,6 +421,7 @@ def select_rows(
     minimums: Optional[Dict[str, Any]] = None,
     strict: bool = False,
     cache_ttl_seconds: float = 0,
+    tie_breaker: Optional[str] = None,
 ) -> List[Dict[str, Any]]:
     """Read rows with stable paging around PostgREST per-request row caps.
 
@@ -420,7 +434,7 @@ def select_rows(
     if wanted == 0:
         return []
     ttl = min(60.0, max(0.0, float(cache_ttl_seconds)))
-    key = _diagnostic_cache_key(table, columns, filters, minimums, wanted, order_by, desc, ttl)
+    key = _diagnostic_cache_key(table, columns, filters, minimums, wanted, order_by, desc, ttl, tie_breaker)
     cached = _cache_get(key, ttl)
     if cached is not None:
         return cached
@@ -443,10 +457,10 @@ def select_rows(
                 q = q.gte(k, v)
             if order_by:
                 q = q.order(order_by, desc=desc)
-            _reserve_read(table, columns, size)
-            res = q.range(start, end).execute()
+            if tie_breaker and tie_breaker != order_by:
+                q = q.order(tie_breaker, desc=False)
+            res = execute_supabase_read(q.range(start, end), table, columns, size)
             batch = res.data or []
-            _measure_read(table, columns, batch)
             rows.extend(batch)
             if len(batch) < size:
                 break
@@ -456,7 +470,7 @@ def select_rows(
         if _egress_budget():
             log(f"Supabase local payload estimate: used={_EGRESS_BYTES}, cap={_egress_budget()}")
         return result
-    except SupabaseBudgetError:
+    except (SupabaseBudgetError, SupabaseQuotaError):
         raise
     except Exception as e:
         _raise_on_quota(e)
