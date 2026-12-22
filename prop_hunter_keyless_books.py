@@ -65,8 +65,11 @@ def _with_observation(rows, stamp):
 
 
 def _norm(v):return re.sub(r"[^a-z0-9]+"," ",str(v or "").lower()).strip()
+_NOT_MAIN=re.compile(r"\b(longest|shortest|alternate|alt|most|combo|race to|first|1st|2nd|3rd|4th|quarter|half|period|milestone|to record|or more|\d+\s*\+)\b")
 def _mk(v):
-    s=_norm(v); rules=[
+    s=_norm(v)
+    if _NOT_MAIN.search(s):return "excluded_"+re.sub(r"[^a-z0-9]+","_",s).strip("_")  # never map side markets to a main stat
+    rules=[
       (("points rebounds assists","points rebounds and assists","pra"),"pra"),(("total bases",),"total_bases"),
       (("home run","home runs"),"home_runs"),(("pitcher strikeout","pitcher strikeouts"),"pitcher_strikeouts"),
       (("stolen base","stolen bases"),"stolen_bases"),(("passing touchdown","pass td"),"passing_touchdowns"),
@@ -211,7 +214,7 @@ def parse_bovada_events(events,sport):
             for m in dg.get("markets") or []:
                 desc=str(m.get("description") or "") if isinstance(m,dict) else ""
                 if " - " not in desc:continue
-                if re.search(r"\b(1st|2nd|3rd|4th|first|second|third|fourth|quarter|half|period|inning|milestone)\b",desc,re.I):continue  # nur Vollspiel-Maerkte
+                if re.search(r"\b(1st|2nd|3rd|4th|first|second|third|fourth|quarter|half|period|inning|milestone|longest|shortest|alternate|alt|most|combo)\b",desc,re.I):continue  # nur Vollspiel-Maerkte
                 base,player=desc.split(" - ",1);player=re.sub(r"\s*\([^)]*\)\s*$","",player).strip();mk=_mk(base)
                 for o in m.get("outcomes") or []:
                     lab=str(o.get("description") or "");low=lab.lower();side="over" if low=="yes" or low.startswith("over") else "under" if low=="no" or low.startswith("under") else ""
