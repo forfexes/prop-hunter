@@ -224,12 +224,9 @@ def test_delivery_failure_and_team_identity_guards():
 
 
 def test_supabase_select_rows_paginates():
-    shared = Path("prop_hunter_shared_utils.py").read_text(encoding="utf-8")
-    check('.range(start, end)' in shared, "Supabase reads are not paginated")
-    check('while wanted is None or len(rows) < wanted' in shared, "Supabase pagination loop missing")
-    check('q = q.order(order_by, desc=desc)' in shared, "Supabase pagination lacks deterministic ordering")
-    check('return rows if wanted is None else rows[:wanted]' in shared,
-          "Supabase pagination does not support full reads and requested limits")
+    # Exercise actual helper paging instead of inspecting implementation syntax.
+    from test_prop_hunter_supabase_pagination import test_pagination_contract
+    test_pagination_contract()
 
 def test_telegram_pro_tip_window_contract():
     core = Path("prophunter_core_1391.py").read_text(encoding="utf-8")
