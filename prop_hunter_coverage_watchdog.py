@@ -29,7 +29,7 @@ def main():
     # Secondary table schema: created_at is NOT NULL; raw is unnecessary.
     rows=select_rows("prop_hunter_prop_snapshots", limit=15000,
                      columns="created_at,sport,league,source,bookmaker,market_key,market",
-                     minimums={"created_at":cutoff.isoformat()}, order_by="snapshot_id",
+                     minimums={"created_at":cutoff.isoformat()}, order_by="created_at", desc=True, tie_breaker="snapshot_id",
                      strict=True, cache_ttl_seconds=30)
     bysport=defaultdict(lambda:{"rows":0,"sources":set(),"markets":set(),"latest":None})
     for r in rows:
