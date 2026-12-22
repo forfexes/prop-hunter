@@ -1,9 +1,6 @@
 name: Prop Hunter Cross-Season L15 Backfill
 
 "on":
-  push:
-    paths:
-      - ".github/backfill-trigger"
   workflow_dispatch: {}
 
 permissions:

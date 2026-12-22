@@ -4,13 +4,6 @@ name: Prop Hunter AHL Data
   workflow_dispatch: {}
   schedule:
     - cron: '5 6 * * *'
-  push:
-    paths:
-      - 'prop_hunter_backfill_ahl.py'
-      - 'prop_hunter_backfill_ahl_test.py'
-      - 'prop_hunter_feature_builder.py'
-      - 'prop_hunter_hockey_feature_test.py'
-      - '.github/ahl-data-trigger'
 
 permissions:
   contents: read

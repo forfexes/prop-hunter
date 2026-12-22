@@ -1,9 +1,6 @@
 name: Prop Hunter Feature Rebuild
 
 "on":
-  push:
-    paths:
-      - ".github/feature-rebuild-trigger"
   workflow_dispatch: {}
 
 permissions:

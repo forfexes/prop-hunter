@@ -1,9 +1,6 @@
 name: Prop Hunter Card Migration Independent Diagnostic
 # Validate complete Results offline gate after fixture-identity settlement repair
 "on":
-  push:
-    paths:
-      - ".github/workflows/prop_hunter_card_migration_probe.yml"
   workflow_dispatch: {}
 permissions:
   contents: write
