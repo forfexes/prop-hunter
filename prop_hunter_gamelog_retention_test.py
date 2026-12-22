@@ -25,16 +25,20 @@ assert all(i <= 45 for i in ids)
 assert not any(i > 45 for i in ids)
 print("RETENTION TEST PASSED")
 
-# A scheduled legacy --apply must skip before it can open Supabase.
+# A scheduled legacy --apply does one count-only capacity check, never a full scan or delete.
 from unittest.mock import Mock, call, patch
+from types import SimpleNamespace
+_cnt = Mock()
+_cnt.table.return_value.select.return_value.limit.return_value.execute.return_value = SimpleNamespace(count=123, data=[])
 with patch("sys.argv", ["prop_hunter_gamelog_retention.py", "--apply"]), \
-     patch.object(_ret, "supabase_client", side_effect=AssertionError("unexpected Supabase access")), \
+     patch.object(_ret, "supabase_client", return_value=_cnt), \
      patch.object(_ret, "fetch_meta", side_effect=AssertionError("unexpected full table scan")):
     _ret.main()
-print("RETENTION LEGACY APPLY IS READ/WRITE-FREE")
+_cnt.table.return_value.select.assert_called_once_with("id", count="exact")
+assert not _cnt.table.return_value.delete.called
+print("RETENTION LEGACY APPLY IS COUNT-ONLY")
 
 # A PostgREST server may cap pages below the requested limit.
-from types import SimpleNamespace
 
 client = Mock()
 query = client.table.return_value.select.return_value.order.return_value.limit.return_value
