@@ -209,6 +209,30 @@ def _snapshot_temporal_fields(row: Dict[str, Any]) -> Dict[str, Any]:
     return out
 
 
+class SupabaseQuotaError(RuntimeError):
+    """Stop current job rather than treating a quota failure as missing data."""
+
+
+_SUPABASE_QUOTA_BLOCKED = False
+
+
+def _check_quota():
+    if _SUPABASE_QUOTA_BLOCKED:
+        raise SupabaseQuotaError("Supabase quota exceeded; no more requests in this process")
+
+
+def _raise_on_quota(exc):
+    global _SUPABASE_QUOTA_BLOCKED
+    msg = str(exc).lower()
+    code = str(getattr(exc, "code", ""))
+    status = str(getattr(exc, "status_code", ""))
+    if ("exceed_egress_quota" in msg or "exceed_cached_egress_quota" in msg
+            or code in {"402", "exceed_egress_quota", "exceed_cached_egress_quota"}
+            or status == "402" or "payment required" in msg):
+        _SUPABASE_QUOTA_BLOCKED = True
+        raise SupabaseQuotaError("Supabase quota response; aborting current job") from exc
+
+
 def upsert_rows(
     table: str,
     rows: List[Dict[str, Any]],
@@ -254,6 +278,7 @@ def upsert_rows(
                 log(f"{table}: deduped {len(clean_rows)} -> {len(deduped)} rows before upsert")
             clean_rows = list(deduped.values())
 
+    _check_quota()
     sb = table_supabase_client(table)
     if sb is None:
         if strict:
@@ -262,7 +287,7 @@ def upsert_rows(
         return
 
     def _write(payload):
-        q = sb.table(table).upsert(payload, on_conflict=conflict) if conflict else sb.table(table).insert(payload)
+        q = sb.table(table).upsert(payload, on_conflict=conflict, returning="minimal") if conflict else sb.table(table).insert(payload, returning="minimal")
         return q.execute()
 
     payload = clean_rows
@@ -276,6 +301,7 @@ def upsert_rows(
             log(f"{table}: saved {len(payload)} rows{suffix}")
             return
         except Exception as e:
+            _raise_on_quota(e)
             msg = str(e)
             m = re.search(r"Could not find the '([^']+)' column", msg)
             if strict:
@@ -299,6 +325,10 @@ def select_rows(
     filters: Optional[Dict[str, Any]] = None,
     order_by: Optional[str] = None,
     desc: bool = False,
+    *,
+    columns: str = "*",
+    minimums: Optional[Dict[str, Any]] = None,
+    strict: bool = False,
 ) -> List[Dict[str, Any]]:
     """Read rows with stable paging around PostgREST per-request row caps.
 
@@ -306,8 +336,11 @@ def select_rows(
     deterministic order_by column (normally a unique id) so inserts/updates
     cannot reshuffle pages and create duplicate/missing rows.
     """
+    _check_quota()
     sb = table_supabase_client(table)
     if sb is None:
+        if strict:
+            raise RuntimeError(f"Supabase missing for {table}")
         return []
     wanted = None if limit is None else max(0, int(limit))
     if wanted == 0:
@@ -319,9 +352,11 @@ def select_rows(
         while wanted is None or len(rows) < wanted:
             size = page_size if wanted is None else min(page_size, wanted - len(rows))
             end = start + size - 1
-            q = sb.table(table).select("*")
+            q = sb.table(table).select(columns)
             for k, v in (filters or {}).items():
                 q = q.eq(k, v)
+            for k, v in (minimums or {}).items():
+                q = q.gte(k, v)
             if order_by:
                 q = q.order(order_by, desc=desc)
             res = q.range(start, end).execute()
@@ -332,6 +367,9 @@ def select_rows(
             start = end + 1
         return rows if wanted is None else rows[:wanted]
     except Exception as e:
+        _raise_on_quota(e)
+        if strict:
+            raise
         warn(f"{table} select failed after {len(rows)} rows: {e}")
         return rows
 

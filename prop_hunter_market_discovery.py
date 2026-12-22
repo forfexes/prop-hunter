@@ -12,7 +12,9 @@ def base(m):
     return re.sub(r"\s+"," ",s).strip()
 
 def main():
-    rows=select_rows("prop_hunter_prop_snapshots", limit=15000)
+    rows=select_rows("prop_hunter_prop_snapshots", limit=15000,
+                     columns="market_key,market,sport,league",
+                     order_by="snapshot_id", strict=True)
     counts=Counter(); sports=defaultdict(Counter); samples={}
     for r in rows:
         m=base(r.get("market_key") or r.get("market"))

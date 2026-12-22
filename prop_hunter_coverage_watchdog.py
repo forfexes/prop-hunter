@@ -25,8 +25,12 @@ def _dt(v):
     except Exception: return None
 
 def main():
-    rows=select_rows("prop_hunter_prop_snapshots", limit=15000)
     cutoff=datetime.now(timezone.utc)-timedelta(hours=36)
+    # Secondary table schema: created_at is NOT NULL; raw is unnecessary.
+    rows=select_rows("prop_hunter_prop_snapshots", limit=15000,
+                     columns="created_at,sport,league,source,bookmaker,market_key,market",
+                     minimums={"created_at":cutoff.isoformat()}, order_by="snapshot_id",
+                     strict=True)
     bysport=defaultdict(lambda:{"rows":0,"sources":set(),"markets":set(),"latest":None})
     for r in rows:
         d=_dt(r.get("created_at") or r.get("created_at_utc"))
