@@ -15,6 +15,6 @@ def leg_result_mark(index, result):
         return f"{n}✓", "won"
     if "verloren" in text or text in {"lost","loss"}:
         return f"{n}✕", "lost"
-    if text in {"void","push"} or text.endswith(" · void") or text.endswith(" · push"):
+    if text in {"void","push","nicht eingesetzt"} or text.endswith(" · void") or text.endswith(" · push"):
         return f"{n}–", "void"
     return f"{n}.", "open"
