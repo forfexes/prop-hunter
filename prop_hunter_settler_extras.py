@@ -54,6 +54,15 @@ def detect_extra_stat(market: Any) -> Optional[str]:
     return None
 
 def extra_stat_value(gl: Dict[str, Any], stat: str):
+    if stat in {"touchdowns", "receiving_touchdowns", "rushing_touchdowns"}:
+        # Component evidence only (raw-aware for legacy sources); stored totals are ignored.
+        from prop_hunter_td_parse import components
+        rec, rush = components(gl)
+        if stat == "receiving_touchdowns":
+            return None if rec is None else float(rec)
+        if stat == "rushing_touchdowns":
+            return None if rush is None else float(rush)
+        return None if rec is None or rush is None else float(rec + rush)
     direct = to_float(gl.get(stat))
     if direct is not None:
         return direct

@@ -97,49 +97,17 @@ def detect_stat(market: Any) -> Optional[str]:
     return None
 
 
-_TD_THRESHOLDS = {"anytime_td": 1, "two_plus_td": 2, "three_plus_td": 3}
-_TD_COMPONENTS = ("receiving_touchdowns", "rushing_touchdowns")
-
-
-_COUNT_TEXT = re.compile(r"[0-9]{1,2}(?:\.0+)?", re.ASCII)
-
-
-def _td_component(value: Any) -> Optional[int]:
-    """A strictly valid observed TD count, else None (unknown).
-
-    Accepts only a non-negative whole number: int (not bool), a finite whole
-    float, or plain ASCII decimal text ("2", "2.0"). No percent signs, commas,
-    signs, exponents, whitespace or other reinterpretation of provider data.
-    """
-    if isinstance(value, bool):
-        return None
-    if isinstance(value, int):
-        number = value
-    elif isinstance(value, float):
-        if not math.isfinite(value) or value != int(value):
-            return None
-        number = int(value)
-    elif isinstance(value, str) and _COUNT_TEXT.fullmatch(value):
-        number = int(float(value))
-    else:
-        return None
-    return number if 0 <= number <= 99 else None
+from prop_hunter_td_parse import THRESHOLDS as _TD_THRESHOLDS, components as _td_components, decide as _td_decide, td_count as _td_component  # noqa: E402
 
 
 def _touchdown_result(gl: Dict[str, Any], stat: str) -> Optional[bool]:
-    """Settle TD markets only from observed evidence.
+    """TD markets settle only from component evidence, never from stored aggregates.
 
-    * valid observed sum >= threshold -> True (a win needs no other part)
-    * below threshold -> False only when BOTH components are valid observations
-    * anything else (missing/NaN/negative/unparseable part) -> None (stay open)
-    There is deliberately no "assumed zero" marker: a missing part stays unknown
-    until a concrete provider contract is implemented and evidenced.
+    Legacy nflreadpy / espn_nfl_summary rows are judged by their original raw
+    cells (see prop_hunter_td_parse.components); a forged or synthetic
+    anytime_td / touchdowns / normalized 0 is ignored. Unknown stays open.
     """
-    parts = [_td_component(gl.get(name)) for name in _TD_COMPONENTS]
-    total = sum(v for v in parts if v is not None)
-    if total >= _TD_THRESHOLDS[stat]:
-        return True
-    return False if all(v is not None for v in parts) else None
+    return _td_decide(*_td_components(gl), stat)
 
 
 def stat_value(gl: Dict[str, Any], stat: str) -> Any:
@@ -153,6 +121,8 @@ def stat_value(gl: Dict[str, Any], stat: str) -> Any:
             return gl.get("kicking_points") if gl.get("kicking_points") is not None else kicking_stats(raw).get("kicking_points")
         if stat != "points" and gl.get(stat) is None:
             return kicking_stats(raw).get(stat)
+    if stat in _TD_THRESHOLDS:
+        return _touchdown_result(gl, stat)
     if stat in gl and gl.get(stat) is not None:
         return gl.get(stat)
     if stat == "hits_runs_rbis":
@@ -188,8 +158,6 @@ def stat_value(gl: Dict[str, Any], stat: str) -> Any:
         frac = round(inn - whole, 2)
         extra = 1 if 0.09 <= frac < 0.19 else 2 if 0.19 <= frac < 0.29 else 0
         return whole * 3 + extra
-    if stat in _TD_THRESHOLDS:
-        return _touchdown_result(gl, stat)
     aliases = {
         "passing_touchdowns": ("passing_touchdowns", "passing_tds"),
         "nhl_assists": ("assists", "nhl_assists", "assists_hockey"),
