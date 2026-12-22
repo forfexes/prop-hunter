@@ -50,9 +50,10 @@ def inspect_workflow(path,runtime):
    if sport not in text:errors.append(f'normal card sport missing: {sport}')
  if path.name=='prophunter_results.yml':
   _require_commands(errors,text,ALL_SPORT_RESULT_CMDS,'results all-sports settlement')
-  for cmd in ('prop_hunter_learning_update.py','prop_hunter_feature_builder.py','prop_hunter_expansion_test.py','prop_hunter_euroleague_test.py'):
+  for cmd in ('prop_hunter_learning_update.py','prop_hunter_expansion_test.py','prop_hunter_euroleague_test.py'):
    if cmd not in text:errors.append(f'results learning/regression missing: {cmd}')
  if path.name=='prop_hunter_maintenance.yml':
+  if 'python prop_hunter_feature_builder.py' not in text:errors.append('maintenance feature rebuild missing')
   if 'python prop_hunter_hard_test.py' not in text:errors.append('maintenance hard test missing')
   if 'EUROLEAGUE' not in text:errors.append('maintenance EuroLeague source coverage missing')
  if path.name=='prop_hunter_daily_control.yml':

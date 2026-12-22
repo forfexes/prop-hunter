@@ -286,7 +286,10 @@ jobs:
           # Preserve freshly backfilled historical games until both settlers finish.
           if [ "$PH_SETTLEMENT_REPLAY" != "1" ] || [ "$PH_WNBA_REFRESH" = "1" ]; then
             PH_GAMELOG_KEEP_PER_PLAYER=15 python prop_hunter_gamelog_retention.py --apply
-            python prop_hunter_feature_builder.py
+            # Feature builder removed here: it reads the WHOLE gamelog table (select *) on every
+            # results run. Tips and settlement compute L5/L10/L15 directly from the gamelogs; the
+            # features table is only rebuilt by prop_hunter_maintenance.yml (weekly) and
+            # prop_hunter_feature_rebuild.yml (manual) and by the league-scoped data jobs.
           fi
           python -u prophunter_results.py
           python prop_hunter_pending_audit.py

@@ -81,6 +81,13 @@ def main() -> None:
     rows = fetch_meta()
     ids = rank_delete_ids(rows)
     log(f"gamelog retention keep_per_player={KEEP} scanned={len(rows)} delete={len(ids)}")
+    from prop_hunter_retention_guard import capacity_status, deletion_verdict
+    cap = capacity_status(len(rows))
+    log("gamelog capacity: " + cap["message"])
+    if cap["level"] in {"exceeded", "invalid"}:
+        print("::warning::gamelog table over capacity limit; validated archive required, nothing deleted")
+    verdict = deletion_verdict(ids, None)  # no archive proof is wired in: always blocked
+    log(f"gamelog deletion verdict allowed={verdict['allowed']} reasons={verdict['reasons']}")
     log("gamelog retention report only; no rows deleted")
 
 
