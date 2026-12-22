@@ -48,3 +48,9 @@ def test_button_prefers_direct_link_for_same_book_only():
     assert _url(L.reply_markup({"leg_details": [leg]})) == direct
     assert _url(L.reply_markup({"bookmaker": "megapari", "features": {"bet_url": direct}})) == "https://megapari.com"
     assert _url(L.reply_markup({"bookmaker": "22bet", "features": {"bet_url": "https://evil.example/x"}})) == "https://22bet.com"
+
+
+def test_three_buttons_quote_book_first():
+    mk = json.loads(L.reply_markup({"bookmaker": "megapari"}))["inline_keyboard"][0]
+    assert [b["text"] for b in mk] == ["🔗 Megapari", "🔗 22bet", "🔗 BetAndYou"]
+    assert [b["url"] for b in mk] == ["https://megapari.com", "https://22bet.com", "https://betandyou.com"]
