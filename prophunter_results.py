@@ -228,6 +228,50 @@ def _result_context(p: dict) -> Tuple[str, str]:
     return d, event
 
 
+_TD_RESULT_STATS = frozenset({"anytime_td", "two_plus_td", "three_plus_td",
+                              "receiving_touchdowns", "rushing_touchdowns", "passing_touchdowns"})
+
+
+def _td_stat_of_row(row: dict):
+    from prop_hunter_settler import detect_stat
+    pick = _result_pick(row) or {}
+    market = pick.get("source_market") or pick.get("market") or pick.get("prop_type") or pick.get("selection")
+    stat = detect_stat(market) if market else None
+    return stat if stat in _TD_RESULT_STATS else None
+
+
+def _td_result_still_proven(row: dict) -> bool:
+    """Read-only re-check of an old closed NFL touchdown result.
+
+    A stored result is adopted only if its own stored gamelog snapshot (result_raw) still
+    proves the same outcome under today's strict touchdown rules. Synthetic zeros, missing
+    or contradicting evidence leave the old record out of the index, so no ticket is
+    re-graded or reopened from it. Other markets are untouched; fixture identity is not
+    re-judged here (it was bound when the result was written).
+    """
+    from prop_hunter_settler import detect_stat, line_of_pick, result_for_value, side_of_pick, stat_value
+    pick = _result_pick(row) or {}
+    market = pick.get("source_market") or pick.get("market") or pick.get("prop_type") or pick.get("selection")
+    stat = detect_stat(market) if market else None
+    if stat not in _TD_RESULT_STATS:
+        return True
+    status = _result_status(row)
+    if status == "withdrawn" or (status == "void" and _explicit_dnp(row)):
+        return True
+    gl = row.get("result_raw")
+    if not isinstance(gl, dict):
+        return False
+    value = stat_value(gl, stat)
+    if value is None:
+        return False
+    proven = result_for_value(value, line_of_pick(pick), side_of_pick(pick))
+    if not (_status_icon(proven) == _status_icon(status) and proven != "no_result"):
+        return False
+    # The shown number must be the proven one too (a wrong stored count with the same win/loss, or a
+    # raw game/player identity that contradicts the row, is not re-used for any new image or ticket).
+    return _td_row_certifiable(row, pick)
+
+
 def _index_results(rows: Iterable[dict], *, preserve_explicit_dnp=False):
     by_dedup: Dict[Tuple[str, str, str], dict] = {}
     by_signature: Dict[Tuple[Tuple[str, str, Optional[float], str], str, str], dict] = {}
@@ -236,6 +280,8 @@ def _index_results(rows: Iterable[dict], *, preserve_explicit_dnp=False):
                 and not (preserve_explicit_dnp and _result_status(row) == "void" and _explicit_dnp(row))):
             row = dict(row, result="withdrawn", actual_value=None, profit=None)
         if _result_status(row) not in CLOSED | {"withdrawn"}:
+            continue
+        if not _td_result_still_proven(row):
             continue
         raw = _result_pick(row)
         if not _settlement_ready_time(raw or row):
@@ -759,13 +805,70 @@ def _combo_leg_result(leg, by_dedup, by_signature, *, strict_fixture):
     return (row, status) if status in CLOSED else (None, "")
 
 
+def _td_row_certifiable(row, leg) -> bool:
+    """The stored number and identity of a result row must equal what its own result_raw proves.
+
+    * actual_value == stat_value(result_raw) exactly (bool flags -> 1.0/0.0, counts as counts): a wrong
+      stored count that happens to grade the same (1 vs. a real 2 or 3) is not certified.
+    * result_raw game / player identity, where present, must not contradict the row or the leg.
+    Nothing is inferred for absent fields; a wrong or unverifiable number is simply not certified."""
+    import math
+    from prop_hunter_settler import stat_value
+    gl = row.get("result_raw")
+    stat = _td_stat_of_row(row)
+    if not stat or not isinstance(gl, dict):
+        return False
+    value = stat_value(gl, stat)
+    if value is None:
+        return False
+    expected = 1.0 if value is True else 0.0 if value is False else value
+    try:
+        stored, expected = float(row.get("actual_value")), float(expected)
+    except (TypeError, ValueError, OverflowError):
+        return False
+    if isinstance(row.get("actual_value"), bool) or not (math.isfinite(stored) and math.isfinite(expected)):
+        return False
+    if stored != expected:
+        return False
+    raw_game = str(gl.get("game_id") or "").strip()
+    if raw_game and raw_game != str(row.get("game_id") or "").strip():
+        return False
+    names = {_norm(gl.get(k)) for k in ("player_name", "normalized_name") if gl.get(k)}
+    # Every supplied name must agree; a matching alias cannot conceal a conflicting one.
+    if names and names != {_norm(leg.get("player") or leg.get("player_name"))}:
+        return False
+    return True
+
+
+def _td_leg_receipt(leg, row, status):
+    """Leg-bound proof for a touchdown leg, written only for the exact row this leg was matched to.
+
+    Re-verifies, on the very pair (leg, row): same fixture (_late_leg_fixture_verified and the official
+    fixture check used by _combo_leg_result), identical signature (player, stat, line, side), explicit
+    equal side, and that the stored gamelog still proves the result under today's strict TD rules.
+    Anything less leaves the leg without a receipt (the archive then refuses it)."""
+    if status not in CLOSED or status == "void":
+        return None
+    stat = _td_stat_of_row(row)
+    quoted = _result_pick(row)
+    if not stat or not quoted or not _td_result_still_proven(row) or not _td_row_certifiable(row, leg):
+        return None
+    if (not _late_leg_fixture_verified(leg, row) or not _late_official_fixture_verified(leg, row)
+            or _signature(leg) != _signature(quoted)
+            or not _explicit_combo_side(leg) or _explicit_combo_side(leg) != _explicit_combo_side(quoted)):
+        return None
+    from prop_hunter_td_parse import make_receipt
+    return make_receipt(leg, result_id=row.get("result_id"), official_game_id=row.get("game_id"), stat=stat,
+                        actual=row.get("actual_value"))
+
+
 def _record_combo_leg(leg, row, status):
     if status in {"withdrawn", "conflict"}:
         # A rejected first observation supplies no evidence. Only clear a
         # previously settled leg; untouched, unresolved legs remain sparse.
         if leg.get("result") in CLOSED or leg.get("actual_value") is not None:
             leg.update(result="pending", actual_value=None)
-        for key in ("void_reason", "settlement_official_game_id", "settlement_result_id"):
+        for key in ("void_reason", "settlement_official_game_id", "settlement_result_id", "settlement_td_proof_v1", "settlement_td_receipt_v1"):
             leg.pop(key, None)
         return
     leg.update(result=status, actual_value=row.get("actual_value"))
@@ -773,6 +876,10 @@ def _record_combo_leg(leg, row, status):
         leg["void_reason"] = "dnp"
     else:
         leg.pop("void_reason", None)
+    # Touchdown legs carry an explicit read-time proof; legs recorded without it (old synthetic
+    # zeros) are refused by the formula archive. Never copied from an older leg.
+    leg.pop("settlement_td_proof_v1", None)
+    leg.pop("settlement_td_receipt_v1", None)
     if _result_pick(row).get("_reporter_only") is True:
         leg["settlement_official_game_id"] = row.get("game_id")
         leg["settlement_result_id"] = row.get("result_id")
@@ -781,6 +888,14 @@ def _record_combo_leg(leg, row, status):
         if leg.get("settlement_result_id") != row.get("result_id") or leg.get("settlement_official_game_id") != row.get("game_id"):
             leg.pop("settlement_result_id", None)
             leg.pop("settlement_official_game_id", None)
+    # A receipt is written only when the leg's final settlement ids are exactly this row's ids
+    # (ordinary rows without matching ids get none instead of an orphaned receipt).
+    if (row.get("result_id") not in (None, "") and row.get("game_id") not in (None, "")
+            and leg.get("settlement_result_id") == row.get("result_id")
+            and leg.get("settlement_official_game_id") == row.get("game_id")):
+        receipt = _td_leg_receipt(leg, row, status)
+        if receipt:
+            leg["settlement_td_receipt_v1"] = receipt
 
 
 def _decisive_matches(leg, receipt):

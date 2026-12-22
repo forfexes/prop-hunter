@@ -1,9 +1,5 @@
 name: PROP HUNTER Historical Photo Repair (STOPPED)
 "on":
-  push:
-    paths:
-      - ".github/card-backlog-repaint-trigger"
-      - ".github/workflows/prop_hunter_card_backlog_migrate.yml"
   workflow_dispatch: {}
 permissions:
   contents: write

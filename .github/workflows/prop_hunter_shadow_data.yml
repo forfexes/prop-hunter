@@ -4,19 +4,6 @@ name: Prop Hunter Shadow Data
   workflow_dispatch: {}
   schedule:
     - cron: '25 5 * * *'
-  push:
-    paths:
-      - 'prop_hunter_snapshot_retention.py'
-      - 'prop_hunter_snapshot_retention_test.py'
-      - 'prop_hunter_shadow_leagues.py'
-      - 'prop_hunter_shadow_leagues_test.py'
-      - 'prop_hunter_sgo.py'
-      - 'prop_hunter_oddspapi.py'
-      - 'prop_hunter_backfill_gleague.py'
-      - 'prop_hunter_backfill_gleague_test.py'
-      - 'prop_hunter_feature_builder.py'
-      - 'prop_hunter_hockey_feature_test.py'
-      - '.github/shadow-data-trigger'
 
 permissions:
   contents: read

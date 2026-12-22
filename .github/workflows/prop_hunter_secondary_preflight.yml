@@ -1,8 +1,5 @@
 name: Prop Hunter Secondary Supabase Preflight
 "on":
-  push:
-    paths:
-      - ".github/workflows/prop_hunter_secondary_preflight.yml"
   workflow_dispatch: {}
 permissions:
   contents: read

@@ -3,17 +3,6 @@ name: Prop Hunter NBA Alternative Sources
   workflow_dispatch: {}
   schedule:
     - cron: "25 10 * * *"
-  push:
-    paths:
-      - 'prop_hunter_boxscorelab.py'
-      - 'prop_hunter_boxscorelab_test.py'
-      - 'prop_hunter_free_nba_sources.py'
-      - 'prop_hunter_free_nba_sources_test.py'
-      - 'prop_hunter_season_usage_mapping.py'
-      - 'prop_hunter_season_usage_mapping_test.py'
-      - 'prop_hunter_nba_season_staging_ingest.py'
-      - 'prop_hunter_nba_season_staging_ingest_test.py'
-      - '.github/workflows/prop_hunter_nba_alternative_sources.yml'
 permissions:
   contents: read
 jobs:

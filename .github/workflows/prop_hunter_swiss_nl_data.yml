@@ -4,11 +4,6 @@ name: Prop Hunter Swiss NL Data
   workflow_dispatch: {}
   schedule:
     - cron: '35 7 * * *'
-  push:
-    paths:
-      - 'prop_hunter_backfill_swiss_nl.py'
-      - 'prop_hunter_backfill_swiss_nl_test.py'
-      - '.github/swiss-nl-data-trigger'
 
 permissions:
   contents: read

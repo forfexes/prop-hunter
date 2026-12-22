@@ -1,9 +1,5 @@
 name: Prop Hunter v11 Clean Single and Ladder Cards
 "on":
-  push:
-    paths:
-      - ".github/workflows/prop_hunter_card_only_migrate.yml"
-      - ".github/card-only-migrate-trigger"
   workflow_dispatch: {}
 permissions:
   contents: write

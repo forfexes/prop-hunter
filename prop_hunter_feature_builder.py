@@ -20,6 +20,9 @@ def _raw_mlb_stat(r,k):
     return None
 
 def val(r,k):
+    if k in {"receiving_touchdowns","rushing_touchdowns","passing_touchdowns"}:
+        from prop_hunter_td_parse import row_value
+        return row_value(r,k)
     if k in {"touchdowns","anytime_td","two_plus_td","three_plus_td"}:
         from prop_hunter_td_parse import components, decide
         rec,rush=components(r)

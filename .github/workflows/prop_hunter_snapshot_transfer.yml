@@ -1,9 +1,6 @@
 name: Prop Hunter Safe Snapshot Transfer
 "on":
   workflow_dispatch: {}
-  push:
-    paths:
-      - ".github/workflows/prop_hunter_snapshot_transfer.yml"
 permissions:
   contents: read
 concurrency:

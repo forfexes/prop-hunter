@@ -64,7 +64,20 @@ MARKET_STAT_MAP = {
     "singles": "singles", "single": "singles",
     "rbi": "rbi", "hits": "hits", "hit": "hits", "runs": "runs",
     # NFL / NCAAF
-    "passing touchdowns": "passing_touchdowns", "pass tds": "passing_touchdowns", "pass td": "passing_touchdowns",
+    "passing touchdowns": "passing_touchdowns", "passing touchdown": "passing_touchdowns",
+    "passing tds": "passing_touchdowns", "passing td": "passing_touchdowns",
+    "pass touchdowns": "passing_touchdowns", "pass touchdown": "passing_touchdowns",
+    "pass tds": "passing_touchdowns", "pass td": "passing_touchdowns",
+    "receiving touchdowns": "receiving_touchdowns", "receiving touchdown": "receiving_touchdowns",
+    "receiving tds": "receiving_touchdowns", "receiving td": "receiving_touchdowns",
+    "rushing touchdowns": "rushing_touchdowns", "rushing touchdown": "rushing_touchdowns",
+    "rushing tds": "rushing_touchdowns", "rushing td": "rushing_touchdowns",
+    "rush touchdowns": "rushing_touchdowns", "rush touchdown": "rushing_touchdowns",
+    "rush tds": "rushing_touchdowns", "rush td": "rushing_touchdowns",
+    "anytime touchdown scorer": "anytime_td", "anytime touchdown": "anytime_td", "touchdown scorer": "anytime_td",
+    "3 plus touchdowns": "three_plus_td", "3 plus tds": "three_plus_td",
+    "2 plus touchdowns": "two_plus_td", "2 plus tds": "two_plus_td",
+    "1 plus touchdowns": "anytime_td", "1 plus tds": "anytime_td",
     "receiving yards": "receiving_yards", "rushing yards": "rushing_yards",
     "rushing attempts": "rushing_attempts", "rush attempts": "rushing_attempts",
     "carries": "rushing_attempts",
@@ -87,6 +100,11 @@ def detect_stat(market: Any) -> Optional[str]:
     if len(re.findall(r"\b(?:over|under)\s+\d", m)) > 1:
         return None
     if re.search(r"\b(season|fantasy|standings)\b", m):
+        return None
+    # Period / first-or-last scorer / team-total touchdown markets are different bets
+    # (a half or a first scorer is not "anytime"): never grade them from full-game counts.
+    if re.search(r"\b(?:td|tds|touchdowns?)\b", m) and re.search(
+            r"\b(?:first|1st|last|second|2nd|half|quarter|q[1-4]|drive|team|longest)\b", m):
         return None
     for short, full in (("pts", "points"), ("rebs", "rebounds"), ("asts", "assists")):
         m = re.sub(r"\b" + short + r"\b", full, m)
@@ -123,6 +141,10 @@ def stat_value(gl: Dict[str, Any], stat: str) -> Any:
             return kicking_stats(raw).get(stat)
     if stat in _TD_THRESHOLDS:
         return _touchdown_result(gl, stat)
+    if stat in ("receiving_touchdowns", "rushing_touchdowns", "passing_touchdowns"):
+        # Source-aware exact component; a stored direct column is not evidence by itself.
+        from prop_hunter_td_parse import row_value
+        return row_value(gl, stat)
     if stat in gl and gl.get(stat) is not None:
         return gl.get(stat)
     if stat == "hits_runs_rbis":

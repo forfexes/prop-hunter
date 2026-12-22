@@ -1,15 +1,6 @@
 name: Asset Coverage Audit (prop) - Read Only
 "on":
   workflow_dispatch: {}
-  push:
-    branches: [main]
-    paths:
-      - "asset_coverage_audit.py"
-      - "test_asset_coverage_rotation.py"
-      - "test_prop_hunter_asset_identity.py"
-      - "prop_hunter_asset_identity.py"
-      - "prop_hunter_image_cards.py"
-      - ".github/workflows/asset_coverage_audit.yml"
   schedule:
     - cron: '21 4 * * *'
 
