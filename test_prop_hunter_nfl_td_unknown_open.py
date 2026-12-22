@@ -15,7 +15,7 @@ from prop_hunter_nfl_espn import summary_rows
 
 TD = {"anytime_td": 1, "two_plus_td": 2, "three_plus_td": 3}
 NFL = {"sport": "AMERICAN_FOOTBALL", "league": "NFL"}
-BAD = (None, float("nan"), float("inf"), -1, -0.0001, "n/a", "", "1.5", 0.5, True, [], {})
+BAD = (None, float("nan"), float("inf"), -1, -0.0001, "n/a", "", "1.5", 0.5, True, [], {}, "0%", "1,0", 100)
 
 
 def val(rec=None, rush=None, stat="anytime_td", **extra):
@@ -72,17 +72,34 @@ def test_both_observed_zero_is_a_loss_and_sums_cross_threshold(stat):
 
 
 @pytest.mark.parametrize("stat", TD)
-def test_documented_explicit_zero_allows_a_loss_only_for_that_part(stat):
-    base = {"td_zero_components": ["rushing_touchdowns"]}
-    assert val(rec=0, stat=stat, **base) is False
-    assert val(rec=TD[stat], stat=stat, **base) is True
-    # marker never covers the other part, an invalid value, or a malformed marker
-    assert val(rush=0, stat=stat, **base) is None
-    assert S.stat_value({**NFL, **base, "receiving_touchdowns": 0, "rushing_touchdowns": float("nan")}, stat) is None
-    assert val(rec=0, stat=stat, td_zero_components="rushing_touchdowns") is None
-    assert val(rec=0, stat=stat, td_zero_components=["rec"]) is None
-    both = {"td_zero_components": ["receiving_touchdowns", "rushing_touchdowns"]}
-    assert S.stat_value({**NFL, **both}, stat) is False
+def test_no_marker_exists_any_marker_value_is_irrelevant(stat):
+    """There is no explicit-zero marker: whatever a row carries under that name
+    (incl. unhashable / malformed values) can neither rescue a missing part nor raise."""
+    for marker in ([[]], [{}], [[], {}], ["rushing_touchdowns"], ["receiving_touchdowns", "rushing_touchdowns"],
+                   ["receiving_touchdowns", "receiving_touchdowns"], "rushing_touchdowns", {}, {"a": 1}, 1, True):
+        base = dict(NFL, td_zero_components=marker)
+        assert S.stat_value(base, stat) is None, marker                                  # no data at all
+        assert S.stat_value({**base, "receiving_touchdowns": 0}, stat) is None, marker   # one real 0, one missing
+        assert S.stat_value({**base, "rushing_touchdowns": 0}, stat) is None, marker
+        assert S.stat_value({**base, "receiving_touchdowns": TD[stat]}, stat) is True, marker
+        assert S.stat_value({**base, "receiving_touchdowns": 0, "rushing_touchdowns": 0}, stat) is False, marker
+    assert not hasattr(S, "_TD_ZERO_MARKER") and "td_zero_components" not in open("prop_hunter_settler.py").read()
+
+
+@pytest.mark.parametrize("stat", TD)
+@pytest.mark.parametrize("text", ["0%", "1%", "100%", "1,0", "1,5", "+1", "-0", "1e0", "0x1", " 1", "1 ", "1\n", "١",
+                                  "1.", ".5", "1.5", "１", "TD", "1/2", "nan", "inf", "100", "007x"])
+def test_text_is_never_reinterpreted_as_a_count(stat, text):
+    assert S._td_component(text) is None
+    assert S.stat_value({**NFL, "receiving_touchdowns": text, "rushing_touchdowns": 0}, stat) is None
+    assert S.stat_value({**NFL, "receiving_touchdowns": text, "rushing_touchdowns": TD[stat]}, stat) is True
+
+
+def test_strict_count_accepts_only_whole_non_negative_decimals():
+    for ok, expect in ((0, 0), (3, 3), (2.0, 2), ("0", 0), ("2", 2), ("2.0", 2), ("02", 2), ("10", 10), (99, 99)):
+        assert S._td_component(ok) == expect, ok
+    for bad in (True, False, -1, 100, 0.5, 2.0000001, float("nan"), float("inf"), float("-inf"), 10 ** 30, None, b"1", 1 + 0j):
+        assert S._td_component(bad) is None, bad
 
 
 def test_espn_fallback_probe_rejects_statline_without_td_fields():

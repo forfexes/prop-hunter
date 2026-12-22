@@ -101,38 +101,45 @@ _TD_THRESHOLDS = {"anytime_td": 1, "two_plus_td": 2, "three_plus_td": 3}
 _TD_COMPONENTS = ("receiving_touchdowns", "rushing_touchdowns")
 
 
-def _td_component(value: Any) -> Optional[float]:
-    """A valid observed TD count: finite, non-negative, whole. Else unknown."""
+_COUNT_TEXT = re.compile(r"[0-9]{1,2}(?:\.0+)?", re.ASCII)
+
+
+def _td_component(value: Any) -> Optional[int]:
+    """A strictly valid observed TD count, else None (unknown).
+
+    Accepts only a non-negative whole number: int (not bool), a finite whole
+    float, or plain ASCII decimal text ("2", "2.0"). No percent signs, commas,
+    signs, exponents, whitespace or other reinterpretation of provider data.
+    """
     if isinstance(value, bool):
         return None
-    number = to_float(value)
-    if number is None or not math.isfinite(number) or number < 0 or number != int(number):
+    if isinstance(value, int):
+        number = value
+    elif isinstance(value, float):
+        if not math.isfinite(value) or value != int(value):
+            return None
+        number = int(value)
+    elif isinstance(value, str) and _COUNT_TEXT.fullmatch(value):
+        number = int(float(value))
+    else:
         return None
-    return number
+    return number if 0 <= number <= 99 else None
 
 
 def _touchdown_result(gl: Dict[str, Any], stat: str) -> Optional[bool]:
-    """Settle TD markets only from evidence.
+    """Settle TD markets only from observed evidence.
 
-    * observed valid sum >= threshold            -> True (a win needs no other part)
-    * below threshold                            -> False only if BOTH components are
-      valid observations, or a missing one is an explicitly documented zero
-      (provider contract): gl["td_zero_components"] lists it by name
+    * valid observed sum >= threshold -> True (a win needs no other part)
+    * below threshold -> False only when BOTH components are valid observations
     * anything else (missing/NaN/negative/unparseable part) -> None (stay open)
+    There is deliberately no "assumed zero" marker: a missing part stays unknown
+    until a concrete provider contract is implemented and evidenced.
     """
-    explicit_zero = gl.get("td_zero_components")
-    explicit_zero = set(explicit_zero) if isinstance(explicit_zero, (list, tuple, set)) else set()
-    total, resolved = 0.0, 0
-    for name in _TD_COMPONENTS:
-        value = _td_component(gl.get(name))
-        if value is None and name in explicit_zero and gl.get(name) is None:
-            value = 0.0  # documented zero; an invalid value is never rescued by the marker
-        if value is not None:
-            total += value
-            resolved += 1
+    parts = [_td_component(gl.get(name)) for name in _TD_COMPONENTS]
+    total = sum(v for v in parts if v is not None)
     if total >= _TD_THRESHOLDS[stat]:
         return True
-    return False if resolved == len(_TD_COMPONENTS) else None
+    return False if all(v is not None for v in parts) else None
 
 
 def stat_value(gl: Dict[str, Any], stat: str) -> Any:
