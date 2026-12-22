@@ -25,6 +25,9 @@ on:
       - prophunter_core_1391.py
       - prophunter_results.py
       - test_prop_hunter_nfl_cards.py
+      - prop_hunter_settler.py
+      - prop_hunter_nfl_espn.py
+      - test_prop_hunter_nfl_td_unknown_open.py
   workflow_dispatch:
 
 permissions:
@@ -49,6 +52,8 @@ jobs:
         env:
           PH_NFL_OFFLINE_REVIEW: output/nfl_offline_review
         run: python -m pytest -q test_prop_hunter_nfl_cards.py test_prop_hunter_premium_only.py
+      - name: NFL touchdown settlement needs evidence (offline, ESPN to settler)
+        run: python -m pytest -q test_prop_hunter_nfl_td_unknown_open.py
       - name: Verify 17 canvas renders and PNG encodings in Chrome
         run: |
           google-chrome --headless --no-sandbox --disable-gpu             --user-data-dir="$RUNNER_TEMP/prop-hunter-nfl-chrome"             --virtual-time-budget=10000 --dump-dom             "file://$PWD/card_templates/nfl/PROP_HUNTER_NFL_Vorlagen.html?test" > "$RUNNER_TEMP/nfl-dom.html"

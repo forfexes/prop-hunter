@@ -22,6 +22,7 @@ NHL: goals, assists, points, shots_on_goal, goalie_saves, blocked_shots, power_p
 
 from __future__ import annotations
 
+import math
 import os
 from prop_hunter_basketball_boxscore import unobserved_log
 import re
@@ -96,6 +97,44 @@ def detect_stat(market: Any) -> Optional[str]:
     return None
 
 
+_TD_THRESHOLDS = {"anytime_td": 1, "two_plus_td": 2, "three_plus_td": 3}
+_TD_COMPONENTS = ("receiving_touchdowns", "rushing_touchdowns")
+
+
+def _td_component(value: Any) -> Optional[float]:
+    """A valid observed TD count: finite, non-negative, whole. Else unknown."""
+    if isinstance(value, bool):
+        return None
+    number = to_float(value)
+    if number is None or not math.isfinite(number) or number < 0 or number != int(number):
+        return None
+    return number
+
+
+def _touchdown_result(gl: Dict[str, Any], stat: str) -> Optional[bool]:
+    """Settle TD markets only from evidence.
+
+    * observed valid sum >= threshold            -> True (a win needs no other part)
+    * below threshold                            -> False only if BOTH components are
+      valid observations, or a missing one is an explicitly documented zero
+      (provider contract): gl["td_zero_components"] lists it by name
+    * anything else (missing/NaN/negative/unparseable part) -> None (stay open)
+    """
+    explicit_zero = gl.get("td_zero_components")
+    explicit_zero = set(explicit_zero) if isinstance(explicit_zero, (list, tuple, set)) else set()
+    total, resolved = 0.0, 0
+    for name in _TD_COMPONENTS:
+        value = _td_component(gl.get(name))
+        if value is None and name in explicit_zero and gl.get(name) is None:
+            value = 0.0  # documented zero; an invalid value is never rescued by the marker
+        if value is not None:
+            total += value
+            resolved += 1
+    if total >= _TD_THRESHOLDS[stat]:
+        return True
+    return False if resolved == len(_TD_COMPONENTS) else None
+
+
 def stat_value(gl: Dict[str, Any], stat: str) -> Any:
     if stat == "goalie_saves" and str(gl.get("league") or "").upper() == "NHL" and gl.get("goalie_saves") is None and gl.get("saves") is None and gl.get("source") == "nhl_official_api":
         from prop_hunter_results_nhl import goalie_saves
@@ -142,15 +181,8 @@ def stat_value(gl: Dict[str, Any], stat: str) -> Any:
         frac = round(inn - whole, 2)
         extra = 1 if 0.09 <= frac < 0.19 else 2 if 0.19 <= frac < 0.29 else 0
         return whole * 3 + extra
-    if stat == "anytime_td":
-        vals = [to_float(gl.get(x), 0.0) or 0.0 for x in ("receiving_touchdowns", "rushing_touchdowns")]
-        return bool(sum(vals) >= 1)
-    if stat == "two_plus_td":
-        vals = [to_float(gl.get(x), 0.0) or 0.0 for x in ("receiving_touchdowns", "rushing_touchdowns")]
-        return bool(sum(vals) >= 2)
-    if stat == "three_plus_td":
-        vals = [to_float(gl.get(x), 0.0) or 0.0 for x in ("receiving_touchdowns", "rushing_touchdowns")]
-        return bool(sum(vals) >= 3)
+    if stat in _TD_THRESHOLDS:
+        return _touchdown_result(gl, stat)
     aliases = {
         "passing_touchdowns": ("passing_touchdowns", "passing_tds"),
         "nhl_assists": ("assists", "nhl_assists", "assists_hockey"),
