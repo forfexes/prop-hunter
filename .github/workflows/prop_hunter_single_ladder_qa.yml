@@ -36,4 +36,5 @@ jobs:
           python test_prop_hunter_premium_delivery.py
           python prop_hunter_card_quality_test.py
           python prop_hunter_settlement_backlog_test.py
-          python -m unittest -v prop_hunter_history_sqlite_test
+          python -m unittest -v prop_hunter_history_sqlite_test prop_hunter_nba_points_replay_test
+
