@@ -17,6 +17,7 @@ import hashlib
 import json
 import sqlite3
 from datetime import date
+from typing import NamedTuple
 
 MAX_BATCH_ROWS = 10000
 NATURAL_KEY = ("sport", "league", "season", "game_id", "normalized_name")
@@ -135,6 +136,111 @@ def verify(db, source):
     return count
 
 
+class StatEvidence(NamedTuple):
+    """Source-specific proof supplied by a separately verified callback."""
+    provider: str
+    game_id: str
+    athlete_id: str
+    state: str
+    value: object = None
+
+
+def player_stat_l15(db, source, sport, league, season, normalized_name, *,
+                    before, provider, athlete_id, measure, scan_limit=1000,
+                    exclude_game_id=None):
+    """Offline exact-key L15 traversal; not a production eligibility policy.
+
+    The caller's measure(row) must prove the expected provider, stable athlete
+    ID, archived game ID, completed game and participation. A StatEvidence
+    with state "played" requires a measured number (zero is valid); state
+    "dnp" requires proven non-participation and no stat. Unknown or
+    contradictory rows within the requested window invalidate it, rather than
+    cherry-picking older games. No name-only cross-source join.
+
+    This date-only prototype excludes today's rows and cannot order ambiguous
+    earlier days or support previous-season padding. A supplied current game
+    ID found at an earlier date is a conflict. Nothing is returned unless
+    all 15 most recent played games are proven within the bounded scan.
+    """
+    from itertools import groupby
+    from math import isfinite
+    from numbers import Real
+
+    source, sport, league, season, normalized_name, provider, athlete_id = (
+        required_text(v) for v in
+        (source, sport, league, season, normalized_name, provider, athlete_id)
+    )
+    day = date.fromisoformat(before)
+    if (day.isoformat() != before or type(scan_limit) is not int
+            or not 15 <= scan_limit <= MAX_BATCH_ROWS or not callable(measure)):
+        raise ValueError("Invalid L15 cutoff, measure or scan limit")
+    if exclude_game_id is not None:
+        exclude_game_id = required_text(exclude_game_id)
+    records = db.execute(
+        """SELECT * FROM gamelog_archive_v1
+        WHERE source=? AND sport=? AND league=? AND season=? AND normalized_name=?
+          AND game_date<?
+        ORDER BY game_date DESC,row_id DESC LIMIT ?""",
+        (source, sport, league, season, normalized_name, before, scan_limit + 1),
+    )
+    out = []
+    scanned = 0
+    # Read the entire last day before accepting its single event.
+    for _, daily in groupby(records, key=lambda record: record[7]):
+        candidate = None
+        daily_count = 0
+        for record in daily:
+            scanned += 1
+            if scanned > scan_limit:
+                return []
+            daily_count += 1
+            row = json.loads(record[-2])
+            if prepare(source, row) != tuple(record):
+                raise ValueError("Archive payload/index/digest mismatch")
+            if daily_count == 1:
+                candidate = row
+        if daily_count != 1:
+            return []
+        game_id = required_text(candidate["game_id"])
+        if game_id == exclude_game_id:
+            return []
+        evidence = measure(candidate)
+        if not isinstance(evidence, StatEvidence):
+            return []
+        # Do not accept type-coerced/truthy identities or an assertion that
+        # belongs to another game, athlete or provider.
+        if (evidence.provider, evidence.game_id, evidence.athlete_id) != (
+                provider, game_id, athlete_id):
+            return []
+        if evidence.state == "dnp" and evidence.value is None:
+            continue
+        if evidence.state != "played":
+            return []
+        value = evidence.value
+        if isinstance(value, bool) or not isinstance(value, Real):
+            return []
+        try:
+            value = float(value)
+        except (OverflowError, ValueError):
+            return []
+        if not isfinite(value):
+            return []
+        out.append((game_id, value))
+        if len(out) == 15:
+            return out
+    return []
+
+
+def verify_expected_snapshot(db, source, expected_rows):
+    """Compare with an independently established positive source snapshot count."""
+    if type(expected_rows) is not int or expected_rows <= 0:
+        raise ValueError("Expected snapshot count must be an independent positive integer")
+    actual = verify(db, source)
+    if actual != expected_rows:
+        raise ValueError(f"Snapshot row count mismatch: expected {expected_rows}, found {actual}")
+    return actual
+
+
 def ndjson(path):
     with open(path, encoding="utf-8") as handle:
         for line in handle:
@@ -147,7 +253,9 @@ def main(argv=None):
     parser.add_argument("database")
     parser.add_argument("--source", required=True)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("verify")
+    checked = commands.add_parser("verify")
+    checked.add_argument("--expected-rows", type=int,
+                         help="Independent positive source snapshot count")
     imp = commands.add_parser("import")
     imp.add_argument("input")
     args = parser.parse_args(argv)
@@ -163,7 +271,9 @@ def main(argv=None):
             result = import_batch(db, args.source, ndjson(args.input))
             result["verified_rows"] = verify(db, args.source)
         else:
-            result = {"verified_rows": verify(db, args.source)}
+            count = (verify(db, args.source) if args.expected_rows is None else
+                     verify_expected_snapshot(db, args.source, args.expected_rows))
+            result = {"verified_rows": count}
         print(json.dumps(result, sort_keys=True))
     finally:
         db.close()
