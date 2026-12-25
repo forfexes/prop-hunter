@@ -27,9 +27,16 @@ assert not nba._event_final({'status':{'type':{'completed':False,'state':'in'}}}
 assert not nba._event_final({})
 assert not nba._event_final({'status':{'type':{'completed':False,'state':'post'}}})
 seen=[]
-events=[{'id':'live','status':{'type':{'completed':False,'state':'in'}}},
-        {'id':'unknown'}, {'id':'final','status':{'type':{'completed':True,'state':'post'}}}]
+events=[{'id':'401910001','date':'2026-10-29T20:00Z','status':{'type':{'completed':False,'state':'in'}}},
+        {'id':'401910002','date':'2026-10-29T20:00Z'},
+        {'id':'401910003','date':'2026-10-29T20:00Z','status':{'type':{'completed':True,'state':'post'}}}]
 with patch.object(nba,'espn_scoreboard',return_value=events),patch.object(nba,'_event_matches',return_value=True),patch.object(nba,'espn_summary_players',side_effect=lambda gid,names:seen.append(gid) or []):
     nba.espn_pending_logs([dict(player='Stephon Castle',sport='NBA',date='2026-10-29')])
-assert seen==['final'],seen
+assert seen==['401910003'],seen
 print('NBA FINAL BOXSCORE COLLECTION GUARD PASSED')
+assert nba._made('0-2') == 0
+assert nba._made('3-2') is None
+assert nba._made(True) is None
+assert nba._made('1.5') is None
+assert nba._made('0') == 0
+
