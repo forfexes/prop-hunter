@@ -210,6 +210,7 @@ def parse_ncaab_summary(payload: Dict[str, Any], wanted: Iterable[str] = ()) -> 
     return rows
 
 def parse_ncaaf_summary(payload: Dict[str, Any], wanted: Iterable[str] = ()) -> List[Dict[str, Any]]:
+    from prop_hunter_td_parse import part, producer_fields
     wanted_n = {norm_name(x) for x in wanted if x}
     event_id = str((payload.get("header") or {}).get("id") or payload.get("id") or "")
     game_date = _event_date(payload)
@@ -224,7 +225,7 @@ def parse_ncaaf_summary(payload: Dict[str, Any], wanted: Iterable[str] = ()) -> 
             for athlete in block.get("athletes") or []:
                 info = athlete.get("athlete") or {}
                 name = info.get("displayName") or info.get("shortName")
-                if not name:
+                if not name or athlete.get("didNotPlay") is True:
                     continue
                 nn = norm_name(name)
                 if wanted_n and nn not in wanted_n:
@@ -235,8 +236,12 @@ def parse_ncaaf_summary(payload: Dict[str, Any], wanted: Iterable[str] = ()) -> 
                 for i, key in enumerate(keys):
                     if i < len(stats):
                         vals[key] = stats[i]
+                if category in rec["cats"] and rec["cats"][category] != vals:
+                    rec["conflict"] = True
                 rec["cats"][category] = vals
         for rec in merged.values():
+            if rec.get("conflict"):
+                continue
             row = _base_row("NCAAF", event_id, game_date, team, rec["name"])
             raw_cats = rec["cats"]
             for cat, s in raw_cats.items():
@@ -247,27 +252,17 @@ def parse_ncaaf_summary(payload: Dict[str, Any], wanted: Iterable[str] = ()) -> 
                     return None
                 if "pass" in cat:
                     row["passing_yards"] = get("yds", "yards")
-                    row["passing_touchdowns"] = get("td", "tds")
                     row["interceptions"] = get("int", "interceptions")
                 elif "rush" in cat:
                     row["rushing_attempts"] = get("car", "att", "attempts")
                     row["rushing_yards"] = get("yds", "yards")
-                    row["rushing_touchdowns"] = get("td", "tds")
                 elif "receiv" in cat:
                     row["receptions"] = get("rec", "receptions")
                     row["receiving_yards"] = get("yds", "yards")
-                    row["receiving_touchdowns"] = get("td", "tds")
                     row["targets"] = get("tgts", "targets")
-            rush_td = to_float(row.get("rushing_touchdowns"), 0.0) or 0.0
-            rec_td = to_float(row.get("receiving_touchdowns"), 0.0) or 0.0
-            total_td = rush_td + rec_td
-            row.update({
-                "touchdowns": total_td,
-                "anytime_td": 1.0 if total_td >= 1 else 0.0,
-                "two_plus_td": 1.0 if total_td >= 2 else 0.0,
-                "three_plus_td": 1.0 if total_td >= 3 else 0.0,
-                "raw": {"categories": raw_cats, "team": team_obj},
-            })
+            row["raw"] = {"categories": raw_cats, "team": team_obj}
+            row["passing_touchdowns"] = part(row, "passing")
+            row.update(producer_fields(part(row, "receiving"), part(row, "rushing")))
             rows.append(row)
     return rows
 
