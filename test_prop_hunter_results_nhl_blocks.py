@@ -116,6 +116,61 @@ class NHLBlocksWriteTest(unittest.TestCase):
         self.assertTrue(all(r['raw']['source_player_id'] == '123' for r in stored.values()))
 
 
+class NativeSearchIdentityTest(unittest.TestCase):
+    def test_exact_normalized_duplicate_same_native_identity(self):
+        candidates = [
+            {'name': '  Test  Skater ', 'playerId': '8476461'},
+            {'firstName': {'default': 'Test'}, 'lastName': {'default': 'Skater'}, 'playerId': 8476461},
+            {'name': 'Test Skaters', 'playerId': 8476462, 'active': True},
+        ]
+        with patch.object(collector, 'http_json', return_value={'searchResults': candidates}) as get:
+            self.assertEqual(collector.player_id('TEST SKATER'), 8476461)
+        get.assert_called_once_with(collector.SEARCH, params={'q':'TEST SKATER','culture':'en-us','limit':8}, retries=1)
+
+    def test_actual_gamelog_requires_exact_native_receipt(self):
+        source = {'name':'Test Skater', 'playerId':8476461}
+        game = {'gameId':2026020547,'gameDate':'2026-12-16','teamAbbrev':'PHI',
+                'opponentAbbrev':'NYR','toi':'16:21','blockedShots':0}
+        with patch.object(collector,'http_json',side_effect=[[source], {'gameLog':[game]}]) as get:
+            rows = collector.logs_for('TEST SKATER')
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['raw']['source_player_id'],'8476461')
+        self.assertEqual(rows[0]['normalized_name'],'test skater')
+        self.assertEqual(rows[0]['blocked_shots'],0)
+        self.assertEqual(get.call_args_list[1].args[0], collector.API+'/player/8476461/game-log/now')
+
+    def test_actual_main_does_not_write_for_ambiguous_search(self):
+        candidates = [{'name':'Test Skater','playerId':8476461,'active':True},
+                      {'name':'test skater','playerId':8476462,'active':False}]
+        with patch.object(collector,'pending_players',return_value=['Test Skater']), \
+             patch.object(collector,'active_roster_players',return_value=[]), \
+             patch.object(collector,'http_json',return_value=candidates) as get, \
+             patch.object(collector,'safe_json_write') as save, \
+             patch.object(collector,'upsert_rows') as upsert:
+            collector.main()
+        self.assertEqual(get.call_count,1)
+        self.assertEqual(save.call_args.args[1],[])
+        upsert.assert_not_called()
+
+    def test_no_fuzzy_or_invalid_duplicate_fallback(self):
+        valid = {'name':'Test Skater', 'playerId':8476461}
+        inputs = [
+            [{'name':'Test Skaters','playerId':8476461,'active':True}],
+            [valid, {'name':'TEST SKATER','active':False}],
+            [valid, {'name':'Test Skater','playerId':None}],
+            [valid, {'name':'Test Skater','playerId':False}],
+            [valid, {'name':'Test Skater','playerId':8476461.0}],
+            [valid, {'name':'Test Skater','playerId':'123'}],
+            [valid, {'name':'Test Skater','playerId':'0847646'}],
+            [valid | {'source_player_id':8476462}],
+            [{'name':'Test Skater','playerId':8476461,'player_id':None}],
+        ]
+        for candidates in inputs:
+            with self.subTest(candidates=candidates), patch.object(collector,'http_json',return_value=candidates) as get:
+                self.assertEqual(collector.logs_for('Test Skater'), [])
+                self.assertEqual(get.call_count,1)
+
+
 class OfficialBoxscoreBlocksTest(unittest.TestCase):
     # Exact public boxscore field layout observed for game 2026020547 (16 Dec 2026).
     def row(self, pid='8476461', team='PHI', opponent='NYR', **values):

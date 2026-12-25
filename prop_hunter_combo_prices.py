@@ -417,6 +417,10 @@ def _explicit_formula_legs(obj, *, now=None, rejection=None):
         stamp = _formula_datetime(value(leg, "commence_time"))
         if len(pair) != 2 or not all(pair) or pair[0] == pair[1] or stamp is None:
             return deny("fixture_or_kickoff_missing")
+        # The Odds API market-level clock is not an individual outcome receipt.
+        # No provider-native exact outcome receipt contract is registered here yet.
+        if clean(value(leg, "source") or lf.get("source")) == "the_odds_api":
+            return deny("quote_receipt_missing_or_invalid")
         receipt = _formula_datetime(value(leg, "quote_observed_at") or lf.get("quote_observed_at"))
         if (receipt is None or receipt >= stamp or not clean(value(leg, "source") or lf.get("source"))
                 or lf.get("cache_fallback") is True):
