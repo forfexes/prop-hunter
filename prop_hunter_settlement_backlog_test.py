@@ -180,16 +180,19 @@ def main():
     assert classify({'date':'2026-10-01','market':'Unknown player stat'},[],{}) == 'unmapped_market'
     from prop_hunter_settler import find_gamelog
     pick = dict(player='Stephon Castle', sport='NBA', date='2026-10-29',
-                commence_time='2026-10-29T01:00:00Z')
+                commence_time='2026-10-29T01:00:00Z', game='San Antonio Spurs @ Phoenix Suns', event_id='quoted-book-id')
     wanted = dict(player_name='Stephon Castle', league='NBA', game_date='2026-10-28',
-                  game_id='wanted', source='espn_summary', assists=8,
-                  raw={'stat_map':{'AST':'8'},'start_time_utc':'2026-10-29T01:00Z'})
+                  game_id='wanted', source_game_id='wanted', source='espn_summary', assists=8,
+                  team='San Antonio Spurs', minutes=30,
+                  raw={'stat_map':{'AST':'8'},'start_time_utc':'2026-10-29T01:00Z',
+                       'fixture_home_away':{'away':['San Antonio Spurs'],'home':['Phoenix Suns']},
+                       'fixture_final':True,'athlete':{'id':'123','displayName':'Stephon Castle'}})
     unknown = dict(wanted, game_id='unknown', raw={'stat_map':{'AST':'5'}})
     wrong = dict(wanted, game_id='wrong', raw={'stat_map':{'AST':'5'},'start_time_utc':'2026-10-28T23:00Z'})
     assert find_gamelog(pick,[unknown,wanted]) == wanted
     assert find_gamelog(pick,[wrong,wanted]) == wanted
     assert find_gamelog(pick,[wrong]) is None
-    assert find_gamelog(pick,[wanted,dict(wanted,game_id='duplicate')]) is None
+    assert find_gamelog(pick,[wanted,dict(wanted,game_id='duplicate',source_game_id='duplicate')]) is None
     future = dict(wanted, game_date='2026-10-30')
     assert find_gamelog(pick,[future]) is None
     print('SETTLEMENT BACKLOG REGRESSIONS PASSED')
