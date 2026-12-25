@@ -17,6 +17,10 @@ on:
       - 'test_prop_hunter_live_gamelog_quota.py'
       - 'prop_hunter_settler.py'
       - 'prop_hunter_settler_basketball_threshold_test.py'
+      - 'prop_hunter_retrosheet_pa.py'
+      - 'test_retrosheet_pa.py'
+      - 'prop_hunter_retrosheet_pitching.py'
+      - 'test_retrosheet_pitching.py'
 permissions:
   contents: read
 concurrency:
@@ -44,3 +48,5 @@ jobs:
           python test_prop_hunter_live_gamelog_quota.py
           python -m py_compile prop_hunter_settler.py prop_hunter_settler_basketball_threshold_test.py
           python prop_hunter_settler_basketball_threshold_test.py
+          python -m py_compile prop_hunter_retrosheet_pa.py test_retrosheet_pa.py prop_hunter_retrosheet_pitching.py test_retrosheet_pitching.py
+          python -m unittest test_retrosheet_pa.py test_retrosheet_pitching.py
