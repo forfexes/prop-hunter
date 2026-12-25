@@ -1,0 +1,33 @@
+name: Prop Hunter Settlement Fixture Offline QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'prop_hunter_settler.py'
+      - 'prop_hunter_results_nba.py'
+      - 'prop_hunter_settler_fast_test.py'
+      - 'prop_hunter_settlement_backlog_test.py'
+      - 'test_prop_hunter_settlement_fixture_fail_closed.py'
+      - '.github/workflows/prop_hunter_settlement_fixture_qa.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install offline dependencies
+        run: python -m pip install requests supabase pytest pyyaml pillow
+      - name: Compile and verify strict settlement identity
+        run: |
+          python -m py_compile prop_hunter_settler.py prop_hunter_results_nba.py test_prop_hunter_settlement_fixture_fail_closed.py
+          python -m unittest -v test_prop_hunter_settlement_fixture_fail_closed
+          python prop_hunter_settler_fast_test.py
+          python prop_hunter_settlement_backlog_test.py
+          python -m pytest -q test_prop_hunter_history_leg_fixture.py test_prop_hunter_george_dnd.py test_prop_hunter_reviewed_nonparticipation.py test_prop_hunter_mixed_league_settlement_guard.py
