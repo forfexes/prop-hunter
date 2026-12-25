@@ -9,6 +9,7 @@ from __future__ import annotations
 import os, re, time
 from prop_hunter_basketball_boxscore import official_gameday, observed_stats
 from prop_hunter_td_parse import td_count
+from prop_hunter_nhl_stat_preview import native as _nhl_native_id, game as _nhl_native_game, team as _nhl_native_team, player_identity as _nhl_player_identity
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
 from prop_hunter_shared_utils import http_json, log, norm_name, to_float, upsert_rows, warn, table_supabase_client, _json_clean
@@ -202,39 +203,143 @@ def nfl():
     _insert_nfl_rows(confirmed)
     return len(smap)//2
 
+def _nhl_backfill_rows(game, week_date, box):
+    """Exact official fixture and played athlete evidence; absent counts stay NULL."""
+    from prop_hunter_results_nhl import observed_count, observed_toi, goalie_saves, hockey_points
+    if not isinstance(game, dict) or not isinstance(box, dict):
+        return []
+    gid = _nhl_native_id(game.get("id"), 10)
+    gd = str(game.get("gameDate") or week_date or "")
+    season = str(box.get("season") or "")
+    try:
+        day = date.fromisoformat(gd)
+    except (ValueError, TypeError):
+        return []
+    if (gid is None or _nhl_native_game(gid,gd) is None or _nhl_native_id(box.get("id"), 10) != gid
+            or game.get("gameState") not in ("OFF","FINAL")
+            or box.get("gameState") not in ("OFF","FINAL")
+            or box.get("gameDate") != gd
+            or (week_date and str(week_date) != gd)
+            or season != f"{gid[:4]}{int(gid[:4])+1}"
+            or (game.get("season") is not None and str(game["season"]) != season)
+            or day < CUTOFF or day > datetime.now(timezone.utc).date()):
+        return []
+    teams = {}
+    for side in ("awayTeam","homeTeam"):
+        schedule_team, box_team = game.get(side), box.get(side)
+        if not isinstance(schedule_team, dict) or not isinstance(box_team, dict):
+            return []
+        code = schedule_team.get("abbrev")
+        if (_nhl_native_team(code) is None
+                or box_team.get("abbrev") != code):
+            return []
+        if schedule_team.get("id") is not None and box_team.get("id") is not None:
+            if str(schedule_team["id"]) != str(box_team["id"]):
+                return []
+        teams[side] = code
+    if teams["awayTeam"] == teams["homeTeam"]:
+        return []
+    stats = box.get("playerByGameStats")
+    if not isinstance(stats, dict):
+        return []
+    by_id, names, conflicts = {}, {}, set()
+    for side in ("awayTeam","homeTeam"):
+        team_stats=stats.get(side)
+        if not isinstance(team_stats,dict):
+            continue
+        tab=teams[side]
+        opp=teams["homeTeam" if side=="awayTeam" else "awayTeam"]
+        for bucket in ("forwards","defense","goalies"):
+            group=team_stats.get(bucket) or []
+            if not isinstance(group,list):
+                continue
+            for p in group:
+                if not isinstance(p,dict):
+                    continue
+                pid=_nhl_native_id(p.get("playerId"),7)
+                name=p.get("name")
+                if isinstance(name,dict): name=name.get("default")
+                if (pid is None or _nhl_player_identity({"raw":p}) != pid
+                        or not isinstance(name,str) or not name.strip()):
+                    continue
+                name=name.strip()
+                normalized=norm_name(name)
+                if not normalized:
+                    continue
+                # Check duplicate official identities even if one row lacks TOI.
+                names.setdefault(normalized,set()).add(pid)
+                toi=observed_toi(p.get("toi"))
+                if toi is None:
+                    conflicts.add(pid)
+                    continue
+                skater=bucket != "goalies"
+                cells={key:p.get(key) for key in ("goals","assists","points","sog","saves",
+                                                  "shotsAgainst","goalsAgainst","blockedShots","powerPlayPoints")}
+                measured={key:observed_count(cells,key) if (
+                    type(value) in (int,float) or isinstance(value,str)
+                    and re.fullmatch(r"[0-9]+(?:\.0+)?",value.strip())) else None
+                    for key,value in cells.items()}
+                goals,assists=measured["goals"],measured["assists"]
+                saves=goalie_saves(measured) if not skater else None
+                if (not skater and measured["saves"] is not None
+                        and measured["shotsAgainst"] is not None and measured["goalsAgainst"] is not None
+                        and measured["saves"] != measured["shotsAgainst"]-measured["goalsAgainst"]):
+                    saves=None
+                row={"sport":"NHL","league":"NHL","season":season,
+                     "source":"nhl_official_boxscore_backfill","source_game_id":gid,"game_id":gid,"game_date":gd,
+                     "player_name":name,"normalized_name":normalized,"team":tab,"opponent":opp,
+                     "goals":goals,"assists_hockey":assists,"hockey_points":hockey_points(measured,goals,assists),
+                     "shots_on_goal":measured["sog"] if skater else None,
+                     "goalie_saves":saves,
+                     "blocked_shots":measured["blockedShots"] if skater else None,
+                     "power_play_points":measured["powerPlayPoints"] if skater else None,
+                     "toi":toi,"raw":{"player_id":pid,"source_player_id":pid,"playerId":p["playerId"],"official_player_name":name,
+                                      "game_id":gid,"game_date":gd,"team":tab,"opponent":opp,
+                                      "gameId":box["id"],"gameDate":box["gameDate"],"teamAbbrev":tab,
+                                      "bucket":bucket,"toi":toi,"backfill_days":DAYS,**cells}}
+                if pid in by_id and by_id[pid] != row:
+                    conflicts.add(pid)
+                else:
+                    by_id[pid]=row
+    for ids in names.values():
+        if len(ids)>1:
+            conflicts.update(ids)
+    return [row for pid,row in by_id.items() if pid not in conflicts]
+
+
+def _flush_nhl_insert_only(rows):
+    if rows:
+        # NHL's name-based unique key is storage identity, not a provider
+        # crosswalk. Never overwrite any existing historical row via backfill.
+        upsert_rows("prop_hunter_player_gamelogs",rows,
+                    "sport,league,season,game_id,normalized_name",
+                    strict=True,insert_only=True)
+        log(f"NHL backfill insert-only submitted rows={len(rows)}")
+        rows.clear()
+
+
 def nhl():
-    """Official NHL schedule + boxscore, league-wide."""
+    """Official NHL schedule + boxscore, league-wide, insert-only."""
     rows=[]; games=0; seen=set()
     d=CUTOFF
     while d<=datetime.now(timezone.utc).date():
         data=http_json(f"https://api-web.nhle.com/v1/schedule/{d.isoformat()}",retries=1) or {}
         for week in data.get("gameWeek") or []:
             for g in week.get("games") or []:
-                gid=str(g.get("id") or "")
-                if not gid or gid in seen or str(g.get("gameState") or "") not in ("OFF","FINAL"): continue
+                if not isinstance(g,dict): continue
+                gid=_nhl_native_id(g.get("id"),10)
+                if gid is None or gid in seen or g.get("gameState") not in ("OFF","FINAL"): continue
                 seen.add(gid)
                 box=http_json(f"https://api-web.nhle.com/v1/gamecenter/{gid}/boxscore",retries=1) or {}
-                gd=str(box.get("gameDate") or g.get("gameDate") or d.isoformat())[:10]
-                for side in ("awayTeam","homeTeam"):
-                    team=box.get(side) or {}; tab=team.get("abbrev") or team.get("commonName")
-                    for bucket in ("forwards","defense","goalies"):
-                        for p in ((box.get("playerByGameStats") or {}).get(side) or {}).get(bucket,[]) or []:
-                            name=p.get("name")
-                            if isinstance(name,dict): name=name.get("default")
-                            if not name: continue
-                            goals=to_float(p.get("goals"),0) or 0; assists=to_float(p.get("assists"),0) or 0
-                            rows.append({"sport":"NHL","league":"NHL","season":str(box.get("season") or ""),
-                              "source":"nhl_official_boxscore_backfill","source_game_id":gid,"game_id":gid,"game_date":gd,
-                              "player_name":name,"normalized_name":norm_name(name),"team":tab,
-                              "goals":goals,"assists_hockey":assists,"hockey_points":goals+assists,
-                              "shots_on_goal":to_float(p.get("sog")),"goalie_saves":to_float(p.get("saves")),
-                              "blocked_shots":to_float(p.get("blockedShots")),"power_play_points":to_float(p.get("powerPlayPoints")),
-                              "toi":p.get("toi"),"raw":{"player_id":p.get("playerId"),"backfill_days":DAYS}})
+                measured=_nhl_backfill_rows(g,week.get("date"),box)
+                if not measured:
+                    continue
+                rows.extend(measured)
                 games+=1
-                if len(rows)>=BATCH: flush(rows)
+                if len(rows)>=BATCH: _flush_nhl_insert_only(rows)
         d+=timedelta(days=7)
         if games: log(f"NHL backfill through {min(d,datetime.now(timezone.utc).date())}: total_games={games}")
-    flush(rows); return games
+    _flush_nhl_insert_only(rows); return games
 
 def main():
     sports=[x.strip().upper() for x in os.getenv("PH_BACKFILL_SPORTS","MLB,NBA,WNBA,NFL,NHL").split(",") if x.strip()]

@@ -316,8 +316,14 @@ def upsert_rows(
     conflict: Optional[str] = None,
     *,
     strict: bool = False,
+    insert_only: bool = False,
 ):
-    """Write rows, optionally failing the caller on an unsuccessful batch."""
+    """Write rows; insert_only preserves existing conflicting rows (no updates)."""
+    insert_keys = [k.strip() for k in str(conflict or '').split(',') if k.strip()] if insert_only else []
+    if insert_only:
+        if not insert_keys:
+            raise ValueError('insert_only requires a conflict key')
+        strict = True  # never strip a missing field or retry a degraded payload
     if not rows:
         return
     clean_rows = [_json_clean(dict(r)) for r in rows if isinstance(r, dict)]
@@ -333,13 +339,29 @@ def upsert_rows(
     if not clean_rows:
         return
 
+    if insert_only:
+        # Validate the entire batch before chunking so a conflicting duplicate
+        # cannot be inserted in the first request and hidden in the second.
+        distinct = {}
+        for row in clean_rows:
+            key = tuple(row.get(k) for k in insert_keys)
+            if any(v is None or v == "" for v in key):
+                raise ValueError('insert_only requires all conflict key values')
+            if key in distinct and distinct[key] != row:
+                raise ValueError('insert_only conflicting duplicate rows')
+            distinct[key] = row
+        clean_rows = list(distinct.values())
+
     # Keep PostgREST writes small enough to avoid statement timeouts on the
     # larger gamelog/snapshot tables. This is a transport batch only; conflict
     # handling and row semantics stay unchanged.
     write_batch = max(50, min(500, int(os.getenv("PH_SUPABASE_WRITE_BATCH", "200"))))
     if len(clean_rows) > write_batch:
         for start in range(0, len(clean_rows), write_batch):
-            upsert_rows(table, clean_rows[start:start + write_batch], conflict, strict=strict)
+            if insert_only:
+                upsert_rows(table, clean_rows[start:start + write_batch], conflict, strict=strict, insert_only=True)
+            else:
+                upsert_rows(table, clean_rows[start:start + write_batch], conflict, strict=strict)
         return
 
     # PostgreSQL rejects one UPSERT statement when the same conflict key occurs
@@ -365,7 +387,10 @@ def upsert_rows(
 
     def _write(payload):
         _DIAGNOSTIC_CACHE.clear()
-        q = sb.table(table).upsert(payload, on_conflict=conflict, returning="minimal") if conflict else sb.table(table).insert(payload, returning="minimal")
+        if insert_only:
+            q = sb.table(table).upsert(payload, on_conflict=conflict, ignore_duplicates=True, returning="minimal")
+        else:
+            q = sb.table(table).upsert(payload, on_conflict=conflict, returning="minimal") if conflict else sb.table(table).insert(payload, returning="minimal")
         return q.execute()
 
     payload = clean_rows
@@ -376,7 +401,10 @@ def upsert_rows(
         try:
             _write(payload)
             suffix = f" (without {','.join(stripped)})" if stripped else ""
-            log(f"{table}: saved {len(payload)} rows{suffix}")
+            if insert_only:
+                log(f"{table}: insert-only submitted {len(payload)} rows; existing conflicts preserved")
+            else:
+                log(f"{table}: saved {len(payload)} rows{suffix}")
             return
         except Exception as e:
             _raise_on_quota(e)

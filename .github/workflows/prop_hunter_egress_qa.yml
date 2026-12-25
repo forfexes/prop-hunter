@@ -48,6 +48,9 @@ on:
       - 'prophunter_core_1392.py'
       - 'test_prop_hunter_snapshot_age.py'
       - 'test_prop_hunter_direct_snapshot_receipts.py'
+      - 'test_prop_hunter_nhl_backfill_365.py'
+      - 'prop_hunter_results_nhl.py'
+      - 'prop_hunter_nhl_stat_preview.py'
 permissions:
   contents: read
 concurrency:
@@ -103,3 +106,7 @@ jobs:
           python -m py_compile prop_hunter_combo_prices.py prop_hunter_source_orchestrator.py prop_hunter_source_orchestrator_core_1392.py prophunter.py prophunter_core_1391.py prophunter_core_1392.py test_prop_hunter_snapshot_age.py
           python -m unittest -v test_prop_hunter_snapshot_age
           python test_prop_hunter_direct_snapshot_receipts.py
+      - name: NHL historical backfill and shared insert-only offline
+        run: |
+          python -m py_compile prop_hunter_shared_utils.py prop_hunter_backfill_365.py test_prop_hunter_nhl_backfill_365.py
+          python -m unittest -v test_prop_hunter_nhl_backfill_365 test_prop_hunter_results_nhl_blocks test_prop_hunter_nhl_stat_preview
