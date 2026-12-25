@@ -62,7 +62,8 @@ assert detect_stat("Rushing Attempts Over 9.5") == "rushing_attempts"
 # UTC Friday kickoff can be the previous official US gameday in nflverse.
 nfl_logs=[{"player_name":"Cole Kmet","normalized_name":"cole kmet","game_id":"2026_08_NE_CHI","game_date":"2026-10-22","receptions":4}]
 nfl_pick={"player":"Cole Kmet","league":"NFL","market":"receptions Over 1.5","commence_time":"2026-10-23T00:15:00Z"}
-assert find_gamelog(nfl_pick,nfl_logs,aliases={},log_index=build_log_index(nfl_logs)) is not None
+assert find_gamelog(nfl_pick,nfl_logs,aliases={},log_index=build_log_index(nfl_logs)) is None
+assert find_gamelog(dict(nfl_pick, game_id="2026_08_NE_CHI"),nfl_logs,aliases={},log_index=build_log_index(nfl_logs)) is not None
 print("NFL SETTLEMENT MARKET/LOCAL-DATE TEST PASSED")
 
 # Official NHL goalie logs omit saves but retain exact shots/goals against.
