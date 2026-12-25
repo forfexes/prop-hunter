@@ -21,6 +21,12 @@ on:
       - 'test_retrosheet_pa.py'
       - 'prop_hunter_retrosheet_pitching.py'
       - 'test_retrosheet_pitching.py'
+      - 'prop_hunter_basketball_boxscore.py'
+      - 'prop_hunter_results_nba.py'
+      - 'prop_hunter_results_wnba.py'
+      - 'prop_hunter_binary_enrichment_test.py'
+      - 'test_prop_hunter_binary_prefetch.py'
+      - 'prop_hunter_basketball_boxscore_test.py'
 permissions:
   contents: read
 concurrency:
@@ -50,3 +56,7 @@ jobs:
           python prop_hunter_settler_basketball_threshold_test.py
           python -m py_compile prop_hunter_retrosheet_pa.py test_retrosheet_pa.py prop_hunter_retrosheet_pitching.py test_retrosheet_pitching.py
           python -m unittest test_retrosheet_pa.py test_retrosheet_pitching.py
+          python -m py_compile prop_hunter_basketball_boxscore.py prop_hunter_results_nba.py prop_hunter_results_wnba.py prop_hunter_binary_enrichment_test.py test_prop_hunter_binary_prefetch.py prop_hunter_basketball_boxscore_test.py
+          python prop_hunter_binary_enrichment_test.py
+          python -m unittest test_prop_hunter_binary_prefetch.py
+          python prop_hunter_basketball_boxscore_test.py

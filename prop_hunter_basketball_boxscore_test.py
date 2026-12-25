@@ -43,6 +43,39 @@ def main():
         assert r['game_date'] == '2026-08-11' and r['pra'] == 20
         assert r['points'] == 11 and r['rebounds'] == 7 and r['threes_made'] == 2
         assert r['raw']['start_time_utc'] == '2026-08-12T02:00Z'
+    malformed = dict(played, stats=['27','11','7','2','2-4',True,'2%','1'])
+    malformed_payload = dict(payload, boxscore={'players': [{'team': {'displayName': 'A'},
+                  'statistics': [{'labels': labels, 'athletes': [malformed]}]}]})
+    with patch.object(wnba, 'http_json', return_value=malformed_payload):
+        wr_bad = wnba.espn_summary_players('official-id', [])
+    with patch.object(nba, '_espn_game_payload', return_value=(malformed_payload, 'espn_summary')):
+        nr_bad = nba.espn_summary_players('official-id', [])
+    for rows in (wr_bad, nr_bad):
+        assert len(rows) == 1
+        assert rows[0]['steals'] is None and rows[0]['blocks'] is None
+        assert rows[0]['double_double'] is None and rows[0]['triple_double'] is None
+    # NBA API producer: mock only dependency/provider response, run real import.
+    import sys
+    from types import SimpleNamespace
+    api_bad = dict(MIN=25, PTS=11, REB=7, AST=2, STL=True, BLK='2%',
+                   TOV=1, Game_ID='0022600001', GAME_DATE='2026-12-01')
+    class FakeFrame:
+        def head(self, n): return self
+        def iterrows(self): return iter([(0, api_bad)])
+    static = SimpleNamespace(players=SimpleNamespace(
+        get_players=lambda: [dict(full_name='Observed Player', id=100)]))
+    endpoints = SimpleNamespace(playergamelog=SimpleNamespace(
+        PlayerGameLog=lambda **kw: SimpleNamespace(get_data_frames=lambda: [FakeFrame()])))
+    with patch.dict(sys.modules, {'nba_api': SimpleNamespace(), 'nba_api.stats': SimpleNamespace(),
+                                   'nba_api.stats.static': static, 'nba_api.stats.endpoints': endpoints}):
+        api_rows = nba.nba_api_player_logs(['Observed Player'], season='2026-27')
+    assert len(api_rows) == 1
+    assert api_rows[0]['steals'] is None and api_rows[0]['blocks'] is None
+    assert api_rows[0]['double_double'] is None and api_rows[0]['triple_double'] is None
+    for invalid in (True, -1, 1.5, float('nan'), float('inf'), '5%', '1e2'):
+        evidence = observed_stats({'labels': ['MIN','PTS','REB','AST','STL','BLK']},
+                                  dict(played, stats=[20, 5, 2, 0, 0, invalid]))
+        assert evidence['blocks'] is None and evidence['double_double'] is None
     assert observed_stats({'labels': labels}, dnp) is None
     assert observed_stats({'labels': []}, played) is None
     zero = observed_stats({'labels': labels}, dict(played, stats=['1','0','0','0','0-0','0','0','0']))

@@ -17,7 +17,7 @@ def main():
     rows = []
     for i in range(15):
         rows.append({'normalized_name': 'fixture player', 'game_date': (date(2026,12,10)-timedelta(days=i)).isoformat(),
-                     'league':'NBA','steals':0,'blocks':0,'points': 20 if i < 9 else 5, 'rebounds': 12 if i < 9 else 2, 'assists': 11 if i < 4 else 3})
+                     'league':'NBA','minutes':25,'game_id':str(i+1),'steals':0,'blocks':0,'points': 20 if i < 9 else 5, 'rebounds': 12 if i < 9 else 2, 'assists': 11 if i < 4 else 3})
     rows.append({'normalized_name': 'fixture player', 'game_date': '2026-01-01', 'points': 99, 'rebounds': 99, 'assists': 99})
     class Query:
         @property

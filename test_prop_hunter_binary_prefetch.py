@@ -43,7 +43,10 @@ class BinaryPrefetchRegression(unittest.TestCase):
     def setUp(self):
         full = [dict(normalized_name="test player", league="NBA",
             game_date=(date(2026, 12, 7) - timedelta(days=i)).isoformat(),
-            game_id=str(i), source="espn_summary_backfill", raw={"athlete_id": "831"}, double_double=float(i < 9), triple_double=float(i < 4))
+            game_id=str(i+1), source="espn_summary_backfill", raw={"athlete_id": "831"},
+            minutes=25, points=20 if i < 9 else 5, rebounds=12 if i < 9 else 2,
+            assists=11 if i < 4 else 3, steals=0, blocks=0,
+            double_double=float(i < 9), triple_double=float(i < 4))
             for i in range(16)]
         self.db = SimpleNamespace(full=full, batch=full[:7], reads=[], error=False)
         self.db.table = lambda table: Query(self.db)
@@ -75,7 +78,7 @@ class BinaryPrefetchRegression(unittest.TestCase):
         self.assertEqual((dd.features["gamelog_dd_rate"], td.features["gamelog_dd_rate"]), (.600, .267))
 
     def test_no_refill_from_older_games_after_latest_stat_missing(self):
-        self.db.full[0]["double_double"] = None
+        self.db.full[0].update(double_double=None, rebounds=None, assists=None, steals=None, blocks=None)
         dd = fixture("Double Double")
         self.run_binary(dd)
         self.assertEqual(dd.features["gamelog_l15_n"], 14)
@@ -104,6 +107,59 @@ class BinaryPrefetchRegression(unittest.TestCase):
         self.db.full[8].update(source="nba_api", raw={"Player_ID": 831})
         self.assertEqual(self.run_binary(fixture("Double Double"))[0],
                          (None, "ddtd_l15_sample"))
+
+    def test_partial_cached_loss_cannot_supply_l15(self):
+        self.db.full[0].update(points=5, rebounds=2, assists=3,
+                               steals=None, blocks=None, double_double=False)
+        dd = fixture("Double Double")
+        self.run_binary(dd)
+        self.assertEqual(dd.features["gamelog_l15_n"], 14)
+
+    def test_partial_measured_win_still_counts_without_flag(self):
+        self.db.full[0].update(assists=None, steals=None, blocks=None, double_double=None)
+        dd = fixture("Double Double")
+        self.run_binary(dd)
+        self.assertEqual(dd.features["gamelog_l15_n"], 15)
+        self.assertEqual(dd.features["gamelog_l15_hits"], 9)
+
+    def test_flag_conflict_and_malformed_counts_stay_unknown(self):
+        self.db.full[0]["double_double"] = False  # measured win conflicts
+        self.db.full[1].update(points=1, rebounds=2, assists=3, steals=0, blocks=True,
+                               double_double=False)
+        self.db.full[2].update(points=1, rebounds=2, assists=3, steals=0, blocks=float("inf"),
+                               double_double=False)
+        dd = fixture("Double Double")
+        self.run_binary(dd)
+        self.assertEqual(dd.features["gamelog_l15_n"], 12)
+
+    def test_minutes_and_duplicate_game_ids_cannot_create_appearances(self):
+        self.db.full[0]["minutes"] = 0
+        self.db.full[1]["game_id"] = self.db.full[2]["game_id"]
+        dd = fixture("Double Double")
+        self.run_binary(dd)
+        self.assertEqual(dd.features["gamelog_l15_n"], 12)
+
+    def test_wnba_triple_double_requires_measured_categories(self):
+        for row in self.db.full:
+            row["league"] = "WNBA"
+        self.db.full[0].update(points=6, rebounds=2, assists=0, steals=None,
+                               blocks=None, triple_double=False)
+        td = fixture("Triple Double")
+        td.sport = "WNBA"
+        self.run_binary(td)
+        self.assertEqual(td.features["gamelog_l15_n"], 14)
+
+    def test_retained_raw_missing_and_normalized_conflict_not_rescued(self):
+        self.db.full[0]["raw"]["stat_map"] = {"PTS": 5, "REB": 2, "AST": 3, "STL": 0}
+        dd = fixture("Double Double")
+        self.run_binary(dd)
+        self.assertEqual(dd.features["gamelog_l15_n"], 14)
+
+    def test_same_reference_day_is_not_pregame_form(self):
+        self.db.full[0]["game_date"] = "2026-12-08"
+        dd = fixture("Double Double")
+        self.run_binary(dd)
+        self.assertEqual(dd.features["gamelog_l15_n"], 14)
 
     def test_complete_batch_does_not_use_extra_read(self):
         self.db.batch = self.db.full

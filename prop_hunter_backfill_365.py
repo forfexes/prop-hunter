@@ -8,6 +8,7 @@ prop_hunter_player_gamelogs with the canonical conflict key.
 from __future__ import annotations
 import os, re, time
 from prop_hunter_basketball_boxscore import official_gameday, observed_stats
+from prop_hunter_td_parse import td_count
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
 from prop_hunter_shared_utils import http_json, log, norm_name, to_float, upsert_rows, warn, table_supabase_client, _json_clean
@@ -180,20 +181,20 @@ def nfl():
         normalized=norm_name(name)
         if not normalized: continue
         identity_ids.setdefault((gid,normalized),set()).add(pid)
-        def observed_td(key):
-            value=to_float(r.get(key))
-            return int(value) if value is not None and 0<=value<100 and float(value).is_integer() else None
+        raw_td = {k: r.get(k) for k in ("passing_tds", "rushing_tds", "receiving_tds")}
         rows.append({"sport":"AMERICAN_FOOTBALL","league":"NFL","season":season,"week":week,
           "source":"nflreadpy_backfill","source_game_id":gid,"game_id":gid,"game_date":gd,
           "player_name":name,"normalized_name":normalized,"team":team,"opponent":opp,
           "receptions":to_float(r.get("receptions")),"receiving_yards":to_float(r.get("receiving_yards")),
           "rushing_yards":to_float(r.get("rushing_yards")),"rushing_attempts":to_float(r.get("carries")),
-          "passing_yards":to_float(r.get("passing_yards")),"passing_touchdowns":to_float(r.get("passing_tds")),
+          "passing_yards":to_float(r.get("passing_yards")),"passing_touchdowns":td_count(raw_td["passing_tds"]),
           "interceptions":to_float(r.get("passing_interceptions")),"targets":to_float(r.get("targets")),
-          "rushing_touchdowns":observed_td("rushing_tds"),
-          "receiving_touchdowns":observed_td("receiving_tds"),
+          "rushing_touchdowns":td_count(raw_td["rushing_tds"]),
+          "receiving_touchdowns":td_count(raw_td["receiving_tds"]),
           # Don't infer all-scoring TDs from a partial weekly player row.
-          "raw":{"backfill_days":DAYS,"player_id":pid,"attribution":"nflverse weekly player stats and schedules"}})
+          "raw":{"backfill_days":DAYS,"player_id":pid,"game_id":str(r.get("game_id")),
+                 "normalized_name":normalized,"game_date":gd,"team":team,"opponent":opp,
+                 "attribution":"nflverse weekly player stats and schedules",**raw_td}})
     confirmed=[row for row in rows if len(identity_ids[(row["game_id"],row["normalized_name"])])==1]
     _insert_nfl_rows(confirmed)
     return len(smap)//2

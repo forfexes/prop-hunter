@@ -230,3 +230,21 @@ def test_legacy_passing_tds_column_alias_stays_valid_but_strict():
     assert S.stat_value({"league": "NFL", "passing_tds": "3%"}, "passing_touchdowns") is None
     assert S.stat_value({"league": "NFL", "passing_tds": 3, "passing_touchdowns": 2}, "passing_touchdowns") is None
     assert S.stat_value({"league": "NFL", "passing_tds": 2, "passing_touchdowns": 2}, "passing_touchdowns") == 2.0
+
+
+def test_live_l15_365_backfill_requires_raw_cells_and_exact_row_identity():
+    # Use an authentic native ID shape and the same projection fields as live.
+    gid = "2026_15_MIA_BUF"
+    raw = dict(game_id=gid, player_id="00-0123456", normalized_name="test receiver",
+               game_date="2026-12-13", receiving_tds=0, rushing_tds=0, passing_tds=0)
+    base = dict(source="nflreadpy_backfill", game_id=gid, raw=raw)
+    for market, cell in (("Receiving Touchdowns","receiving_tds"),
+                         ("Rushing Touchdowns","rushing_tds"), ("Passing Touchdowns","passing_tds")):
+        assert l15(make_rows(override={0:base}), market)["gamelog_l15_n"] == 15
+        for bad in (None, "0%", "1,0"):
+            invalid = dict(base, raw={**raw, cell:bad})
+            assert l15(make_rows(override={0:invalid}), market)["gamelog_l15_n"] == 14
+        old = dict(base, raw={"backfill_days":365,"player_id":"00-0123456"})
+        assert l15(make_rows(override={0:old}), market)["gamelog_l15_n"] == 14
+        wrong = dict(base, raw={**raw, "game_id":"2026_16_MIA_BUF"})
+        assert l15(make_rows(override={0:wrong}), market)["gamelog_l15_n"] == 14
