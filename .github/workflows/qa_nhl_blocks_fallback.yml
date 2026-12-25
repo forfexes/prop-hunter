@@ -12,6 +12,13 @@ on:
       - prop_hunter_nhl_blocks_job.py
       - prop_hunter_nhl_blocks_fallback.py
       - test_prop_hunter_nhl_blocks_fallback.py
+      - prop_hunter_hockey_incremental.py
+      - prop_hunter_backfill_shl.py
+      - prop_hunter_backfill_shl_test.py
+      - prop_hunter_backfill_swiss_nl.py
+      - prop_hunter_backfill_swiss_nl_test.py
+      - .github/workflows/prop_hunter_shl_data.yml
+      - .github/workflows/prop_hunter_swiss_nl_data.yml
       - .github/workflows/qa_nhl_blocks_fallback.yml
 permissions:
   contents: read
@@ -29,3 +36,9 @@ jobs:
       - run: python -m pip install requests
       - run: python3 -m py_compile prop_hunter_nhl_blocks_job.py prop_hunter_results_nhl.py prop_hunter_nhl_stat_preview.py test_prop_hunter_nhl_stat_preview.py test_prop_hunter_results_nhl_blocks.py
       - run: python3 -m unittest -v test_prop_hunter_nhl_blocks_fallback test_prop_hunter_results_nhl_blocks test_prop_hunter_nhl_stat_preview
+      - name: SHL and Swiss NL incremental evidence offline
+        run: |
+          python -m pip install pdfplumber
+          python -m py_compile prop_hunter_hockey_incremental.py prop_hunter_backfill_shl.py prop_hunter_backfill_swiss_nl.py
+          python prop_hunter_backfill_shl_test.py
+          python prop_hunter_backfill_swiss_nl_test.py

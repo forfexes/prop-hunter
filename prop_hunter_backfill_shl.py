@@ -20,7 +20,8 @@ from urllib.parse import parse_qs, urljoin, urlparse
 import pdfplumber
 import requests
 
-from prop_hunter_shared_utils import log, norm_name, select_rows, to_float, upsert_rows
+from prop_hunter_shared_utils import log, norm_name
+from prop_hunter_hockey_incremental import existing_rows as history_rows, observed, minutes, new_candidates, persist
 
 BASE = "https://reports.statnet.se/shl/"
 LEAGUE = "SHL"
@@ -57,13 +58,8 @@ def _get(url: str) -> requests.Response | None:
         return None
 
 
-def existing_rows() -> List[Dict[str, Any]]:
-    return select_rows(
-        "prop_hunter_player_gamelogs",
-        limit=None,
-        filters={"league": LEAGUE},
-        order_by="id",
-    )
+def existing_rows(cutoff=None):
+    return history_rows(LEAGUE,cutoff)
 
 
 def _hrefs(html: str) -> List[str]:
@@ -140,26 +136,13 @@ def report_url(day: str, game: str) -> str:
     return urljoin(BASE, f"reports/{day}-{game}-PlayerReport.pdf")
 
 
-def _minutes(value: Any) -> float | None:
-    s = str(value or "").strip()
-    if not s:
-        return None
-    if ":" in s:
-        try:
-            mm, ss = s.split(":", 1)
-            return round(int(mm) + int(ss) / 60.0, 4)
-        except Exception:
-            return None
-    return to_float(s)
+def _minutes(value):
+    return minutes(value)
 
 
-def _num(value: Any, zero_blank: bool = False) -> float | None:
-    if value in (None, ""):
-        return 0.0 if zero_blank else None
-    s = str(value).strip().replace("+", "")
-    if s.endswith("%"):
-        s = s[:-1]
-    return to_float(s, 0.0 if zero_blank else None)
+def _num(value, zero_blank=False):
+    # Missing/invalid PDF cells are unknown, not observed zeros.
+    return observed(value)
 
 
 def _player_name(cell: Any) -> str:
@@ -175,8 +158,18 @@ def _season(day: str) -> str:
 
 def parse_tables(tables: Iterable[List[List[Any]]], day: str, game: str) -> List[Dict[str, Any]]:
     teams = [x.strip() for x in str(game).split("-", 1)]
-    while len(teams) < 2:
-        teams.append("")
+    if len(teams)!=2 or teams[0]==teams[1] or not all(re.fullmatch(r"[A-Z0-9]{2,6}",t) for t in teams):
+        return []
+    try:
+        if datetime.strptime(day,"%Y%m%d").strftime("%Y%m%d")!=day:
+            return []
+    except (ValueError,TypeError):
+        return []
+    tables=list(tables)
+    skater_tables=[t for t in tables if t and t[0] and str(t[0][0]).strip().lower()=="player"]
+    expected=["player","sog","goals","assists","points","+/-","pim","hits","blocks","fo","fo%","shifts","toi"]
+    if len(skater_tables)!=2 or any([str(v or "").strip().lower() for v in t[0]][:13]!=expected for t in skater_tables):
+        return []
     rows: List[Dict[str, Any]] = []
     player_table_count = 0
     current_team_index = 0
@@ -199,11 +192,11 @@ def parse_tables(tables: Iterable[List[List[Any]]], day: str, game: str) -> List
                 if not name or toi is None or toi <= 0:
                     continue
                 vals = list(row) + [""] * max(0, 13 - len(row))
-                goals = _num(vals[2], True) or 0.0
-                assists = _num(vals[3], True) or 0.0
-                points = _num(vals[4], True)
-                if points is None:
-                    points = goals + assists
+                goals = _num(vals[2])
+                assists = _num(vals[3])
+                points = _num(vals[4])
+                if points is not None and goals is not None and assists is not None and points!=goals+assists:
+                    goals=assists=points=None
                 team = teams[current_team_index]
                 opp = teams[1 - current_team_index]
                 rows.append({
@@ -216,13 +209,15 @@ def parse_tables(tables: Iterable[List[List[Any]]], day: str, game: str) -> List
                     "shots_on_goal": _num(vals[1], True),
                     "blocked_shots": _num(vals[8], True),
                     "raw": {
-                        "jersey_player": vals[0], "plus_minus": vals[5], "pim": _num(vals[6], True),
+                        "jersey_player": vals[0], "side":"home" if current_team_index==0 else "away", "plus_minus": vals[5], "pim": _num(vals[6], True),
                         "hits": _num(vals[7], True), "blocks": _num(vals[8], True),
                         "faceoffs": vals[9], "faceoff_pct": vals[10], "shifts": _num(vals[11], True),
-                        "report_url": report_url(day, game),
+                        "source_count_cells": {"shots":vals[1],"goals":vals[2],"assists":vals[3],"points":vals[4],"blocks":vals[8]}, "report_url": report_url(day, game),
                     },
                 })
         elif kind == "goalkeeper":
+            if player_table_count <= 0 or [v.lower() for v in header][:10]!=["goalkeeper","saves","ga","swa","saves%","pp svs%","eq svs%","shutout","pim","toi"]:
+                continue
             team_index = min(max(player_table_count - 1, 0), 1)
             for row in table[1:]:
                 if not row or not row[0]:
@@ -242,11 +237,11 @@ def parse_tables(tables: Iterable[List[List[Any]]], day: str, game: str) -> List
                     "team": team or None, "opponent": opp or None, "minutes": toi,
                     "goalie_saves": _num(vals[1], True),
                     "raw": {
-                        "jersey_player": vals[0], "goals_against": _num(vals[2], True),
+                        "jersey_player": vals[0], "side":"home" if team_index==0 else "away", "goals_against": _num(vals[2], True),
                         "shots_without_attempt": _num(vals[3], True), "save_pct": vals[4],
                         "pp_save_pct": vals[5], "eq_save_pct": vals[6],
                         "shutout": bool(str(vals[7] or "").strip()), "pim": _num(vals[8], True),
-                        "report_url": report_url(day, game),
+                        "source_count_cells": {"saves":vals[1]}, "report_url": report_url(day, game),
                     },
                 })
     return rows
@@ -267,46 +262,31 @@ def fetch_game(day: str, game: str) -> List[Dict[str, Any]]:
         return []
 
 
-def main() -> None:
-    existing = existing_rows()
-    full_mode = len(existing) < INITIAL_COMPLETE_ROWS
-    games = discover_full_games() if full_mode else discover_recent_games()
-    cap = FULL_EVENT_CAP if full_mode else INCREMENTAL_EVENT_CAP
-    games = games[:cap]
-    counts: Counter = Counter()
-    if full_mode:
-        for row in existing:
-            nk = str(row.get("normalized_name") or "")
-            if nk:
-                counts[nk] += 1
-
-    log(f"SHL backfill mode={'full' if full_mode else 'incremental'} existing={len(existing)} games={len(games)} cap={cap}")
-    pending: List[Dict[str, Any]] = []
-    processed = written = 0
-    for day, game in games:
-        rows = fetch_game(day, game)
-        if not rows:
-            continue
-        processed += 1
-        for row in rows:
-            nk = str(row.get("normalized_name") or "")
-            if full_mode and counts.get(nk, 0) >= KEEP:
-                continue
-            pending.append(row)
-            if full_mode:
-                counts[nk] += 1
-        if len(pending) >= BATCH:
-            upsert_rows("prop_hunter_player_gamelogs", pending, "sport,league,season,game_id,normalized_name")
-            written += len(pending)
-            pending.clear()
-        if processed % 25 == 0:
-            log(f"SHL backfill progress={processed}/{len(games)} written={written}")
-
+def main():
+    full_mode=os.getenv("PH_SHL_FULL_BACKFILL","0")=="1"
+    cutoff=None if full_mode else (datetime.now(timezone.utc).date()-timedelta(days=INCREMENTAL_DAYS)).isoformat()
+    existing=existing_rows(cutoff) # a failed read aborts before any source request
+    games=discover_full_games() if full_mode else discover_recent_games()
+    cap=FULL_EVENT_CAP if full_mode else INCREMENTAL_EVENT_CAP
+    games=list(dict.fromkeys(games))[:cap]
+    log(f"SHL mode={'manual' if full_mode else 'incremental'} existing={len(existing)} games={len(games)} cap={cap} cutoff={cutoff}")
+    pending=[]; processed=written=0
+    for day,game in games:
+        rows=list(new_candidates(fetch_game(day,game),existing,KEEP if full_mode else None))
+        existing.extend(rows)
+        processed+=1
+        pending.extend(rows)
+        if len(pending)>=BATCH:
+            persist(pending); written+=len(pending); pending.clear()
     if pending:
-        upsert_rows("prop_hunter_player_gamelogs", pending, "sport,league,season,game_id,normalized_name")
-        written += len(pending)
-    log(f"SHL backfill done processed_games={processed} written_rows={written}")
+        persist(pending); written+=len(pending)
+    log(f"SHL backfill done processed_games={processed} insert_candidates={written}")
+    return written
 
 
 if __name__ == "__main__":
-    main()
+    changed=main()
+    if os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as handle:
+            handle.write(f"changed={'true' if changed else 'false'}\n")
+            handle.write(f"weekly_refresh={'true' if datetime.now(timezone.utc).weekday()==6 else 'false'}\n")
