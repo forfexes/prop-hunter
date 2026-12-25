@@ -1,6 +1,7 @@
 """Offline regressions for actual settlement collector and main entrypoint."""
 import unittest
 from copy import deepcopy
+from datetime import datetime, timezone
 from unittest.mock import patch
 import prop_hunter_settler as settler
 import prop_hunter_results_nba as nba
@@ -96,7 +97,7 @@ class FixtureTests(unittest.TestCase):
         comp={"date":TIP,"status":{"type":{"completed":True}},"competitors":[
             {"homeAway":"home","team":{"displayName":"Home Club"}},
             {"homeAway":"away","team":{"displayName":"Away Club"}}]}
-        data={"header":{"competitions":[comp]},"boxscore":{"players":[
+        data={"header":{"id":"401910001","competitions":[comp]},"boxscore":{"players":[
             {"team":{"displayName":"Away Club"},"statistics":[{"labels":["MIN","PTS","REB","AST"],
              "athletes":[{"athlete":{"displayName":"Exact Player","id":"123"},"stats":["20","0","1","2"]}]}]}]}}
         with patch.object(nba,"_espn_game_payload",return_value=(data,"espn_summary")):
@@ -108,14 +109,65 @@ class FixtureTests(unittest.TestCase):
         stat_group=data["boxscore"]["players"][0]["statistics"][0]
         stat_group["athletes"].append({"athlete":{"displayName":"Exact Player","id":"456"},"didNotPlay":True})
         with patch.object(nba,"_espn_game_payload",return_value=(data,"espn_summary")):
-            ambiguous=nba.espn_summary_players("401910001",["Exact Player"])[0]
-        self.assertIs(ambiguous["raw"]["fixture_athlete_name_unique"],False)
-        self.assertIsNone(settler.find_gamelog(PICK,[ambiguous]))
+            self.assertEqual(nba.espn_summary_players("401910001",["Exact Player"]),[])
         stat_group["athletes"].pop()
         data["header"]["competitions"][0]["competitors"][1]["homeAway"]="home"
         with patch.object(nba,"_espn_game_payload",return_value=(data,"espn_summary")):
-            row=nba.espn_summary_players("401910001",["Exact Player"])[0]
-        self.assertEqual(row["raw"]["fixture_home_away"],{})
-        self.assertIsNone(settler.find_gamelog(PICK,[row]))
+            self.assertEqual(nba.espn_summary_players("401910001",["Exact Player"]),[])
+
+    def test_recovery_prioritizes_actual_us_day_and_keeps_older_slot(self):
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return datetime(2026,12,25,tzinfo=timezone.utc)
+        exact=[dict(PICK, player_name=f"Player {i}", raw=dict(PICK["raw"]))
+               for i in range(4)]
+        old=[dict(PICK,player_name="Old Player",date="2026-11-16",sent_date="2026-11-16",
+                  raw={"game":"Away Club @ Home Club"})]
+        calls=[]
+        def board(day):
+            calls.append(day)
+            return []
+        with patch.object(nba,"datetime",Clock), patch.object(nba,"espn_scoreboard",side_effect=board):
+            self.assertEqual(nba.espn_pending_logs(exact+old),[])
+        self.assertEqual(calls[0],"20261221")
+        self.assertNotIn("20261222",calls)
+        self.assertTrue(any(day.startswith("202611") for day in calls))
+        self.assertLessEqual(len(calls),5)
+        self.assertEqual(len(calls),len(set(calls)))
+
+    def test_recovery_main_requires_native_final_athlete_and_minutes(self):
+        eid="401910001"
+        comp={"id":eid,"date":TIP,"status":{"type":{"completed":True,"state":"post"}},"competitors":[
+            {"homeAway":"home","team":{"displayName":"Home Club"}},
+            {"homeAway":"away","team":{"displayName":"Away Club"}}]}
+        good={"header":{"id":eid,"competitions":[comp]},"boxscore":{"players":[
+            {"team":{"displayName":"Away Club"},"statistics":[{"labels":["MIN","PTS","REB","AST"],
+             "athletes":[{"athlete":{"displayName":"Exact Player","id":"123"},"stats":["20","0","1","2"]}]}]}]}}
+        board={"id":eid,"date":TIP,"status":{"type":{"completed":True,"state":"post"}},
+               "competitions":[comp]}
+        bad=[deepcopy(good) for _ in range(7)]
+        bad[0]["header"]["id"]="401910002"
+        bad[1]["header"]["competitions"][0]["status"]["type"]["completed"]=False
+        bad[2]["boxscore"]["players"][0]["statistics"][0]["athletes"][0]["athlete"]["id"]="0"
+        bad[3]["boxscore"]["players"][0]["statistics"][0]["athletes"][0]["stats"][0]="0"
+        bad[4]["header"]["competitions"][0]["date"]="2026-12-22T02:00Z"
+        bad[5]["boxscore"]["players"][0]["statistics"][0]["athletes"][0]["stats"][0]=True
+        duplicate=deepcopy(bad[6]["boxscore"]["players"][0]["statistics"][0]["athletes"][0])
+        duplicate["stats"][1]="8"
+        bad[6]["boxscore"]["players"][0]["statistics"][0]["athletes"].append(duplicate)
+        for data in bad+[good]:
+            with patch.object(nba,"pending_picks",return_value=[PICK]), \
+                 patch.object(nba,"espn_scoreboard",return_value=[board]), \
+                 patch.object(nba,"_espn_game_payload",return_value=(data,"espn_summary")), \
+                 patch.object(nba,"safe_json_write"), patch.object(nba,"upsert_rows") as write, \
+                 patch.dict("os.environ",{"PH_NBA_API_RESULTS_ENABLED":"0"}):
+                nba.main()
+            if data is good:
+                rows=write.call_args.args[1]
+                self.assertEqual(len(rows),1)
+                self.assertEqual((rows[0]["game_id"],rows[0]["points"],rows[0]["minutes"]),(eid,0,20))
+            else:
+                write.assert_not_called()
 
 if __name__=="__main__": unittest.main()
