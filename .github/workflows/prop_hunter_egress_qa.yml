@@ -9,6 +9,8 @@ on:
       - 'prop_hunter_nba_usage_features_test.py'
       - 'prop_hunter_nba_usage_mirror_probe.py'
       - 'prop_hunter_nba_live_context.py'
+      - 'prop_hunter_snapshot_manifest.py'
+      - 'test_prop_hunter_snapshot_manifest.py'
       - 'prop_hunter_http.py'
       - 'prop_hunter_odds_pp_ud.py'
       - 'test_prop_hunter_http_denial.py'
@@ -132,3 +134,7 @@ jobs:
           python -m py_compile prop_hunter_nba_usage_features.py prop_hunter_nba_usage_mirror_probe.py prop_hunter_nba_live_context.py prop_hunter_nba_usage_features_test.py
           python prop_hunter_nba_usage_features_test.py
           python prop_hunter_nba_usage_mirror_probe_test.py
+      - name: Snapshot migration manifest offline
+        run: |
+          python -m py_compile prop_hunter_snapshot_manifest.py test_prop_hunter_snapshot_manifest.py
+          python -m unittest -v test_prop_hunter_snapshot_manifest
