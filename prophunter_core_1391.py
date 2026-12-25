@@ -1326,7 +1326,7 @@ def enrich_gamelogs_fairprob(props: list) -> list:
     _binary_full_rows = {}
     try:
         wanted_names = sorted({norm_name(getattr(p, "player", "")) for p in props if getattr(p, "player", None)})
-        cols = ("normalized_name,league,season,game_id,game_date,raw,source,minutes,points,rebounds,assists,threes_made,"
+        cols = ("normalized_name,player_name,league,season,game_id,source_game_id,game_date,team,opponent,raw,source,minutes,points,rebounds,assists,threes_made,"
                 "double_double,triple_double,home_runs,pitcher_hits_allowed,"
                 "strikeouts_batter,pitcher_strikeouts,total_bases,rbi,walks_batter,"
                 "steals,blocks,stolen_bases,hits,runs,receptions,receiving_yards,targets,"
@@ -1428,14 +1428,24 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                 prev_rows = select_prev_season_rows(rows0, sport_label, reference, 15 - n_current)
                 prev_used = len(prev_rows)
                 fast_rows = list(fast_rows) + prev_rows
+            strict_nfl_td = sport_label == "NFL" and stat in ("touchdowns", "receiving_touchdowns", "rushing_touchdowns", "passing_touchdowns")
+            if strict_nfl_td:
+                from prop_hunter_form_windows import nfl_td_form_window
+                fast_rows, confirmed_current, confirmed_previous = nfl_td_form_window(rows0, reference, stat)
+                n_current, prev_used = len(confirmed_current), len(confirmed_previous)
             feats = dict(getattr(p, "features", None) or {})
             feats.update(form_context(rows0, sport_label, reference))
+            if strict_nfl_td:
+                feats.update(form_games_available=n_current,
+                             form_first_game_date=confirmed_current[-1]["game_date"] if confirmed_current else None,
+                             form_last_game_date=confirmed_current[0]["game_date"] if confirmed_current else None)
             feats["form_current_games"] = n_current
             feats["form_prev_season_games"] = prev_used
             feats.pop("nba_binary_l15_game_ids", None)
             feats.pop("nba_binary_l15_market", None)
             p.features = feats
-            if binary or cache_k not in _GAMELOG_CACHE:
+            if binary or strict_nfl_td or cache_k not in _GAMELOG_CACHE:
+                # New duplicate/identity conflicts must not reuse a previously full TD window.
                 vals0 = []
                 for row in fast_rows:
                     if stat in COMBO_STATS:
