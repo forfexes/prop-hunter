@@ -102,18 +102,20 @@ def test_strict_count_accepts_only_whole_non_negative_decimals():
         assert S._td_component(bad) is None, bad
 
 
-def test_espn_fallback_probe_rejects_statline_without_td_fields():
+def test_espn_name_day_fallback_never_grades_even_complete_td_fields():
     pick = {"player_name": "Test Quarterback", "sport": "NFL", "league": "NFL", "date": "2026-12-20"}
     with patch("prop_hunter_espn_boxscore.espn_player_statline",
-               return_value={"passing_yards": 250.0, "passing_touchdowns": 2.0}):
+               return_value={"passing_yards": 250.0, "passing_touchdowns": 2.0,
+                             "receiving_touchdowns": 0.0, "rushing_touchdowns": 0.0}) as probe:
         assert S._espn_fallback_gamelog(dict(pick), "anytime_td") is None
-        assert S._espn_fallback_gamelog(dict(pick), "passing_touchdowns") is not None
-    with patch("prop_hunter_espn_boxscore.espn_player_statline",
-               return_value={"receiving_touchdowns": 0.0}):
-        assert S._espn_fallback_gamelog(dict(pick), "anytime_td") is None
-    with patch("prop_hunter_espn_boxscore.espn_player_statline",
-               return_value={"receiving_touchdowns": 0.0, "rushing_touchdowns": 0.0}):
-        assert S._espn_fallback_gamelog(dict(pick), "anytime_td") is not None
+        assert S._espn_fallback_gamelog(dict(pick), "passing_touchdowns") is None
+        probe.assert_not_called()
+    native = dict(pick, game_id="2026_15_AAA_BBB", source="nflreadpy")
+    row = {"player_name":"Test Quarterback", "league":"NFL", "source":"nflreadpy",
+           "game_id":"2026_15_AAA_BBB", "game_date":"2026-12-20",
+           "passing_touchdowns":2, "raw":{"passing_tds":2}}
+    assert S.find_gamelog(native, [row]) == row
+    assert S.stat_value(row, "passing_touchdowns") == 2.0
 
 
 # ---- end to end: ESPN summary -> gamelog row -> settler.main() ------------------------
