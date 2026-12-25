@@ -9,14 +9,16 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
+from datetime import date
 from collections import Counter
 from typing import Any, Dict, Iterable, List
 
 import requests
 
 from prop_hunter_shared_utils import (
-    hash_key, log, norm_name, select_rows, to_float, upsert_rows,
+    log, norm_name, select_rows, to_float, upsert_rows,
 )
 
 BASE = "https://lscluster.hockeytech.com/feed/index.php"
@@ -163,8 +165,9 @@ def current_players(season: int) -> List[Dict[str, Any]]:
     })
     rows = _unwrap_players(payload)
     seen: Dict[str, Dict[str, Any]] = {}
+    conflicting = set()
     for row in rows:
-        pid = str(row.get("player_id") or row.get("playerId") or row.get("id") or "").strip()
+        pid = _unique_id((row, ("player_id", "playerId", "id")))
         name = str(row.get("playerName") or row.get("name") or "").strip()
         gp = to_float(row.get("GP") if row.get("GP") is not None else row.get("games_played"), 0) or 0
         if not pid or not name or gp <= 0:
@@ -173,8 +176,10 @@ def current_players(season: int) -> List[Dict[str, Any]]:
         item["_player_id"] = pid
         item["_player_name"] = name
         item["_gp"] = gp
+        if pid in seen and norm_name(seen[pid]["_player_name"]) != norm_name(name):
+            conflicting.add(pid)
         seen[pid] = item
-    return sorted(seen.values(), key=lambda r: (-float(r.get("_gp") or 0), r.get("_player_name") or ""))
+    return sorted((item for pid, item in seen.items() if pid not in conflicting), key=lambda r: (-float(r.get("_gp") or 0), r.get("_player_name") or ""))
 
 
 def _game_rows(profile: Any) -> Iterable[Dict[str, Any]]:
@@ -191,21 +196,72 @@ def _game_rows(profile: Any) -> Iterable[Dict[str, Any]]:
                     yield item
 
 
-def _nested_game_id(item: Dict[str, Any], row: Dict[str, Any]) -> str:
-    prop = item.get("prop") or {}
-    if isinstance(prop, dict):
-        game = prop.get("game") or {}
-        if isinstance(game, dict):
-            gid = game.get("gameLink") or game.get("game_link") or game.get("id")
-            if gid:
-                return str(gid)
-        gid = prop.get("game.gameLink") or prop.get("gameLink")
-        if gid:
-            return str(gid)
-    for key in ("game_id", "gameId", "game_link", "gameLink"):
-        if row.get(key):
-            return str(row.get(key))
-    return ""
+def _native_id(value: Any) -> str | None:
+    return str(value) if type(value) in (int, str) and re.fullmatch(r"[1-9][0-9]*", str(value)) else None
+
+
+def _unique_id(*sources) -> str | None:
+    ids = [_native_id(obj[key]) for obj, keys in sources if isinstance(obj, dict)
+           for key in keys if key in obj]
+    return ids[0] if ids and ids[0] and all(value == ids[0] for value in ids) else None
+
+
+def _nested_game_id(item: Dict[str, Any], row: Dict[str, Any]) -> str | None:
+    prop = item.get("prop")
+    game = prop.get("game") if isinstance(prop, dict) else None
+    return _unique_id(
+        (game, ("gameLink", "game_link", "id")),
+        (prop, ("game.gameLink", "gameLink")),
+        (row, ("game_id", "gameId", "game_link", "gameLink")),
+    )
+
+
+def _observed_count(value: Any) -> int | None:
+    if type(value) not in (int, str) or not re.fullmatch(r"[0-9]+", str(value)):
+        return None
+    return int(value)
+
+
+def _exact_date(row: Dict[str, Any]) -> str | None:
+    days = [row[k] for k in ("date_played", "date") if k in row]
+    if not days or not isinstance(days[0], str) or not all(day == days[0] for day in days):
+        return None
+    try:
+        return days[0] if date.fromisoformat(days[0]).isoformat() == days[0] else None
+    except ValueError:
+        return None
+
+
+def _game_teams(value):
+    if not isinstance(value, str):
+        return None
+    teams = re.fullmatch(r"([A-Z]{2,4}) @ ([A-Z]{2,4})", value)
+    return teams.groups() if teams and teams[1] != teams[2] else None
+
+
+def _historical_side(row, teams):
+    # Current roster teamCode does not establish the team for an old game.
+    sides = [row[k] for k in ("teamCode", "team_code") if k in row]
+    if sides and sides[0] in teams and all(side == sides[0] for side in sides):
+        return sides[0], next(team for team in teams if team != sides[0])
+    return None
+
+
+def _unique_profile_rows(rows):
+    """One native game/player across requested seasons; conflicts stay unresolved."""
+    by_key = {}
+    conflicts = set()
+    for row in rows:
+        raw = row["raw"]
+        key = row["game_id"], raw["player_id"]
+        proof = {k: v for k, v in row.items() if k not in ("season", "raw")}
+        proof["raw"] = {k: v for k, v in raw.items() if k != "hockeytech_season_id"}
+        if key in by_key:
+            if by_key[key][0] != proof:
+                conflicts.add(key)
+        else:
+            by_key[key] = (proof, row)
+    return [row for key, (_, row) in by_key.items() if key not in conflicts]
 
 
 def fetch_profile(player_id: str, season: int) -> Any:
@@ -234,55 +290,71 @@ def existing_player_ids() -> Counter:
 
 
 def profile_to_rows(profile: Any, player: Dict[str, Any], season: int) -> List[Dict[str, Any]]:
-    pid = str(player.get("_player_id") or "")
-    name = str(player.get("_player_name") or "")
-    team = player.get("teamCode") or player.get("team_code")
+    pid = _native_id(player.get("_player_id"))
+    name = str(player.get("_player_name") or "").strip()
+    if not pid or not name or not norm_name(name) or not _native_id(season):
+        return []
     out = []
     for item in _game_rows(profile):
         row = item.get("row") if isinstance(item.get("row"), dict) else item
         if not isinstance(row, dict):
             continue
-        date = str(row.get("date_played") or row.get("date") or "")[:10]
+        day = _exact_date(row)
         gid = _nested_game_id(item, row)
-        game_label = str(row.get("game") or "")
-        if not gid and date:
-            gid = hash_key("AHL", pid, date, game_label)
-        if not gid or not date:
+        game_label = row.get("game")
+        teams = _game_teams(game_label)
+        if not gid or not day or teams is None:
             continue
-        goals = to_float(row.get("goals"), 0) or 0
-        assists = to_float(row.get("assists"), 0) or 0
-        points = to_float(row.get("points"), goals + assists)
-        if points is None:
-            points = goals + assists
-        out.append({
-            "sport": SPORT,
-            "league": LEAGUE,
-            "season": str(season),
-            "source": "ahl_hockeytech_profile",
-            "source_game_id": gid,
+        if any(_native_id(row[k]) != pid for k in ("player_id", "playerId") if k in row):
+            continue
+        cells = {key: row[key] for key in ("goals", "assists", "points", "shots") if key in row}
+        goals, assists, points = (_observed_count(cells.get(key)) for key in ("goals", "assists", "points"))
+        if (goals is not None and points is not None and goals > points
+                or assists is not None and points is not None and assists > points
+                or None not in (goals, assists, points) and goals + assists != points):
+            goals = assists = points = None
+        shot_count = _observed_count(cells.get("shots"))
+        # Separate shootout fields are never used to calculate a regulation stat.
+        observed = {"goals": goals, "assists_hockey": assists, "hockey_points": points,
+                    "shots_on_goal": shot_count}
+        side = _historical_side(row, teams)
+        raw = {
+            "player_id": pid,
             "game_id": gid,
-            "game_date": date,
-            "player_name": name,
-            "normalized_name": norm_name(name),
-            "team": team,
-            "goals": goals,
-            "assists_hockey": assists,
-            "hockey_points": points,
-            "shots_on_goal": to_float(row.get("shots")),
-            "raw": {
-                "player_id": pid,
-                "game": game_label,
-                "hockeytech_season_id": season,
-                "plus_minus": row.get("plusminus"),
-                "penalty_minutes": row.get("penalty_minutes"),
-                "power_play_goals": row.get("pp"),
-                "short_handed_goals": row.get("sh"),
-                "game_winning_goals": row.get("gw"),
-                "shootout_goals": row.get("shootout_goals"),
-                "shootout_attempts": row.get("shootout_attempts"),
-            },
-        })
+            "game_date": day,
+            "game": game_label,
+            "hockeytech_season_id": season,
+            "source_stat_cells": cells,
+            "plus_minus": row.get("plusminus"),
+            "penalty_minutes": row.get("penalty_minutes"),
+            "power_play_goals": row.get("pp"),
+            "short_handed_goals": row.get("sh"),
+            "game_winning_goals": row.get("gw"),
+            "shootout_goals": row.get("shootout_goals"),
+            "shootout_attempts": row.get("shootout_attempts"),
+        }
+        payload = {
+            "sport": SPORT, "league": LEAGUE, "season": str(season),
+            "source": "ahl_hockeytech_profile", "source_game_id": gid, "game_id": gid,
+            "game_date": day, "player_name": name, "normalized_name": norm_name(name),
+            "raw": raw,
+        }
+        if side:
+            payload.update(team=side[0], opponent=side[1])
+            raw["observed_team_code"] = {k: row[k] for k in ("teamCode", "team_code") if k in row}
+        payload.update({key: value for key, value in observed.items() if value is not None})
+        out.append(payload)
     return out
+
+
+def _persist_rows(rows):
+    # Missing measured fields must not overwrite prior observations through the
+    # union of PostgREST bulk payload fields.
+    groups = {}
+    for row in rows:
+        groups.setdefault(tuple(sorted(row)), []).append(row)
+    for group in groups.values():
+        upsert_rows("prop_hunter_player_gamelogs", group, "sport,league,season,game_id,normalized_name")
 
 
 def main() -> None:
@@ -310,17 +382,18 @@ def main() -> None:
             if profile:
                 per_player.extend(profile_to_rows(profile, player, season))
         # Keep only latest 40 before writing; global retention is the final guard.
+        per_player = _unique_profile_rows(per_player)
         per_player.sort(key=lambda r: str(r.get("game_date") or ""), reverse=True)
         rows.extend(per_player[:KEEP])
         processed += 1
         if len(rows) >= BATCH:
-            upsert_rows("prop_hunter_player_gamelogs", rows, "sport,league,season,game_id,normalized_name")
+            _persist_rows(rows)
             rows.clear()
         if processed % 25 == 0:
             log(f"AHL backfill progress={processed}/{len(pending)}")
 
     if rows:
-        upsert_rows("prop_hunter_player_gamelogs", rows, "sport,league,season,game_id,normalized_name")
+        _persist_rows(rows)
     log(f"AHL backfill done processed_players={processed}")
 
 
