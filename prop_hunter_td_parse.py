@@ -78,7 +78,24 @@ def part(gl: Dict[str, Any], which: str) -> Optional[int]:
     normalized = td_count(gl.get(name))
     raw = gl.get("raw") if isinstance(gl.get("raw"), dict) else {}
     source = str(gl.get("source") or "")
-    if source == "nflreadpy":
+    if source == "nflreadpy_backfill":
+        # Earlier 365-day backfills retained only metadata and permissively
+        # normalized TDs (including "0%" -> 0). Never trust those counts alone.
+        # New rows carry the original cells and the producer's verified native
+        # player/game crosswalk; the live L15 projection includes these fields.
+        gid = str(raw.get("game_id") or "")
+        pid = str(raw.get("player_id") or "")
+        if (not re.fullmatch(r"[0-9]{4}_[0-9]{2}_[A-Z]+_[A-Z]+", gid)
+                or not re.fullmatch(r"[0-9]{2}-[0-9]+", pid)
+                or str(gl.get("game_id") or "") != gid
+                or (gl.get("source_game_id") and str(gl["source_game_id"]) != gid)
+                or (gl.get("player_id") and str(gl["player_id"]) != pid)
+                or not raw.get("normalized_name") or raw["normalized_name"] != gl.get("normalized_name")
+                or not raw.get("game_date") or raw["game_date"] != gl.get("game_date")
+                or any(gl.get(k) and gl[k] != raw.get(k) for k in ("team", "opponent"))):
+            return None
+        original = td_count(raw.get(f"{which}_tds"))
+    elif source == "nflreadpy":
         original = td_count(raw.get(f"{which}_tds"))
     elif source == "espn_nfl_summary":
         cats = raw.get("categories") if isinstance(raw.get("categories"), dict) else {}

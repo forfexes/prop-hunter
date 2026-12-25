@@ -159,7 +159,7 @@ def espn_summary_players(game_id, wanted):
                     "player_name": name, "normalized_name": norm_name(name), "team": team,
                     "minutes": to_float(sm.get("MIN")), "points": pts, "rebounds": reb, "assists": ast,
                     "pra": observed["pra"], "ra": observed["ra"], "threes_made": _made(sm.get("3PM") or sm.get("3PT")),
-                    "steals": to_float(sm.get("STL")), "blocks": to_float(sm.get("BLK")),
+                    "steals": observed["steals"], "blocks": observed["blocks"],
                     "turnovers": to_float(sm.get("TO") or sm.get("TOV")),
                     "double_double": observed["double_double"],
                     "triple_double": observed["triple_double"],

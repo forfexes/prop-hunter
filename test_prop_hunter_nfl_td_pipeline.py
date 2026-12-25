@@ -60,6 +60,7 @@ def settle(row, market="Anytime TD", game_id=GAME):
     with patch.object(S, "datetime", Clock), patch.object(S, "load_picks", return_value=[pick(market, game_id=game_id)]), \
             patch.object(S, "_load_relevant_gamelogs", return_value=[row]), \
             patch.object(S, "_espn_fallback_gamelog", return_value=None), \
+            patch.object(S, "learn_aliases", return_value={}), \
             patch.object(S, "safe_json_write"), patch.object(S, "persist_settlements") as db:
         S.main()
     return db.call_args[0][0]
@@ -159,7 +160,11 @@ def test_aggregate_without_components_is_ignored(source):
     assert X.extra_stat_value(forged, "touchdowns") is None
     assert FB.val(forged, "anytime_td") is None and FB.val(forged, "touchdowns") is None
     real = dict(forged, receiving_touchdowns=0, rushing_touchdowns=0)
-    assert S.stat_value(real, "anytime_td") is False and X.extra_stat_value(real, "touchdowns") == 0.0
+    if source == "nflreadpy_backfill":
+        # Metadata-only history was not raw evidence; older rows stay open.
+        assert S.stat_value(real, "anytime_td") is None and X.extra_stat_value(real, "touchdowns") is None
+    else:
+        assert S.stat_value(real, "anytime_td") is False and X.extra_stat_value(real, "touchdowns") == 0.0
 
 
 # ---- ESPN legacy rows: original category cell is the evidence --------------------------------
@@ -299,3 +304,44 @@ def test_incomplete_primary_row_does_not_pull_in_an_espn_row():
     incomplete_primary = [dict(legacy({"rushing_tds": None, "receiving_tds": 0}), player_name="Test Receiver")]
     assert len(collect([p], [], get)) == 1                     # no primary row: ESPN row is used
     assert collect([p], incomplete_primary, get) == []         # primary row (even incomplete): not replaced
+
+
+def test_365_backfill_preserves_exact_source_cells_and_strict_identity():
+    import prop_hunter_backfill_365 as B
+    gid = "2026_08_MIA_BUF"
+    day = "2026-10-29"
+    row = dict(season=2026, week=8, game_id=gid, team="BUF", opponent_team="MIA",
+                player_display_name="Test Receiver", player_id="00-0123456",
+                receiving_tds=0, rushing_tds="0%", passing_tds=None)
+    mod = types.ModuleType("nflreadpy")
+    mod.load_player_stats = lambda **kw: Frame([row])
+    mod.load_schedules = lambda **kw: Frame([dict(season=2026, week=8, game_id=gid, gameday=day,
+                                                 away_team="MIA", home_team="BUF", away_score=10, home_score=20)])
+    with patch.dict(sys.modules, {"nflreadpy": mod}), patch.object(B, "_insert_nfl_rows") as inserted, \
+            patch.object(B, "CUTOFF", datetime(2026, 10, 1).date()):
+        B.nfl()
+    saved = inserted.call_args.args[0]
+    assert len(saved) == 1
+    gl = saved[0]
+    assert gl["receiving_touchdowns"] == 0
+    assert gl["rushing_touchdowns"] is None and gl["passing_touchdowns"] is None
+    assert gl["raw"]["rushing_tds"] == "0%" and gl["raw"]["passing_tds"] is None
+    assert S.stat_value(gl, "receiving_touchdowns") == FB.val(gl, "receiving_touchdowns") == 0.0
+    assert S.stat_value(gl, "rushing_touchdowns") is None
+    assert S.stat_value(gl, "passing_touchdowns") is None
+    assert S.stat_value(gl, "anytime_td") is None
+    assert settle(gl, market="Receiving Touchdowns", game_id=gid)[0]["result"] == "loss"
+    assert settle(gl, market="Rushing Touchdowns", game_id=gid) == []
+    assert settle(gl, market="Passing Touchdowns", game_id=gid) == []
+    confirmed = dict(gl, rushing_touchdowns=0, passing_touchdowns=0,
+                     raw={**gl["raw"], "rushing_tds":0, "passing_tds":0})
+    assert S.stat_value(confirmed, "anytime_td") is False
+    for field, wrong in (("game_id", "2026_09_MIA_BUF"), ("normalized_name", "wrong player"),
+                         ("game_date", "2026-10-30"), ("player_id", "bad"), ("team", "MIA")):
+        bad = dict(confirmed, raw={**confirmed["raw"], field:wrong})
+        assert S.stat_value(bad, "receiving_touchdowns") is None
+        assert FB.val(bad, "passing_touchdowns") is None
+    # Old compact metadata does not rescue a synthetic normalized zero.
+    historical = dict(confirmed, raw={"player_id":"00-0123456","backfill_days":365})
+    assert S.stat_value(historical, "anytime_td") is None
+    assert FB.val(historical, "receiving_touchdowns") is None

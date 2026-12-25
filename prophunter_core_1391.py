@@ -1443,15 +1443,29 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                         if all(x is not None for x in parts):
                             vals0.append(sum(float(x) for x in parts))
                     elif stat in ("double_double", "triple_double"):
-                        value = row.get(stat)
-                        if value is not None:
-                            vals0.append(float(value))
+                        if sport_label in {"NBA", "WNBA"}:
+                            from prop_hunter_basketball_boxscore import played_threshold
+                            gid = row.get("game_id")
+                            # Distinct completed game identity is required, never a
+                            # repeated date's cached flag counted as another game.
+                            if (type(gid) not in (str, int) or not re.fullmatch(r"[0-9]+", str(gid))
+                                    or not str(gid).strip("0")
+                                    or str(row.get("game_date") or "")[:10] >= str(reference)[:10]
+                                    or sum(str(r.get("game_id")) == str(gid) for r in fast_rows) != 1):
+                                continue
+                            value = played_threshold(row, stat)
+                            if value is not None:
+                                vals0.append(float(value))
                         else:
-                            cats = [row.get(k) for k in ("points","rebounds","assists","steals","blocks")]
-                            need = 2 if stat == "double_double" else 3
-                            hits = sum(x is not None and float(x)>=10 for x in cats)
-                            if hits>=need or all(x is not None for x in cats):
-                                vals0.append(float(hits>=need))
+                            value = row.get(stat)
+                            if value is not None:
+                                vals0.append(float(value))
+                            else:
+                                cats = [row.get(k) for k in ("points","rebounds","assists","steals","blocks")]
+                                need = 2 if stat == "double_double" else 3
+                                hits = sum(x is not None and float(x)>=10 for x in cats)
+                                if hits>=need or all(x is not None for x in cats):
+                                    vals0.append(float(hits>=need))
                     elif stat in ("touchdowns", "receiving_touchdowns", "rushing_touchdowns", "passing_touchdowns"):
                         # Exact, source-aware count only; an unevidenced game is not counted
                         # (and the L15 window then stays below 15 real games).
@@ -1473,7 +1487,7 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                 for stale_key in ("gamelog_l15_hits", "gamelog_l15_line",
                                   "gamelog_l15_direction", "gamelog_l15_empirical_rate",
                                   "gamelog_model_rate", "monte_carlo_prob",
-                                  "monte_carlo_n", "recent_form"):
+                                  "monte_carlo_n", "recent_form", "gamelog_dd_rate"):
                     feats.pop(stale_key, None)
                 feats["gamelog_prob_rejected"] = True
                 feats["gamelog_skip_reason"] = "fewer_than_3_current_or_6_total_games"

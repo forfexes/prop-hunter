@@ -3,6 +3,79 @@ from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
 
+BINARY_FIELDS = ("points", "rebounds", "assists", "steals", "blocks")
+
+
+def measured_count(value):
+    """A measured basketball category is a finite non-negative integer, never bool."""
+    import math
+    import re
+    from numbers import Real
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, str):
+        if not re.fullmatch(r"[0-9]+(?:\.0+)?", value.strip()):
+            return None
+    elif not isinstance(value, Real):
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return number if math.isfinite(number) and number >= 0 and number.is_integer() else None
+
+
+def measured_threshold(row, stat, *, check_stored=False):
+    """True with sufficient measured hits; False only with all five observed."""
+    if stat not in ("double_double", "triple_double"):
+        raise ValueError("Unsupported basketball threshold")
+    vals = [measured_count(row.get(key)) for key in BINARY_FIELDS]
+    needed = 2 if stat == "double_double" else 3
+    verdict = (True if sum(v is not None and v >= 10 for v in vals) >= needed
+               else False if all(v is not None for v in vals) else None)
+    if check_stored and row.get(stat) is not None:
+        stored = row[stat]
+        flag = int(stored) if type(stored) is bool else measured_count(stored)
+        if flag not in (0, 1) or verdict is None or bool(flag) != verdict:
+            return None
+    return verdict
+
+
+def played_threshold(row, stat):
+    """A cached box cannot support pregame form without participation evidence."""
+    import math
+    from numbers import Real
+    minutes = row.get("minutes")
+    if isinstance(minutes, bool) or not isinstance(minutes, (Real, str)):
+        return None
+    try:
+        minutes = float(minutes)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    raw = row.get("raw")
+    if (not math.isfinite(minutes) or minutes <= 0
+            or row.get("didNotPlay") is True
+            or (isinstance(raw, dict) and raw.get("didNotPlay") is True)):
+        return None
+    # Where an original box is retained, normalized counts must agree with it.
+    # Old provider rows without a retained stat map keep the strict normalized
+    # category checks, but a retained missing/invalid cell is never rescued.
+    source = row.get("source")
+    source_box = None
+    if isinstance(raw, dict):
+        if source == "nba_api":
+            source_box = raw
+        elif str(source or "").startswith("espn") and "stat_map" in raw:
+            source_box = raw["stat_map"] if isinstance(raw["stat_map"], dict) else {}
+    if source_box is not None:
+        row = dict(row)
+        for field, key in zip(BINARY_FIELDS, ("PTS", "REB", "AST", "STL", "BLK")):
+            original = measured_count(source_box.get(key))
+            normalized = measured_count(row.get(field))
+            row[field] = original if original is not None and original == normalized else None
+    return measured_threshold(row, stat, check_stored=True)
+
+
 def official_gameday(value):
     text = str(value or '').strip()
     if not text:
@@ -38,20 +111,18 @@ def observed_stats(group, athlete):
             return float(value)
         except (ValueError, TypeError):
             return None
-    pts, reb, ast = (number(key) for key in ('PTS', 'REB', 'AST'))
+    pts, reb, ast = (measured_count(sm.get(key)) for key in ('PTS', 'REB', 'AST'))
     if all(value is None for value in (pts, reb, ast)):
         return None
-    stl, blk = number('STL'), number('BLK')
-    parts = (pts, reb, ast, stl, blk)
-    def double(need):
-        hits = sum(value is not None and value >= 10 for value in parts)
-        return True if hits >= need else False if all(v is not None for v in parts) else None
+    stl, blk = measured_count(sm.get('STL')), measured_count(sm.get('BLK'))
+    counts = dict(zip(BINARY_FIELDS, (pts, reb, ast, stl, blk)))
     return {'stat_map': sm, 'points': pts, 'rebounds': reb, 'assists': ast,
             'minutes': number('MIN'), 'steals': stl, 'blocks': blk,
             'turnovers': number('TO') if 'TO' in sm else number('TOV'),
             'pra': sum((pts, reb, ast)) if None not in (pts, reb, ast) else None,
             'ra': reb + ast if None not in (reb, ast) else None,
-            'double_double': double(2), 'triple_double': double(3)}
+            'double_double': measured_threshold(counts, 'double_double'),
+            'triple_double': measured_threshold(counts, 'triple_double')}
 
 
 def unobserved_log(row):
