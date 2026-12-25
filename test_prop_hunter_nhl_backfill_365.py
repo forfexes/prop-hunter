@@ -56,6 +56,16 @@ class FakeTransport:
         return SimpleNamespace(execute=execute)
 
 class NHLBackfill(unittest.TestCase):
+    def test_normalized_minutes_from_exact_clock_and_conflict_rejected(self):
+        g,box=fixture()
+        skater=box["playerByGameStats"]["awayTeam"]["forwards"][0]
+        skater["toi"]="7:08"
+        by={row["player_name"]:row for row in parse(g,box)}
+        self.assertEqual(by["Skater One"]["minutes"],428/60)
+        self.assertEqual(by["Skater One"]["raw"]["toi"],"7:08")
+        skater["minutes"]=7
+        self.assertNotIn("Skater One",{row["player_name"] for row in parse(g,box)})
+
     def test_measured_zero_unknown_role_and_positive_toi(self):
         g,box=fixture();rows=parse(g,box);by={r["player_name"]:r for r in rows}
         self.assertEqual(len(rows),4)
@@ -64,6 +74,7 @@ class NHLBackfill(unittest.TestCase):
         self.assertEqual([one[k] for k in ("goals","assists_hockey","hockey_points","shots_on_goal","blocked_shots","power_play_points")],[0]*6)
         self.assertIsNone(one["goalie_saves"])
         self.assertEqual(one["toi"],"00:12")
+        self.assertEqual(one["minutes"],12/60)
         two=by["Skater Two"]
         self.assertIsNone(two["goals"]);self.assertEqual(two["assists_hockey"],1)
         self.assertIsNone(two["hockey_points"]);self.assertIsNone(two["blocked_shots"])
