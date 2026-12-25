@@ -48,7 +48,15 @@ def prop(sport='NBA',fair=None):
     return SimpleNamespace(player='Fixture',market='Rebounds',sport=sport,point=13.5,odds=12,
         direction='over',commence_time='2026-10-30T02:00Z',enrichment='src:fanduel',
         features={} if fair is None else {'fair_prob':fair})
-for fallback in [False,True]:
+# A failed batch must not fan out into player-by-player requests.
+fallback=True
+try:
+    ns['enrich_gamelogs_fairprob']([prop(),prop('WNBA')])
+except RuntimeError as exc:
+    assert 'no player retries' in str(exc)
+else:
+    raise AssertionError('failed batch was treated as history')
+for fallback in [False]:
     active_rows=rows;ns['_GAMELOG_CACHE'].clear()
     a,b=prop(),prop('WNBA')
     ns['enrich_gamelogs_fairprob']([a,b])
