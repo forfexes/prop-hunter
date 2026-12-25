@@ -51,6 +51,8 @@ on:
       - 'test_prop_hunter_nhl_backfill_365.py'
       - 'prop_hunter_results_nhl.py'
       - 'prop_hunter_nhl_stat_preview.py'
+      - 'prop_hunter_backfill_ahl.py'
+      - 'prop_hunter_backfill_ahl_test.py'
 permissions:
   contents: read
 concurrency:
@@ -110,3 +112,7 @@ jobs:
         run: |
           python -m py_compile prop_hunter_shared_utils.py prop_hunter_backfill_365.py test_prop_hunter_nhl_backfill_365.py
           python -m unittest -v test_prop_hunter_nhl_backfill_365 test_prop_hunter_results_nhl_blocks test_prop_hunter_nhl_stat_preview
+      - name: AHL native profile observations offline
+        run: |
+          python -m py_compile prop_hunter_backfill_ahl.py prop_hunter_backfill_ahl_test.py
+          python prop_hunter_backfill_ahl_test.py
