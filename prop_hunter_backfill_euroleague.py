@@ -7,15 +7,16 @@ the newest 40 games per player. Later runs scan only recent/current-season games
 from __future__ import annotations
 
 import os
+import math
 import re
 import time
 from collections import Counter
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
 from typing import Any, Dict, Iterable, List
 
 import requests
 
-from prop_hunter_shared_utils import log, norm_name, select_rows, to_float, upsert_rows
+from prop_hunter_shared_utils import log, norm_name, select_rows, upsert_rows
 
 BASE = "https://api-live.euroleague.net/v2/competitions/E/seasons"
 MIRROR_BASE = "https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons"
@@ -92,11 +93,7 @@ def season_games(season: str) -> List[Dict[str, Any]]:
     for game in rows if isinstance(rows, list) else []:
         if not isinstance(game, dict):
             continue
-        played = game.get("played")
-        status = str(game.get("gameStatus") or "").lower()
-        if played is not True and status not in {"final", "finished", "completed"}:
-            continue
-        if game.get("gameCode") is None:
+        if not _completed_fixture(season,game):
             continue
         out.append(game)
     return out
@@ -143,17 +140,57 @@ def _team(player: Dict[str, Any], side: Dict[str, Any]) -> str | None:
 
 
 def _game_date(game: Dict[str, Any]) -> str:
-    return str(game.get("date") or game.get("localDate") or "")[:10]
+    values = [game[key] for key in ("date","localDate") if game.get(key)]
+    days = []
+    for value in values:
+        if not isinstance(value,str):
+            return ""
+        try:
+            if len(value) == 10:
+                days.append(date.fromisoformat(value).isoformat())
+            else:
+                days.append(datetime.fromisoformat(value.replace("Z","+00:00")).date().isoformat())
+        except ValueError:
+            return ""
+    return days[0] if days and all(day == days[0] for day in days) else ""
+
+
+def _completed_fixture(season, game):
+    code = game.get("gameCode")
+    if type(code) not in (int,str) or not re.fullmatch(r"[1-9][0-9]*",str(code)):
+        return False
+    if not re.fullmatch(r"E[0-9]{4}",str(season)) or not _game_date(game):
+        return False
+    if "identifier" in game and game["identifier"] != f"{season}_{code}":
+        return False
+    played = game.get("played")
+    status = str(game.get("gameStatus") or "").strip().lower()
+    final = {"final","finished","completed","played","closed","ended"}
+    if played is False or (status and status not in final):
+        return False
+    return played is True or status in final
+
+
+def _observed(value):
+    if type(value) not in (int,float,str):
+        return None
+    if isinstance(value,str) and not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?",value):
+        return None
+    try:
+        value = float(value)
+        return value if math.isfinite(value) and value >= 0 and value.is_integer() else None
+    except (ValueError,TypeError,OverflowError):
+        return None
 
 
 def _stat(stats: Dict[str, Any], *names: str) -> float | None:
-    for name in names:
-        if stats.get(name) not in (None, ""):
-            return to_float(stats.get(name))
-    return None
+    values = [_observed(stats[name]) for name in names if name in stats and stats[name] not in (None,"")]
+    return values[0] if values and values[0] is not None and all(v == values[0] for v in values) else None
 
 
 def parse_stats(payload: Dict[str, Any], season: str, game: Dict[str, Any]) -> List[Dict[str, Any]]:
+    if not _completed_fixture(season,game):
+        return []
     game_code = str(game.get("gameCode") or "")
     game_id = str(game.get("identifier") or f"{season}_{game_code}")
     date = _game_date(game)
@@ -176,8 +213,11 @@ def parse_stats(payload: Dict[str, Any], season: str, game: Dict[str, Any]) -> L
             oreb = _stat(stats, "offensiveRebounds")
             dreb = _stat(stats, "defensiveRebounds")
             reb = _stat(stats, "totalRebounds", "rebounds")
-            if reb is None and oreb is not None and dreb is not None:
-                reb = oreb + dreb
+            if oreb is not None and dreb is not None:
+                if reb is None and not any(k in stats and stats[k] not in (None,"") for k in ("totalRebounds","rebounds")):
+                    reb = oreb + dreb
+                elif reb is not None and reb != oreb + dreb:
+                    reb = None
             ast = _stat(stats, "assistances", "assists")
             threes = _stat(stats, "fieldGoalsMade3")
             stl = _stat(stats, "steals")
@@ -209,8 +249,8 @@ def parse_stats(payload: Dict[str, Any], season: str, game: Dict[str, Any]) -> L
                 "steals": stl,
                 "blocks": blk,
                 "turnovers": tov,
-                "double_double": (sum(1 for v in vals if v >= 10) >= 2) if vals else None,
-                "triple_double": (sum(1 for v in vals if v >= 10) >= 3) if vals else None,
+                "double_double": (sum(1 for v in vals if v >= 10) >= 2) if len(vals)==5 else None,
+                "triple_double": (sum(1 for v in vals if v >= 10) >= 3) if len(vals)==5 else None,
                 "raw": {
                     "competition": "E",
                     "season_code": season,
@@ -298,7 +338,14 @@ def _write_candidates(rows, existing):
         # No partial provider response may erase already known values.
         if any(prior.get(k) is not None and row.get(k) is None for k in measurable):
             continue
-        if any(prior.get(k) != row.get(k) for k in measurable) or prior.get("raw") != row.get("raw"):
+        observed_raw = ("field_goals_made_2","field_goals_made_3","free_throws_made",
+                        "offensive_rebounds","defensive_rebounds")
+        prior_raw, new_raw = prior.get("raw") or {}, row.get("raw") or {}
+        if any(_observed(prior_raw.get(k)) is not None and _observed(new_raw.get(k)) is None
+               for k in observed_raw):
+            continue
+        if any(prior.get(k) != row.get(k) for k in measurable) or any(
+                _observed(prior_raw.get(k)) != _observed(new_raw.get(k)) for k in observed_raw):
             yield row
 
 
@@ -309,12 +356,16 @@ def main() -> int:
         days = max(30,min(730,int(os.getenv("PH_EUROLEAGUE_BACKFILL_DAYS","400"))))
     cutoff = (datetime.now(timezone.utc).date()-timedelta(days=days)).isoformat()
     # Read before any provider requests: timeout/quota never becomes "empty DB".
-    existing = existing_rows(cutoff)
+    existing = existing_rows(None if full_mode else cutoff)
+    existing_keys = {(r.get("season"),r.get("game_id"),r.get("normalized_name")) for r in existing}
+    counts = Counter(r.get("normalized_name") for r in existing if r.get("normalized_name")) if full_mode else Counter()
     seasons = _season_codes() if full_mode else _season_codes()[:1]
     listed = _all_games(seasons)
     by_fixture = {}
     for season, game in listed:
         key = season,str(game.get("gameCode"))
+        if not _completed_fixture(season,game):
+            continue
         if key in by_fixture and by_fixture[key] != (season,game):
             by_fixture[key] = None
         elif key not in by_fixture:
@@ -334,7 +385,13 @@ def main() -> int:
         payload = game_stats(season,game.get("gameCode"))
         rows = list(_write_candidates(parse_stats(payload,season,game),existing))
         processed += 1
-        pending.extend(rows)
+        for row in rows:
+            key = row["season"],row["game_id"],row["normalized_name"]
+            if full_mode and key not in existing_keys:
+                if counts[row["normalized_name"]] >= KEEP:
+                    continue
+                counts[row["normalized_name"]] += 1
+            pending.append(row)
         if len(pending) >= BATCH:
             upsert_rows("prop_hunter_player_gamelogs",pending,"sport,league,season,game_id,normalized_name",strict=True)
             written += len(pending)

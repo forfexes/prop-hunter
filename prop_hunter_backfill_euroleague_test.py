@@ -93,5 +93,31 @@ with patch.dict(c.os.environ,{"PH_EUROLEAGUE_FULL_BACKFILL":"1","PH_EUROLEAGUE_B
     assert c.main() == 1
     schedule.assert_called_once_with(["E2026","E2025"])
     retrieve.assert_called_once_with("E2026",18)
-    assert read.call_args.args[0] < "2026-01-01"
+    assert read.call_args.args[0] is None
     assert write.call_args.kwargs["strict"] is True
+
+# No false-zero correction or false DD/TD from incomplete categories.
+for bad in (True,False,-1,float("nan"),float("inf"),"bad","-1",1.5):
+    broken = deepcopy(payload)
+    broken["local"]["players"][0]["stats"]["points"] = bad
+    value = c.parse_stats(broken,"E2026",game)[0]
+    assert value["points"] is None
+    assert value["double_double"] is None and value["triple_double"] is None
+assert c._observed("0.0") == 0
+assert c._observed(0) == 0
+assert c._stat({"points":0,"score":1},"points","score") is None
+for bad_game in (dict(game,gameStatus="scheduled"),dict(game,gameStatus="live"),
+                 dict(game,played=False,gameStatus="final"),dict(game,date="2026-12-99"),
+                 dict(game,identifier="E2025_17"),dict(game,gameCode=True)):
+    assert c.parse_stats(payload,"E2026",bad_game) == []
+metadata = deepcopy(r); metadata["raw"]["player"]["name"] = "metadata changed"
+assert list(c._write_candidates([metadata],[r])) == []
+historical = [dict(r,game_id=f"E2025_{i+1}",source_game_id=f"E2025_{i+1}",season="E2025") for i in range(c.KEEP)]
+with patch.dict(c.os.environ,{"PH_EUROLEAGUE_FULL_BACKFILL":"1"}), patch.object(c,"existing_rows",return_value=historical), patch.object(c,"_season_codes",return_value=["E2026","E2025"]), patch.object(c,"_all_games",return_value=[("E2026",recent_game)]), patch.object(c,"game_stats",return_value=payload), patch.object(c,"upsert_rows") as write:
+    assert c.main() == 0
+    write.assert_not_called()
+corrected = deepcopy(payload); corrected["local"]["players"][0]["stats"]["points"] = 23
+with patch.dict(c.os.environ,{"PH_EUROLEAGUE_FULL_BACKFILL":"1"}), patch.object(c,"existing_rows",return_value=historical+[recent]), patch.object(c,"_season_codes",return_value=["E2026","E2025"]), patch.object(c,"_all_games",return_value=[("E2026",recent_game)]), patch.object(c,"game_stats",return_value=corrected), patch.object(c,"upsert_rows") as write:
+    assert c.main() == 1
+    assert write.call_args.args[1][0]["points"] == 23
+print("EUROLEAGUE STRICT OBSERVATION AND KEEP TEST PASSED")
