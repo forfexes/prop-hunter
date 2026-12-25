@@ -2208,7 +2208,8 @@ def load_cache(force_stale=False):
     if not os.path.exists(CACHE_FILE): return {}
     try:
         d=json.load(open(CACHE_FILE)); age=time.time()-d.get("timestamp",0)
-        ttl=d.get("ttl",CACHE_TTL)
+        ttl=min(d.get("ttl",CACHE_TTL),12*3600)
+        if age < 0 or age > 12*3600: return {}
         if age<ttl:
             log.info("Odds cache HIT (%.0fmin)",age/60); return d.get("odds",{})
         if force_stale:
@@ -2224,8 +2225,8 @@ def save_cache(odds,earliest=None):
             ts=datetime.fromisoformat(earliest.replace("Z","+00:00")).timestamp()
             delta=max(0,ts-time.time()); ttl=int(min(CACHE_TTL,max(60,delta/3)))
         except: pass
-    # When no keys left, extend TTL to 24h so stale cache covers next run
-    if _all_keys_dead(): ttl=86400
+    # Reuse only within 12h; each original market clock is checked again.
+    if _all_keys_dead(): ttl=12*3600
     try: json.dump({"timestamp":time.time(),"ttl":ttl,"odds":odds},open(CACHE_FILE,"w"),indent=2)
     except: pass
 
@@ -4284,7 +4285,9 @@ def gather(sport_filter=None):
             home=ev.get("home_team",""); away=ev.get("away_team",""); ct=ev.get("commence_time")
             if ct and (earliest is None or ct<earliest): earliest=ct
             ck=f"{sk}_{ev['id']}"
-            data=cache.get(ck) or fetch_props(sk,ev["id"],mkeys)
+            from prop_hunter_combo_prices import verified_cached_oddsapi_payload
+            cached=verified_cached_oddsapi_payload(cache.get(ck),ev["id"],home,away,ct,datetime.now(timezone.utc))
+            data=cached or fetch_props(sk,ev["id"],mkeys)
             if not data: continue
             new_cache[ck]=data
             total=extract_total(data)

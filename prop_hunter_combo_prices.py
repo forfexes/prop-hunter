@@ -232,12 +232,12 @@ def _formula_datetime(raw):
     except (TypeError, ValueError, OverflowError):
         return None
 
-def captured_22bet_quote(row, *, direct_payload=False):
+def captured_22bet_quote(row, *, direct_payload=False, allow_cached=False):
     """Return a captured receipt timestamp for this exact, uncached observed offer."""
     book = value(row,"bookmaker")
     if (book not in ("22bet", "megapari", "betandyou") or value(row,"source") != f"{book}_linefeed"
             or value(row,"odds_observed") is not True or not value(row,"source_event_id")
-            or value(row,"cache_fallback") is True):
+            or (value(row,"cache_fallback") is True and not allow_cached)):
         return None
     raw = value(row,"raw") or {}
     if not isinstance(raw,dict) or not raw.get("player_id"):
@@ -251,7 +251,7 @@ _DIRECT_SNAPSHOT_BOOKS = {f"{book}_direct": book
                           for book in ("draftkings", "fanduel", "bovada", "betrivers")}
 
 
-def _direct_quote_identity(row):
+def _direct_quote_identity(row, *, allow_cached=False):
     """Complete selection identity, not a timestamp shared by different offers."""
     from decimal import Decimal, InvalidOperation
     source = value(row, "source")
@@ -264,7 +264,7 @@ def _direct_quote_identity(row):
     if not all(labels) or labels[2].casefold() == labels[3].casefold() or labels[-1] not in {"over", "under"}:
         return None
     kickoff = _formula_datetime(value(row, "commence_time"))
-    if not kickoff or value(row, "is_live") is True or value(row, "cache_fallback") is True:
+    if not kickoff or value(row, "is_live") is True or (value(row, "cache_fallback") is True and not allow_cached):
         return None
     try:
         line = Decimal(str(value(row, "line")))
@@ -289,8 +289,8 @@ def mark_direct_snapshot_quote(row, observed_at):
     return dict(captured, raw=raw, snapshot_ts=observed.isoformat())
 
 
-def captured_direct_snapshot_quote(row):
-    ident = _direct_quote_identity(row)
+def captured_direct_snapshot_quote(row, *, allow_cached=False):
+    ident = _direct_quote_identity(row, allow_cached=allow_cached)
     raw = value(row, "raw")
     proof = raw.get("direct_response_receipt_v1") if isinstance(raw, dict) else None
     if ident is None or not isinstance(proof, dict) or proof.get("selection") != ident:
@@ -300,6 +300,70 @@ def captured_direct_snapshot_quote(row):
             or observed >= _formula_datetime(value(row, "commence_time"))):
         return None
     return observed.isoformat()
+
+
+def verified_snapshot_observation(row, now, max_age_hours=12):
+    """Original receipt for an exact, pregame snapshot, not its database/cache time.
+
+    Cached receipts may support an individual historical price within the owner's
+    cap. This does not enable cached formula legs: their existing stricter gate
+    still rejects cache_fallback and receipts older than two hours.
+    """
+    from datetime import timedelta
+    clock = _formula_datetime(now)
+    kickoff = _formula_datetime(value(row, "commence_time"))
+    if (clock is None or kickoff is None or kickoff <= clock
+            or value(row, "is_live") is True or value(row, "odds_observed") is not True):
+        return None
+    try:
+        age_limit = float(max_age_hours)
+        if not math.isfinite(age_limit) or age_limit < 0:
+            return None
+        limit = timedelta(hours=min(12.0, age_limit))
+        price, line = float(value(row, "odds_decimal")), float(value(row, "line"))
+        if not (math.isfinite(price) and 1 < price < 75 and math.isfinite(line) and line >= 0):
+            return None
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if (not all(str(value(row, key) or "").strip() for key in
+                ("source_event_id", "player_name", "market_key", "home_team", "away_team"))
+            or str(value(row, "home_team")).strip().casefold() == str(value(row, "away_team")).strip().casefold()
+            or value(row, "direction") not in {"over", "under"}):
+        return None
+    stamp = captured_22bet_quote(row, allow_cached=True) or captured_direct_snapshot_quote(row, allow_cached=True)
+    observed = _formula_datetime(stamp)
+    if observed is None or observed > clock or observed >= kickoff or clock - observed > limit:
+        return None
+    return observed.isoformat()
+
+
+def verified_cached_oddsapi_payload(data, event_id, home, away, kickoff, now):
+    """Filter a reused Odds API response by its original market update clocks."""
+    from datetime import timedelta
+    if not isinstance(data, dict) or str(data.get("id") or "") != str(event_id or ""):
+        return None
+    start, clock = _formula_datetime(kickoff), _formula_datetime(now)
+    if (start is None or clock is None or start <= clock
+            or _formula_datetime(data.get("commence_time")) != start
+            or data.get("home_team") != home or data.get("away_team") != away):
+        return None
+    bookmakers = []
+    for book in data.get("bookmakers") or []:
+        if not isinstance(book, dict):
+            continue
+        markets = []
+        for market in book.get("markets") or []:
+            if not isinstance(market, dict):
+                continue
+            observed = _formula_datetime(market.get("last_update"))
+            if (observed is not None and observed <= clock and observed < start
+                    and clock - observed <= timedelta(hours=12)):
+                markets.append(market)
+        if markets:
+            bookmakers.append(dict(book, markets=markets))
+    if not bookmakers:
+        return None
+    return dict(data, bookmakers=bookmakers, _ph_cache_fallback=True)
 
 
 def _explicit_formula_legs(obj, *, now=None, rejection=None):

@@ -173,11 +173,18 @@ def fetch_bdl_props(sport="nba"):
 def extract_props_from_data(data,mkey,label,min_pt,min_odds,sport,emoji,home,away,ct_iso):
     """Normalize The Odds API rows while preserving a real, placeable book price."""
     agg={}
+    from prop_hunter_combo_prices import _formula_datetime
+    cached=data.get("_ph_cache_fallback") is True
     for bm in data.get("bookmakers",[]):
         bk=str(bm.get("key","") or "").lower()
         for mkt in bm.get("markets",[]):
             if mkt.get("key")!=mkey:
                 continue
+            receipt=_formula_datetime(mkt.get("last_update"))
+            if cached:
+                now=datetime.now(timezone.utc); kickoff=_formula_datetime(ct_iso)
+                if receipt is None or kickoff is None or receipt>now or receipt>=kickoff or now-receipt>timedelta(hours=12):
+                    continue
             for o in mkt.get("outcomes",[]):
                 desc=o.get("description","") or ""
                 nf=o.get("name","") or ""
@@ -205,7 +212,7 @@ def extract_props_from_data(data,mkey,label,min_pt,min_odds,sport,emoji,home,awa
                     elif ot in ("Under","No"):
                         rec["pu"]=price
                 if ot in ("Over","Yes") or ot=="":
-                    rec["prices"].append((price,bk))
+                    rec["prices"].append((price,bk,receipt))
     out=[]
     ct=None
     if ct_iso:
@@ -217,7 +224,7 @@ def extract_props_from_data(data,mkey,label,min_pt,min_odds,sport,emoji,home,awa
         prices=[x for x in rec["prices"] if x[0]>1 and x[1]]
         if not prices:
             continue
-        best_price,best_book=max(prices,key=lambda x:x[0])
+        best_price,best_book,receipt=max(prices,key=lambda x:x[0])
         if best_price<min_odds:
             continue
         fair=no_vig(rec["po"],rec["pu"]) if rec["po"] and rec["pu"] else None
@@ -231,6 +238,10 @@ def extract_props_from_data(data,mkey,label,min_pt,min_odds,sport,emoji,home,awa
             "home_team": home,
             "away_team": away,
         }
+        if cached:
+            feats["cache_fallback"]=True
+        if receipt is not None:
+            feats["quote_observed_at"]=receipt.isoformat()
         if fair is not None:
             feats["fair_prob"]=fair
         out.append(Prop(

@@ -82,7 +82,8 @@ def fetch_snapshot_props(sport_filter=None):
     if c is None:return []
     try:
         now_utc=datetime.now(timezone.utc)
-        cutoff=(now_utc-timedelta(hours=float(os.getenv('PH_SNAPSHOT_LOOKBACK_HOURS','18')))).isoformat()
+        lookback=min(12.0,float(os.getenv('PH_SNAPSHOT_LOOKBACK_HOURS','12')))
+        cutoff=(now_utc-timedelta(hours=lookback)).isoformat()
         # No stale pre-match bookmaker offers after the actual kickoff.
         # Live/in-play tips belong to an explicitly live-priced model.
         event_floor=now_utc.isoformat()
@@ -121,6 +122,17 @@ def fetch_snapshot_props(sport_filter=None):
             from prop_hunter_quote_guard import sanitize_row,probability_sane
             rows=[safe for r in rows if (safe:=sanitize_row(r)) is not None]
         except Exception:probability_sane=lambda p,o:True
+        # The DB insertion clock is only a query bound, never a price receipt.
+        # Exclude stale/unknown receipts BEFORE consensus and best-price selection.
+        from prop_hunter_combo_prices import verified_snapshot_observation
+        ranked=[]
+        for r in rows:
+            if verified_snapshot_observation(r,now_utc,lookback) is None:
+                continue
+            clean=dict(r); raw=dict(r.get('raw') or {}) if isinstance(r.get('raw'),dict) else {}
+            raw.pop('consensus',None)  # never reuse prior consensus of now-stale prices
+            clean['raw']=raw;ranked.append(clean)
+        rows=ranked
         # A higher quote tied to the wrong NHL start must never displace an
         # independently schedule-verified offer or enter market consensus.
         if not sport_filter or str(sport_filter).strip().lower() == 'nhl':
@@ -190,8 +202,8 @@ def fetch_snapshot_props(sport_filter=None):
         for r in best.values():
             sport=str(r.get('sport') or r.get('league') or '').upper();book=str(r.get('bookmaker') or r.get('source') or '').lower();raw=r.get('raw') if isinstance(r.get('raw'),dict) else {};cons=raw.get('consensus') if isinstance(raw.get('consensus'),dict) else {};fair=_fair(r);odds=float(r.get('odds_decimal'))
             feats={'bet_url':raw.get('bet_url'),'odds_observed':True,'price_type':'bookmaker','bookmaker':book,'source':r.get('source') or book,'sport':sport,'league':sport,'source_event_id':r.get('source_event_id'),'commence_time':r.get('commence_time'),'home_team':r.get('home_team'),'away_team':r.get('away_team'),'event_market':bool(raw.get('event_market')),'confirmed_builder_quotes':raw.get('confirmed_builder_quotes') or [],'consensus_sources':cons.get('source_count') or consensus_count(r,rows),'consensus_books':cons.get('book_count') or 1,'paired_book_count':cons.get('paired_book_count') or 0,'consensus_fair_method':cons.get('fair_method'),**(_movement.get(_mi_key(r),{}) or {})}
-            from prop_hunter_combo_prices import captured_22bet_quote, captured_direct_snapshot_quote
-            observed=captured_22bet_quote(r) or captured_direct_snapshot_quote(r)
+            observed=verified_snapshot_observation(r,datetime.now(timezone.utc),lookback)
+            if observed is None:continue
             if r.get('cache_fallback') is True:
                 feats['cache_fallback'] = True
             if observed:

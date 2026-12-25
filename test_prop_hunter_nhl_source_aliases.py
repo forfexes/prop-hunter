@@ -111,6 +111,7 @@ def test_production_snapshot_reader_selects_verified_price(monkeypatch):
     import os
     from pathlib import Path
     import prop_hunter_image_cards as cards
+    from prop_hunter_combo_prices import mark_direct_snapshot_quote, verified_snapshot_observation
 
     now = datetime.now(timezone.utc)
     when = now + timedelta(hours=2)
@@ -128,13 +129,23 @@ def test_production_snapshot_reader_selects_verified_price(monkeypatch):
                  bookmaker="betrivers", raw={})
     high = dict(exact, commence_time=(when + timedelta(minutes=10)).isoformat(), odds_decimal=2.45,
                 source="draftkings_direct", bookmaker="draftkings")
+    # Bind each exact source selection to its own captured response clock.
+    # The higher price must reach the NHL fixture gate with valid receipt evidence,
+    # not be accidentally rejected simply because its receipt was missing.
+    exact = mark_direct_snapshot_quote(exact, now)
+    high = mark_direct_snapshot_quote(high, now)
+    unverified = dict(exact, source="fanduel_direct", bookmaker="fanduel",
+                      odds_decimal=3.10, raw={})
+    assert verified_snapshot_observation(exact, now) == now.isoformat()
+    assert verified_snapshot_observation(high, now) == now.isoformat()
+    assert verified_snapshot_observation(unverified, now) is None
 
     class Query:
         def __getattr__(self, name):
             return lambda *a, **kw: self
 
         def execute(self):
-            return SimpleNamespace(data=[high, exact])
+            return SimpleNamespace(data=[unverified, high, exact])
 
     def get_json(url):
         if url.endswith('/standings/now'):
@@ -151,3 +162,4 @@ def test_production_snapshot_reader_selects_verified_price(monkeypatch):
     assert props[0].odds == 1.90
     assert props[0].commence_time == when
     assert props[0].features["bookmaker"] == "betrivers"
+    assert props[0].features["quote_observed_at"] == now.isoformat()

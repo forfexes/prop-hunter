@@ -186,6 +186,27 @@ def _coverage(rows,sport):
         key=(str(r.get('bookmaker') or r.get('source') or '').lower(),str(r.get('player_name') or '').lower(),str(r.get('market_key') or r.get('market') or '').lower(),str(r.get('line')));pairs.setdefault(key,set()).add(side)
     return len(priced),len(books),sum(1 for sides in pairs.values() if {'over','under'}<=sides)
 
+def _snapshot_consensus_partition(rows, now):
+    """Keep unverified raw rows as context, never as observed quote consensus."""
+    from prop_hunter_combo_prices import verified_snapshot_observation, _formula_datetime
+    verified, context, stamps = {}, {}, {}
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        clean=dict(row); raw=dict(clean.get("raw") or {}) if isinstance(clean.get("raw"),dict) else {}
+        raw.pop("consensus",None)
+        clean["raw"]=raw
+        key=_row_key(clean)
+        observed=verified_snapshot_observation(clean,now)
+        if observed is None:
+            context[key]=clean
+        else:
+            stamp=_formula_datetime(observed)
+            if key not in stamps or stamp>stamps[key]:
+                verified[key]=clean;stamps[key]=stamp
+    return list(verified.values()), [r for k,r in context.items() if k not in verified]
+
+
 def collect(sport_filter=None,mode='fast'):
     sports=[sport_filter.upper()] if sport_filter else list(SPORTS);sports=[s for s in sports if s in {'MLB','NBA','WNBA','NFL','NHL','NCAAB','NCAAF','EUROLEAGUE'}];max_cache_age=8 if mode=='fast' else 30;all_rows=[];audits=[]
     row_target=max(1,int(os.getenv('PH_DIRECT_ROWS_PER_SPORT_TARGET','50')));book_target=max(1,int(os.getenv('PH_DIRECT_BOOK_TARGET','5')));pair_target=max(1,int(os.getenv('PH_DIRECT_PAIR_TARGET','15')));source_budget=max(30,int(os.getenv('PH_SOURCE_BUDGET_SEC','165')));started=time.monotonic()
@@ -206,18 +227,19 @@ def collect(sport_filter=None,mode='fast'):
         books=[x.strip() for x in os.getenv('PH_FAST_BROWSER_BOOKS','bet365').split(',') if x.strip()];max_browser=int(os.getenv('PH_FAST_BROWSER_JOBS','2')) if mode=='fast' else int(os.getenv('PH_MAX_BROWSER_JOBS','12'))
         for source,fn in _browser_jobs(_season_active_sports(sports),books)[:max_browser]:
             rows,audit=_call(source,fn,max_cache_age);all_rows.extend(rows);audits.append(audit)
-    dedup={}
-    for row in all_rows:dedup[_row_key(row)]=row
-    rows=list(dedup.values())
+    ranked,context=_snapshot_consensus_partition(all_rows,datetime.now(timezone.utc))
     try:
         from prop_hunter_market_consensus import enrich as _enrich
-        rows=_enrich(rows)
+        ranked=_enrich(ranked)
     except Exception as exc:warn(f'market consensus skipped: {exc}')
     if _pub_books:
-        # Veroeffentlichte Quoten nur von der 1xBet-Gruppe (1xbet/22bet/...). Die uebrigen
-        # Buecher haben die Konsensus-Felder oben bereits geliefert und fallen jetzt weg.
-        before=len(rows);rows=_main_lines_only([r for r in rows if str(r.get('bookmaker') or '').lower() in _pub_books])
-        print(f'PH_PUBLISH_BOOKS={sorted(_pub_books)}: {len(rows)}/{before} rows kept',flush=True)
+        # Only verified prices enter main-line selection for ranked snapshots.
+        # Keep the same permitted raw-context subset separately for analysis.
+        before=len(ranked)+len(context)
+        ranked=_main_lines_only([r for r in ranked if str(r.get('bookmaker') or '').lower() in _pub_books])
+        context=_main_lines_only([r for r in context if str(r.get('bookmaker') or '').lower() in _pub_books])
+        print(f'PH_PUBLISH_BOOKS={sorted(_pub_books)}: {len(ranked)} verified + {len(context)} context/{before} rows kept',flush=True)
+    rows=ranked+context
     safe_json_write(OUT_FILE,rows);safe_json_write('prop_hunter_source_health.json',audits);_upsert_chunks('prop_hunter_prop_snapshots',_snapshot_rows_for_db(rows),conflict='snapshot_id',size=200)
     audit_db=[{'source_name':a.get('item_key'),'sport':','.join((a.get('payload') or {}).get('sports',[])),'check_type':'source_health','status':a.get('status'),'message':a.get('message'),'latency_ms':int(float((a.get('payload') or {}).get('elapsed_s',0))*1000),'raw':a.get('payload') or {}} for a in audits];_upsert_chunks('prop_hunter_source_audit',audit_db,conflict=None,size=100);persist_registry();print(f'ALL SOURCES 13.10.1: {len(rows)} unique rows from {len(audits)} checks',flush=True);return rows
 
