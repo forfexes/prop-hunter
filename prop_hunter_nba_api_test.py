@@ -30,7 +30,11 @@ seen=[]
 events=[{'id':'401910001','date':'2026-10-29T20:00Z','status':{'type':{'completed':False,'state':'in'}}},
         {'id':'401910002','date':'2026-10-29T20:00Z'},
         {'id':'401910003','date':'2026-10-29T20:00Z','status':{'type':{'completed':True,'state':'post'}}}]
-with patch.object(nba,'espn_scoreboard',return_value=events),patch.object(nba,'_event_matches',return_value=True),patch.object(nba,'espn_summary_players',side_effect=lambda gid,names:seen.append(gid) or []):
+for event in events:
+    event['competitions']=[{'competitors':[
+        {'homeAway':'away','team':{'id':'1','abbreviation':'AAA'}},
+        {'homeAway':'home','team':{'id':'2','abbreviation':'BBB'}}]}]
+with patch.object(nba,'espn_scoreboard',side_effect=lambda day: events if day=='20261029' else []),patch.object(nba,'_event_matches',return_value=True),patch.object(nba,'espn_summary_players',side_effect=lambda gid,names:seen.append(gid) or []):
     nba.espn_pending_logs([dict(player='Stephon Castle',sport='NBA',date='2026-10-29')])
 assert seen==['401910003'],seen
 print('NBA FINAL BOXSCORE COLLECTION GUARD PASSED')
