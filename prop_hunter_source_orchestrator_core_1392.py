@@ -66,17 +66,24 @@ def _write_cache(source: str, rows: List[Dict[str, Any]]) -> None:
 
 def _read_cache(source: str, max_age_hours: float) -> List[Dict[str, Any]]:
     payload = safe_json_load(_cache_path(source), {}) or {}
-    saved_at = payload.get("saved_at")
-    try:
-        age = (datetime.now(timezone.utc) - datetime.fromisoformat(str(saved_at).replace("Z", "+00:00"))).total_seconds() / 3600
-    except Exception:
+    from prop_hunter_combo_prices import _formula_datetime, verified_snapshot_observation
+    now = datetime.now(timezone.utc)
+    saved_at = _formula_datetime(payload.get("saved_at"))
+    if saved_at is None:
         return []
-    if age > max_age_hours:
+    age = (now - saved_at).total_seconds() / 3600
+    if age < 0 or age > min(max_age_hours, 12):
         return []
-    rows = payload.get("rows") or []
-    for row in rows:
-        row["cache_fallback"] = True
-        row["cache_age_hours"] = round(age, 2)
+    rows = []
+    for row in payload.get("rows") or []:
+        if not isinstance(row, dict):
+            continue
+        cached = dict(row, cache_fallback=True)
+        observed = verified_snapshot_observation(cached, now, max_age_hours)
+        if observed is None:
+            continue  # unknown/stale prices must not count as source coverage or consensus
+        cached["cache_age_hours"] = round((now - _formula_datetime(observed)).total_seconds() / 3600, 2)
+        rows.append(cached)
     return rows
 
 
