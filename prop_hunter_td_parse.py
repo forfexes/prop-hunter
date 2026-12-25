@@ -97,6 +97,15 @@ def part(gl: Dict[str, Any], which: str) -> Optional[int]:
         original = td_count(raw.get(f"{which}_tds"))
     elif source == "nflreadpy":
         original = td_count(raw.get(f"{which}_tds"))
+    elif source == "espn_summary" and str(gl.get("league") or "").upper() == "NCAAF":
+        cats = raw.get("categories") if isinstance(raw.get("categories"), dict) else {}
+        entries = [entry for key, entry in cats.items()
+                   if str(key).lower() == which and isinstance(entry, dict)]
+        if len(entries) != 1:
+            return None
+        entry = entries[0]
+        cells = [td_count(entry[k]) for k in ("td","tds","TD","TDS") if k in entry]
+        original = cells[0] if cells and all(v is not None and v == cells[0] for v in cells) else None
     elif source == "espn_nfl_summary":
         cats = raw.get("categories") if isinstance(raw.get("categories"), dict) else {}
         entry = cats.get(which)
