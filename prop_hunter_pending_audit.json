@@ -1,19 +1,39 @@
 {
-  "generated_at": "2026-12-21T21:37:26.133580+00:00",
-  "unresolved": 57,
+  "generated_at": "2026-12-25T22:36:08.847770+00:00",
+  "unresolved": 36,
   "counts": {
-    "awaiting_game_completion": 42,
-    "awaiting_combo_legs": 3,
-    "no_unique_official_game": 12
+    "awaiting_game_completion": 5,
+    "no_unique_official_game": 28,
+    "awaiting_combo_legs": 3
   },
   "picks": [
     {
-      "pick_id": "dd37a9bd8cb8783062137e044f5f61c8",
+      "pick_id": "6b27d8f9a36e7c98b8c69eea28264a70",
       "source": "prop_hunter_picks",
-      "date": "2026-12-21",
+      "date": "2026-12-25",
       "league": "NBA",
-      "player": "Nikola Vucevic",
-      "market": "Rebounds Ladder",
+      "player": "Alex Caruso + Anfernee Simons",
+      "market": "2-Leg SAFE ACCA",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "4bd9979165c856186c53060e60656929",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-25",
+      "league": "NBA",
+      "player": "LaMelo Ball",
+      "market": "points Under 23.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "eacef8febb044137f2d8fe1524c833ec",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-25",
+      "league": "NFL",
+      "player": "Bo Nix",
+      "market": "passing_yards Under 233.5",
       "reason": "awaiting_game_completion",
       "evidence": null
     },
@@ -24,28 +44,21 @@
       "league": "NFL",
       "player": "Rashee Rice",
       "market": "Receptions Ladder",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "092f4d67c9dba5981dda1d3d6315d813",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "Tristan da Silva",
-      "market": "blocks Under 0.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "7b50dba0042292b3335134ad8bc695b4",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "OG Anunoby",
-      "market": "points Under 20.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": null,
+        "quoted_kickoff": null,
+        "quoted_game": "New England Patriots @ Kansas City Chiefs",
+        "loaded_player_rows": 6,
+        "loaded_game_dates": [
+          "2026-11-15",
+          "2026-11-22",
+          "2026-11-26",
+          "2026-12-03",
+          "2026-12-13",
+          "2026-12-21"
+        ]
+      }
     },
     {
       "pick_id": "2a2317ee394ed1125f36b5c5cc5e3936",
@@ -54,68 +67,21 @@
       "league": "NFL",
       "player": "Rashee Rice",
       "market": "receiving_yards Over 6.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "88768c18108c25ac740df8f7387ee268",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "Nic Claxton",
-      "market": "rebounds Under 6.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "fd6381100adbc11f604f28ebb4e8c3fb",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "Anthony Black",
-      "market": "blocks Under 1.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "367277e6547b8b4ec4f2f9f3f03fe89f",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "Luka Doncic + VJ Edgecombe + Zion Williamson + Tyler Herro",
-      "market": "4-Leg VALUE ACCA",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "9c7fdf018f837dc1bf03d80e6e6af4c0",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "Luka Doncic + VJ Edgecombe",
-      "market": "2-Leg SAFE ACCA",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "dee9e71dfbce8f830cd08bfbfaf0f74e",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "Luka Doncic + VJ Edgecombe",
-      "market": "2-Leg VALUE",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "2b53733b5c205ad976736eb7503fa675",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "VJ Edgecombe",
-      "market": "Assists Ladder",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": "29514792",
+        "quoted_kickoff": "2026-12-22T01:15:00+00:00",
+        "quoted_game": "New England Patriots @ Kansas City Chiefs",
+        "loaded_player_rows": 6,
+        "loaded_game_dates": [
+          "2026-11-15",
+          "2026-11-22",
+          "2026-11-26",
+          "2026-12-03",
+          "2026-12-13",
+          "2026-12-21"
+        ]
+      }
     },
     {
       "pick_id": "4487fabd73b2d9910073cc591142616b",
@@ -124,48 +90,21 @@
       "league": "NFL",
       "player": "Rashee Rice",
       "market": "Receiving Yards Ladder",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "7c79607ac561fb2fbac67bc577ac6551",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "Nikola Vucevic",
-      "market": "Rebounds Ladder",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "c84104ce051b8bf0c5996784572dd273",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "Tyler Kolek",
-      "market": "points Under 8.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "b1c0303d685a63d46de6ead80bd32749",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "Karl-Anthony Towns",
-      "market": "blocks Under 1.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "fa6b5cf53dcf042a0b043fb36967edac",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "VJ Edgecombe",
-      "market": "blocks Under 1.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": null,
+        "quoted_kickoff": null,
+        "quoted_game": "New England Patriots @ Kansas City Chiefs",
+        "loaded_player_rows": 6,
+        "loaded_game_dates": [
+          "2026-11-15",
+          "2026-11-22",
+          "2026-11-26",
+          "2026-12-03",
+          "2026-12-13",
+          "2026-12-21"
+        ]
+      }
     },
     {
       "pick_id": "73c2595f9eb846055a3858804d59ddaf",
@@ -174,8 +113,26 @@
       "league": "NBA",
       "player": "Darius Acuff Jr.",
       "market": "points Over 21.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": "1028754478",
+        "quoted_kickoff": "2026-12-22T00:00:00+00:00",
+        "quoted_game": "SAC Kings @ ORL Magic",
+        "loaded_player_rows": 11,
+        "loaded_game_dates": [
+          "2026-11-15",
+          "2026-11-18",
+          "2026-11-20",
+          "2026-11-21",
+          "2026-11-23",
+          "2026-11-25",
+          "2026-11-29",
+          "2026-11-30",
+          "2026-12-02",
+          "2026-12-06",
+          "2026-12-21"
+        ]
+      }
     },
     {
       "pick_id": "2a0c4b21da04bb1a3e1ba6f56a578bcb",
@@ -184,28 +141,33 @@
       "league": "NHL",
       "player": "Trevor Zegras",
       "market": "points Under 1",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "337596454d8ea4cecdf28ca133ec7f1f",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "Domantas Sabonis",
-      "market": "double_double Over 0.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "a784c0b7713e17af7792eff8aa3c755e",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "Brandon Miller",
-      "market": "blocks Under 1.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": "1028410739",
+        "quoted_kickoff": "2026-12-22T00:00:00+00:00",
+        "quoted_game": "Columbus Blue Jackets @ Philadelphia Flyers",
+        "loaded_player_rows": 18,
+        "loaded_game_dates": [
+          "2026-11-14",
+          "2026-11-15",
+          "2026-11-17",
+          "2026-11-19",
+          "2026-11-21",
+          "2026-11-25",
+          "2026-11-27",
+          "2026-11-28",
+          "2026-11-30",
+          "2026-12-03",
+          "2026-12-05",
+          "2026-12-08",
+          "2026-12-11",
+          "2026-12-14",
+          "2026-12-16",
+          "2026-12-18",
+          "2026-12-20",
+          "2026-12-21"
+        ]
+      }
     },
     {
       "pick_id": "64bb7fcfda313942070fcb302ff8b763",
@@ -214,8 +176,27 @@
       "league": "NBA",
       "player": "Darius Garland",
       "market": "assists Over 6.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": "34975441",
+        "quoted_kickoff": "2026-12-22T03:30:00+00:00",
+        "quoted_game": "Denver Nuggets @ Los Angeles Clippers",
+        "loaded_player_rows": 12,
+        "loaded_game_dates": [
+          "2026-11-15",
+          "2026-11-17",
+          "2026-11-19",
+          "2026-11-21",
+          "2026-11-23",
+          "2026-11-25",
+          "2026-11-27",
+          "2026-11-29",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-06",
+          "2026-12-13"
+        ]
+      }
     },
     {
       "pick_id": "65b7a3962d11ca521c97f65e8d199d8f",
@@ -224,8 +205,20 @@
       "league": "NFL",
       "player": "Mack Hollins",
       "market": "receiving_yards Over 29.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": "1028825132",
+        "quoted_kickoff": "2026-12-22T01:15:00+00:00",
+        "quoted_game": "New England Patriots @ Kansas City Chiefs",
+        "loaded_player_rows": 5,
+        "loaded_game_dates": [
+          "2026-11-15",
+          "2026-11-29",
+          "2026-12-06",
+          "2026-12-10",
+          "2026-12-21"
+        ]
+      }
     },
     {
       "pick_id": "40532144ea456a8fac1cec2475edb652",
@@ -234,18 +227,26 @@
       "league": "NBA",
       "player": "Tyler Herro",
       "market": "points Over 17.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "71b6c1bb4dac25bc890c08cfff5565b6",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "Mikal Bridges",
-      "market": "blocks Under 1.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": "34976406",
+        "quoted_kickoff": "2026-12-22T01:00:00+00:00",
+        "quoted_game": "Milwaukee Bucks @ San Antonio Spurs",
+        "loaded_player_rows": 11,
+        "loaded_game_dates": [
+          "2026-11-15",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-21",
+          "2026-11-23",
+          "2026-11-25",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-02",
+          "2026-12-06",
+          "2026-12-10"
+        ]
+      }
     },
     {
       "pick_id": "f0a84c7ff98c161ef4824f33e388d6fb",
@@ -559,7 +560,7 @@
         "quoted_game_id": null,
         "quoted_kickoff": "2026-12-01 01:00:00+00:00",
         "quoted_game": "San Antonio Spurs @ Milwaukee Bucks",
-        "loaded_player_rows": 10,
+        "loaded_player_rows": 11,
         "loaded_game_dates": [
           "2026-11-15",
           "2026-11-17",
@@ -570,7 +571,8 @@
           "2026-11-29",
           "2026-12-02",
           "2026-12-04",
-          "2026-12-08"
+          "2026-12-08",
+          "2026-12-25"
         ]
       }
     },
@@ -586,7 +588,7 @@
         "quoted_game_id": null,
         "quoted_kickoff": "2026-12-01 01:00:00+00:00",
         "quoted_game": "San Antonio Spurs @ Milwaukee Bucks",
-        "loaded_player_rows": 10,
+        "loaded_player_rows": 11,
         "loaded_game_dates": [
           "2026-11-15",
           "2026-11-17",
@@ -597,39 +599,10 @@
           "2026-11-29",
           "2026-12-02",
           "2026-12-04",
-          "2026-12-08"
+          "2026-12-08",
+          "2026-12-25"
         ]
       }
-    },
-    {
-      "pick_id": "5fa09d57e8f6fc20f0b911eb97052bf8",
-      "source": "history_leg",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "Nikola Vucevic",
-      "market": "Rebounds Under 9.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "e4f23507ffe3866509e79ea866564fbe",
-      "source": "history_leg",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "Nikola Vucevic",
-      "market": "Rebounds Under 8.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "7215e5e71958d5bf9906f1d9cffcddd1",
-      "source": "history_leg",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "Nikola Vucevic",
-      "market": "Rebounds Under 7.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
     },
     {
       "pick_id": "51c07b9e176d7f1e5959fa0865293355",
@@ -638,8 +611,21 @@
       "league": "NFL",
       "player": "Rashee Rice",
       "market": "7+ Receiving Yards",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": null,
+        "quoted_kickoff": "2026-12-22 01:15:00+00:00",
+        "quoted_game": "New England Patriots @ Kansas City Chiefs",
+        "loaded_player_rows": 6,
+        "loaded_game_dates": [
+          "2026-11-15",
+          "2026-11-22",
+          "2026-11-26",
+          "2026-12-03",
+          "2026-12-13",
+          "2026-12-21"
+        ]
+      }
     },
     {
       "pick_id": "a7ea7679f8b1f72d4a60fedf0d2e9f62",
@@ -648,8 +634,21 @@
       "league": "NFL",
       "player": "Rashee Rice",
       "market": "41+ Receiving Yards",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": null,
+        "quoted_kickoff": "2026-12-22 01:15:00+00:00",
+        "quoted_game": "New England Patriots @ Kansas City Chiefs",
+        "loaded_player_rows": 6,
+        "loaded_game_dates": [
+          "2026-11-15",
+          "2026-11-22",
+          "2026-11-26",
+          "2026-12-03",
+          "2026-12-13",
+          "2026-12-21"
+        ]
+      }
     },
     {
       "pick_id": "a0dbc51c2e0ae9c02d884cfc3ce04511",
@@ -658,8 +657,21 @@
       "league": "NFL",
       "player": "Rashee Rice",
       "market": "45+ Receiving Yards",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": null,
+        "quoted_kickoff": "2026-12-22 01:15:00+00:00",
+        "quoted_game": "New England Patriots @ Kansas City Chiefs",
+        "loaded_player_rows": 6,
+        "loaded_game_dates": [
+          "2026-11-15",
+          "2026-11-22",
+          "2026-11-26",
+          "2026-12-03",
+          "2026-12-13",
+          "2026-12-21"
+        ]
+      }
     },
     {
       "pick_id": "a4a2a1020d5436ed93a33e02bfb87eea",
@@ -668,78 +680,21 @@
       "league": "NFL",
       "player": "Rashee Rice",
       "market": "46+ Receiving Yards",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "79db7823d9fc6d2ce5f420d304fee7a7",
-      "source": "history_leg",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "VJ Edgecombe",
-      "market": "4+ Assists",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "c343f4e1984995bf1a5d15e9795e25c5",
-      "source": "history_leg",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "VJ Edgecombe",
-      "market": "5+ Assists",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "b1f2e09f0211551152fa3a494c082cc3",
-      "source": "history_leg",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "Luka Doncic",
-      "market": "Points Over 5.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "90f7918815e2fa0b22b4639e5ad51434",
-      "source": "history_leg",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "VJ Edgecombe",
-      "market": "Assists Over 4.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "a2148a2be97a7cb5e79871f0e1c2b920",
-      "source": "history_leg",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "VJ Edgecombe",
-      "market": "Assists Over 3.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "6809d9961039dd42acf34ef540149a4b",
-      "source": "history_leg",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "Zion Williamson",
-      "market": "Points Over 19.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "80c1a5dc9582c299087e5aa3260158a9",
-      "source": "history_leg",
-      "date": "2026-12-21",
-      "league": "NBA",
-      "player": "Tyler Herro",
-      "market": "points Over 17.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": null,
+        "quoted_kickoff": "2026-12-22 01:15:00+00:00",
+        "quoted_game": "New England Patriots @ Kansas City Chiefs",
+        "loaded_player_rows": 6,
+        "loaded_game_dates": [
+          "2026-11-15",
+          "2026-11-22",
+          "2026-11-26",
+          "2026-12-03",
+          "2026-12-13",
+          "2026-12-21"
+        ]
+      }
     },
     {
       "pick_id": "f2a10d153e405f94ca98fa64f03aeb8a",
@@ -748,8 +703,21 @@
       "league": "NFL",
       "player": "Rashee Rice",
       "market": "4+ Receptions",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": null,
+        "quoted_kickoff": "2026-12-22 01:15:00+00:00",
+        "quoted_game": "New England Patriots @ Kansas City Chiefs",
+        "loaded_player_rows": 6,
+        "loaded_game_dates": [
+          "2026-11-15",
+          "2026-11-22",
+          "2026-11-26",
+          "2026-12-03",
+          "2026-12-13",
+          "2026-12-21"
+        ]
+      }
     },
     {
       "pick_id": "f1a77338156158e7dc1bb376571161d9",
@@ -758,8 +726,21 @@
       "league": "NFL",
       "player": "Rashee Rice",
       "market": "5+ Receptions",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": null,
+        "quoted_kickoff": "2026-12-22 01:15:00+00:00",
+        "quoted_game": "New England Patriots @ Kansas City Chiefs",
+        "loaded_player_rows": 6,
+        "loaded_game_dates": [
+          "2026-11-15",
+          "2026-11-22",
+          "2026-11-26",
+          "2026-12-03",
+          "2026-12-13",
+          "2026-12-21"
+        ]
+      }
     },
     {
       "pick_id": "b6da216c2cb39c07fed8da17f37dd4e7",
@@ -768,8 +749,21 @@
       "league": "NFL",
       "player": "Rashee Rice",
       "market": "6+ Receptions",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": null,
+        "quoted_kickoff": "2026-12-22 01:15:00+00:00",
+        "quoted_game": "New England Patriots @ Kansas City Chiefs",
+        "loaded_player_rows": 6,
+        "loaded_game_dates": [
+          "2026-11-15",
+          "2026-11-22",
+          "2026-11-26",
+          "2026-12-03",
+          "2026-12-13",
+          "2026-12-21"
+        ]
+      }
     },
     {
       "pick_id": "63225254e3cdbc446191fa96aedd8b68",
@@ -778,15 +772,48 @@
       "league": "NFL",
       "player": "Rashee Rice",
       "market": "7+ Receptions",
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": null,
+        "quoted_kickoff": "2026-12-22 01:15:00+00:00",
+        "quoted_game": "New England Patriots @ Kansas City Chiefs",
+        "loaded_player_rows": 6,
+        "loaded_game_dates": [
+          "2026-11-15",
+          "2026-11-22",
+          "2026-11-26",
+          "2026-12-03",
+          "2026-12-13",
+          "2026-12-21"
+        ]
+      }
+    },
+    {
+      "pick_id": "1e4183d0b1748f1696e7604bc3af2d81",
+      "source": "history_leg",
+      "date": "2026-12-25",
+      "league": "NBA",
+      "player": "Alex Caruso",
+      "market": "Points Over 8.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "ff37e655043d9d71206b6487810ceb6a",
+      "source": "history_leg",
+      "date": "2026-12-25",
+      "league": "NBA",
+      "player": "Anfernee Simons",
+      "market": "Points Over 6.5",
       "reason": "awaiting_game_completion",
       "evidence": null
     }
   ],
   "history_pending_counts": {
-    "kombis": 15,
-    "picks": 16
+    "kombis": 10,
+    "picks": 8
   },
-  "history_pending_total": 31,
+  "history_pending_total": 18,
   "history_pending": [
     {
       "group": "kombis",
@@ -840,13 +867,6 @@
     {
       "group": "picks",
       "date": "2026-12-21",
-      "player": "Mikal Bridges",
-      "market": "blocks Under 1.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-21",
       "player": "Tyler Herro",
       "market": "points Over 17.5",
       "id": null
@@ -868,20 +888,6 @@
     {
       "group": "picks",
       "date": "2026-12-21",
-      "player": "Brandon Miller",
-      "market": "blocks Under 1.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-21",
-      "player": "Domantas Sabonis",
-      "market": "double_double Over 0.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-21",
       "player": "Trevor Zegras",
       "market": "points Under 1",
       "id": null
@@ -896,64 +902,8 @@
     {
       "group": "picks",
       "date": "2026-12-21",
-      "player": "VJ Edgecombe",
-      "market": "blocks Under 1.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-21",
-      "player": "Karl-Anthony Towns",
-      "market": "blocks Under 1.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-21",
-      "player": "Tyler Kolek",
-      "market": "points Under 8.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-21",
-      "player": "Anthony Black",
-      "market": "blocks Under 1.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-21",
-      "player": "Nic Claxton",
-      "market": "rebounds Under 6.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-21",
       "player": "Rashee Rice",
       "market": "receiving_yards Over 6.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-21",
-      "player": "OG Anunoby",
-      "market": "points Under 20.5",
-      "id": null
-    },
-    {
-      "group": "picks",
-      "date": "2026-12-21",
-      "player": "Tristan da Silva",
-      "market": "blocks Under 0.5",
-      "id": null
-    },
-    {
-      "group": "kombis",
-      "date": "2026-12-21",
-      "player": "Nikola Vucevic",
-      "market": "Rebounds Ladder",
       "id": null
     },
     {
@@ -966,43 +916,29 @@
     {
       "group": "kombis",
       "date": "2026-12-21",
-      "player": "VJ Edgecombe",
-      "market": "Assists Ladder",
-      "id": null
-    },
-    {
-      "group": "kombis",
-      "date": "2026-12-21",
-      "player": "Luka Doncic + VJ Edgecombe",
-      "market": "2-Leg VALUE",
-      "id": null
-    },
-    {
-      "group": "kombis",
-      "date": "2026-12-21",
-      "player": "Luka Doncic + VJ Edgecombe",
-      "market": "2-Leg SAFE ACCA",
-      "id": null
-    },
-    {
-      "group": "kombis",
-      "date": "2026-12-21",
-      "player": "Luka Doncic + VJ Edgecombe + Zion Williamson + Tyler Herro",
-      "market": "4-Leg VALUE ACCA",
-      "id": null
-    },
-    {
-      "group": "kombis",
-      "date": "2026-12-21",
       "player": "Rashee Rice",
       "market": "Receptions Ladder",
       "id": null
     },
     {
+      "group": "picks",
+      "date": "2026-12-25",
+      "player": "Bo Nix",
+      "market": "passing_yards Under 233.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-25",
+      "player": "LaMelo Ball",
+      "market": "points Under 23.5",
+      "id": null
+    },
+    {
       "group": "kombis",
-      "date": "2026-12-21",
-      "player": "Nikola Vucevic",
-      "market": "Rebounds Ladder",
+      "date": "2026-12-25",
+      "player": "Alex Caruso + Anfernee Simons",
+      "market": "2-Leg SAFE ACCA",
       "id": null
     }
   ]
