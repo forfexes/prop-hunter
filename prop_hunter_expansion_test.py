@@ -58,7 +58,27 @@ def test_ncaaf():
     check(r["anytime_td"] == 1.0, f"NCAAF TD alias={r}")
     check(detect_extra_stat("2+ touchdowns") == "touchdowns", "generic TD threshold detection")
     check(extra_line_of_pick({"market":"2+ touchdowns"}, "touchdowns") == 1.5, "2+ TD line normalization")
-    check(result_for_value(extra_stat_value(r,"touchdowns"), 0.5, "over") == "win", "NCAAF TD grading")
+    check(r["touchdowns"] is None and extra_stat_value(r,"touchdowns") is None,
+          "NCAAF missing receiving evidence cannot establish exact total")
+    legacy = dict(r, receiving_touchdowns=0, touchdowns=1)
+    check(extra_stat_value(legacy,"touchdowns") is None, "NCAAF legacy normalized zero must not rescue missing raw evidence")
+    check(result_for_value(extra_stat_value(r,"touchdowns"), 0.5, "over") == "no_result",
+          "NCAAF partial exact-total grading must stay open")
+    block = payload["boxscore"]["players"][0]["statistics"]
+    block.append({"name":"receiving","labels":["REC","YDS","TD"],
+                  "athletes":[{"athlete":{"displayName":"QB X"},"stats":["0","0","0"]}]})
+    r = parse_ncaaf_summary(payload, ["QB X"])[0]
+    check(r["touchdowns"] == 1 and extra_stat_value(r,"touchdowns") == 1,
+          "NCAAF explicit receiving zero establishes exact count")
+    check(result_for_value(extra_stat_value(r,"touchdowns"), 0.5, "over") == "win", "NCAAF exact TD grading")
+    block[-1]["athletes"][0]["stats"][2] = "0%"
+    r = parse_ncaaf_summary(payload, ["QB X"])[0]
+    check(r["receiving_touchdowns"] is None and extra_stat_value(r,"touchdowns") is None,
+          "NCAAF malformed cell must not be zero")
+    block[-1]["athletes"][0]["stats"][2] = "0"
+    block[-1]["athletes"][0]["didNotPlay"] = True
+    r = parse_ncaaf_summary(payload, ["QB X"])[0]
+    check(extra_stat_value(r,"touchdowns") is None, "NCAAF DNP category must not supply zero")
 
 
 def test_mlb_extra():
