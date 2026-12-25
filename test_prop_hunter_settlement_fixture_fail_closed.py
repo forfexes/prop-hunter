@@ -95,10 +95,10 @@ class FixtureTests(unittest.TestCase):
 
     def test_nba_collector_retains_observed_roles_and_final(self):
         comp={"date":TIP,"status":{"type":{"completed":True}},"competitors":[
-            {"homeAway":"home","team":{"displayName":"Home Club"}},
-            {"homeAway":"away","team":{"displayName":"Away Club"}}]}
+            {"homeAway":"home","team":{"displayName":"Home Club","id":"2"}},
+            {"homeAway":"away","team":{"displayName":"Away Club","id":"1"}}]}
         data={"header":{"id":"401910001","competitions":[comp]},"boxscore":{"players":[
-            {"team":{"displayName":"Away Club"},"statistics":[{"labels":["MIN","PTS","REB","AST"],
+            {"team":{"displayName":"Away Club","id":"1"},"statistics":[{"labels":["MIN","PTS","REB","AST"],
              "athletes":[{"athlete":{"displayName":"Exact Player","id":"123"},"stats":["20","0","1","2"]}]}]}]}}
         with patch.object(nba,"_espn_game_payload",return_value=(data,"espn_summary")):
             row=nba.espn_summary_players("401910001",["Exact Player"])[0]
@@ -139,14 +139,14 @@ class FixtureTests(unittest.TestCase):
     def test_recovery_main_requires_native_final_athlete_and_minutes(self):
         eid="401910001"
         comp={"id":eid,"date":TIP,"status":{"type":{"completed":True,"state":"post"}},"competitors":[
-            {"homeAway":"home","team":{"displayName":"Home Club"}},
-            {"homeAway":"away","team":{"displayName":"Away Club"}}]}
+            {"homeAway":"home","team":{"displayName":"Home Club","id":"2"}},
+            {"homeAway":"away","team":{"displayName":"Away Club","id":"1"}}]}
         good={"header":{"id":eid,"competitions":[comp]},"boxscore":{"players":[
-            {"team":{"displayName":"Away Club"},"statistics":[{"labels":["MIN","PTS","REB","AST"],
+            {"team":{"displayName":"Away Club","id":"1"},"statistics":[{"labels":["MIN","PTS","REB","AST"],
              "athletes":[{"athlete":{"displayName":"Exact Player","id":"123"},"stats":["20","0","1","2"]}]}]}]}}
         board={"id":eid,"date":TIP,"status":{"type":{"completed":True,"state":"post"}},
                "competitions":[comp]}
-        bad=[deepcopy(good) for _ in range(7)]
+        bad=[deepcopy(good) for _ in range(10)]
         bad[0]["header"]["id"]="401910002"
         bad[1]["header"]["competitions"][0]["status"]["type"]["completed"]=False
         bad[2]["boxscore"]["players"][0]["statistics"][0]["athletes"][0]["athlete"]["id"]="0"
@@ -156,9 +156,13 @@ class FixtureTests(unittest.TestCase):
         duplicate=deepcopy(bad[6]["boxscore"]["players"][0]["statistics"][0]["athletes"][0])
         duplicate["stats"][1]="8"
         bad[6]["boxscore"]["players"][0]["statistics"][0]["athletes"].append(duplicate)
+        bad[7]["header"]["competitions"][0]["competitors"][0]["homeAway"]="away"
+        bad[7]["header"]["competitions"][0]["competitors"][1]["homeAway"]="home"
+        bad[8]["header"]["competitions"][0]["competitors"][0]["team"]["displayName"]="Other Club"
+        bad[9]["boxscore"]["players"][0]["team"]["id"]="2"
         for data in bad+[good]:
             with patch.object(nba,"pending_picks",return_value=[PICK]), \
-                 patch.object(nba,"espn_scoreboard",return_value=[board]), \
+                 patch.object(nba,"espn_scoreboard",side_effect=lambda day:[board] if day=="20261221" else []), \
                  patch.object(nba,"_espn_game_payload",return_value=(data,"espn_summary")), \
                  patch.object(nba,"safe_json_write"), patch.object(nba,"upsert_rows") as write, \
                  patch.dict("os.environ",{"PH_NBA_API_RESULTS_ENABLED":"0"}):
@@ -169,5 +173,38 @@ class FixtureTests(unittest.TestCase):
                 self.assertEqual((rows[0]["game_id"],rows[0]["points"],rows[0]["minutes"]),(eid,0,20))
             else:
                 write.assert_not_called()
+
+    def test_conflicting_scoreboard_id_poisoned_in_both_orders(self):
+        eid="401910001"
+        roles=[{"homeAway":"away","team":{"id":"1","displayName":"Away Club"}},
+               {"homeAway":"home","team":{"id":"2","displayName":"Home Club"}}]
+        ev={"id":eid,"date":TIP,"status":{"type":{"completed":True,"state":"post"}},
+            "competitions":[{"id":eid,"competitors":roles}]}
+        invalid=[deepcopy(ev) for _ in range(7)]
+        invalid[0]["date"]="2026-12-22T00:05Z"
+        invalid[1]["status"]["type"]["completed"]=False
+        invalid[2]["competitions"][0]["competitors"][0]["homeAway"]="home"
+        invalid[3]["competitions"][0]["competitors"][0]["team"]["id"]="3"
+        invalid[4]["date"]="2026-12-23T00:00Z" # incorrect board day
+        invalid[5]["competitions"][0]["status"]={"type":{"completed":False}}
+        invalid[6]["competitions"][0]["date"]="2026-12-22T00:10Z"
+        for bad in invalid:
+            for events in ([ev,bad],[bad,ev]):
+                with patch.object(nba,"espn_scoreboard",side_effect=lambda day:events if day=="20261221" else []), \
+                     patch.object(nba,"espn_summary_players") as summary:
+                    self.assertEqual(nba.espn_pending_logs([PICK]),[])
+                summary.assert_not_called()
+
+    def test_existing_reviewed_lyles_crosswalk_only(self):
+        pick={"player":"Trey Lyles","sport":"NBA","game":"Los Angeles Lakers @ Minnesota Timberwolves",
+              "market":"points","side":"under","line":9.5,"commence_time":"2026-12-17T02:30:00Z"}
+        ev={"id":"401910129","date":"2026-12-17T02:47:00Z","status":{"type":{"completed":True}},
+             "competitions":[{"competitors":[
+                 {"homeAway":"away","team":{"displayName":"Los Angeles Lakers","id":"13"}},
+                 {"homeAway":"home","team":{"displayName":"Minnesota Timberwolves","id":"16"}}]}]}
+        self.assertTrue(nba._event_matches(ev,pick))
+        for changed in (dict(pick,player="Other Player"),dict(pick,line=13.5),dict(pick,side="over")):
+            self.assertFalse(nba._event_matches(ev,changed))
+        self.assertFalse(nba._event_matches(dict(ev,id="401910130"),pick))
 
 if __name__=="__main__": unittest.main()
