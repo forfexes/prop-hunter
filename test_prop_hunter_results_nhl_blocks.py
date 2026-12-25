@@ -274,7 +274,7 @@ class OfficialBoxscoreBlocksTest(unittest.TestCase):
         row = self.row(raw={"source_player_id":"8476461", "playerId":8476461,
                            "gameId":2026020547,"gameDate":"2026-12-16","teamAbbrev":"PHI"})
         self.assertEqual(collector._boxscore_blocks(row,self.box()), (3,"16:21"))
-        for field, value in (("gameId",2026020548),("gameDate","2026-12-15"),("teamAbbrev","NYR")):
+        for field, value in (("gameId",2026020548),("gameDate","2026-12-15"),("teamAbbrev","NYR"),("toi","16:22")):
             badraw = row["raw"]|{field:value}
             self.assertIsNone(collector._boxscore_blocks(row|{"raw":badraw},self.box()))
 
@@ -293,7 +293,7 @@ class OfficialBoxscoreBlocksTest(unittest.TestCase):
 class NativeLiveProducerTest(unittest.TestCase):
     def test_actual_main_only_persists_native_positive_appearance(self):
         valid={"gameId":2026020547,"gameDate":"2026-12-16","teamAbbrev":"PHI",
-               "opponentAbbrev":"NYR","toi":"00:12","goals":0,"assists":0,"shots":0,
+               "opponentAbbrev":"NYR","toi":"7:08","goals":0,"assists":0,"shots":0,
                "powerPlayPoints":0,"blockedShots":0}
         invalid=[
             {"gameId":"bad"},{"gameDate":"2026-12-16T00:00Z"},
@@ -301,7 +301,7 @@ class NativeLiveProducerTest(unittest.TestCase):
             {"teamAbbrev":"PHI","opponentAbbrev":"PHI"},{"toi":"00:00"},{"toi":None},
             {"playerId":8476462},{"source_player_id":None},{"didNotPlay":True},
             {"gameState":"LIVE"},{"seasonId":20252026},{"source_game_id":2026020548},
-            {"opponent":"BOS"},{"game_date":"2026-12-15"},
+            {"opponent":"BOS"},{"game_date":"2026-12-15"},{"minutes":7.0},{"minutes":False},
         ]
         for changes in invalid:
             feed={"playerId":8476461,"gameLog":[valid | changes]}
@@ -326,7 +326,9 @@ class NativeLiveProducerTest(unittest.TestCase):
         self.assertTrue(write.call_args.kwargs["insert_only"])
         self.assertEqual(row["raw"]["source_player_id"],"8476461")
         self.assertEqual(row["game_id"],row["source_game_id"])
-        self.assertEqual((row["toi"],row["blocked_shots"],row["power_play_points"]),("00:12",0,0))
+        self.assertEqual((row["toi"],row["blocked_shots"],row["power_play_points"]),("7:08",0,0))
+        self.assertEqual(row["minutes"],428/60)
+        self.assertEqual(row["raw"]["toi"],"7:08")
         with patch.object(collector,"player_id",return_value=8476461), patch.object(
             collector,"http_json",return_value=feed | {"playerId":8476462}):
             self.assertEqual(collector.logs_for("Test Skater"),[])
@@ -380,6 +382,37 @@ class NativeLiveProducerTest(unittest.TestCase):
         with patch.object(collector,"http_json") as get:
             self.assertEqual(collector.enrich_missing_blocks([row]),0)
         get.assert_not_called()
+
+
+    def test_global_writer_conflict_key_across_shapes_rejects_both(self):
+        from copy import deepcopy
+        original={"gameId":2026020547,"gameDate":"2026-12-16","teamAbbrev":"PHI",
+                  "opponentAbbrev":"NYR","toi":"7:08","blockedShots":0}
+        with patch.object(collector,"player_id",return_value=8476461),patch.object(
+            collector,"http_json",return_value={"gameLog":[original]}
+        ):
+            row=collector.logs_for("Test Skater")[0]
+        self.assertEqual(row["minutes"],428/60)
+        conflict=deepcopy(row)
+        conflict["power_play_points"]=1 # different shape, same storage key
+        conflict["raw"]["powerPlayPoints"]=1
+        raw_clock=deepcopy(row);raw_clock["raw"]["toi"]="7:00"
+        wrong_minutes=deepcopy(row);wrong_minutes["minutes"]=7.0
+        wrong_raw_minutes=deepcopy(row);wrong_raw_minutes["raw"]["minutes"]=7.0
+        different_id=deepcopy(row);different_id["raw"]["source_player_id"]="8476462"
+        for invalid in (conflict,raw_clock,wrong_minutes,wrong_raw_minutes,different_id):
+            for rows in ([row,invalid],[invalid,row]):
+                with patch.object(collector,"pending_players",return_value=["Test Skater"]), \
+                     patch.object(collector,"active_roster_players",return_value=[]), \
+                     patch.object(collector,"logs_for",return_value=rows), \
+                     patch.object(collector,"safe_json_write"),patch.object(collector,"upsert_rows") as write:
+                    collector.main()
+                write.assert_not_called()
+        with patch.object(collector,"upsert_rows") as write:
+            collector.persist_gamelogs([row,deepcopy(row)])
+        write.assert_called_once()
+        self.assertEqual(len(write.call_args.args[1]),1)
+        self.assertEqual(write.call_args.args[1][0]["minutes"],428/60)
 
 
 if __name__=='__main__':
