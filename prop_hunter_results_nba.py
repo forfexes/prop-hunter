@@ -217,14 +217,24 @@ def espn_summary_players(game_id, wanted):
     start_time = competition.get("date")
     # Keep official matchup evidence with the observed boxscore, not the quote.
     fixture_teams = []
+    fixture_home_away = {}
+    fixture_role_conflict = False
     for competitor in competition.get("competitors") or []:
         team_info = competitor.get("team") or {}
         names = [str(team_info[k]) for k in ("displayName", "shortDisplayName", "name", "abbreviation")
                  if team_info.get(k)]
         if names:
             fixture_teams.append(names)
+            role = competitor.get("homeAway")
+            if role not in ("home", "away") or role in fixture_home_away:
+                fixture_role_conflict = True
+            else:
+                fixture_home_away[role] = names
     if len(fixture_teams) != 2:
         fixture_teams = []
+    if fixture_role_conflict or set(fixture_home_away) != {"home", "away"} or len(fixture_teams) != 2:
+        fixture_home_away = {}
+    fixture_final = ((competition.get("status") or {}).get("type") or {}).get("completed") is True
     game_date = official_gameday(start_time)
     for tb in ((data.get("boxscore") or {}).get("players") or []):
         team = ((tb.get("team") or {}).get("displayName") or (tb.get("team") or {}).get("abbreviation"))
@@ -250,7 +260,8 @@ def espn_summary_players(game_id, wanted):
                     "turnovers": to_float(sm.get("TO") or sm.get("TOV")),
                     "double_double": observed["double_double"],
                     "triple_double": observed["triple_double"],
-                    "raw": {"stat_map": sm, "athlete": info, "start_time_utc": start_time, "fixture_teams": fixture_teams},
+                    "raw": {"stat_map": sm, "athlete": info, "start_time_utc": start_time, "fixture_teams": fixture_teams,
+                            "fixture_home_away": fixture_home_away, "fixture_final": fixture_final},
                 })
     return rows
 
