@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+from datetime import datetime, timezone
+from copy import deepcopy
+from unittest.mock import patch
+import prop_hunter_backfill_euroleague as c
 from prop_hunter_backfill_euroleague import (
     KEEP, FULL_EVENT_CAP, parse_stats,
 )
@@ -11,7 +15,8 @@ payload={
         "team":{"clubName":"Test BC"},
         "players":[{
             "player":{
-                "person":{"name":"DOE, JOHN"},
+                "person":{"name":"DOE, JOHN","code":"000123"},
+                "season":{"code":"E2026"},
                 "club":{"clubName":"Test BC"},
             },
             "stats":{
@@ -41,3 +46,78 @@ assert r["pra"]==36.0 and r["threes_made"]==3.0
 assert r["minutes"]==20.0
 assert r["game_id"]=="E2026_17"
 print("EUROLEAGUE BACKFILL TEST PASSED")
+
+assert c._identity(r) == "000123"
+assert list(c._write_candidates([r],[r])) == []
+assert list(c._write_candidates([r],[])) == [r]
+changed = deepcopy(r); changed["points"] = 23
+assert list(c._write_candidates([changed],[r])) == [changed]
+missing = deepcopy(r); missing["points"] = None
+assert list(c._write_candidates([missing],[r])) == []
+wrong = deepcopy(r); wrong["raw"]["player"]["person"]["code"] = "000124"
+assert list(c._write_candidates([wrong],[r])) == []
+alias = deepcopy(r); alias["normalized_name"] = "another name"
+assert list(c._write_candidates([alias],[r])) == []
+assert list(c._write_candidates([r,r],[])) == []
+with patch.object(c,"existing_rows",side_effect=RuntimeError("57014")), patch.object(c,"_all_games") as provider:
+    try: c.main()
+    except RuntimeError as err: assert str(err) == "57014"
+    else: raise AssertionError("timeout must abort")
+    provider.assert_not_called()
+today = datetime.now(timezone.utc).date().isoformat()
+recent_game = dict(game,date=today,gameCode=18,identifier="E2026_18")
+recent = c.parse_stats(payload,"E2026",recent_game)[0]
+with patch.dict(c.os.environ,{"PH_EUROLEAGUE_FULL_BACKFILL":"0"}), patch.object(c,"existing_rows",return_value=[recent]) as read, patch.object(c,"_season_codes",return_value=["E2026","E2025"]), patch.object(c,"_all_games",return_value=[("E2026",recent_game),("E2025",dict(game,date="2025-01-01"))]) as schedule, patch.object(c,"game_stats",return_value=payload) as retrieve, patch.object(c,"upsert_rows") as write:
+    assert c.main() == 0
+    assert read.call_args.args[0]
+    schedule.assert_called_once_with(["E2026"])
+    retrieve.assert_called_once_with("E2026",18)
+    write.assert_not_called()
+print("EUROLEAGUE BOUNDED INCREMENTAL TEST PASSED")
+
+zero = deepcopy(r); zero["points"] = 0
+assert list(c._write_candidates([zero],[r])) == [zero]
+with patch.object(c,"select_rows",return_value=[]) as select:
+    c.existing_rows("2026-12-18")
+    assert select.call_args.kwargs["strict"] is True
+    assert select.call_args.kwargs["minimums"] == {"game_date":"2026-12-18"}
+    assert select.call_args.kwargs["columns"] != "*"
+    assert select.call_args.kwargs["order_by"] == "id"
+with patch.dict(c.os.environ,{"PH_EUROLEAGUE_FULL_BACKFILL":"0"}), patch.object(c,"existing_rows",return_value=[]), patch.object(c,"_season_codes",return_value=["E2026","E2025"]), patch.object(c,"_all_games",return_value=[("E2026",recent_game)]), patch.object(c,"game_stats",return_value=payload), patch.object(c,"upsert_rows") as write:
+    assert c.main() == 1
+    assert write.call_args.kwargs["strict"] is True
+    assert len(write.call_args.args[1]) == 1
+print("EUROLEAGUE STRICT WRITE AND ZERO TEST PASSED")
+
+with patch.dict(c.os.environ,{"PH_EUROLEAGUE_FULL_BACKFILL":"1","PH_EUROLEAGUE_BACKFILL_DAYS":"400"}), patch.object(c,"existing_rows",return_value=[]) as read, patch.object(c,"_season_codes",return_value=["E2026","E2025"]), patch.object(c,"_all_games",return_value=[("E2026",recent_game),("E2026",recent_game)]) as schedule, patch.object(c,"game_stats",return_value=payload) as retrieve, patch.object(c,"upsert_rows") as write:
+    assert c.main() == 1
+    schedule.assert_called_once_with(["E2026","E2025"])
+    retrieve.assert_called_once_with("E2026",18)
+    assert read.call_args.args[0] is None
+    assert write.call_args.kwargs["strict"] is True
+
+# No false-zero correction or false DD/TD from incomplete categories.
+for bad in (True,False,-1,float("nan"),float("inf"),"bad","-1",1.5):
+    broken = deepcopy(payload)
+    broken["local"]["players"][0]["stats"]["points"] = bad
+    value = c.parse_stats(broken,"E2026",game)[0]
+    assert value["points"] is None
+    assert value["double_double"] is None and value["triple_double"] is None
+assert c._observed("0.0") == 0
+assert c._observed(0) == 0
+assert c._stat({"points":0,"score":1},"points","score") is None
+for bad_game in (dict(game,gameStatus="scheduled"),dict(game,gameStatus="live"),
+                 dict(game,played=False,gameStatus="final"),dict(game,date="2026-12-99"),
+                 dict(game,identifier="E2025_17"),dict(game,gameCode=True)):
+    assert c.parse_stats(payload,"E2026",bad_game) == []
+metadata = deepcopy(r); metadata["raw"]["player"]["name"] = "metadata changed"
+assert list(c._write_candidates([metadata],[r])) == []
+historical = [dict(r,game_id=f"E2025_{i+1}",source_game_id=f"E2025_{i+1}",season="E2025") for i in range(c.KEEP)]
+with patch.dict(c.os.environ,{"PH_EUROLEAGUE_FULL_BACKFILL":"1"}), patch.object(c,"existing_rows",return_value=historical), patch.object(c,"_season_codes",return_value=["E2026","E2025"]), patch.object(c,"_all_games",return_value=[("E2026",recent_game)]), patch.object(c,"game_stats",return_value=payload), patch.object(c,"upsert_rows") as write:
+    assert c.main() == 0
+    write.assert_not_called()
+corrected = deepcopy(payload); corrected["local"]["players"][0]["stats"]["points"] = 23
+with patch.dict(c.os.environ,{"PH_EUROLEAGUE_FULL_BACKFILL":"1"}), patch.object(c,"existing_rows",return_value=historical+[recent]), patch.object(c,"_season_codes",return_value=["E2026","E2025"]), patch.object(c,"_all_games",return_value=[("E2026",recent_game)]), patch.object(c,"game_stats",return_value=corrected), patch.object(c,"upsert_rows") as write:
+    assert c.main() == 1
+    assert write.call_args.args[1][0]["points"] == 23
+print("EUROLEAGUE STRICT OBSERVATION AND KEEP TEST PASSED")
