@@ -9,7 +9,7 @@ from pathlib import Path
 
 from prop_hunter_nba_context_engine import index_position_defense, matchup_position_evidence
 from prop_hunter_nba_usage_features import (
-    enrich_nba_usage, load_nba_usage_form, player_key, unique_nba_player_ids,
+    current_mirror_usage, enrich_nba_usage, load_nba_usage_form, player_key, unique_nba_player_ids,
 )
 
 
@@ -33,7 +33,7 @@ def attach_verified_nba_context(props, *, cache_path="output/nba_dvp_observed.js
         except Exception:
             usage={}
         try:
-            mirror=load_nba_usage_form(sb_client, mirror=True)
+            mirror=current_mirror_usage(load_nba_usage_form(sb_client, mirror=True), today=now)
         except Exception:
             mirror={}
     if usage or mirror:
@@ -55,8 +55,7 @@ def attach_verified_nba_context(props, *, cache_path="output/nba_dvp_observed.js
                     player_id=int(official_id)
         else:
             player_id=roster_id
-        if player_id:
-            features=enrich_nba_usage(features,player_id,usage,mirror,today=now)
+        features=enrich_nba_usage(features,player_id,usage,mirror,today=now)
         # Position and team must be explicit; never guess an NBA position.
         position=str(features.get("verified_position") or features.get("position") or "").upper().strip()
         own_team=str(features.get("player_team") or features.get("roster_team") or "").strip()
