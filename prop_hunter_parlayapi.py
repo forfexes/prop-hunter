@@ -4,6 +4,7 @@ from __future__ import annotations
 import math, os, re
 from typing import Any, Dict, List
 import requests
+from prop_hunter_provider_status import ProviderAccessError, check_provider_access
 API_BASE=os.getenv("PARLAY_API_BASE","https://parlay-api.com/v1").rstrip("/"); API_KEY=os.getenv("PARLAY_API_KEY","").strip(); TIMEOUT=max(3,min(10,int(os.getenv("PH_PARLAY_TIMEOUT","6")))); LIMIT=max(100,min(10000,int(os.getenv("PH_PARLAY_LIMIT","5000"))))
 SPORT_KEYS={"MLB":"baseball_mlb","NBA":"basketball_nba","WNBA":"basketball_wnba","NFL":"americanfootball_nfl","NHL":"icehockey_nhl","NCAAB":"basketball_ncaab","NCAAF":"americanfootball_ncaaf"}
 MARKETS={"MLB":["player_total_bases","player_hits","player_home_runs","player_rbis","player_runs","player_strikeouts"],"NBA":["player_points","player_rebounds","player_assists","player_threes","player_points_rebounds_assists"],"WNBA":["player_points","player_rebounds","player_assists","player_threes","player_points_rebounds_assists"],"NFL":["player_pass_yds","player_pass_tds","player_rush_yds","player_reception_yds","player_receptions","player_anytime_td"],"NHL":["player_points","player_goals","player_assists","player_shots_on_goal","player_goalie_saves"],"NCAAB":["player_points","player_rebounds","player_assists","player_threes"],"NCAAF":["player_pass_yds","player_pass_tds","player_rush_yds","player_reception_yds","player_receptions","player_anytime_td"]}
@@ -50,6 +51,9 @@ def fetch_parlayapi_props(sport:str)->List[Dict[str,Any]]:
     if markets:params["markets"]=",".join(markets)
     try:
         r=requests.get(f"{API_BASE}/sports/{sk}/props",params=params,headers={"X-API-Key":API_KEY,"Accept":"application/json","User-Agent":"PROP-HUNTER/13.10"},timeout=TIMEOUT)
-        if r.status_code in (401,402,403,404,429):return []
+        check_provider_access(r)
+        if r.status_code == 404: return []
         r.raise_for_status();return parse_rows(r.json(),sport)
-    except Exception:return []
+    except ProviderAccessError:
+        raise
+    except Exception: return []

@@ -8,6 +8,7 @@ from __future__ import annotations
 import math, os, re
 from typing import Any, Dict, List
 import requests
+from prop_hunter_provider_status import ProviderAccessError, check_provider_access
 
 API_BASE=os.getenv("PROPLINE_API_BASE","https://api.prop-line.com/v1").rstrip("/")
 API_KEY=os.getenv("PROPLINE_API_KEY","").strip()
@@ -70,6 +71,9 @@ def fetch_propline_props(sport: str)->List[Dict[str,Any]]:
     if not API_KEY or not sk: return []
     try:
         r=requests.get(f"{API_BASE}/sports/{sk}/odds",params={"markets":",".join(MARKETS.get(sport,[]))},headers={"X-API-Key":API_KEY,"Accept":"application/json","User-Agent":"PROP-HUNTER/13.10"},timeout=TIMEOUT)
-        if r.status_code in (401,402,403,404,429): return []
+        check_provider_access(r)
+        if r.status_code == 404: return []
         r.raise_for_status(); return parse_payload(r.json(),sport)
+    except ProviderAccessError:
+        raise
     except Exception: return []

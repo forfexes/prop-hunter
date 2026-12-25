@@ -29,6 +29,14 @@ on:
       - 'prop_hunter_basketball_boxscore_test.py'
       - 'ml_validation.py'
       - 'ml_validation_test.py'
+      - 'prop_hunter_provider_status.py'
+      - 'prop_hunter_propline.py'
+      - 'prop_hunter_parlayapi.py'
+      - 'prop_hunter_opticodds.py'
+      - 'prop_hunter_source_orchestrator_core_1392.py'
+      - 'test_prop_hunter_provider_status.py'
+      - 'prop_hunter_learning_update.py'
+      - 'test_prop_hunter_learning_unique_results.py'
 permissions:
   contents: read
 concurrency:
@@ -67,3 +75,11 @@ jobs:
           python -m pip install 'scikit-learn==1.8.0'
           python -m py_compile ml_validation.py ml_validation_test.py
           python ml_validation_test.py
+      - name: Provider access and source-health offline
+        run: |
+          python -m py_compile prop_hunter_provider_status.py prop_hunter_propline.py prop_hunter_parlayapi.py prop_hunter_opticodds.py prop_hunter_source_orchestrator_core_1392.py test_prop_hunter_provider_status.py
+          python -m unittest -v test_prop_hunter_provider_status
+      - name: Unique settled learning results offline
+        run: |
+          python -m py_compile prop_hunter_learning_update.py test_prop_hunter_learning_unique_results.py
+          python -m unittest -v test_prop_hunter_learning_unique_results

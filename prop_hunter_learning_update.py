@@ -160,23 +160,77 @@ def _update_builder_learning() -> Dict[str, Any]:
 
 
 def unique_results(rows):
-    """A migrated result_id must never count a pick twice in learning."""
+    """Choose the latest version of each pick before deciding if it is learnable.
+
+    A newer withdrawal, void, unknown or unobserved result must never resurrect
+    the older closed row from a migrated result_id.
+    """
+    from datetime import datetime, timezone
     from prop_hunter_quote_incidents import evidence_for
-    newest = {}
-    for row in sorted(rows, key=lambda r: str(r.get("settled_at") or ""), reverse=True):
-        pick = row.get("pick_raw") or {}
+
+    def stamp(row):
+        value = row.get("settled_at")
+        if not isinstance(value, str):
+            return None
+        try:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            return (parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None
+                    else parsed.astimezone(timezone.utc))
+        except (TypeError, ValueError, OverflowError):
+            return None
+
+    groups = defaultdict(list)
+    for row in rows or []:
+        if not isinstance(row, dict):
+            continue
+        key = row.get("pick_id") or row.get("result_id")
+        if not isinstance(key, (str, int)) or isinstance(key, bool) or not key:
+            continue
+        groups[key].append((stamp(row), row))
+
+    newest = []
+    for versions in groups.values():
+        # A unique legacy row can still be evaluated without a timestamp.
+        # Multiple versions require an order; never assume malformed/missing
+        # timestamps are older than an otherwise usable result.
+        if len(versions) == 1:
+            latest, row = versions[0]
+        else:
+            if any(ts is None for ts, _ in versions):
+                continue
+            latest = max(ts for ts, _ in versions)
+            tied = [item for ts, item in versions if ts == latest]
+            row = tied[0]
+            # Exact replay/migration differing only in result_id is harmless.
+            # Conflicting rows at the same instant have no established winner.
+            canonical = {k: v for k, v in row.items() if k not in {"result_id", "settled_at"}}
+            if any({k: v for k, v in item.items() if k not in {"result_id", "settled_at"}} != canonical
+                   for item in tied[1:]):
+                continue
+        pick = row.get("pick_raw")
+        if pick is None:
+            pick = {}
+        if not isinstance(pick, dict):
+            continue
         raw = pick.get("raw") if isinstance(pick.get("raw"), dict) else {}
         quoted = dict(raw, **pick)
+        invalid_flags = ("quote_invalidated", "settlement_invalidated", "quality_invalidated")
+        if any(item.get(flag) for item in (row, pick, raw) for flag in invalid_flags):
+            continue
         if evidence_for(quoted, pick.get("sent_date") or pick.get("date")):
             continue
-        if unobserved_log(row.get("result_raw") or {}):
+        result_raw = row.get("result_raw")
+        if result_raw is None:
+            result_raw = {}
+        if (not isinstance(result_raw, dict) or unobserved_log(result_raw)
+                or any(result_raw.get(flag) for flag in invalid_flags)):
             continue
         if str(row.get("result") or "").lower() not in {"win", "loss", "push"}:
             continue
-        key = row.get("pick_id") or row.get("result_id")
-        if key:
-            newest.setdefault(key, row)
-    return list(newest.values())
+        newest.append((latest, row))
+    oldest = datetime.min.replace(tzinfo=timezone.utc)
+    newest.sort(key=lambda item: item[0] or oldest, reverse=True)
+    return [row for _, row in newest]
 
 
 def main():

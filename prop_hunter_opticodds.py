@@ -16,6 +16,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Iterable, List, Optional
 
 import requests
+from prop_hunter_provider_status import ProviderAccessError, check_provider_access
 
 API_BASE = os.getenv("OPTICODDS_API_BASE", "https://api.opticodds.com/api/v3").rstrip("/")
 API_KEY = (os.getenv("OPTICODDS_API_KEY") or os.getenv("OPTICODDS_KEY") or "").strip()
@@ -173,10 +174,13 @@ def _get(path: str, params: Iterable[tuple[str, Any]] | Dict[str, Any]) -> Any:
             headers={"X-Api-Key": API_KEY, "Accept": "application/json", "User-Agent": "PROP-HUNTER/13.10"},
             timeout=TIMEOUT,
         )
-        if r.status_code in {401, 402, 403, 404, 429}:
+        check_provider_access(r)
+        if r.status_code == 404:
             return None
         r.raise_for_status()
         return r.json()
+    except ProviderAccessError:
+        raise
     except Exception:
         return None
 
