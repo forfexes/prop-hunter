@@ -7,6 +7,8 @@ on:
     paths:
       - prop_hunter_results_nhl.py
       - test_prop_hunter_results_nhl_blocks.py
+      - prop_hunter_nhl_stat_preview.py
+      - test_prop_hunter_nhl_stat_preview.py
       - prop_hunter_nhl_blocks_job.py
       - prop_hunter_nhl_blocks_fallback.py
       - test_prop_hunter_nhl_blocks_fallback.py
@@ -25,5 +27,5 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install requests
-      - run: python3 -m py_compile prop_hunter_nhl_blocks_job.py prop_hunter_results_nhl.py
-      - run: python3 -m unittest -v test_prop_hunter_nhl_blocks_fallback test_prop_hunter_results_nhl_blocks
+      - run: python3 -m py_compile prop_hunter_nhl_blocks_job.py prop_hunter_results_nhl.py prop_hunter_nhl_stat_preview.py test_prop_hunter_nhl_stat_preview.py test_prop_hunter_results_nhl_blocks.py
+      - run: python3 -m unittest -v test_prop_hunter_nhl_blocks_fallback test_prop_hunter_results_nhl_blocks test_prop_hunter_nhl_stat_preview

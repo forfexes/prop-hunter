@@ -5,6 +5,7 @@ import os
 from datetime import datetime, timezone
 from prop_hunter_shared_utils import select_settlement_picks as select_pick_rows, upsert_rows, safe_json_write, log, warn, norm_name, http_json
 from prop_hunter_identity_hub import identity_match
+from prop_hunter_nhl_stat_preview import native, player_identity
 
 OUT='prop_hunter_results_nhl_raw.json'
 SEARCH='https://search.d3.nhle.com/api/v1/search/player'
@@ -208,8 +209,13 @@ def _boxscore_blocks(row, box):
     raw = row.get('raw')
     if not isinstance(raw, dict):
         return None
-    pid = str(raw.get('source_player_id') or '')
-    if not pid.isascii() or not pid.isdigit():
+    pid = player_identity(row)
+    if not pid or native(raw.get('source_player_id'), 7) != pid:
+        return None
+    if ("source_game_id" in row and native(row["source_game_id"], 10) != row["game_id"]
+            or "gameId" in raw and native(raw["gameId"], 10) != row["game_id"]
+            or "gameDate" in raw and raw["gameDate"] != row["game_date"]
+            or "teamAbbrev" in raw and raw["teamAbbrev"] != row["team"]):
         return None
     away, home = box.get('awayTeam'), box.get('homeTeam')
     if not isinstance(away, dict) or not isinstance(home, dict):
@@ -236,7 +242,7 @@ def _boxscore_blocks(row, box):
             if not isinstance(players, list):
                 return None
             for player in players:
-                if isinstance(player, dict) and str(player.get('playerId') or '') == pid:
+                if isinstance(player, dict) and native(player.get('playerId'), 7) == pid:
                     matches.append((side, group, player))
     if len(matches) != 1:
         return None
@@ -244,17 +250,11 @@ def _boxscore_blocks(row, box):
     if side != expected_side or group not in ('forwards', 'defense'):
         return None
     # Zero blocks is valid only for a skater who actually took the ice.
-    try:
-        minutes, seconds = str(player.get('toi') or '').split(':')
-        if not (minutes.isdigit() and seconds.isdigit() and 0 <= int(seconds) < 60
-                and 60 * int(minutes) + int(seconds) > 0):
-            return None
-    except (ValueError, TypeError):
+    toi = observed_toi(player.get('toi'))
+    count = player.get('blockedShots')
+    if toi is None or type(count) is not int or count < 0:
         return None
-    count = observed_count(player, 'blockedShots')
-    if count is None:
-        return None
-    return count, player['toi']
+    return count, toi
 
 
 def enrich_missing_blocks(rows, *, max_games=None, get_json=None):
@@ -272,8 +272,8 @@ def enrich_missing_blocks(rows, *, max_games=None, get_json=None):
         raw = row.get('raw')
         if (row.get('source') == 'nhl_official_api' and row.get('blocked_shots') is None
                 and game.isascii() and game.isdigit() and len(game) == 10
-                and isinstance(raw, dict) and str(raw.get('source_player_id') or '').isascii()
-                and str(raw.get('source_player_id') or '').isdigit()):
+                and isinstance(raw, dict) and player_identity(row) is not None
+                and native(raw.get('source_player_id'), 7) == player_identity(row)):
             by_game.setdefault(game, []).append(row)
     games = sorted(by_game, key=lambda gid: (max(str(r.get('game_date') or '') for r in by_game[gid]), gid),
                    reverse=True)[:max_games]
