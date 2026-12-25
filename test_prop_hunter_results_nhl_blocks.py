@@ -1,6 +1,12 @@
 """Offline regression of the production NHL collector and writer entry point."""
 from unittest.mock import patch
 import unittest
+from datetime import datetime, timezone
+
+class NHLClock(datetime):
+    @classmethod
+    def now(cls,tz=None):
+        return cls(2026,12,25,12,0,tzinfo=timezone.utc)
 import prop_hunter_results_nhl as collector
 
 
@@ -14,21 +20,22 @@ class NHLBlocksWriteTest(unittest.TestCase):
 
     def test_main_separates_batches_and_preserves_existing_verified_value(self):
         common={'gameDate':'2026-12-13','teamAbbrev':'MTL','opponentAbbrev':'BUF','toi':'12:00'}
-        data={'gameLog':[{**common,'gameId':2026020490},{**common,'gameId':2026020491,'blockedShots':0}]}
+        data={'gameLog':[{**common,'gameId':2026020490},{**common,'gameId':2026020491,'gameDate':'2026-12-14','blockedShots':0}]}
         snapshot={2026020490:4}
         payloads=[]
-        def write(table,rows,conflict):
+        def write(table,rows,conflict,insert_only=False):
+            self.assertTrue(insert_only)
             self.assertEqual(table,'prop_hunter_player_gamelogs')
             self.assertIn('normalized_name',conflict)
             keys=set().union(*(r.keys() for r in rows))
             payloads.append(keys)
             for row in rows:
-                self.assertEqual(row['raw']['source_player_id'],'123')
-                if 'blocked_shots' in keys:
+                self.assertEqual(row['raw']['source_player_id'],'8476461')
+                if int(row['game_id']) not in snapshot and 'blocked_shots' in keys:
                     snapshot[int(row['game_id'])]=row.get('blocked_shots')
         with patch.object(collector,'pending_players',return_value=['Test Skater']), \
              patch.object(collector,'active_roster_players',return_value=[]), \
-             patch.object(collector,'player_id',return_value=123), \
+             patch.object(collector,'player_id',return_value=8476461), \
              patch.object(collector,'http_json',return_value=data), \
              patch.object(collector,'safe_json_write'), \
              patch.object(collector,'upsert_rows',side_effect=write):
@@ -38,26 +45,28 @@ class NHLBlocksWriteTest(unittest.TestCase):
         self.assertNotIn('source_player_id',data['gameLog'][0])
 
     def test_missing_powerplay_goals_shots_and_saves_preserve_observations(self):
-        common = {'gameId': 1, 'gameDate': '2026-12-13', 'teamAbbrev': 'MTL'}
+        common = {'gameId': 2026020401, 'gameDate': '2026-12-13', 'teamAbbrev': 'MTL',
+                  'opponentAbbrev':'BUF','toi':'12:00'}
         feeds = [
             dict(common, blockedShots=0, goals=0, assists=0, points=0),
-            dict(common, gameId=2, powerPlayPoints=0, shots=0),
-            dict(common, gameId=3, powerPlayPoints='bad', shots=False, saves=None),
-            dict(common, gameId=4, shotsAgainst=30, goalsAgainst=2, points=1),
+            dict(common, gameId=2026020402, gameDate='2026-12-14', powerPlayPoints=0, shots=0),
+            dict(common, gameId=2026020403, gameDate='2026-12-15', powerPlayPoints='bad', shots=False, saves=None),
+            dict(common, gameId=2026020404, gameDate='2026-12-16', shotsAgainst=30, goalsAgainst=2, points=1),
         ]
-        with patch.object(collector, 'player_id', return_value=123), patch.object(
+        with patch.object(collector, 'player_id', return_value=8476461), patch.object(
             collector, 'http_json', return_value={'gameLog': feeds}
         ):
             rows = collector.logs_for('Test Skater')
         stats = collector._NHL_OBSERVED_STATS
         snapshot = {i: dict.fromkeys(stats, 7) for i in range(1, 5)}
-        def write(table, batch, conflict):
+        def write(table, batch, conflict, insert_only=False):
+            self.assertTrue(insert_only)
             self.assertTrue(all(set(row) == set(batch[0]) for row in batch))
             for row in batch:
                 for key in stats:
                     if key in row:
                         self.assertIsNotNone(row[key])
-                        snapshot[int(row['game_id'])][key] = row[key]
+                        snapshot[int(row['game_id'])-2026020400][key] = row[key]
         with patch.object(collector, 'upsert_rows', side_effect=write):
             collector.persist_gamelogs(rows)
         self.assertEqual(snapshot[1], dict.fromkeys(stats, 7) | {
@@ -79,9 +88,9 @@ class NHLBlocksWriteTest(unittest.TestCase):
         from prop_hunter_shared_utils import __name__ as utils_module
         common = {'gameDate':'2026-12-13','teamAbbrev':'MTL','opponentAbbrev':'BUF'}
         values = [None, '', '00:00', '12:60', True, 17, 'bad', '0:09', '12:34']
-        data = {'gameLog': [dict(common, gameId=2026020400+i, toi=v, blockedShots=0)
+        data = {'gameLog': [dict(common, gameId=2026020400+i, gameDate=f'2026-12-{8+i:02}', toi=v, blockedShots=0)
                             for i, v in enumerate(values)]}
-        stored = {str(2026020400+i): {'toi':'19:13'} for i in range(len(values))}
+        stored = {str(2026020400+i): {'toi':'19:13'} for i in range(7)}
         batch_shapes = []
 
         class FakeDB:
@@ -89,13 +98,14 @@ class NHLBlocksWriteTest(unittest.TestCase):
                 assert table == 'prop_hunter_player_gamelogs'
                 return self
 
-            def upsert(self, rows, on_conflict, returning):
+            def upsert(self, rows, on_conflict, returning, ignore_duplicates):
                 assert on_conflict == 'sport,league,season,game_id,normalized_name'
                 assert returning == 'minimal'
+                assert ignore_duplicates is True
                 assert all(set(r) == set(rows[0]) for r in rows)
                 batch_shapes.append(set(rows[0]))
                 for row in rows:
-                    stored[row['game_id']].update(row)
+                    stored.setdefault(row['game_id'], row)
                 return self
 
             def execute(self):
@@ -103,7 +113,7 @@ class NHLBlocksWriteTest(unittest.TestCase):
 
         with patch.object(collector,'pending_players',return_value=['Test Skater']), \
              patch.object(collector,'active_roster_players',return_value=[]), \
-             patch.object(collector,'player_id',return_value=123), \
+             patch.object(collector,'player_id',return_value=8476461), \
              patch.object(collector,'http_json',return_value=data), \
              patch.object(collector,'safe_json_write'), \
              patch(utils_module + '.table_supabase_client',return_value=FakeDB()):
@@ -111,9 +121,10 @@ class NHLBlocksWriteTest(unittest.TestCase):
 
         self.assertEqual([stored[str(2026020400+i)]['toi'] for i in range(len(values))],
                          ['19:13']*7 + ['0:09','12:34'])
-        self.assertEqual(['toi' in keys for keys in batch_shapes], [False, True])
-        self.assertTrue(all(r['blocked_shots'] == 0 for r in stored.values()))
-        self.assertTrue(all(r['raw']['source_player_id'] == '123' for r in stored.values()))
+        self.assertEqual(['toi' in keys for keys in batch_shapes], [True])
+        self.assertTrue(all(r.get('blocked_shots') is None for r in list(stored.values())[:7]))
+        self.assertTrue(all(r['blocked_shots'] == 0 for r in list(stored.values())[7:]))
+        self.assertTrue(all(r['raw']['source_player_id'] == '8476461' for r in list(stored.values())[7:]))
 
 
 class NativeSearchIdentityTest(unittest.TestCase):
@@ -277,6 +288,98 @@ class OfficialBoxscoreBlocksTest(unittest.TestCase):
         with patch.object(collector, 'http_json', return_value=None) as get:
             self.assertEqual(collector.enrich_missing_blocks(fresh, max_games=5), 0)
             self.assertEqual(get.call_count, 3)
+
+
+class NativeLiveProducerTest(unittest.TestCase):
+    def test_actual_main_only_persists_native_positive_appearance(self):
+        valid={"gameId":2026020547,"gameDate":"2026-12-16","teamAbbrev":"PHI",
+               "opponentAbbrev":"NYR","toi":"00:12","goals":0,"assists":0,"shots":0,
+               "powerPlayPoints":0,"blockedShots":0}
+        invalid=[
+            {"gameId":"bad"},{"gameDate":"2026-12-16T00:00Z"},
+            {"gameDate":"2026-12-30"},{"gameId":2026020548,"gameDate":"2026-01-01"},
+            {"teamAbbrev":"PHI","opponentAbbrev":"PHI"},{"toi":"00:00"},{"toi":None},
+            {"playerId":8476462},{"source_player_id":None},{"didNotPlay":True},
+            {"gameState":"LIVE"},{"seasonId":20252026},{"source_game_id":2026020548},
+            {"opponent":"BOS"},{"game_date":"2026-12-15"},
+        ]
+        for changes in invalid:
+            feed={"playerId":8476461,"gameLog":[valid | changes]}
+            with patch.object(collector,"pending_players",return_value=["Test Skater"]), \
+                 patch.object(collector,"active_roster_players",return_value=[]), \
+                 patch.object(collector,"player_id",return_value=8476461), \
+                 patch.object(collector,"http_json",return_value=feed) as get, \
+                 patch.object(collector,"datetime",NHLClock), \
+                 patch.object(collector,"safe_json_write"),patch.object(collector,"upsert_rows") as write:
+                collector.main()
+            self.assertEqual(get.call_count,1)
+            write.assert_not_called()
+        feed={"playerId":8476461,"gameLog":[valid]}
+        with patch.object(collector,"pending_players",return_value=["Test Skater"]), \
+             patch.object(collector,"active_roster_players",return_value=[]), \
+             patch.object(collector,"player_id",return_value=8476461), \
+             patch.object(collector,"http_json",return_value=feed) as get, \
+             patch.object(collector,"safe_json_write"),patch.object(collector,"upsert_rows") as write:
+            collector.main()
+        self.assertEqual(get.call_count,1)
+        row=write.call_args.args[1][0]
+        self.assertTrue(write.call_args.kwargs["insert_only"])
+        self.assertEqual(row["raw"]["source_player_id"],"8476461")
+        self.assertEqual(row["game_id"],row["source_game_id"])
+        self.assertEqual((row["toi"],row["blocked_shots"],row["power_play_points"]),("00:12",0,0))
+        with patch.object(collector,"player_id",return_value=8476461), patch.object(
+            collector,"http_json",return_value=feed | {"playerId":8476462}):
+            self.assertEqual(collector.logs_for("Test Skater"),[])
+        with patch.object(collector,"player_id",return_value=8476461), patch.object(
+            collector,"http_json",return_value=feed | {"seasonId":20252026}):
+            self.assertEqual(collector.logs_for("Test Skater"),[])
+
+    def test_conflicting_duplicates_and_malformed_stats_stay_unknown(self):
+        valid={"gameId":2026020547,"gameDate":"2026-12-16","teamAbbrev":"PHI",
+               "opponentAbbrev":"NYR","toi":"16:21","goals":0,"assists":0,
+               "powerPlayPoints":"1e2","blockedShots":"0%"}
+        with patch.object(collector,"player_id",return_value=8476461),patch.object(
+            collector,"http_json",return_value={"gameLog":[valid]}
+        ):
+            row=collector.logs_for("Test Skater")[0]
+        self.assertIsNone(row["blocked_shots"])
+        self.assertIsNone(row["power_play_points"])
+        for duplicate in (valid | {"blockedShots":3}, valid | {"toi":"00:00"},
+                          valid | {"gameId":2026020548}):
+            for rows in ([valid,duplicate],[duplicate,valid]):
+                with patch.object(collector,"player_id",return_value=8476461),patch.object(
+                    collector,"http_json",return_value={"gameLog":rows}
+                ):
+                    self.assertEqual(collector.logs_for("Test Skater"),[])
+
+    def test_ppp_from_existing_boxscore_only_no_added_calls_or_derived_counts(self):
+        fixture=OfficialBoxscoreBlocksTest()
+        row=fixture.row()
+        second=fixture.row("8482109","NYR","PHI",blocked_shots=4,power_play_points=None)
+        unrelated=fixture.row(game_id="2026020548",blocked_shots=4,power_play_points=None)
+        box=fixture.box()
+        box["playerByGameStats"]["homeTeam"]["forwards"][0]["powerPlayPoints"]=0
+        box["playerByGameStats"]["awayTeam"]["forwards"][0]["powerPlayPoints"]=2
+        with patch.object(collector,"http_json",return_value=box) as get:
+            self.assertEqual(collector.enrich_missing_blocks([row,second,unrelated]),1)
+        get.assert_called_once()
+        self.assertEqual((row["blocked_shots"],row["power_play_points"]),(3,0))
+        self.assertEqual((second["blocked_shots"],second["power_play_points"]),(4,2))
+        self.assertIsNone(unrelated["power_play_points"])
+        self.assertEqual(row["raw"]["nhl_boxscore_ppp"]["player_id"],"8476461")
+        for bad in (None,False,"0",1.5,-1):
+            row=fixture.row()
+            box=fixture.box()
+            player=box["playerByGameStats"]["homeTeam"]["forwards"][0]
+            player["powerPlayPoints"]=bad
+            player["powerPlayGoals"]=1
+            collector.enrich_missing_blocks([row],get_json=lambda *a,**k:box)
+            self.assertIsNone(row.get("power_play_points"))
+        row=fixture.row(raw={"source_player_id":"8476461","opponentAbbrev":"BOS"})
+        self.assertIsNone(collector._boxscore_blocks(row, fixture.box()))
+        with patch.object(collector,"http_json") as get:
+            self.assertEqual(collector.enrich_missing_blocks([row]),0)
+        get.assert_not_called()
 
 
 if __name__=='__main__':
