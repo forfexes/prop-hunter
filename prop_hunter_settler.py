@@ -145,6 +145,21 @@ def stat_value(gl: Dict[str, Any], stat: str) -> Any:
         # Source-aware exact component; a stored direct column is not evidence by itself.
         from prop_hunter_td_parse import row_value
         return row_value(gl, stat)
+    if stat in {"double_double", "triple_double"}:
+        # Cached booleans from older collectors may be derived from partial boxes.
+        # Require observed counts; absence or malformed values must not assert a loss.
+        vals = []
+        for key in ("points", "rebounds", "assists", "blocks", "steals"):
+            raw_value = gl.get(key)
+            valid_type = (isinstance(raw_value, (int, float)) and not isinstance(raw_value, bool)
+                          or isinstance(raw_value, str) and re.fullmatch(r"[0-9]+(?:\.0+)?", raw_value.strip()))
+            value = to_float(raw_value) if valid_type else None
+            vals.append(value if value is not None and math.isfinite(value)
+                        and value >= 0 and float(value).is_integer() else None)
+        needed = 2 if stat == "double_double" else 3
+        if sum(v is not None and v >= 10 for v in vals) >= needed:
+            return True
+        return False if all(v is not None for v in vals) else None
     if stat in gl and gl.get(stat) is not None:
         return gl.get(stat)
     if stat == "hits_runs_rbis":
@@ -167,11 +182,6 @@ def stat_value(gl: Dict[str, Any], stat: str) -> Any:
     if stat == "ra":
         vals = [to_float(gl.get(x)) for x in ("rebounds", "assists")]
         return sum(vals) if all(v is not None for v in vals) else None
-    if stat in {"double_double", "triple_double"}:
-        vals = [to_float(gl.get(x)) for x in ("points", "rebounds", "assists", "blocks", "steals")]
-        vals = [v for v in vals if v is not None]
-        needed = 2 if stat == "double_double" else 3
-        return bool(sum(1 for v in vals if v >= 10) >= needed) if vals else None
     if stat == "pitcher_outs":
         inn = to_float(gl.get("pitcher_innings"))
         if inn is None:

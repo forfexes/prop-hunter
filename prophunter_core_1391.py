@@ -1181,6 +1181,19 @@ def enrich_gamelogs_fairprob(props: list) -> list:
     """
     c = _sb_read()
     if c is None or not props: return props
+    class GamelogQuotaExhausted(RuntimeError):
+        pass
+
+    def abort_on_quota(exc):
+        """402/quota is permanent for this run; never fan out to per-player reads."""
+        if isinstance(exc, GamelogQuotaExhausted):
+            raise exc
+        response = getattr(exc, "response", None)
+        statuses = (getattr(exc, "status_code", None), getattr(exc, "status", None),
+                    getattr(exc, "code", None), getattr(response, "status_code", None))
+        if any(str(status) == "402" for status in statuses) or "exceed_egress_quota" in str(exc).lower():
+            raise GamelogQuotaExhausted("Supabase gamelog quota exhausted (HTTP 402)") from exc
+
     # Kombi-/Nicht-unterstützte Märkte: keine eigene DB-Spalte → nicht anreichern.
     SKIP_MARKETS = ("total hits, runs", "hits runs and rbi", "hits, runs and rbi",
                     "race to", "most hits", "lead after", "both teams", "team total",
@@ -1333,14 +1346,15 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                     nk = row.get("normalized_name")
                     if nk:
                         _prefetched_rows.setdefault(nk, []).append(row)
-            except Exception:
-                pass
+            except Exception as exc:
+                abort_on_quota(exc)
         for nk, rows0 in _prefetched_rows.items():
             rows0.sort(key=lambda r: str(r.get("game_date") or ""), reverse=True)
             _prefetched_rows[nk] = rows0
         if _prefetched_rows:
             log.info("Gamelog prefetch: %d players in batch", len(_prefetched_rows))
-    except Exception:
+    except Exception as exc:
+        abort_on_quota(exc)
         _prefetched_rows = {}
 
     # Kombi-Stats die aus Basisspalten berechnet werden müssen (keine eigene DB-Spalte)
@@ -1390,7 +1404,8 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                                .not_.is_("game_date", "null").order("game_date", desc=True)
                                .limit(100).execute())
                         _binary_full_rows[binary_key] = list(res.data or [])
-                    except Exception:
+                    except Exception as exc:
+                        abort_on_quota(exc)
                         _binary_full_rows[binary_key] = None
                 full_rows = _binary_full_rows.get(binary_key)
                 if full_rows is not None:
@@ -1578,7 +1593,9 @@ def enrich_gamelogs_fairprob(props: list) -> list:
             extra = f"Form L5 {feats['recent_form']['l5']['hits']}/{feats['recent_form']['l5']['n']} · L{n}{prev_tag} avg {avg:.1f}, {int(empirical_hits/n*100)}% {side_label}"
             p.enrichment = ((getattr(p, "enrichment", "") or "") + " | " + extra)[:240]
             boosted += 1
-        except Exception: continue
+        except Exception as exc:
+            abort_on_quota(exc)
+            continue
     if boosted: log.info("Gamelog fair_prob (Supabase DB): %d props", boosted)
     return props
 
