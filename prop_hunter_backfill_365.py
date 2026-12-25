@@ -205,7 +205,7 @@ def nfl():
 
 def _nhl_backfill_rows(game, week_date, box):
     """Exact official fixture and played athlete evidence; absent counts stay NULL."""
-    from prop_hunter_results_nhl import observed_count, observed_toi, goalie_saves, hockey_points
+    from prop_hunter_results_nhl import observed_count, observed_toi, toi_minutes, _matching_minutes, goalie_saves, hockey_points
     if not isinstance(game, dict) or not isinstance(box, dict):
         return []
     gid = _nhl_native_id(game.get("id"), 10)
@@ -269,7 +269,9 @@ def _nhl_backfill_rows(game, week_date, box):
                 # Check duplicate official identities even if one row lacks TOI.
                 names.setdefault(normalized,set()).add(pid)
                 toi=observed_toi(p.get("toi"))
-                if toi is None:
+                minutes=toi_minutes(toi)
+                if (minutes is None or ("minutes" in p and p["minutes"] is not None
+                                       and not _matching_minutes(p["minutes"], minutes))):
                     conflicts.add(pid)
                     continue
                 skater=bucket != "goalies"
@@ -293,7 +295,7 @@ def _nhl_backfill_rows(game, week_date, box):
                      "goalie_saves":saves,
                      "blocked_shots":measured["blockedShots"] if skater else None,
                      "power_play_points":measured["powerPlayPoints"] if skater else None,
-                     "toi":toi,"raw":{"player_id":pid,"source_player_id":pid,"playerId":p["playerId"],"official_player_name":name,
+                     "toi":toi,"minutes":minutes,"raw":{"player_id":pid,"source_player_id":pid,"playerId":p["playerId"],"official_player_name":name,
                                       "game_id":gid,"game_date":gd,"team":tab,"opponent":opp,
                                       "gameId":box["id"],"gameDate":box["gameDate"],"teamAbbrev":tab,
                                       "bucket":bucket,"toi":toi,"backfill_days":DAYS,**cells}}

@@ -79,7 +79,7 @@ for raw, expected in [({'shotsAgainst':26,'goalsAgainst':1},25),
     assert goalie_saves(raw) == expected
     assert stat_value({'league':'NHL','source':'nhl_official_api','raw':raw}, 'goalie_saves') == expected
 assert stat_value({'league':'NBA','source':'nhl_official_api','raw':{'shotsAgainst':26,'goalsAgainst':1}},'goalie_saves') is None
-with patch('prop_hunter_results_nhl.player_id', return_value=1), patch('prop_hunter_results_nhl.http_json', return_value={'gameLog':[{'gameId':2026020196,'gameDate':'2026-10-27','shotsAgainst':26,'goalsAgainst':1}]}):
+with patch('prop_hunter_results_nhl.player_id', return_value=8476461), patch('prop_hunter_results_nhl.http_json', return_value={'gameLog':[{'gameId':2026020196,'gameDate':'2026-10-27','teamAbbrev':'VGK','opponentAbbrev':'LAK','toi':'60:00','shotsAgainst':26,'goalsAgainst':1}]}):
     assert logs_for('Adin Hill')[0]['goalie_saves'] == 25
 print('OFFICIAL NHL GOALIE SAVES TEST PASSED')
 
