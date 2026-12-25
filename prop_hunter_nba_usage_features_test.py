@@ -46,3 +46,43 @@ assert unique_nba_player_ids([
     {"full_name": "  shared name ", "id": 3},
 ]) == {"nikola jokić": 1}
 print("NBA USAGE CANONICAL FEATURE BRIDGE PASSED")
+
+# Actual live entrypoint, not just a helper: stale source-wide mirror is never
+# attached even if the target has a complete recent (14-day) player window.
+from types import SimpleNamespace
+from unittest.mock import patch
+from prop_hunter_nba_live_context import attach_verified_nba_context
+from prop_hunter_nba_usage_features import current_mirror_usage, OFFICIAL_SOURCE
+
+today = date(2026, 12, 25)
+old = {123: {**row, "latest_game_date": "2026-12-20", "l10_observed": 10}}
+assert current_mirror_usage(old, today=today) == {}
+fake = {**old, 456: {**row, "nba_player_id": 456, "latest_game_date": "2027-01-01"}}
+assert current_mirror_usage(fake, today=today) == {}
+fake = {**old, 456: {**row, "nba_player_id": 123, "latest_game_date": "2026-12-23"}}
+assert current_mirror_usage(fake, today=today) == {}
+fake = {**old, 456: {"nba_player_id": 456, "latest_game_date": "2026-12-23",
+                    "l5_observed": 5, "usage_l5": False}}
+assert current_mirror_usage(fake, today=today) == {}
+fresh = {**old, 456: {**row, "nba_player_id": 456, "latest_game_date": "2026-12-21"}}
+assert current_mirror_usage(fresh, today=today)[123]["usage_l15"] == 26.1
+def live(features, official, mirror):
+    p = SimpleNamespace(sport="NBA", player="Not A Known NBA Player", features=features)
+    with patch("prop_hunter_nba_live_context.load_nba_usage_form",
+               side_effect=[official, mirror]) as loader:
+        attach_verified_nba_context([p], cache_path="/nonexistent-usage-proof-test.json",
+                                    sb_client=object(), now=today)
+        assert loader.call_count == 2
+    return p.features
+old_fields = {"official_nba_player_id": 123, "nba_usage_l5": 20,
+              "nba_usage_l5_source": MIRROR_SOURCE, "points_avg": 24}
+assert live(old_fields, {}, old) == {"official_nba_player_id": 123, "points_avg": 24}
+assert live({"official_nba_player_id":123}, d, old)["nba_usage_l5_source"] == OFFICIAL_SOURCE
+official_existing = {"official_nba_player_id":123, "nba_usage_l5": 27.7,
+                     "nba_usage_l5_source": OFFICIAL_SOURCE}
+assert live(official_existing, {}, old)["nba_usage_l5"] == 27.7
+valid = live(official_existing, {}, fresh)
+assert valid["nba_usage_l5"] == 27.7
+assert valid["nba_usage_l15_source"] == MIRROR_SOURCE
+assert live({"nba_usage_l5": 20, "nba_usage_l5_source": MIRROR_SOURCE}, {}, old) == {}
+print("NBA USAGE LIVE SOURCE FRESHNESS PASSED")
