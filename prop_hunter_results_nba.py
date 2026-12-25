@@ -236,6 +236,18 @@ def espn_summary_players(game_id, wanted):
         fixture_home_away = {}
     fixture_final = ((competition.get("status") or {}).get("type") or {}).get("completed") is True
     game_date = official_gameday(start_time)
+    # Count original native identities before dropping unplayed/unobserved rows;
+    # the same-name ambiguity must survive normalized-name storage deduplication.
+    fixture_name_ids = {}
+    for team_box in ((data.get("boxscore") or {}).get("players") or []):
+        for stat_group in team_box.get("statistics") or []:
+            for entry in stat_group.get("athletes") or []:
+                athlete_info = entry.get("athlete") or {}
+                athlete_name = norm_name(athlete_info.get("displayName") or athlete_info.get("shortName"))
+                native_id = str(athlete_info.get("id") or "")
+                if athlete_name:
+                    fixture_name_ids.setdefault(athlete_name, set()).add(
+                        native_id if native_id.isdigit() and int(native_id) > 0 else None)
     for tb in ((data.get("boxscore") or {}).get("players") or []):
         team = ((tb.get("team") or {}).get("displayName") or (tb.get("team") or {}).get("abbreviation"))
         for group in tb.get("statistics") or []:
@@ -261,7 +273,10 @@ def espn_summary_players(game_id, wanted):
                     "double_double": observed["double_double"],
                     "triple_double": observed["triple_double"],
                     "raw": {"stat_map": sm, "athlete": info, "start_time_utc": start_time, "fixture_teams": fixture_teams,
-                            "fixture_home_away": fixture_home_away, "fixture_final": fixture_final},
+                            "fixture_home_away": fixture_home_away, "fixture_final": fixture_final,
+                            "fixture_athlete_name_unique": bool(
+                                len(fixture_name_ids.get(norm_name(name), set())) == 1
+                                and None not in fixture_name_ids.get(norm_name(name), set()))},
                 })
     return rows
 
