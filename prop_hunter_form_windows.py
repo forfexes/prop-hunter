@@ -121,6 +121,121 @@ def select_prev_season_rows(rows,league,reference=None,limit=15):
     return out[:limit]
 
 
+AHL_STAT_CELLS = {
+    "goals": "goals", "assists_hockey": "assists",
+    "hockey_points": "points", "shots_on_goal": "shots",
+}
+
+
+def _ahl_native_id(value):
+    return str(value) if type(value) in (str, int) and re.fullmatch(r"[1-9][0-9]*", str(value)) else None
+
+
+def _ahl_identity(row):
+    raw = row.get("raw")
+    if row.get("source") != "ahl_hockeytech_profile" or not isinstance(raw, dict):
+        return None
+    game = _ahl_native_id(row.get("game_id"))
+    pid = _ahl_native_id(raw.get("player_id"))
+    day = row.get("game_date")
+    label = raw.get("game")
+    try:
+        if not isinstance(day, str) or date.fromisoformat(day).isoformat() != day:
+            return None
+    except ValueError:
+        return None
+    teams = re.fullmatch(r"([A-Z]{2,4}) @ ([A-Z]{2,4})", label) if isinstance(label, str) else None
+    if (not game or not pid or _ahl_native_id(row.get("source_game_id")) != game
+            or not teams or teams[1] == teams[2]):
+        return None
+    if "game_id" in raw and _ahl_native_id(raw["game_id"]) != game:
+        return None
+    if "game_date" in raw and raw["game_date"] != day:
+        return None
+    if "player_id" in row and row["player_id"] is not None and _ahl_native_id(row["player_id"]) != pid:
+        return None
+    return pid, game
+
+
+def _ahl_raw_count(value):
+    return int(value) if type(value) in (int, str) and re.fullmatch(r"[0-9]+", str(value)) else None
+
+
+def _ahl_normalized_count(value):
+    # PostgreSQL/JSON numeric columns may be returned as integral floats.
+    if type(value) is float and value >= 0 and value.is_integer():
+        return int(value)
+    return _ahl_raw_count(value)
+
+
+def ahl_measured_value(row, stat):
+    """Only read the original HockeyTech cell or documented legacy SOG.
+
+    Old G/A/P columns were zero-filled or calculated on ingestion. Old SOG
+    alone was parsed without a default; a valid native player-game identity
+    plus an explicit integral normalized SOG can preserve that observation.
+    """
+    if stat not in AHL_STAT_CELLS or not _ahl_identity(row):
+        return None
+    raw = row["raw"]
+    value = _ahl_normalized_count(row.get(stat))
+    if value is None:
+        return None
+    if "source_stat_cells" not in raw:
+        return value if stat == "shots_on_goal" else None
+    cells = raw["source_stat_cells"]
+    if (not isinstance(cells, dict) or raw.get("game_date") != row["game_date"]
+            or _ahl_native_id(raw.get("game_id")) != _ahl_native_id(row["game_id"])):
+        return None
+    goals, assists, points = (_ahl_raw_count(cells.get(k)) for k in ("goals", "assists", "points"))
+    if stat != "shots_on_goal" and (
+            (goals is not None and points is not None and goals > points)
+            or (assists is not None and points is not None and assists > points)
+            or (None not in (goals, assists, points) and goals + assists != points)):
+        return None
+    observed = _ahl_raw_count(cells.get(AHL_STAT_CELLS[stat]))
+    return value if observed == value else None
+
+
+def ahl_native_window(rows, reference=None, limit=15, *, historical=False):
+    """Bounded native appearance slots, newest first; unknown stats stay slots.
+
+    Same-day fixture order cannot be proved by a numeric ID. Fail closed on
+    multiple native athletes, conflicting duplicates, or unknown identity.
+    No previous-season padding is enabled for AHL live props.
+    """
+    ref = reference_date(reference)
+    # Use the earliest North American calendar date for a timestamp, avoiding
+    # same-day result leakage around UTC boundaries.
+    try:
+        stamp = reference if isinstance(reference, datetime) else datetime.fromisoformat(str(reference).replace("Z", "+00:00"))
+        if stamp.tzinfo is not None:
+            ref = stamp.astimezone(ZoneInfo("America/Los_Angeles")).date()
+    except (ValueError, TypeError):
+        pass
+    floor = season_floor("AHL", ref)
+    selected = []
+    for row in rows or []:
+        if str(row.get("league") or "").upper() != "AHL":
+            continue
+        try:
+            day = date.fromisoformat(row.get("game_date"))
+        except (TypeError, ValueError):
+            return []
+        if day >= ref or (not historical and day < floor):
+            continue
+        if not _ahl_identity(row):
+            return []
+        selected.append(row)
+    selected = dedupe_ahl_hockeytech_rows(selected)
+    identities = [_ahl_identity(row) for row in selected]
+    if (len({x[0] for x in identities}) > 1
+            or len({x[1] for x in identities}) != len(identities)
+            or len({row["game_date"] for row in selected}) != len(selected)):
+        return []
+    return sorted(selected, key=lambda row: row["game_date"], reverse=True)[:limit]
+
+
 def _nfl_td_identity(row):
     """Provider-native identity only; do not join ESPN and nflverse by name."""
     raw = row.get("raw") if isinstance(row.get("raw"), dict) else {}

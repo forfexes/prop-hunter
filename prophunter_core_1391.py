@@ -1376,7 +1376,7 @@ def enrich_gamelogs_fairprob(props: list) -> list:
             if point is None and stat not in ("double_double", "triple_double"):
                 continue
             sport_label = (getattr(p, "sport", "") or "").upper()
-            if sport_label == "NHL":
+            if sport_label in {"NHL", "AHL"}:
                 if stat == "points":
                     stat = "hockey_points"
                 elif stat == "assists":
@@ -1423,6 +1423,10 @@ def enrich_gamelogs_fairprob(props: list) -> list:
             strict_mlb_pa = sport_label == "MLB" and stat in PA_STATS
             if strict_mlb_pa:
                 fast_rows = batting_window(rows0, reference, stat)
+            strict_ahl = sport_label == "AHL"
+            if strict_ahl:
+                from prop_hunter_form_windows import ahl_native_window, ahl_measured_value
+                fast_rows = ahl_native_window(rows0, reference)
             n_current = len(fast_rows)
             prev_used = 0
             # Thin early-season sample: pad (never replace) with the previous
@@ -1438,7 +1442,16 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                 fast_rows, confirmed_current, confirmed_previous = nfl_td_form_window(rows0, reference, stat)
                 n_current, prev_used = len(confirmed_current), len(confirmed_previous)
             feats = dict(getattr(p, "features", None) or {})
+            if strict_ahl:
+                # Do not let historical evidence survive a new unproven window.
+                for stale in list(feats):
+                    if stale.startswith("gamelog_") or stale in {"recent_form", "monte_carlo_prob", "monte_carlo_n"}:
+                        feats.pop(stale, None)
             feats.update(form_context(rows0, sport_label, reference))
+            if strict_ahl:
+                feats.update(form_games_available=n_current,
+                             form_first_game_date=fast_rows[-1]["game_date"] if fast_rows else None,
+                             form_last_game_date=fast_rows[0]["game_date"] if fast_rows else None)
             if strict_nfl_td:
                 feats.update(form_games_available=n_current,
                              form_first_game_date=confirmed_current[-1]["game_date"] if confirmed_current else None,
@@ -1448,11 +1461,15 @@ def enrich_gamelogs_fairprob(props: list) -> list:
             feats.pop("nba_binary_l15_game_ids", None)
             feats.pop("nba_binary_l15_market", None)
             p.features = feats
-            if binary or strict_nfl_td or strict_mlb_pa or cache_k not in _GAMELOG_CACHE:
+            if binary or strict_nfl_td or strict_mlb_pa or strict_ahl or cache_k not in _GAMELOG_CACHE:
                 # New duplicate/identity conflicts must not reuse a previously full TD window.
                 vals0 = []
                 for row in fast_rows:
-                    if stat in COMBO_STATS:
+                    if strict_ahl:
+                        value = ahl_measured_value(row, stat)
+                        if value is not None:
+                            vals0.append(value)
+                    elif stat in COMBO_STATS:
                         parts = [row.get(col) for col in COMBO_STATS[stat]]
                         if all(x is not None for x in parts):
                             vals0.append(sum(float(x) for x in parts))
@@ -1497,7 +1514,7 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                 _GAMELOG_CACHE[cache_k] = vals0
             vals = _GAMELOG_CACHE[cache_k]
             n = len(vals)
-            if n < 6 or n_current < 3 or (strict_mlb_pa and n < 15):
+            if n < 6 or n_current < 3 or ((strict_mlb_pa or strict_ahl) and n < 15):
                 feats = dict(getattr(p, "features", None) or {})
                 feats["gamelog_n"] = n
                 feats["gamelog_l15_n"] = n
@@ -1509,7 +1526,8 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                                   "monte_carlo_n", "recent_form", "gamelog_dd_rate"):
                     feats.pop(stale_key, None)
                 feats["gamelog_prob_rejected"] = True
-                feats["gamelog_skip_reason"] = ("mlb_batting_opportunity_l15_incomplete" if strict_mlb_pa
+                feats["gamelog_skip_reason"] = ("ahl_measured_l15_incomplete" if strict_ahl else
+                                                 "mlb_batting_opportunity_l15_incomplete" if strict_mlb_pa
                                                 else "fewer_than_3_current_or_6_total_games")
                 p.features = feats
                 # An unpaired bookmaker quote is not a no-vig fair probability.
