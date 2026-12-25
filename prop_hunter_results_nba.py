@@ -8,7 +8,8 @@ Never sweeps the complete NBA player list.
 from __future__ import annotations
 
 import os
-from prop_hunter_basketball_boxscore import official_gameday, observed_stats
+import math
+from prop_hunter_basketball_boxscore import official_gameday, observed_stats, measured_count
 import re
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List
@@ -56,7 +57,20 @@ def _pick_date(row):
         d = _date_only(v)
         if d:
             return d
-    return datetime.now(timezone.utc).date()
+    return None
+
+def _quoted_start(row):
+    raw = row.get('raw') if isinstance(row.get('raw'), dict) else {}
+    value = row.get('commence_time') or raw.get('commence_time')
+    try:
+        parsed = datetime.fromisoformat(str(value).replace('Z', '+00:00'))
+        return parsed.astimezone(timezone.utc) if parsed.tzinfo else None
+    except (TypeError, ValueError):
+        return None
+
+def _native_id(value):
+    text = str(value or '')
+    return text if text.isascii() and text.isdigit() and int(text) > 0 else None
 
 def _game_text(row):
     raw = row.get("raw") if isinstance(row.get("raw"), dict) else {}
@@ -146,12 +160,10 @@ def nba_api_player_logs(players=None, season=None, last_n=20):
     return rows
 
 def _made(v):
-    if v in (None, "", "--"):
-        return None
-    s = str(v).strip()
-    if re.fullmatch(r"\d+(?:\.\d+)?[-/]\d+(?:\.\d+)?", s):
-        s = re.split(r"[-/]", s, 1)[0]
-    return to_float(s)
+    if isinstance(v, str) and re.fullmatch(r"[0-9]+[-/][0-9]+", v.strip()):
+        made, attempted = map(int, re.split(r"[-/]", v.strip(), maxsplit=1))
+        return made if made <= attempted else None
+    return measured_count(v)
 
 def espn_scoreboard(ymd):
     url = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
@@ -159,9 +171,7 @@ def espn_scoreboard(ymd):
 
 def _event_final(ev):
     typ = (ev.get("status") or {}).get("type") or {}
-    if typ.get("completed") is True:
-        return True
-    return typ.get("completed") is not False and str(typ.get("state") or "").lower() == "post"
+    return typ.get("completed") is True and str(typ.get("state") or "post").lower() == "post"
 
 
 def _event_team_names(ev):
@@ -174,7 +184,58 @@ def _event_team_names(ev):
                 out.append(str(t[k]).lower())
     return out
 
+def _ordered_teams(competition):
+    """Two distinct official teams, each assigned its explicit home/away role."""
+    result = {}
+    for comp in competition.get("competitors") or []:
+        if not isinstance(comp, dict):
+            return None
+        role, team = comp.get("homeAway"), comp.get("team") or {}
+        names = sorted({norm_name(team.get(k)) for k in
+                        ("displayName", "shortDisplayName", "name", "abbreviation")
+                        if team.get(k)})
+        native = _native_id(team.get("id"))
+        if (role not in ("away", "home") or role in result or not names
+                or (team.get("id") is not None and native is None)):
+            return None
+        result[role] = {"id": native, "names": names}
+    if set(result) != {"away", "home"}:
+        return None
+    a, h = result["away"], result["home"]
+    if (a["id"] and a["id"] == h["id"]) or set(a["names"]) & set(h["names"]):
+        return None
+    return result
+
+
+def _same_ordered_teams(a, b):
+    if not a or not b:
+        return False
+    for role in ("away", "home"):
+        x, y = a[role], b[role]
+        if x["id"] and y["id"] and x["id"] != y["id"]:
+            return False
+        # Native ID equality cannot rescue a contradictory name/team role.
+        if not set(x["names"]) & set(y["names"]):
+            return False
+    return True
+
+
 def _event_matches(ev, pick):
+    wanted_start = _quoted_start(pick)
+    if wanted_start:
+        try:
+            actual_start = datetime.fromisoformat(str(ev.get("date")).replace("Z", "+00:00"))
+            if actual_start.tzinfo is None:
+                return False
+            if abs((actual_start - wanted_start).total_seconds()) > 900:
+                # Reuse only the existing reviewed historical settlement
+                # crosswalk; never broaden the normal 15-minute tolerance.
+                from prop_hunter_settler import _explicit_nba_fixture_id
+                if (_explicit_nba_fixture_id(pick) != _native_id(ev.get("id"))
+                        or actual_start != datetime.fromisoformat("2026-12-17T02:47:00+00:00")):
+                    return False
+        except (TypeError, ValueError):
+            return False
     game = _game_text(pick)
     if not game:
         return False
@@ -213,7 +274,14 @@ def espn_summary_players(game_id, wanted):
     data, result_source = _espn_game_payload(game_id)
     wanted_n = {norm_name(x) for x in wanted if x}
     rows = []
-    competition = ((data.get("header") or {}).get("competitions") or [{}])[0]
+    header = data.get("header") or {}
+    competition = (header.get("competitions") or [{}])[0]
+    native = _native_id(game_id)
+    ids = [obj.get("id") for obj in (header, competition) if obj.get("id") is not None]
+    if not native or not ids or any(_native_id(value) != native for value in ids):
+        return []
+    if not _event_final(competition):
+        return []
     start_time = competition.get("date")
     # Keep official matchup evidence with the observed boxscore, not the quote.
     fixture_teams = []
@@ -234,8 +302,15 @@ def espn_summary_players(game_id, wanted):
         fixture_teams = []
     if fixture_role_conflict or set(fixture_home_away) != {"home", "away"} or len(fixture_teams) != 2:
         fixture_home_away = {}
-    fixture_final = ((competition.get("status") or {}).get("type") or {}).get("completed") is True
+    if not fixture_home_away:
+        return []
+    fixture_identity = _ordered_teams(competition)
+    if not fixture_identity:
+        return []
+    fixture_final = True
     game_date = official_gameday(start_time)
+    if not game_date or not _quoted_start({"commence_time": start_time}):
+        return []
     # Count original native identities before dropping unplayed/unobserved rows;
     # the same-name ambiguity must survive normalized-name storage deduplication.
     fixture_name_ids = {}
@@ -249,7 +324,15 @@ def espn_summary_players(game_id, wanted):
                     fixture_name_ids.setdefault(athlete_name, set()).add(
                         native_id if native_id.isdigit() and int(native_id) > 0 else None)
     for tb in ((data.get("boxscore") or {}).get("players") or []):
-        team = ((tb.get("team") or {}).get("displayName") or (tb.get("team") or {}).get("abbreviation"))
+        team_info = tb.get("team") or {}
+        team = team_info.get("displayName") or team_info.get("abbreviation")
+        roles = [role for role, identity in fixture_identity.items()
+                 if team and norm_name(team) in identity["names"]]
+        box_team_id = _native_id(team_info.get("id"))
+        if (len(roles) != 1 or (team_info.get("id") is not None and not box_team_id)
+                or (box_team_id and fixture_identity[roles[0]]["id"]
+                    and box_team_id != fixture_identity[roles[0]]["id"])):
+            continue
         for group in tb.get("statistics") or []:
             labels = group.get("labels") or group.get("keys") or []
             for ath in group.get("athletes") or []:
@@ -257,8 +340,16 @@ def espn_summary_players(game_id, wanted):
                 name = info.get("displayName") or info.get("shortName")
                 if not name or (wanted_n and norm_name(name) not in wanted_n):
                     continue
+                athlete_id = _native_id(info.get("id"))
+                if (not athlete_id or fixture_name_ids.get(norm_name(name)) != {athlete_id}
+                        or not labels or len(labels) != len(ath.get("stats") or [])):
+                    continue
                 observed = observed_stats(group, ath)
-                if not observed or not game_date:
+                if not observed:
+                    continue
+                minutes = observed.get("minutes")
+                if (isinstance((observed.get("stat_map") or {}).get("MIN"), bool)
+                        or minutes is None or not math.isfinite(minutes) or minutes <= 0):
                     continue
                 sm = observed["stat_map"]
                 pts, reb, ast = (observed[k] for k in ("points", "rebounds", "assists"))
@@ -266,61 +357,142 @@ def espn_summary_players(game_id, wanted):
                     "sport": "BASKETBALL", "league": "NBA", "season": current_nba_season(), "source": result_source,
                     "source_game_id": str(game_id), "game_id": str(game_id), "game_date": game_date,
                     "player_name": name, "normalized_name": norm_name(name), "team": team,
-                    "minutes": to_float(sm.get("MIN")), "points": pts, "rebounds": reb, "assists": ast,
-                    "pra": observed["pra"], "ra": observed["ra"], "threes_made": _made(sm.get("3PM") or sm.get("3PT")),
+                    "minutes": minutes, "points": pts, "rebounds": reb, "assists": ast,
+                    "pra": observed["pra"], "ra": observed["ra"], "threes_made": _made(sm["3PM"] if "3PM" in sm else sm.get("3PT")),
                     "steals": observed["steals"], "blocks": observed["blocks"],
-                    "turnovers": to_float(sm.get("TO") or sm.get("TOV")),
+                    "turnovers": measured_count(sm["TO"] if "TO" in sm else sm.get("TOV")),
                     "double_double": observed["double_double"],
                     "triple_double": observed["triple_double"],
                     "raw": {"stat_map": sm, "athlete": info, "start_time_utc": start_time, "fixture_teams": fixture_teams,
-                            "fixture_home_away": fixture_home_away, "fixture_final": fixture_final,
+                            "fixture_home_away": fixture_home_away, "fixture_final": fixture_final, "fixture_event_id": native,
+                            "fixture_ordered_identity": fixture_identity, "boxscore_team_id": box_team_id,
+                            "boxscore_team_role": roles[0],
                             "fixture_athlete_name_unique": bool(
                                 len(fixture_name_ids.get(norm_name(name), set())) == 1
                                 and None not in fixture_name_ids.get(norm_name(name), set()))},
                 })
-    return rows
+    unique, conflict = {}, set()
+    for row in rows:
+        key = row["normalized_name"]
+        if key in unique and unique[key] != row:
+            conflict.add(key)
+        unique.setdefault(key, row)
+    return [row for key,row in unique.items() if key not in conflict]
 
 def espn_pending_logs(picks):
     by_date = {}
+    exact_dates = {}
+    today = datetime.now(timezone.utc).date()
     for p in picks:
-        d = _pick_date(p)
-        for dd in (d - timedelta(days=1), d, d + timedelta(days=1)):
-            by_date.setdefault(dd.strftime("%Y%m%d"), []).append(p)
-    max_dates = max(1, int(os.getenv("NBA_ESPN_MAX_DATES", "5")))
-    max_events = max(1, int(os.getenv("NBA_ESPN_MAX_EVENTS", "16")))
-    event_players = {}
+        start = _quoted_start(p)
+        dated_game = official_gameday(start.isoformat()) if start else None
+        d = datetime.fromisoformat(dated_game).date() if dated_game else _pick_date(p)
+        if d is None:
+            continue
+        # Exact kickoffs map to the actual US scoreboard day only.
+        # Older ambiguous rows retain the existing ± one-day lookup.
+        days = (d,) if start else (d - timedelta(days=1), d, d + timedelta(days=1))
+        for dd in days:
+            key = dd.strftime("%Y%m%d")
+            by_date.setdefault(key, []).append(p)
+            if start and today - timedelta(days=7) <= dd <= today:
+                exact_dates.setdefault(key, set()).add(
+                    (norm_name(p.get("player_name") or p.get("player")), str(start)))
+    max_dates = max(1, min(5, int(os.getenv("NBA_ESPN_MAX_DATES", "5"))))
+    max_events = max(1, min(16, int(os.getenv("NBA_ESPN_MAX_EVENTS", "16"))))
+    # At most two catch-up days prioritized, preserving historical rotation.
+    priority = sorted(exact_dates, key=lambda key: (len(exact_dates[key]), key),
+                      reverse=True)[:min(2, max_dates - 1)]
     from prop_hunter_scan_dates import select_scan_dates
-    for ymd, ps in select_scan_dates(by_date, max_dates, datetime.now(timezone.utc).date()):
+    rest = {key: rows for key, rows in by_date.items() if key not in priority}
+    chosen = [(key, by_date[key]) for key in priority]
+    chosen += select_scan_dates(rest, max_dates - len(priority), today)
+    event_players = {}
+    event_starts = {}
+    event_days = {}
+    event_teams = {}
+    rejected = set()
+    for ymd, ps in chosen:
         for ev in espn_scoreboard(ymd):
-            eid = str(ev.get("id") or "")
-            if not eid or not _event_final(ev):
+            eid = _native_id(ev.get("id"))
+            if not eid:
                 continue
+            board_start = _quoted_start({"commence_time": ev.get("date")})
+            comp = (ev.get("competitions") or [{}])[0]
+            board_teams = _ordered_teams(comp)
+            if (not _event_final(ev) or not board_start or not board_teams
+                    or official_gameday(board_start.isoformat()).replace("-", "") != ymd
+                    or (comp.get("id") is not None and _native_id(comp.get("id")) != eid)
+                    or ("status" in comp and not _event_final(comp))
+                    or ("date" in comp and _quoted_start({"commence_time": comp["date"]}) != board_start)):
+                rejected.add(eid)
+                continue
+            if eid in event_starts and (event_starts[eid] != board_start
+                    or not _same_ordered_teams(event_teams[eid], board_teams)):
+                rejected.add(eid)
+                continue
+            # Record ALL native event sightings, even those without a pending
+            # match, so an earlier or later contradictory duplicate poisons
+            # the entire ID instead of silently keeping the first result.
+            event_starts[eid] = board_start
+            event_teams.setdefault(eid, board_teams)
+            event_days.setdefault(eid, ymd)
             matched = [p for p in ps if _event_matches(ev, p)]
-            if not matched:
-                continue
-            event_players.setdefault(eid, set()).update(
-                str(p.get("player_name") or p.get("player") or "").strip() for p in matched
-            )
-            if len(event_players) >= max_events:
-                break
-        if len(event_players) >= max_events:
-            break
+            if matched:
+                event_players.setdefault(eid, set()).update(
+                    str(p.get("player_name") or p.get("player") or "").strip() for p in matched
+                )
+    for eid in rejected:
+        event_players.pop(eid, None)
+    # Reserve a bounded share of summary lookups for the rotated backlog.
+    # Within each group prioritize more actual pending names, then native ID.
+    fresh = sorted((eid for eid in event_players if event_days[eid] in priority),
+                   key=lambda eid: (-len(event_players[eid]), eid))
+    debt = sorted((eid for eid in event_players if event_days[eid] not in priority),
+                  key=lambda eid: (-len(event_players[eid]), eid))
+    reserve = min(len(debt), max(1, max_events // 4)) if max_events > 1 else 0
+    selected = fresh[:max_events - reserve]
+    selected += debt[:max_events - len(selected)]
+    selected += [eid for eid in fresh if eid not in selected][:max_events - len(selected)]
+    log(f"NBA recovery: scoreboard_dates={len(chosen)}/{max_dates} "
+        f"priority_dates={','.join(priority) or 'none'} "
+        f"summary_events={len(selected)}/{max_events} "
+        f"older_events={sum(eid in debt for eid in selected)}")
     rows = []
-    for eid, names in event_players.items():
-        rows.extend(espn_summary_players(eid, names))
+    for eid in selected:
+        names = event_players[eid]
+        for row in espn_summary_players(eid, names):
+            start = _quoted_start({"commence_time": (row.get("raw") or {}).get("start_time_utc")})
+            raw = row.get("raw") or {}
+            role = raw.get("boxscore_team_role")
+            board_team = event_teams[eid].get(role)
+            box_id = raw.get("boxscore_team_id")
+            if (start is not None and abs((start - event_starts[eid]).total_seconds()) <= 900
+                    and row.get("game_id") == row.get("source_game_id") == eid
+                    and board_team and norm_name(row.get("team")) in board_team["names"]
+                    and not (box_id and board_team["id"] and box_id != board_team["id"])
+                    and _same_ordered_teams(event_teams[eid], raw.get("fixture_ordered_identity"))):
+                rows.append(row)
     return rows
 
 def dedupe_player_date(rows):
     priority = {"nba_api": 3, "espn_summary": 2, "espn_cdn_boxscore": 1}
     best = {}
+    espn_ids = {}
+    conflicts = set()
     for r in rows:
         if not r.get("normalized_name") or not r.get("game_date"):
             continue
         k = (r.get("normalized_name"), r.get("game_date"))
+        if str(r.get("source") or "").startswith("espn"):
+            ids = espn_ids.setdefault(k, set())
+            ids.add(r.get("game_id"))
+            if len(ids) > 1:
+                conflicts.add(k)
         cur = best.get(k)
         if cur is None or priority.get(r.get("source"), 0) > priority.get(cur.get("source"), 0):
             best[k] = r
-    return list(best.values())
+    return [row for key,row in best.items() if key not in conflicts]
 
 def main():
     picks = pending_picks(limit=int(os.getenv("NBA_PICK_SCAN_LIMIT", "5000")))

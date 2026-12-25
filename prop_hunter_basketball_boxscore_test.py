@@ -26,17 +26,20 @@ def main():
     assert official_gameday('2026-08-11') == '2026-08-11'
     assert official_gameday('2026-08-12T02:00:00') is None
     labels = ['MIN', 'PTS', 'REB', 'AST', '3PT', 'STL', 'BLK', 'TO']
-    played = {'athlete': {'displayName': 'Observed Player'}, 'didNotPlay': False,
+    played = {'athlete': {'displayName': 'Observed Player', 'id':'123'}, 'didNotPlay': False,
               'stats': ['27', '11', '7', '2', '2-4', '3', '3', '1']}
     dnp = {'athlete': {'displayName': 'DNP Player'}, 'didNotPlay': True, 'stats': []}
     absent = {'athlete': {'displayName': 'Missing Player'}, 'stats': []}
-    payload = {'header': {'competitions': [{'date': '2026-08-12T02:00Z'}]},
+    payload = {'header': {'id':'401910001','competitions': [{'id':'401910001','date': '2026-08-12T02:00Z',
+                'status': {'type': {'completed':True,'state':'post'}},'competitors':[
+                    {'homeAway':'away','team':{'displayName':'A'}},
+                    {'homeAway':'home','team':{'displayName':'B'}}]}]},
                'boxscore': {'players': [{'team': {'displayName': 'A'},
                   'statistics': [{'labels': labels, 'athletes': [played, dnp, absent]}]}]}}
     with patch.object(wnba, 'http_json', return_value=payload):
-        wr = wnba.espn_summary_players('official-id', [])
+        wr = wnba.espn_summary_players('401910001', [])
     with patch.object(nba, '_espn_game_payload', return_value=(payload, 'espn_summary')):
-        nr = nba.espn_summary_players('official-id', [])
+        nr = nba.espn_summary_players('401910001', [])
     for rows in (wr, nr):
         assert len(rows) == 1, rows
         r = rows[0]
@@ -47,9 +50,9 @@ def main():
     malformed_payload = dict(payload, boxscore={'players': [{'team': {'displayName': 'A'},
                   'statistics': [{'labels': labels, 'athletes': [malformed]}]}]})
     with patch.object(wnba, 'http_json', return_value=malformed_payload):
-        wr_bad = wnba.espn_summary_players('official-id', [])
+        wr_bad = wnba.espn_summary_players('401910001', [])
     with patch.object(nba, '_espn_game_payload', return_value=(malformed_payload, 'espn_summary')):
-        nr_bad = nba.espn_summary_players('official-id', [])
+        nr_bad = nba.espn_summary_players('401910001', [])
     for rows in (wr_bad, nr_bad):
         assert len(rows) == 1
         assert rows[0]['steals'] is None and rows[0]['blocks'] is None

@@ -118,25 +118,26 @@ class ProductionPathSmoke(unittest.TestCase):
                            leg("Unknown")])
         history = [{"date": DAY, "kombis": [combo]}]
         def event(eid, *teams):
-            return {"id": eid, "status": {"type": {"completed": True}},
-                    "competitions": [{"competitors": [{"team": {"abbreviation": n}} for n in teams]}]}
-        events = [event("official-a", "AAA", "BBB"), event("official-b", "CCC", "DDD")]
-        wanted = {"official-a": ("One", TIP_A, "20"), "official-b": ("Two", TIP_B, "11")}
+            return {"id": eid, "date":TIP_A if eid=="401910001" else TIP_B,
+                    "status": {"type": {"completed": True}},
+                    "competitions": [{"competitors": [{"homeAway":side,"team": {"abbreviation": n}} for side,n in zip(("away","home"),teams)]}]}
+        events = [event("401910001", "AAA", "BBB"), event("401910002", "CCC", "DDD")]
+        wanted = {"401910001": ("One", TIP_A, "20"), "401910002": ("Two", TIP_B, "11")}
         def payload(eid):
             name, start, points = wanted[eid]
-            team_codes = ("AAA", "BBB") if eid == "official-a" else ("CCC", "DDD")
-            return ({"header": {"competitions": [{"date": start, "competitors":
-                        [{"team": {"abbreviation": team}} for team in team_codes]}]},
-                     "boxscore": {"players": [{"team": {"displayName": "Club"},
+            team_codes = ("AAA", "BBB") if eid == "401910001" else ("CCC", "DDD")
+            return ({"header": {"id":eid,"competitions": [{"date": start,"status":{"type":{"completed":True}}, "competitors":
+                        [{"homeAway":side,"team": {"abbreviation": team}} for side,team in zip(("away","home"),team_codes)]}]},
+                     "boxscore": {"players": [{"team": {"abbreviation": team_codes[0]},
                                     "statistics": [{"labels": ["MIN", "PTS", "REB", "AST"],
-                                       "athletes": [{"athlete": {"displayName": name},
+                                       "athletes": [{"athlete": {"displayName": name,"id":"101" if name=="One" else "102"},
                                                      "stats": ["20", points, "3", "1"]}]}]}]}},
                     "espn_summary")
 
         with patch.object(U, "select_pick_rows", return_value=[]), patch.object(
             U, "safe_json_load", return_value=history
         ), patch.dict(os.environ, {"PH_NBA_API_RESULTS_ENABLED": "0", "PH_SETTLE_NAME_DATE_FALLBACK": "1"}):
-            with patch.object(NBA, "espn_scoreboard", return_value=events), patch.object(
+            with patch.object(NBA, "espn_scoreboard", side_effect=lambda day:events if day=="20261216" else []), patch.object(
                 NBA, "_espn_game_payload", side_effect=payload
             ), patch.object(NBA, "safe_json_write") as nba_out, patch.object(NBA, "upsert_rows"):
                 NBA.main()
@@ -148,7 +149,7 @@ class ProductionPathSmoke(unittest.TestCase):
                 S.main()
             settled = persisted.call_args.args[0]
         self.assertEqual({(r["player_name"], r["game_id"], r["result"]) for r in settled},
-                         {("One", "official-a", "win"), ("Two", "official-b", "loss")})
+                         {("One", "401910001", "win"), ("Two", "401910002", "loss")})
 
     def test_known_wrong_start_cannot_reenter_through_either_fallback(self):
         p = collect(dict(type="betbuilder", combo_scope="cross_game", sport="NBA",
