@@ -611792,5 +611792,2666 @@
         "settlement_updated_at": "2026-12-21T18:38:01.112638+00:00"
       }
     ]
+  },
+  {
+    "date": "2026-12-25",
+    "picks": [
+      {
+        "date": "2026-12-25",
+        "player": "Bo Nix",
+        "team": "",
+        "market": "passing_yards Under 233.5",
+        "sport": "NFL",
+        "odds": 1.83,
+        "stake": 1.0,
+        "direction": "under",
+        "probability": 0.5874,
+        "dedup_key": "bo nix|passing_yards under 233.5|233.5|under",
+        "point": 233.5,
+        "line": 233.5,
+        "game": "Buffalo Bills @ Denver Broncos",
+        "game_id": "721370596",
+        "event_id": "721370596",
+        "commence_time": "2026-12-25T21:30:00+00:00",
+        "bookmaker": "22bet",
+        "source": "22bet_linefeed",
+        "raw": {
+          "game": "Buffalo Bills @ Denver Broncos",
+          "commence_time": "2026-12-25T21:30:00+00:00",
+          "source_event_id": "721370596",
+          "bookmaker": "22bet",
+          "source": "22bet_linefeed"
+        },
+        "result": "pending",
+        "profit": null,
+        "closing_odds": null,
+        "clv_pct": null,
+        "created_at": "2026-12-25T15:07:01.222973+00:00",
+        "features": {
+          "form_window_policy": "current_season",
+          "form_reference_date": "2026-12-25",
+          "form_season_start": "2026-07-01",
+          "form_last_game_date": "2026-12-06",
+          "gamelog_l15_hits": 10,
+          "gamelog_l15_n": 15,
+          "gamelog_l15_line": 233.5,
+          "gamelog_l15_direction": "under",
+          "recent_form": {
+            "version": 1,
+            "line": 233.5,
+            "direction": "under",
+            "l5": {
+              "n": 5,
+              "hits": 3,
+              "avg": 211.6
+            },
+            "l10": {
+              "n": 10,
+              "hits": 7,
+              "avg": 196.9
+            },
+            "l15": {
+              "n": 15,
+              "hits": 10,
+              "avg": 204.4667
+            },
+            "previous": {
+              "n": 10,
+              "hits": 7
+            }
+          },
+          "gamelog_n": 15,
+          "venue": "Empower Field at Mile High|Denver"
+        }
+      }
+    ],
+    "kombis": [
+      {
+        "type": "betbuilder",
+        "category": "value",
+        "player": "Stephon Castle + Karl-Anthony Towns + Victor Wembanyama + Devin Vassell",
+        "market": "4-Leg VALUE",
+        "sport": "NBA",
+        "legs": [
+          "Stephon Castle Points Over 15.5 @1.80",
+          "Karl-Anthony Towns Points Over 18.5 @1.75",
+          "Victor Wembanyama Points Over 30.5 @1.90",
+          "Devin Vassell Points Over 11.5 @1.90"
+        ],
+        "leg_details": [
+          {
+            "player": "Stephon Castle",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 15.5",
+            "direction": "over",
+            "point": 15.5,
+            "odds": 1.8,
+            "probability": 0.7984,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ New York Knicks",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-25",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-15",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 15.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 15.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 17.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 20.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 20.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Madison Square Garden|New York",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+              "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+            },
+            "event_id": "782097183",
+            "commence_time": "2026-12-25 17:00:00+00:00"
+          },
+          {
+            "player": "Karl-Anthony Towns",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 18.5",
+            "direction": "over",
+            "point": 18.5,
+            "odds": 1.75,
+            "probability": 0.7874,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ New York Knicks",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-25",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-16",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 18.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 18.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 23.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 21.8
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 22.6667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Madison Square Garden|New York",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+              "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+            },
+            "event_id": "782097183",
+            "commence_time": "2026-12-25 17:00:00+00:00"
+          },
+          {
+            "player": "Victor Wembanyama",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 30.5",
+            "direction": "over",
+            "point": 30.5,
+            "odds": 1.9,
+            "probability": 0.631,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ New York Knicks",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-25",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-08",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 30.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 30.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 34.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 35.1
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 32.2
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Madison Square Garden|New York",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+              "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+            },
+            "event_id": "782097183",
+            "commence_time": "2026-12-25 17:00:00+00:00"
+          },
+          {
+            "player": "Devin Vassell",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 11.5",
+            "direction": "over",
+            "point": 11.5,
+            "odds": 1.9,
+            "probability": 0.6098,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ New York Knicks",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-25",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-15",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 11.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 11.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 14.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 13.0
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 12.7333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Madison Square Garden|New York",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+              "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+            },
+            "event_id": "782097183",
+            "commence_time": "2026-12-25 17:00:00+00:00"
+          }
+        ],
+        "odds": 11.3715,
+        "stake": 0.0,
+        "features": {
+          "odds_observed": true,
+          "price_type": "calculated_from_leg_odds",
+          "bookmaker": "22bet",
+          "builder_odds_estimated_from_legs": true,
+          "combo_scope": "same_game",
+          "formula_indicative_leg_product": 11.3715,
+          "formula_joint_probability": null,
+          "formula_fair_odds": null,
+          "formula_method": "insufficient_probability_or_dependence_data",
+          "formula_scope": "shared_game_correlated",
+          "formula_ev_real_ticket_only": null,
+          "formula_individual_odds_verified": true,
+          "combined_odds_observed": false,
+          "calculated_combined_odds": 11.3715
+        },
+        "game": "San Antonio Spurs @ New York Knicks",
+        "commence_time": "2026-12-25 17:00:00+00:00",
+        "event_id": null,
+        "probability": 0.2363,
+        "result": "pending",
+        "created_at": "2026-12-25T15:07:01.948453+00:00",
+        "dedup_key": "adcab098954a05f5f69f9b93fb8ab52b0771fdf8",
+        "combo_id": "3eb1215dcdced1a5",
+        "edge_pct": 168.7,
+        "ev": 1.6875,
+        "analysis": "VALUE · gemeinsame Prob 23.6% · Korrelation 0.95 · 22bet (45+ Settlements)",
+        "bookmaker": "22bet",
+        "source": null,
+        "builder_profile": null,
+        "builder_odds_estimated_from_legs": true,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": "same_game",
+        "same_player_multistat": false
+      },
+      {
+        "type": "betbuilder",
+        "category": "value",
+        "player": "Davion Mitchell + Neemias Queta + Giannis Antetokounmpo",
+        "market": "3-Leg VALUE",
+        "sport": "NBA",
+        "legs": [
+          "Davion Mitchell Points Over 12.5 @1.85",
+          "Neemias Queta Points Over 10.5 @1.95",
+          "Giannis Antetokounmpo Points Over 26.5 @1.85"
+        ],
+        "leg_details": [
+          {
+            "player": "Davion Mitchell",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 12.5",
+            "direction": "over",
+            "point": 12.5,
+            "odds": 1.85,
+            "probability": 0.6742,
+            "bookmaker": "22bet",
+            "game": "Miami Heat @ Boston Celtics",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-25",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-16",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 12.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 12.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 13.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 15.0
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 14.7333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "TD Garden|Boston",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782098100-boston-celtics-miami-heat",
+              "quote_observed_at": "2026-12-25T15:02:46.789574+00:00"
+            },
+            "event_id": "782098100",
+            "commence_time": "2026-12-25 19:30:00+00:00"
+          },
+          {
+            "player": "Neemias Queta",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 10.5",
+            "direction": "over",
+            "point": 10.5,
+            "odds": 1.95,
+            "probability": 0.5881,
+            "bookmaker": "22bet",
+            "game": "Miami Heat @ Boston Celtics",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-25",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-18",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 10.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 10.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 8.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 10.9
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 10.8667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "TD Garden|Boston",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782098100-boston-celtics-miami-heat",
+              "quote_observed_at": "2026-12-25T15:02:46.789574+00:00"
+            },
+            "event_id": "782098100",
+            "commence_time": "2026-12-25 19:30:00+00:00"
+          },
+          {
+            "player": "Giannis Antetokounmpo",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 26.5",
+            "direction": "over",
+            "point": 26.5,
+            "odds": 1.85,
+            "probability": 0.5961,
+            "bookmaker": "22bet",
+            "game": "Miami Heat @ Boston Celtics",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-25",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 26.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 26.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 27.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 28.5
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 26.5333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "TD Garden|Boston",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782098100-boston-celtics-miami-heat",
+              "quote_observed_at": "2026-12-25T15:02:46.789574+00:00"
+            },
+            "event_id": "782098100",
+            "commence_time": "2026-12-25 19:30:00+00:00"
+          }
+        ],
+        "odds": 6.6739,
+        "stake": 0.0,
+        "features": {
+          "odds_observed": true,
+          "price_type": "calculated_from_leg_odds",
+          "bookmaker": "22bet",
+          "builder_odds_estimated_from_legs": true,
+          "combo_scope": "same_game",
+          "formula_indicative_leg_product": 6.6739,
+          "formula_joint_probability": null,
+          "formula_fair_odds": null,
+          "formula_method": "insufficient_probability_or_dependence_data",
+          "formula_scope": "shared_game_correlated",
+          "formula_ev_real_ticket_only": null,
+          "formula_individual_odds_verified": true,
+          "combined_odds_observed": false,
+          "calculated_combined_odds": 6.6739
+        },
+        "game": "Miami Heat @ Boston Celtics",
+        "commence_time": "2026-12-25 19:30:00+00:00",
+        "event_id": null,
+        "probability": 0.2309,
+        "result": "pending",
+        "created_at": "2026-12-25T15:07:02.294489+00:00",
+        "dedup_key": "adc5d988d43e5c167f6dfde92ea878885467c0fc",
+        "combo_id": "7958bf632bec1163",
+        "edge_pct": 54.1,
+        "ev": 0.5411,
+        "analysis": "VALUE · gemeinsame Prob 23.1% · Korrelation 0.95 · 22bet (45+ Settlements)",
+        "bookmaker": "22bet",
+        "source": null,
+        "builder_profile": null,
+        "builder_odds_estimated_from_legs": true,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": "same_game",
+        "same_player_multistat": false
+      },
+      {
+        "type": "betbuilder",
+        "category": "safe",
+        "player": "Stephon Castle + Karl-Anthony Towns",
+        "market": "2-Leg SAFE",
+        "sport": "NBA",
+        "legs": [
+          "Stephon Castle Points Over 15.5 @1.80",
+          "Karl-Anthony Towns Points Over 18.5 @1.75"
+        ],
+        "leg_details": [
+          {
+            "player": "Stephon Castle",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 15.5",
+            "direction": "over",
+            "point": 15.5,
+            "odds": 1.8,
+            "probability": 0.7984,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ New York Knicks",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-25",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-15",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 15.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 15.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 17.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 20.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 20.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Madison Square Garden|New York",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+              "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+            },
+            "event_id": "782097183",
+            "commence_time": "2026-12-25 17:00:00+00:00"
+          },
+          {
+            "player": "Karl-Anthony Towns",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 18.5",
+            "direction": "over",
+            "point": 18.5,
+            "odds": 1.75,
+            "probability": 0.7874,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ New York Knicks",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-25",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-16",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 18.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 18.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 23.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 21.8
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 22.6667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Madison Square Garden|New York",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+              "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+            },
+            "event_id": "782097183",
+            "commence_time": "2026-12-25 17:00:00+00:00"
+          }
+        ],
+        "odds": 3.15,
+        "stake": 0.0,
+        "features": {
+          "odds_observed": true,
+          "price_type": "calculated_from_leg_odds",
+          "bookmaker": "22bet",
+          "builder_odds_estimated_from_legs": true,
+          "combo_scope": "same_game",
+          "formula_indicative_leg_product": 3.15,
+          "formula_joint_probability": null,
+          "formula_fair_odds": null,
+          "formula_method": "insufficient_probability_or_dependence_data",
+          "formula_scope": "shared_game_correlated",
+          "formula_ev_real_ticket_only": null,
+          "formula_individual_odds_verified": true,
+          "combined_odds_observed": false,
+          "calculated_combined_odds": 3.15
+        },
+        "game": "San Antonio Spurs @ New York Knicks",
+        "commence_time": "2026-12-25 17:00:00+00:00",
+        "event_id": null,
+        "probability": 0.6142,
+        "result": "pending",
+        "created_at": "2026-12-25T15:07:02.639643+00:00",
+        "dedup_key": "95823f73a0103101c0044d0d425f870e842667f1",
+        "combo_id": "ac29033b7f369939",
+        "edge_pct": 93.5,
+        "ev": 0.9347,
+        "analysis": "SAFE · gemeinsame Prob 61.4% · Korrelation 0.95 · 22bet (45+ Settlements)",
+        "bookmaker": "22bet",
+        "source": null,
+        "builder_profile": null,
+        "builder_odds_estimated_from_legs": true,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": "same_game",
+        "same_player_multistat": false
+      },
+      {
+        "type": "betbuilder",
+        "category": "builder_value",
+        "player": "Stephon Castle + Victor Wembanyama",
+        "market": "2-Leg VALUE SGP",
+        "sport": "NBA",
+        "legs": [
+          "Stephon Castle Points Over 15.5 @1.80",
+          "Victor Wembanyama Points Over 30.5 @1.90"
+        ],
+        "leg_details": [
+          {
+            "player": "Stephon Castle",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 15.5",
+            "direction": "over",
+            "point": 15.5,
+            "odds": 1.8,
+            "probability": 0.7984,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ New York Knicks",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-25",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-15",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 15.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 15.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 17.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 20.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 20.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Madison Square Garden|New York",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+              "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+            },
+            "event_id": "782097183",
+            "commence_time": "2026-12-25 17:00:00+00:00",
+            "market_family": "points"
+          },
+          {
+            "player": "Victor Wembanyama",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 30.5",
+            "direction": "over",
+            "point": 30.5,
+            "odds": 1.9,
+            "probability": 0.631,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ New York Knicks",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-25",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-08",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 30.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 30.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 34.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 35.1
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 32.2
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Madison Square Garden|New York",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+              "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+            },
+            "event_id": "782097183",
+            "commence_time": "2026-12-25 17:00:00+00:00",
+            "market_family": "points"
+          }
+        ],
+        "odds": 3.42,
+        "stake": 0.0,
+        "features": {
+          "odds_observed": false,
+          "price_type": "calculated_from_leg_odds",
+          "bookmaker": "22bet",
+          "builder_profile": "value",
+          "combo_scope": "same_game",
+          "leg_count": 2,
+          "same_player_multistat": false,
+          "builder_odds_estimated_from_legs": true,
+          "formula_indicative_leg_product": 3.42,
+          "formula_joint_probability": null,
+          "formula_fair_odds": null,
+          "formula_method": "insufficient_probability_or_dependence_data",
+          "formula_scope": "shared_game_correlated",
+          "formula_ev_real_ticket_only": null,
+          "formula_individual_odds_verified": true,
+          "combined_odds_observed": false,
+          "calculated_combined_odds": 3.42
+        },
+        "game": "San Antonio Spurs @ New York Knicks",
+        "commence_time": "2026-12-25 17:00:00+00:00",
+        "event_id": null,
+        "probability": 0.4934,
+        "result": "pending",
+        "created_at": "2026-12-25T15:07:03.001247+00:00",
+        "dedup_key": "3bfe16f29a74723ce7a4057bd4fe9e3f758eb5ec",
+        "combo_id": "37650bdef1277fa2",
+        "edge_pct": 68.7,
+        "ev": 0.6873,
+        "analysis": "VALUE SGP · 2 echte +EV Legs · gemeinsame Prob 49.3% · Korrelation 0.98 · 22bet · Pair-History 45+ · Kombiquote aus beobachteten Leg-Quoten; finale SGP-Quote beim Book prüfen",
+        "bookmaker": "22bet",
+        "source": null,
+        "builder_profile": "value",
+        "builder_odds_estimated_from_legs": true,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": "same_game",
+        "same_player_multistat": false
+      },
+      {
+        "type": "betbuilder",
+        "category": "builder_aggressive",
+        "player": "Stephon Castle + Karl-Anthony Towns + Victor Wembanyama",
+        "market": "3-Leg AGGRESSIVE SGP",
+        "sport": "NBA",
+        "legs": [
+          "Stephon Castle Points Over 15.5 @1.80",
+          "Karl-Anthony Towns Points Over 18.5 @1.75",
+          "Victor Wembanyama Points Over 30.5 @1.90"
+        ],
+        "leg_details": [
+          {
+            "player": "Stephon Castle",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 15.5",
+            "direction": "over",
+            "point": 15.5,
+            "odds": 1.8,
+            "probability": 0.7984,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ New York Knicks",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-25",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-15",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 15.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 15.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 17.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 20.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 20.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Madison Square Garden|New York",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+              "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+            },
+            "event_id": "782097183",
+            "commence_time": "2026-12-25 17:00:00+00:00",
+            "market_family": "points"
+          },
+          {
+            "player": "Karl-Anthony Towns",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 18.5",
+            "direction": "over",
+            "point": 18.5,
+            "odds": 1.75,
+            "probability": 0.7874,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ New York Knicks",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-25",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-16",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 18.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 18.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 23.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 21.8
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 22.6667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Madison Square Garden|New York",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+              "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+            },
+            "event_id": "782097183",
+            "commence_time": "2026-12-25 17:00:00+00:00",
+            "market_family": "points"
+          },
+          {
+            "player": "Victor Wembanyama",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 30.5",
+            "direction": "over",
+            "point": 30.5,
+            "odds": 1.9,
+            "probability": 0.631,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ New York Knicks",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-25",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-08",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 30.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 30.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 34.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 35.1
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 32.2
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Madison Square Garden|New York",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+              "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+            },
+            "event_id": "782097183",
+            "commence_time": "2026-12-25 17:00:00+00:00",
+            "market_family": "points"
+          }
+        ],
+        "odds": 5.985,
+        "stake": 0.0,
+        "features": {
+          "odds_observed": false,
+          "price_type": "calculated_from_leg_odds",
+          "bookmaker": "22bet",
+          "builder_profile": "aggressive",
+          "combo_scope": "same_game",
+          "leg_count": 3,
+          "same_player_multistat": false,
+          "builder_odds_estimated_from_legs": true,
+          "formula_indicative_leg_product": 5.985,
+          "formula_joint_probability": null,
+          "formula_fair_odds": null,
+          "formula_method": "insufficient_probability_or_dependence_data",
+          "formula_scope": "shared_game_correlated",
+          "formula_ev_real_ticket_only": null,
+          "formula_individual_odds_verified": true,
+          "combined_odds_observed": false,
+          "calculated_combined_odds": 5.985
+        },
+        "game": "San Antonio Spurs @ New York Knicks",
+        "commence_time": "2026-12-25 17:00:00+00:00",
+        "event_id": null,
+        "probability": 0.3726,
+        "result": "pending",
+        "created_at": "2026-12-25T15:07:03.333588+00:00",
+        "dedup_key": "149c326c2d9f1e76d92fd79ba4ac4202c8f39ba6",
+        "combo_id": "68475d0635fd614e",
+        "edge_pct": 123.0,
+        "ev": 1.2298,
+        "analysis": "AGGRESSIVE SGP · 3 echte +EV Legs · gemeinsame Prob 37.3% · Korrelation 0.98 · 22bet · Pair-History 45+ · Kombiquote aus beobachteten Leg-Quoten; finale SGP-Quote beim Book prüfen",
+        "bookmaker": "22bet",
+        "source": null,
+        "builder_profile": "aggressive",
+        "builder_odds_estimated_from_legs": true,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": "same_game",
+        "same_player_multistat": false
+      },
+      {
+        "type": "betbuilder",
+        "category": "acca_safe",
+        "player": "Stephon Castle + Davion Mitchell",
+        "market": "2-Leg SAFE ACCA",
+        "sport": "NBA",
+        "legs": [
+          "Stephon Castle Points Over 15.5 @1.80",
+          "Davion Mitchell Points Over 12.5 @1.85"
+        ],
+        "leg_details": [
+          {
+            "player": "Stephon Castle",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 15.5",
+            "direction": "over",
+            "point": 15.5,
+            "odds": 1.8,
+            "probability": 0.7984,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ New York Knicks",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-25",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-15",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 15.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 15.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 17.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 20.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 20.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 9
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Madison Square Garden|New York",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+              "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+            },
+            "event_id": "782097183",
+            "commence_time": "2026-12-25 17:00:00+00:00",
+            "market_family": "points"
+          },
+          {
+            "player": "Davion Mitchell",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 12.5",
+            "direction": "over",
+            "point": 12.5,
+            "odds": 1.85,
+            "probability": 0.6742,
+            "bookmaker": "22bet",
+            "game": "Miami Heat @ Boston Celtics",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-25",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-16",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 12.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 12.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 13.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 15.0
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 14.7333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "TD Garden|Boston",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782098100-boston-celtics-miami-heat",
+              "quote_observed_at": "2026-12-25T15:02:46.789574+00:00"
+            },
+            "event_id": "782098100",
+            "commence_time": "2026-12-25 19:30:00+00:00",
+            "market_family": "points"
+          }
+        ],
+        "odds": 3.33,
+        "stake": 0.0,
+        "features": {
+          "odds_observed": false,
+          "price_type": "calculated_from_leg_odds",
+          "bookmaker": "22bet",
+          "builder_profile": "safe",
+          "combo_scope": "cross_game",
+          "leg_count": 2,
+          "acca_odds_estimated_from_legs": true,
+          "builder_odds_estimated_from_legs": true,
+          "formula_indicative_leg_product": 3.33,
+          "formula_joint_probability": 0.53828128,
+          "formula_fair_odds": 1.857764773094097,
+          "formula_method": "independence_assumption",
+          "formula_scope": "separate_games_independence_assumed",
+          "formula_ev_real_ticket_only": null,
+          "formula_individual_odds_verified": true,
+          "combined_odds_observed": false,
+          "calculated_combined_odds": 3.33
+        },
+        "game": "MULTI-GAME",
+        "commence_time": null,
+        "event_id": null,
+        "probability": 0.52213,
+        "result": "pending",
+        "created_at": "2026-12-25T15:07:03.657836+00:00",
+        "dedup_key": "cb53442c21620623bb90c0694dd4eccd31bffd0e",
+        "combo_id": "f9070e94597ffff5",
+        "edge_pct": 73.9,
+        "ev": 0.7387,
+        "analysis": "SAFE ACCA · 2 echte +EV Legs · NBA · 22bet · Cross-Game, konservative Unabhängigkeits-Haircut; finale ACCA-Quote beim Book prüfen",
+        "bookmaker": "22bet",
+        "source": null,
+        "builder_profile": "safe",
+        "builder_odds_estimated_from_legs": true,
+        "acca_odds_estimated_from_legs": true,
+        "combo_scope": "cross_game",
+        "same_player_multistat": false
+      }
+    ],
+    "cards": [
+      {
+        "created_at": "2026-12-25T15:07:03.962789+00:00",
+        "message_id": 3422,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — SINGLE — 25.12.2026\n\n🏈 Bo Nix\n🏟 Buffalo Bills @ Denver Broncos\n\n• passing_yards Under 233.5 @1.83 → 1.0u\n📈 Prob 59% · Edge +4.1% · Confidence 68/100\n💡 src:22bet | Form L5 3/5 · L15(+1 Vorsaison) avg 204.5, 66% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "pick_keys": [
+          "bo nix|passing_yards under 233.5|233.5|under"
+        ],
+        "combo_ids": [],
+        "card_kind": "single",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "single",
+          "player": "Bo Nix",
+          "market": "passing_yards Under 233.5",
+          "direction": "under",
+          "point": 233.5,
+          "odds": 1.83,
+          "game": "Buffalo Bills @ Denver Broncos",
+          "source_sport": "NFL",
+          "sport": "NFL",
+          "features": {
+            "bet_url": "https://22bet.com/en/line/american-football/68315-usa-nfl/721370596-denver-broncos-buffalo-bills",
+            "odds_observed": true,
+            "price_type": "bookmaker",
+            "bookmaker": "22bet",
+            "source": "22bet_linefeed",
+            "sport": "NFL",
+            "league": "NFL",
+            "source_event_id": "721370596",
+            "commence_time": "2026-12-25T21:30:00+00:00",
+            "home_team": "Denver Broncos",
+            "away_team": "Buffalo Bills",
+            "event_market": false,
+            "confirmed_builder_quotes": [],
+            "consensus_sources": 1,
+            "consensus_books": 1,
+            "paired_book_count": 1,
+            "consensus_fair_method": "paired_books",
+            "opening_line": 233.5,
+            "current_line": 233.5,
+            "opening_odds": 1.83,
+            "current_odds": 1.83,
+            "line_move": 0.0,
+            "price_move_prob": 0.0,
+            "snapshots": 1,
+            "window_minutes": 0.0,
+            "steam": false,
+            "movement_strength": 0.0,
+            "quote_observed_at": "2026-12-25T15:03:29.565487+00:00",
+            "fair_prob": 0.5874,
+            "fair_prob_source": "market_no_vig_consensus",
+            "form_window_policy": "current_season",
+            "form_reference_date": "2026-12-25",
+            "form_season_start": "2026-07-01",
+            "form_games_available": 14,
+            "form_first_game_date": "2026-09-14",
+            "form_last_game_date": "2026-12-06",
+            "form_current_games": 14,
+            "form_prev_season_games": 1,
+            "gamelog_l15_hits": 10,
+            "gamelog_l15_n": 15,
+            "gamelog_l15_empirical_rate": 0.666667,
+            "gamelog_l15_line": 233.5,
+            "gamelog_l15_direction": "under",
+            "recent_form": {
+              "version": 1,
+              "line": 233.5,
+              "direction": "under",
+              "l5": {
+                "n": 5,
+                "hits": 3,
+                "avg": 211.6
+              },
+              "l10": {
+                "n": 10,
+                "hits": 7,
+                "avg": 196.9
+              },
+              "l15": {
+                "n": 15,
+                "hits": 10,
+                "avg": 204.4667
+              },
+              "previous": {
+                "n": 10,
+                "hits": 7
+              }
+            },
+            "monte_carlo_prob": 0.69,
+            "monte_carlo_n": 15,
+            "gamelog_model_rate": 0.674833,
+            "gamelog_l15_rate": 0.667,
+            "gamelog_l10_n": 10,
+            "gamelog_l10_hits": 7,
+            "gamelog_l10_rate": 0.7,
+            "gamelog_n": 15,
+            "gamelog_prev_season_n": 1,
+            "venue": "Empower Field at Mile High|Denver"
+          },
+          "leg_details": null,
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 1.0,
+          "commence_time": "2026-12-25 21:30:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.5874,
+          "edge_pct": 4.1,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_nba_usage_single_v1": false,
+          "_verified_nfl_nhl_master_photo_v1": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-25T15:07:03.962806+00:00",
+        "message_id": 3423,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — BUILDER — 25.12.2026\n\n🏟 San Antonio Spurs @ New York Knicks\n• 4-Leg VALUE · Berechnete Gesamtquote @11.37\n  ├ Stephon Castle Points Over 15.5 @1.80\n  ├ Karl-Anthony Towns Points Over 18.5 @1.75\n  ├ Victor Wembanyama Points Over 30.5 @1.90\n  └ Devin Vassell Points Over 11.5 @1.90\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "3eb1215dcdced1a5"
+        ],
+        "card_kind": "betbuilder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "betbuilder",
+          "player": "Stephon Castle + Karl-Anthony Towns + Victor Wembanyama + Devin Vassell",
+          "market": "4-Leg VALUE",
+          "direction": "over",
+          "point": null,
+          "odds": 11.3715,
+          "game": "San Antonio Spurs @ New York Knicks",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": true,
+            "price_type": "calculated_from_leg_odds",
+            "bookmaker": "22bet",
+            "builder_odds_estimated_from_legs": true,
+            "combo_scope": "same_game",
+            "formula_indicative_leg_product": 11.3715,
+            "formula_joint_probability": null,
+            "formula_fair_odds": null,
+            "formula_method": "insufficient_probability_or_dependence_data",
+            "formula_scope": "shared_game_correlated",
+            "formula_ev_real_ticket_only": null,
+            "formula_individual_odds_verified": true,
+            "combined_odds_observed": false,
+            "calculated_combined_odds": 11.3715
+          },
+          "leg_details": [
+            {
+              "player": "Stephon Castle",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 15.5",
+              "direction": "over",
+              "point": 15.5,
+              "odds": 1.8,
+              "probability": 0.7984,
+              "bookmaker": "22bet",
+              "game": "San Antonio Spurs @ New York Knicks",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-25",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-15",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 15.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 15.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 17.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 8,
+                    "avg": 20.7
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 12,
+                    "avg": 20.6
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 9
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Madison Square Garden|New York",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+                "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+              },
+              "event_id": "782097183",
+              "commence_time": "2026-12-25 17:00:00+00:00"
+            },
+            {
+              "player": "Karl-Anthony Towns",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 18.5",
+              "direction": "over",
+              "point": 18.5,
+              "odds": 1.75,
+              "probability": 0.7874,
+              "bookmaker": "22bet",
+              "game": "San Antonio Spurs @ New York Knicks",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-25",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-16",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 18.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 18.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 4,
+                    "avg": 23.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 21.8
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 12,
+                    "avg": 22.6667
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 8
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Madison Square Garden|New York",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+                "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+              },
+              "event_id": "782097183",
+              "commence_time": "2026-12-25 17:00:00+00:00"
+            },
+            {
+              "player": "Victor Wembanyama",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 30.5",
+              "direction": "over",
+              "point": 30.5,
+              "odds": 1.9,
+              "probability": 0.631,
+              "bookmaker": "22bet",
+              "game": "San Antonio Spurs @ New York Knicks",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-25",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-08",
+                "gamelog_l15_hits": 9,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 30.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 30.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 4,
+                    "avg": 34.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 35.1
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 9,
+                    "avg": 32.2
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 5
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Madison Square Garden|New York",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+                "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+              },
+              "event_id": "782097183",
+              "commence_time": "2026-12-25 17:00:00+00:00"
+            },
+            {
+              "player": "Devin Vassell",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 11.5",
+              "direction": "over",
+              "point": 11.5,
+              "odds": 1.9,
+              "probability": 0.6098,
+              "bookmaker": "22bet",
+              "game": "San Antonio Spurs @ New York Knicks",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-25",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-15",
+                "gamelog_l15_hits": 9,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 11.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 11.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 4,
+                    "avg": 14.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 6,
+                    "avg": 13.0
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 9,
+                    "avg": 12.7333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 5
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Madison Square Garden|New York",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+                "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+              },
+              "event_id": "782097183",
+              "commence_time": "2026-12-25 17:00:00+00:00"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 0.0,
+          "commence_time": "2026-12-25 17:00:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.2363,
+          "edge_pct": 168.7,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-25T15:07:03.962811+00:00",
+        "message_id": 3424,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — BUILDER — 25.12.2026\n\n🏟 Miami Heat @ Boston Celtics\n• 3-Leg VALUE · Berechnete Gesamtquote @6.67\n  ├ Davion Mitchell Points Over 12.5 @1.85\n  ├ Neemias Queta Points Over 10.5 @1.95\n  └ Giannis Antetokounmpo Points Over 26.5 @1.85\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "7958bf632bec1163"
+        ],
+        "card_kind": "betbuilder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "betbuilder",
+          "player": "Davion Mitchell + Neemias Queta + Giannis Antetokounmpo",
+          "market": "3-Leg VALUE",
+          "direction": "over",
+          "point": null,
+          "odds": 6.6739,
+          "game": "Miami Heat @ Boston Celtics",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": true,
+            "price_type": "calculated_from_leg_odds",
+            "bookmaker": "22bet",
+            "builder_odds_estimated_from_legs": true,
+            "combo_scope": "same_game",
+            "formula_indicative_leg_product": 6.6739,
+            "formula_joint_probability": null,
+            "formula_fair_odds": null,
+            "formula_method": "insufficient_probability_or_dependence_data",
+            "formula_scope": "shared_game_correlated",
+            "formula_ev_real_ticket_only": null,
+            "formula_individual_odds_verified": true,
+            "combined_odds_observed": false,
+            "calculated_combined_odds": 6.6739
+          },
+          "leg_details": [
+            {
+              "player": "Davion Mitchell",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 12.5",
+              "direction": "over",
+              "point": 12.5,
+              "odds": 1.85,
+              "probability": 0.6742,
+              "bookmaker": "22bet",
+              "game": "Miami Heat @ Boston Celtics",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-25",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-16",
+                "gamelog_l15_hits": 10,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 12.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 12.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 13.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 15.0
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 10,
+                    "avg": 14.7333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 7
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "TD Garden|Boston",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782098100-boston-celtics-miami-heat",
+                "quote_observed_at": "2026-12-25T15:02:46.789574+00:00"
+              },
+              "event_id": "782098100",
+              "commence_time": "2026-12-25 19:30:00+00:00"
+            },
+            {
+              "player": "Neemias Queta",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 10.5",
+              "direction": "over",
+              "point": 10.5,
+              "odds": 1.95,
+              "probability": 0.5881,
+              "bookmaker": "22bet",
+              "game": "Miami Heat @ Boston Celtics",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-25",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-18",
+                "gamelog_l15_hits": 9,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 10.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 10.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 2,
+                    "avg": 8.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 6,
+                    "avg": 10.9
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 9,
+                    "avg": 10.8667
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 7
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "TD Garden|Boston",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782098100-boston-celtics-miami-heat",
+                "quote_observed_at": "2026-12-25T15:02:46.789574+00:00"
+              },
+              "event_id": "782098100",
+              "commence_time": "2026-12-25 19:30:00+00:00"
+            },
+            {
+              "player": "Giannis Antetokounmpo",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 26.5",
+              "direction": "over",
+              "point": 26.5,
+              "odds": 1.85,
+              "probability": 0.5961,
+              "bookmaker": "22bet",
+              "game": "Miami Heat @ Boston Celtics",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-25",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-10",
+                "gamelog_l15_hits": 9,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 26.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 26.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 27.0
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 28.5
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 9,
+                    "avg": 26.5333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 6
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "TD Garden|Boston",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782098100-boston-celtics-miami-heat",
+                "quote_observed_at": "2026-12-25T15:02:46.789574+00:00"
+              },
+              "event_id": "782098100",
+              "commence_time": "2026-12-25 19:30:00+00:00"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 0.0,
+          "commence_time": "2026-12-25 19:30:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.2309,
+          "edge_pct": 54.1,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-25T15:07:03.962816+00:00",
+        "message_id": 3425,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — BUILDER — 25.12.2026\n\n🏟 San Antonio Spurs @ New York Knicks\n• 2-Leg SAFE · Berechnete Gesamtquote @3.15\n  ├ Stephon Castle Points Over 15.5 @1.80\n  └ Karl-Anthony Towns Points Over 18.5 @1.75\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "ac29033b7f369939"
+        ],
+        "card_kind": "betbuilder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "betbuilder",
+          "player": "Stephon Castle + Karl-Anthony Towns",
+          "market": "2-Leg SAFE",
+          "direction": "over",
+          "point": null,
+          "odds": 3.15,
+          "game": "San Antonio Spurs @ New York Knicks",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": true,
+            "price_type": "calculated_from_leg_odds",
+            "bookmaker": "22bet",
+            "builder_odds_estimated_from_legs": true,
+            "combo_scope": "same_game",
+            "formula_indicative_leg_product": 3.15,
+            "formula_joint_probability": null,
+            "formula_fair_odds": null,
+            "formula_method": "insufficient_probability_or_dependence_data",
+            "formula_scope": "shared_game_correlated",
+            "formula_ev_real_ticket_only": null,
+            "formula_individual_odds_verified": true,
+            "combined_odds_observed": false,
+            "calculated_combined_odds": 3.15
+          },
+          "leg_details": [
+            {
+              "player": "Stephon Castle",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 15.5",
+              "direction": "over",
+              "point": 15.5,
+              "odds": 1.8,
+              "probability": 0.7984,
+              "bookmaker": "22bet",
+              "game": "San Antonio Spurs @ New York Knicks",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-25",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-15",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 15.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 15.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 17.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 8,
+                    "avg": 20.7
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 12,
+                    "avg": 20.6
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 9
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Madison Square Garden|New York",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+                "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+              },
+              "event_id": "782097183",
+              "commence_time": "2026-12-25 17:00:00+00:00"
+            },
+            {
+              "player": "Karl-Anthony Towns",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 18.5",
+              "direction": "over",
+              "point": 18.5,
+              "odds": 1.75,
+              "probability": 0.7874,
+              "bookmaker": "22bet",
+              "game": "San Antonio Spurs @ New York Knicks",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-25",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-16",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 18.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 18.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 4,
+                    "avg": 23.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 21.8
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 12,
+                    "avg": 22.6667
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 8
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Madison Square Garden|New York",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+                "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+              },
+              "event_id": "782097183",
+              "commence_time": "2026-12-25 17:00:00+00:00"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 0.0,
+          "commence_time": "2026-12-25 17:00:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.6142,
+          "edge_pct": 93.5,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-25T15:07:03.962821+00:00",
+        "message_id": 3426,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — BUILDER — 25.12.2026\n\n🏟 San Antonio Spurs @ New York Knicks\n• 2-Leg VALUE SGP · Berechnete Gesamtquote @3.42\n  ├ Stephon Castle Points Over 15.5 @1.80\n  └ Victor Wembanyama Points Over 30.5 @1.90\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "37650bdef1277fa2"
+        ],
+        "card_kind": "betbuilder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "betbuilder",
+          "player": "Stephon Castle + Victor Wembanyama",
+          "market": "2-Leg VALUE SGP",
+          "direction": "over",
+          "point": null,
+          "odds": 3.42,
+          "game": "San Antonio Spurs @ New York Knicks",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": false,
+            "price_type": "calculated_from_leg_odds",
+            "bookmaker": "22bet",
+            "builder_profile": "value",
+            "combo_scope": "same_game",
+            "leg_count": 2,
+            "same_player_multistat": false,
+            "builder_odds_estimated_from_legs": true,
+            "formula_indicative_leg_product": 3.42,
+            "formula_joint_probability": null,
+            "formula_fair_odds": null,
+            "formula_method": "insufficient_probability_or_dependence_data",
+            "formula_scope": "shared_game_correlated",
+            "formula_ev_real_ticket_only": null,
+            "formula_individual_odds_verified": true,
+            "combined_odds_observed": false,
+            "calculated_combined_odds": 3.42
+          },
+          "leg_details": [
+            {
+              "player": "Stephon Castle",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 15.5",
+              "direction": "over",
+              "point": 15.5,
+              "odds": 1.8,
+              "probability": 0.7984,
+              "bookmaker": "22bet",
+              "game": "San Antonio Spurs @ New York Knicks",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-25",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-15",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 15.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 15.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 17.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 8,
+                    "avg": 20.7
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 12,
+                    "avg": 20.6
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 9
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Madison Square Garden|New York",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+                "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+              },
+              "event_id": "782097183",
+              "commence_time": "2026-12-25 17:00:00+00:00",
+              "market_family": "points"
+            },
+            {
+              "player": "Victor Wembanyama",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 30.5",
+              "direction": "over",
+              "point": 30.5,
+              "odds": 1.9,
+              "probability": 0.631,
+              "bookmaker": "22bet",
+              "game": "San Antonio Spurs @ New York Knicks",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-25",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-08",
+                "gamelog_l15_hits": 9,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 30.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 30.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 4,
+                    "avg": 34.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 35.1
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 9,
+                    "avg": 32.2
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 5
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Madison Square Garden|New York",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+                "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+              },
+              "event_id": "782097183",
+              "commence_time": "2026-12-25 17:00:00+00:00",
+              "market_family": "points"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 0.0,
+          "commence_time": "2026-12-25 17:00:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.4934,
+          "edge_pct": 68.7,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-25T15:07:03.962825+00:00",
+        "message_id": 3427,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — BUILDER — 25.12.2026\n\n🏟 San Antonio Spurs @ New York Knicks\n• 3-Leg AGGRESSIVE SGP · Berechnete Gesamtquote @5.99\n  ├ Stephon Castle Points Over 15.5 @1.80\n  ├ Karl-Anthony Towns Points Over 18.5 @1.75\n  └ Victor Wembanyama Points Over 30.5 @1.90\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "68475d0635fd614e"
+        ],
+        "card_kind": "betbuilder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "betbuilder",
+          "player": "Stephon Castle + Karl-Anthony Towns + Victor Wembanyama",
+          "market": "3-Leg AGGRESSIVE SGP",
+          "direction": "over",
+          "point": null,
+          "odds": 5.985,
+          "game": "San Antonio Spurs @ New York Knicks",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": false,
+            "price_type": "calculated_from_leg_odds",
+            "bookmaker": "22bet",
+            "builder_profile": "aggressive",
+            "combo_scope": "same_game",
+            "leg_count": 3,
+            "same_player_multistat": false,
+            "builder_odds_estimated_from_legs": true,
+            "formula_indicative_leg_product": 5.985,
+            "formula_joint_probability": null,
+            "formula_fair_odds": null,
+            "formula_method": "insufficient_probability_or_dependence_data",
+            "formula_scope": "shared_game_correlated",
+            "formula_ev_real_ticket_only": null,
+            "formula_individual_odds_verified": true,
+            "combined_odds_observed": false,
+            "calculated_combined_odds": 5.985
+          },
+          "leg_details": [
+            {
+              "player": "Stephon Castle",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 15.5",
+              "direction": "over",
+              "point": 15.5,
+              "odds": 1.8,
+              "probability": 0.7984,
+              "bookmaker": "22bet",
+              "game": "San Antonio Spurs @ New York Knicks",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-25",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-15",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 15.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 15.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 17.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 8,
+                    "avg": 20.7
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 12,
+                    "avg": 20.6
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 9
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Madison Square Garden|New York",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+                "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+              },
+              "event_id": "782097183",
+              "commence_time": "2026-12-25 17:00:00+00:00",
+              "market_family": "points"
+            },
+            {
+              "player": "Karl-Anthony Towns",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 18.5",
+              "direction": "over",
+              "point": 18.5,
+              "odds": 1.75,
+              "probability": 0.7874,
+              "bookmaker": "22bet",
+              "game": "San Antonio Spurs @ New York Knicks",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-25",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-16",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 18.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 18.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 4,
+                    "avg": 23.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 21.8
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 12,
+                    "avg": 22.6667
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 8
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Madison Square Garden|New York",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+                "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+              },
+              "event_id": "782097183",
+              "commence_time": "2026-12-25 17:00:00+00:00",
+              "market_family": "points"
+            },
+            {
+              "player": "Victor Wembanyama",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 30.5",
+              "direction": "over",
+              "point": 30.5,
+              "odds": 1.9,
+              "probability": 0.631,
+              "bookmaker": "22bet",
+              "game": "San Antonio Spurs @ New York Knicks",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-25",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-08",
+                "gamelog_l15_hits": 9,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 30.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 30.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 4,
+                    "avg": 34.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 35.1
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 9,
+                    "avg": 32.2
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 5
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Madison Square Garden|New York",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+                "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+              },
+              "event_id": "782097183",
+              "commence_time": "2026-12-25 17:00:00+00:00",
+              "market_family": "points"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 0.0,
+          "commence_time": "2026-12-25 17:00:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.3726,
+          "edge_pct": 123.0,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-25T15:07:03.962829+00:00",
+        "message_id": 3428,
+        "chat_id": "-1003861013124",
+        "text": "🌐 PROP HUNTER PRO TIP — CROSS MIX — 25.12.2026\n\n🏟 MULTI-GAME\n• 2-Leg SAFE ACCA · Berechnete Gesamtquote @3.33\n  ├ Stephon Castle Points Over 15.5 @1.80\n  └ Davion Mitchell Points Over 12.5 @1.85\n🌐 Cross-Game\nEinzelquoten multipliziert · keine Buchmacherquote\n\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "f9070e94597ffff5"
+        ],
+        "card_kind": "betbuilder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "betbuilder",
+          "player": "Stephon Castle + Davion Mitchell",
+          "market": "2-Leg SAFE ACCA",
+          "direction": "over",
+          "point": null,
+          "odds": 3.33,
+          "game": "MULTI-GAME",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": false,
+            "price_type": "calculated_from_leg_odds",
+            "bookmaker": "22bet",
+            "builder_profile": "safe",
+            "combo_scope": "cross_game",
+            "leg_count": 2,
+            "acca_odds_estimated_from_legs": true,
+            "builder_odds_estimated_from_legs": true,
+            "formula_indicative_leg_product": 3.33,
+            "formula_joint_probability": 0.53828128,
+            "formula_fair_odds": 1.857764773094097,
+            "formula_method": "independence_assumption",
+            "formula_scope": "separate_games_independence_assumed",
+            "formula_ev_real_ticket_only": null,
+            "formula_individual_odds_verified": true,
+            "combined_odds_observed": false,
+            "calculated_combined_odds": 3.33
+          },
+          "leg_details": [
+            {
+              "player": "Stephon Castle",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 15.5",
+              "direction": "over",
+              "point": 15.5,
+              "odds": 1.8,
+              "probability": 0.7984,
+              "bookmaker": "22bet",
+              "game": "San Antonio Spurs @ New York Knicks",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-25",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-15",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 15.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 15.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 17.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 8,
+                    "avg": 20.7
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 12,
+                    "avg": 20.6
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 9
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Madison Square Garden|New York",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782097183-new-york-knicks-san-antonio-spurs",
+                "quote_observed_at": "2026-12-25T15:02:45.662269+00:00"
+              },
+              "event_id": "782097183",
+              "commence_time": "2026-12-25 17:00:00+00:00",
+              "market_family": "points"
+            },
+            {
+              "player": "Davion Mitchell",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 12.5",
+              "direction": "over",
+              "point": 12.5,
+              "odds": 1.85,
+              "probability": 0.6742,
+              "bookmaker": "22bet",
+              "game": "Miami Heat @ Boston Celtics",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-25",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-16",
+                "gamelog_l15_hits": 10,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 12.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 12.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 13.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 15.0
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 10,
+                    "avg": 14.7333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 7
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "TD Garden|Boston",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782098100-boston-celtics-miami-heat",
+                "quote_observed_at": "2026-12-25T15:02:46.789574+00:00"
+              },
+              "event_id": "782098100",
+              "commence_time": "2026-12-25 19:30:00+00:00",
+              "market_family": "points"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 0.0,
+          "commence_time": null,
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.52213,
+          "edge_pct": 73.9,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
+      }
+    ]
   }
 ]
