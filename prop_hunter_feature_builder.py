@@ -20,6 +20,9 @@ def _raw_mlb_stat(r,k):
     return None
 
 def val(r,k):
+    if str(r.get('league') or '').upper() == 'AHL':
+        from prop_hunter_form_windows import ahl_measured_value
+        return ahl_measured_value(r,k)
     if k in {"receiving_touchdowns","rushing_touchdowns","passing_touchdowns"}:
         from prop_hunter_td_parse import row_value
         return row_value(r,k)
@@ -46,9 +49,11 @@ def val(r,k):
     return to_float(x)
 def avg(rs,k):
     vs=[val(r,k) for r in rs if val(r,k) is not None]
+    if rs and str(rs[0].get('league') or '').upper() == 'AHL' and len(vs) != len(rs):return None
     return round(mean(vs),4) if vs else None
 def hit(rs,k,line):
     vs=[val(r,k) for r in rs if val(r,k) is not None]
+    if rs and str(rs[0].get('league') or '').upper() == 'AHL' and len(vs) != len(rs):return None
     return round(sum(v>line for v in vs)/len(vs),4) if vs else None
 
 # Optional role/volume evidence. Missing fields stay missing; never invent
@@ -169,11 +174,26 @@ def main():
     rows=[]
     for (sport,league,nk),items in g.items():
         items.sort(key=lambda x:str(x.get("game_date") or x.get("created_at") or ""), reverse=True)
-        historical = items[:15]
-        items = select_form_rows(items, league)
+        if league == 'AHL':
+            from prop_hunter_form_windows import ahl_native_window
+            historical = ahl_native_window(items, historical=True)
+            items = ahl_native_window(items)
+            if not historical:
+                # Still overwrite stale feature aggregates with a rejected empty profile.
+                historical_name = g[(sport,league,nk)][0].get('player_name')
+            else:
+                historical_name = historical[0].get('player_name')
+        else:
+            historical = items[:15]
+            items = select_form_rows(items, league)
+            historical_name = historical[0].get('player_name')
         feat={"games_total":len(items),"retained_games_total":len(historical),
               "last_game_date":items[0].get("game_date") if items else None,
               **form_context(historical,league)}
+        if league == "AHL":
+            feat.update(form_games_available=len(items),
+                        form_first_game_date=items[-1]["game_date"] if items else None,
+                        form_last_game_date=items[0]["game_date"] if items else None)
         feat["historical_last_15"]={st+"_avg":avg(historical,st) for st in STATS if avg(historical,st) is not None}
         volume = volume_profile(items)
         if volume: feat["role_volume"] = volume
@@ -189,7 +209,7 @@ def main():
                 for line in LINES.get(st,[]):
                     h=hit(sub,st,line)
                     if h is not None: feat[f"last_{n}"][f"{st}_over_{str(line).replace('.','_')}_hit_rate"]=h
-        rows.append({"feature_id":hash_key(sport,league,nk),"sport":sport,"league":league,"player_name":historical[0].get("player_name"),"normalized_name":nk,"games_total":len(items),"features":feat,"updated_at":now_iso()})
+        rows.append({"feature_id":hash_key(sport,league,nk),"sport":sport,"league":league,"player_name":historical_name,"normalized_name":nk,"games_total":len(items),"features":feat,"updated_at":now_iso()})
     safe_json_write(OUT,rows)
     for start in range(0,len(rows),FEATURE_WRITE_BATCH):
         batch=rows[start:start+FEATURE_WRITE_BATCH]
