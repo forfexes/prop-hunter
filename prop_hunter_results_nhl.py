@@ -126,21 +126,53 @@ def observed_toi(value):
     return value
 
 
+def toi_minutes(value):
+    """Positive measured on-ice seconds converted to minutes, never a default."""
+    toi = observed_toi(value)
+    if toi is None:
+        return None
+    minutes, seconds = map(int, toi.split(":"))
+    return (minutes * 60 + seconds) / 60
+
+
+def _matching_minutes(value, measured):
+    return type(value) in (int, float) and measured is not None and value == measured
+
+
 def persist_gamelogs(rows):
     # The storage key contains a normalized name, not a native athlete ID.
     # Insert new verified appearances only; old rows cannot be overwritten
     # until an exact existing-source identity is independently proven.
     # Group equal payload keys so unknown fields do not become observations.
     groups = {}
+    unique, conflicts = {}, set()
+    conflict_fields = ("sport","league","season","game_id","normalized_name")
+    from prop_hunter_shared_utils import _json_clean
     for row in rows:
+        if not isinstance(row, dict):
+            continue
+        key = tuple(row.get(field) for field in conflict_fields)
+        if any(not isinstance(value, str) or not value for value in key):
+            continue
+        raw = row.get("raw")
+        minutes = toi_minutes(row.get("toi"))
         if (row.get("source") != "nhl_official_api" or not player_identity(row)
                 or not native_game(row.get("game_id"), row.get("game_date"))
-                or not observed_toi(row.get("toi"))):
+                or not isinstance(raw, dict) or minutes is None
+                or toi_minutes(raw.get("toi")) != minutes
+                or not _matching_minutes(row.get("minutes"), minutes)
+                or ("minutes" in raw and raw["minutes"] is not None
+                    and not _matching_minutes(raw["minutes"], minutes))):
+            conflicts.add(key)
             continue
-        payload = {k: v for k, v in row.items() if k not in _NHL_OBSERVED_STATS or v is not None}
-        if observed_toi(payload.get('toi')) is None:
-            payload.pop('toi', None)
-        groups.setdefault(tuple(sorted(payload)), []).append(payload)
+        payload = _json_clean({k: v for k, v in row.items()
+                               if k not in _NHL_OBSERVED_STATS or v is not None})
+        if key in unique and unique[key] != payload:
+            conflicts.add(key)
+        unique.setdefault(key, payload)
+    for key, payload in unique.items():
+        if key not in conflicts:
+            groups.setdefault(tuple(sorted(payload)), []).append(payload)
     for keys in sorted(groups, key=len):
         upsert_rows('prop_hunter_player_gamelogs', groups[keys],
                     'sport,league,season,game_id,normalized_name', insert_only=True)
@@ -152,9 +184,12 @@ def _native_log_row(name, pid, g, today):
     fixture = native_game(g.get("gameId"), g.get("gameDate"))
     team, opponent = native_team(g.get("teamAbbrev")), native_team(g.get("opponentAbbrev"))
     toi = observed_toi(g.get("toi"))
+    minutes = toi_minutes(toi)
     raw = {**g, "source_player_id": pid}
     # Preserve contradictory supplied IDs as a rejection, not a re-label.
-    if (not fixture or not team or not opponent or team == opponent or not toi
+    if (not fixture or not team or not opponent or team == opponent or minutes is None
+            or ("minutes" in g and g["minutes"] is not None
+                and not _matching_minutes(g["minutes"], minutes))
             or player_identity({"raw": g | {"source_player_id": g.get("source_player_id", pid)}}) != pid
             or g.get("didNotPlay") is True):
         return None
@@ -190,7 +225,7 @@ def _native_log_row(name, pid, g, today):
             "goals":goals,"assists_hockey":assists,"hockey_points":points,
             "shots_on_goal":observed_count(g, "shots"),"goalie_saves":saves,
             "blocked_shots":blocked_shots(g),"power_play_points":ppp,
-            "toi":toi,"raw":raw}
+            "toi":toi,"minutes":minutes,"raw":raw}
 
 
 def logs_for(name,last_n=30):
@@ -333,6 +368,10 @@ def _boxscore_skater(row, box):
     # Zero blocks is valid only for a skater who actually took the ice.
     toi = observed_toi(player.get('toi'))
     if toi is None:
+        return None
+    measured = toi_minutes(toi)
+    if any(obj.get("toi") is not None and toi_minutes(obj["toi"]) != measured
+           for obj in (row, raw)):
         return None
     return player, toi
 
