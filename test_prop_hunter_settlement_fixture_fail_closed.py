@@ -13,7 +13,7 @@ PICK = {"id": 1, "player_name": "Exact Player", "league": "NBA", "sport": "NBA",
 LOG = {"source":"espn_summary", "game_id":"401910001", "source_game_id":"401910001",
        "game_date":"2026-12-21", "league":"NBA", "player_name":"Exact Player",
        "normalized_name":"exact player", "team":"Away Club", "minutes":20, "points":0,
-       "raw":{"start_time_utc":TIP, "fixture_final":True,
+       "raw":{"start_time_utc":TIP, "fixture_final":True, "fixture_athlete_name_unique":True,
               "fixture_home_away":{"away":["Away Club"],"home":["Home Club"]},
               "fixture_teams":[["Home Club"],["Away Club"]],
               "athlete":{"id":"123","displayName":"Exact Player"}, "stat_map":{"PTS":"0"}}}
@@ -35,6 +35,8 @@ class FixtureTests(unittest.TestCase):
                 wrong=deepcopy(LOG)
                 wrong["raw"][key]=val
                 self.assertIsNone(settler.find_gamelog(PICK,[wrong]))
+        wrong = deepcopy(LOG); wrong["raw"]["fixture_athlete_name_unique"]=False
+        self.assertIsNone(settler.find_gamelog(PICK,[wrong]))
         wrong = deepcopy(LOG); wrong["minutes"]=0
         self.assertIsNone(settler.find_gamelog(PICK,[wrong]))
         wrong = deepcopy(LOG); wrong["game_date"]="2026-12-22"
@@ -48,6 +50,26 @@ class FixtureTests(unittest.TestCase):
         self.assertIsNone(settler.find_gamelog(native,[dict(LOG,game_date="2026-12-20")]))
         same_num = dict(LOG,game_id="book-a",source_game_id="book-a",raw={"stat_map":{"PTS":"0"}})
         self.assertIsNone(settler.find_gamelog(PICK,[same_num]))
+
+    def test_outer_bookmaker_namespace_and_event_only_do_not_bind(self):
+        incomplete = dict(LOG,game_id="book-a",source_game_id="book-a",raw={"stat_map":{"PTS":"0"}})
+        for fields in ({"bookmaker":"bovada"},{"book":"bovada"},{"source":"kambi"},
+                       {"features":{"bookmaker":"draftkings"}},{"source_event_id":"book-a"}):
+            with self.subTest(fields=fields):
+                pick=dict(PICK,raw={},**fields)
+                self.assertIsNone(settler.find_gamelog(pick,[incomplete]))
+        event_only=dict(PICK,raw={},game_id=None)
+        self.assertIsNone(settler.find_gamelog(event_only,[incomplete]))
+        self.assertEqual(settler.find_gamelog(dict(event_only,source="espn_summary"),[incomplete]),incomplete)
+
+    def test_same_name_conflicting_athlete_even_when_other_row_invalid(self):
+        other = deepcopy(LOG)
+        other["raw"]["athlete"]["id"]="999"
+        other["raw"]["fixture_final"]=False
+        other["raw"]["stat_map"]={}
+        self.assertIsNone(settler.find_gamelog(PICK,[LOG,other]))
+        other["raw"]["athlete"].pop("id")
+        self.assertIsNone(settler.find_gamelog(PICK,[LOG,other]))
 
     def test_no_id_or_date_only_helper(self):
         noid = dict(PICK,game_id=None,event_id=None,raw={})
@@ -81,7 +103,15 @@ class FixtureTests(unittest.TestCase):
             row=nba.espn_summary_players("401910001",["Exact Player"])[0]
         self.assertEqual(row["raw"]["fixture_home_away"],{"home":["Home Club"],"away":["Away Club"]})
         self.assertIs(row["raw"]["fixture_final"],True)
+        self.assertIs(row["raw"]["fixture_athlete_name_unique"],True)
         self.assertEqual(settler.find_gamelog(PICK,[row]),row)
+        stat_group=data["boxscore"]["players"][0]["statistics"][0]
+        stat_group["athletes"].append({"athlete":{"displayName":"Exact Player","id":"456"},"didNotPlay":True})
+        with patch.object(nba,"_espn_game_payload",return_value=(data,"espn_summary")):
+            ambiguous=nba.espn_summary_players("401910001",["Exact Player"])[0]
+        self.assertIs(ambiguous["raw"]["fixture_athlete_name_unique"],False)
+        self.assertIsNone(settler.find_gamelog(PICK,[ambiguous]))
+        stat_group["athletes"].pop()
         data["header"]["competitions"][0]["competitors"][1]["homeAway"]="home"
         with patch.object(nba,"_espn_game_payload",return_value=(data,"espn_summary")):
             row=nba.espn_summary_players("401910001",["Exact Player"])[0]
