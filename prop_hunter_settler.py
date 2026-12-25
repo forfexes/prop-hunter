@@ -437,6 +437,46 @@ def _ordered_fixture_match(pick, raw):
     return away, home
 
 
+def _event_namespace_needs_crosswalk(pick, gl):
+    """Do not regard equal values from unknown/bookmaker ID namespaces as native."""
+    raw = pick.get("raw") if isinstance(pick.get("raw"), dict) else {}
+    feature_maps = [f for f in (pick.get("features"), raw.get("features")) if isinstance(f, dict)]
+    if any(obj.get(key) for obj in [pick, raw, *feature_maps] for key in ("bookmaker", "book")):
+        return True
+    sources = {str(obj.get("source")).strip().lower() for obj in (pick, raw) if obj.get("source")}
+    if sources:
+        return sources != {str(gl.get("source") or "").strip().lower()}
+    if pick.get("source_event_id") or raw.get("source_event_id"):
+        return True
+    # Explicit game_id retains the existing native-ID path for older rows;
+    # event_id/source_game_id alone must either carry producer source or a crosswalk.
+    return not bool(pick.get("game_id"))
+
+
+def _unique_crosswalk_athlete(gl, player_logs):
+    """Require one observed native athlete identity for the exact ESPN fixture/name.
+
+    Another same-name ESPN row with a conflicting or missing athlete ID is
+    ambiguity, even if its other fields fail the crosswalk predicate.
+    """
+    game = str(gl.get("game_id") or "")
+    raw = gl.get("raw") if isinstance(gl.get("raw"), dict) else {}
+    athlete = raw.get("athlete") if isinstance(raw.get("athlete"), dict) else {}
+    wanted = str(athlete.get("id") or "")
+    if not wanted.isdigit() or int(wanted) <= 0:
+        return False
+    for other in player_logs:
+        if (not str(other.get("source") or "").startswith("espn")
+                or str(other.get("game_id") or other.get("source_game_id") or "") != game
+                or norm_name(other.get("player_name") or "") != norm_name(gl.get("player_name") or "")):
+            continue
+        other_raw = other.get("raw") if isinstance(other.get("raw"), dict) else {}
+        other_athlete = other_raw.get("athlete") if isinstance(other_raw.get("athlete"), dict) else {}
+        if str(other_athlete.get("id") or "") != wanted:
+            return False
+    return True
+
+
 def _verified_ordered_crosswalk(pick, gl, quoted_start) -> bool:
     """A bookmaker ID is not an official game ID. Cross-source mapping needs
     original completed NBA fixture sides, kickoff, date and exact athlete.
@@ -450,6 +490,7 @@ def _verified_ordered_crosswalk(pick, gl, quoted_start) -> bool:
             or not quoted_start or not _settlement_starts_match(quoted_start, raw.get("start_time_utc"))
             or not _strict_fixture_date(pick, gl, quoted_start)
             or raw.get("fixture_final") is not True
+            or raw.get("fixture_athlete_name_unique") is not True
             or not gl.get("game_id") or str(gl.get("source_game_id") or "") != str(gl.get("game_id"))
             or not (to_float(gl.get("minutes"), 0) > 0)):
         return False
@@ -493,10 +534,11 @@ def find_gamelog(
             gl for gl in logs
             if (not pname or identity_match(pname, gl.get("player_name"), threshold=94, aliases=aliases))
         ]
-    player_logs = [gl for gl in player_logs if not unobserved_log(gl)]
     league = str(pick.get("league") or pick.get("sport") or "").upper()
     if league in {"NBA", "WNBA", "MLB", "NFL", "NHL", "NCAAB", "NCAAF", "EUROLEAGUE", "AHL", "SHL", "SWISS_NL"}:
         player_logs = [gl for gl in player_logs if not gl.get("league") or str(gl.get("league")).upper() == league]
+    identity_logs = list(player_logs)
+    player_logs = [gl for gl in player_logs if not unobserved_log(gl)]
     if not player_logs:
         return None
 
@@ -539,9 +581,9 @@ def find_gamelog(
                     and _ordered_fixture_match(pick, raw_log) is None):
                 return None
             # Equal numeric IDs from distinct namespaces are not proof.
-            if (not strict_fixture and raw_pick.get("source_event_id")
-                    and raw_pick.get("source") != gl.get("source")):
-                return gl if _verified_ordered_crosswalk(pick, gl, quoted_start) else None
+            if _event_namespace_needs_crosswalk(pick, gl):
+                return gl if (_verified_ordered_crosswalk(pick, gl, quoted_start)
+                              and _unique_crosswalk_athlete(gl, identity_logs)) else None
             return gl
         if len(exact) > 1:
             return None
@@ -582,7 +624,8 @@ def find_gamelog(
             if strict_fixture:
                 if not verified_start or not _strict_fixture_matchup(pick, raw_log):
                     continue
-            elif not _verified_ordered_crosswalk(pick, gl, quoted_start):
+            elif not (_verified_ordered_crosswalk(pick, gl, quoted_start)
+                      and _unique_crosswalk_athlete(gl, identity_logs)):
                 continue
             dated.append((-1 if verified_start else abs(delta), 0 if delta == 0 else 1, gl))
     if not dated:
