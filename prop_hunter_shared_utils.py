@@ -302,12 +302,44 @@ def _raise_on_quota(exc):
     global _SUPABASE_QUOTA_BLOCKED
     msg = str(exc).lower()
     code = str(getattr(exc, "code", ""))
-    status = str(getattr(exc, "status_code", ""))
+    statuses = (getattr(exc, "status_code", None), getattr(exc, "status", None),
+                getattr(getattr(exc, "response", None), "status_code", None))
     if ("exceed_egress_quota" in msg or "exceed_cached_egress_quota" in msg
             or code in {"402", "exceed_egress_quota", "exceed_cached_egress_quota"}
-            or status == "402" or "payment required" in msg):
+            or any(str(status) == "402" for status in statuses) or "payment required" in msg):
         _SUPABASE_QUOTA_BLOCKED = True
-        raise SupabaseQuotaError("Supabase quota response; aborting current job") from exc
+        raise SupabaseQuotaError("Supabase quota exhausted; aborting current job") from exc
+
+
+def log_local_payload_budget(scope):
+    """Log observed local serialization, including when policy cap is disabled."""
+    log(f"Supabase local serialized payload estimate ({scope}): "
+        f"used={_EGRESS_BYTES}, cap={_egress_budget()} (0=disabled; not billed egress)")
+
+
+def execute_budgeted_read(query, table, columns, limit):
+    """Meter an existing bounded SDK query without replacing its filters.
+
+    The shared counter is a local serialized payload estimate, not billed
+    egress. Permanent quota denial is sticky for the entire process.
+    """
+    _check_quota()
+    size = int(limit)
+    if not 1 <= size <= 1000:
+        raise ValueError("bounded SDK read must request 1..1000 rows")
+    _reserve_read(table, columns, size)
+    try:
+        response = query.execute()
+        rows = response.data
+        if not isinstance(rows, list) or len(rows) > size:
+            raise RuntimeError("invalid bounded SDK read response")
+        _measure_read(table, columns, rows)
+        return rows
+    except SupabaseBudgetError:
+        raise
+    except Exception as exc:
+        _raise_on_quota(exc)
+        raise
 
 
 def upsert_rows(
