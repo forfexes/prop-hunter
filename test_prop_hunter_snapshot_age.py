@@ -152,5 +152,62 @@ class QuoteAge(unittest.TestCase):
         self.assertEqual(props[0].features["quote_observed_at"],observed(12))
         self.assertTrue(props[0].features["cache_fallback"])
 
+    def test_market_clock_not_native_formula_receipt(self):
+        payload=dict(id="f",home_team="Home Hawks",away_team="Away Wolves",commence_time=START,
+                     bookmakers=[dict(key="fanduel",markets=[dict(key="player_points",
+                         last_update=observed(1),outcomes=[dict(description="Player One",
+                         name="Over",point=12.5,price=1.9),dict(description="Player Two",
+                         name="Over",point=12.5,price=1.9)])])])
+        ns=dict(datetime=Clock,timezone=dt.timezone,timedelta=dt.timedelta,SHARP_BOOK="pinnacle",
+                no_vig=lambda *a:None,Prop=types.SimpleNamespace)
+        module_functions("prophunter_core_1392.py",{"extract_props_from_data"},ns)
+        props=ns["extract_props_from_data"](payload,"player_points","Points",0,1.5,
+                                            "NBA","x","Home Hawks","Away Wolves",START)
+        self.assertEqual(len(props),2)
+        self.assertTrue(all(p.features["market_observed_at"]==observed(1)
+                            and "quote_observed_at" not in p.features for p in props))
+        legs=[]
+        for prop in props:
+            leg=dict(vars(prop),direction="over",bookmaker="fanduel",event_id="f")
+            # Legacy rows with an accidentally populated market timestamp still fail.
+            leg["features"]=dict(leg["features"],quote_observed_at=observed(1))
+            legs.append(leg)
+        self.assertIsNone(P.current_formula_quote(dict(type="betbuilder",leg_details=legs),NOW))
+
+    def test_gather_does_not_save_cached_fallback(self):
+        def execute(mixed):
+            event=dict(id="f",home_team="Home Hawks",away_team="Away Wolves",commence_time=START)
+            raw=dict(event,bookmakers=[dict(key="fanduel",markets=[dict(
+                key="player_points",last_update=observed(1),outcomes=[])])])
+            cached={"basketball_nba_f":raw}
+            fresh=dict(raw,id="g")
+            events=[event] + ([dict(event,id="g")] if mixed else [])
+            saves=[]; calls=[]
+            cfg=types.SimpleNamespace(name="NBA",emoji="x",markets=[])
+            ns=dict(datetime=Clock,timezone=dt.timezone,os=os,SPORTS={"basketball_nba":cfg},
+                ODDSPAPI_KEY="",SPORTSGAMEODDS_KEY="",BALLDONTLIE_KEY="",PLAYWRIGHT=False,
+                MAX_EVENTS=9,load_cache=lambda *a,**kw:cached,_all_keys_dead=lambda:False,
+                fetch_events=lambda *a:events,fetch_props=lambda *a:(calls.append(a) or fresh),
+                extract_total=lambda *a:None,fetch_snapshot_props=lambda *a:[],
+                save_cache=lambda *a:saves.append(a),
+                log=types.SimpleNamespace(info=lambda *a:None,warning=lambda *a:None))
+            for name in ("enrich_propsmadness","enrich_statz","enrich_propcruncher","enrich_injuries",
+                         "enrich_matchup","enrich_commence","enrich_fpp_nhl","enrich_bdl_props",
+                         "enrich_datastreak","enrich_oddspedia","apply_data_plus_visible",
+                         "enrich_gamelogs_fairprob","_late_enrich"):
+                ns[name]=lambda rows,*a:rows
+            module_functions("prophunter_core_1391.py",{"gather"},ns)
+            original=copy.deepcopy(cached)
+            ns["gather"]("NBA")
+            self.assertEqual(cached,original)
+            self.assertEqual(len(calls),int(mixed))
+            self.assertEqual(len(saves),int(mixed))
+            if mixed:
+                self.assertEqual(saves[0][0]["basketball_nba_f"],original["basketball_nba_f"])
+                self.assertNotIn("_ph_cache_fallback",saves[0][0]["basketball_nba_f"])
+                self.assertEqual(saves[0][0]["basketball_nba_g"],fresh)
+        execute(False)
+        execute(True)
+
 if __name__=="__main__":
     unittest.main()

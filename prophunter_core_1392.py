@@ -241,7 +241,12 @@ def extract_props_from_data(data,mkey,label,min_pt,min_odds,sport,emoji,home,awa
         if cached:
             feats["cache_fallback"]=True
         if receipt is not None:
-            feats["quote_observed_at"]=receipt.isoformat()
+            # The provider timestamps the entire market, not this specific outcome.
+            feats["market_observed_at"]=receipt.isoformat()
+            if cached:
+                # Existing individual cache gate uses the original market clock;
+                # cached formula legs are rejected independently.
+                feats["quote_observed_at"]=receipt.isoformat()
         if fair is not None:
             feats["fair_prob"]=fair
         out.append(Prop(

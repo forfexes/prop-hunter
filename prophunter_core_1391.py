@@ -4289,7 +4289,8 @@ def gather(sport_filter=None):
             cached=verified_cached_oddsapi_payload(cache.get(ck),ev["id"],home,away,ct,datetime.now(timezone.utc))
             data=cached or fetch_props(sk,ev["id"],mkeys)
             if not data: continue
-            new_cache[ck]=data
+            if cached is None and data.get("_ph_cache_fallback") is not True:
+                new_cache[ck]=data
             total=extract_total(data)
             for m in cfg.markets:
                 for p in extract_props_from_data(data,m.key,m.label,m.min_point,m.min_odds,

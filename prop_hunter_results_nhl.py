@@ -4,7 +4,6 @@ from __future__ import annotations
 import os
 from datetime import datetime, timezone
 from prop_hunter_shared_utils import select_settlement_picks as select_pick_rows, upsert_rows, safe_json_write, log, warn, norm_name, http_json
-from prop_hunter_identity_hub import identity_match
 from prop_hunter_nhl_stat_preview import native, player_identity
 
 OUT='prop_hunter_results_nhl_raw.json'
@@ -46,25 +45,27 @@ def _candidate_name(row):
     return full
 
 def player_id(name):
+    """Accept only one native identity behind an exact normalized search name."""
+    requested = norm_name(name)
+    if not requested:
+        return None
     data=http_json(SEARCH,params={'q':name,'culture':'en-us','limit':8},retries=1) or []
     if isinstance(data,dict): data=data.get('searchResults') or data.get('playerSearchResults') or data.get('data') or []
     if not isinstance(data,list): return None
-    exact=[]; fuzzy=[]
+    ids = set()
     for row in data:
-        if not isinstance(row,dict) or not row.get('playerId'): continue
-        cname=_candidate_name(row)
-        if not cname: continue
-        if norm_name(cname)==norm_name(name): exact.append(row)
-        elif identity_match(name,cname,threshold=96): fuzzy.append(row)
-    matches=exact or fuzzy
-    if len(matches)>1:
-        active=[r for r in matches if str(r.get('active') or '').lower() in ('true','1') or r.get('teamAbbrev') or r.get('currentTeamAbbrev')]
-        if len(active)==1: matches=active
-    if len(matches)!=1:
-        if len(matches)>1: warn(f'NHL player search ambiguous: {name} matches={len(matches)}')
+        if not isinstance(row,dict) or norm_name(_candidate_name(row)) != requested:
+            continue
+        pid = native(row.get('playerId'), 7)
+        if not pid or any(native(row[key], 7) != pid for key in ('player_id', 'source_player_id') if key in row):
+            warn(f'NHL player search exact match has invalid identity: {name}')
+            return None
+        ids.add(pid)
+    if len(ids) != 1:
+        if len(ids)>1: warn(f'NHL player search ambiguous: {name} matches={len(ids)}')
         elif data: warn(f'NHL player search no safe identity match: {name}')
         return None
-    return matches[0].get('playerId')
+    return int(ids.pop())
 
 def observed_count(game, key):
     """Only a finite, nonnegative integer is an observed count; zero is real."""
