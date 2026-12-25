@@ -191,6 +191,27 @@ class OfficialBoxscoreBlocksTest(unittest.TestCase):
             box['playerByGameStats']['homeTeam']['forwards'][0])
         self.assertIsNone(collector._boxscore_blocks(self.row(), box))
 
+    def test_exact_native_aliases_and_positive_clock_in_producer(self):
+        for bad in (None, "", False, 123, "0847646", 8476461.0, 8476462, "８476461"):
+            with self.subTest(bad=bad):
+                row = self.row(raw={"source_player_id":"8476461","playerId":bad})
+                self.assertIsNone(collector._boxscore_blocks(row, self.box()))
+                calls = []
+                self.assertEqual(collector.enrich_missing_blocks([row], get_json=lambda *a, **k: calls.append(a)), 0)
+                self.assertFalse(calls)
+        for bad in ("12:3", "12:60", "0:00", "１２:34", None, 123):
+            with self.subTest(toi=bad):
+                row = self.row()
+                box = self.box()
+                box["playerByGameStats"]["homeTeam"]["forwards"][0]["toi"] = bad
+                self.assertIsNone(collector._boxscore_blocks(row, box))
+        row = self.row(raw={"source_player_id":"8476461", "playerId":8476461,
+                           "gameId":2026020547,"gameDate":"2026-12-16","teamAbbrev":"PHI"})
+        self.assertEqual(collector._boxscore_blocks(row,self.box()), (3,"16:21"))
+        for field, value in (("gameId",2026020548),("gameDate","2026-12-15"),("teamAbbrev","NYR")):
+            badraw = row["raw"]|{field:value}
+            self.assertIsNone(collector._boxscore_blocks(row|{"raw":badraw},self.box()))
+
     def test_never_request_unknown_identity_and_respect_budget(self):
         rows = [self.row(raw={}), self.row(raw={'source_player_id': 'x'}), self.row(blocked_shots=0)]
         with patch.object(collector, 'http_json') as get:

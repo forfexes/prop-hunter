@@ -7,8 +7,20 @@ import sys
 
 
 def native(value, digits):
+    if type(value) not in (str, int):
+        return None
     value = str(value)
     return value if re.fullmatch(f"[1-9][0-9]{{{digits - 1}}}", value) else None
+
+
+def player_identity(row):
+    """All supplied native aliases must be valid and agree; absent is not an alias."""
+    raw = row.get("raw")
+    if not isinstance(raw, dict):
+        return None
+    supplied = [value for obj, keys in ((row, ("player_id",)), (raw, ("source_player_id", "player_id", "playerId")))
+                for key in keys if key in obj for value in (native(obj[key], 7),)]
+    return supplied[0] if supplied and all(value is not None and value == supplied[0] for value in supplied) else None
 
 
 def game(game_id, day):
@@ -29,7 +41,7 @@ def team(value):
 
 
 def played(value):
-    match = re.fullmatch(r"([0-9]{1,3}):([0-5][0-9])", str(value))
+    match = re.fullmatch(r"([0-9]{1,3}):([0-5][0-9])", value) if isinstance(value, str) else None
     return bool(match and (int(match[1]) * 60 + int(match[2])))
 
 
@@ -62,6 +74,8 @@ def preview(payload, *, authorised=False):
                         put(blocks, (*fixture, code, player_id), count(player.get("blockedShots")))
     for player_id, log in payload["game_logs"]:
         player_id = native(player_id, 7)
+        if "playerId" in log and native(log["playerId"], 7) != player_id:
+            continue
         for row in log.get("gameLog") or []:
             fixture = game(row.get("gameId"), row.get("gameDate"))
             code = team(row.get("teamAbbrev"))
@@ -72,10 +86,22 @@ def preview(payload, *, authorised=False):
             continue
         fixture = game(row.get("game_id"), row.get("game_date"))
         code = team(row.get("team"))
-        raw = row.get("raw") or {}
-        ids = {p for p in (native(row.get("player_id"), 7), native(raw.get("player_id"), 7), native(raw.get("playerId"), 7)) if p}
-        if fixture and code in (final.get(fixture) or ()) and len(ids) == 1 and row.get("id") is not None:
-            put(targets, (*fixture, code, ids.pop()), row)
+        raw = row.get("raw")
+        player_id = player_identity(row)
+        if not fixture or not player_id or not isinstance(raw, dict):
+            continue
+        # An available second receipt must also identify the same game and team.
+        if ("source_game_id" in row and native(row["source_game_id"], 10) != fixture[0]
+                or "gameId" in raw and native(raw["gameId"], 10) != fixture[0]
+                or "gameDate" in raw and raw["gameDate"] != fixture[1]
+                or "teamAbbrev" in raw and team(raw["teamAbbrev"]) != code):
+            continue
+        # Where stored TOI is supplied it cannot contradict played source evidence.
+        if (any(not played(obj["toi"]) for obj in (row, raw)
+                if "toi" in obj and obj["toi"] is not None)):
+            continue
+        if code in (final.get(fixture) or ()) and row.get("id") is not None:
+            put(targets, (*fixture, code, player_id), row)
     result = []
     for key, row in sorted(targets.items()):
         if row is None:
