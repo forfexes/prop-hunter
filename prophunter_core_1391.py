@@ -1186,18 +1186,24 @@ def enrich_gamelogs_fairprob(props: list) -> list:
     """
     c = _sb_read()
     if c is None or not props: return props
-    class GamelogQuotaExhausted(RuntimeError):
+    from prop_hunter_shared_utils import (
+        execute_budgeted_read, SupabaseQuotaError, SupabaseBudgetError,
+    )
+
+    class GamelogReadDenied(RuntimeError):
         pass
 
     def abort_on_quota(exc):
-        """402/quota is permanent for this run; never fan out to per-player reads."""
-        if isinstance(exc, GamelogQuotaExhausted):
+        if isinstance(exc, (SupabaseQuotaError, SupabaseBudgetError, GamelogReadDenied)):
             raise exc
         response = getattr(exc, "response", None)
         statuses = (getattr(exc, "status_code", None), getattr(exc, "status", None),
                     getattr(exc, "code", None), getattr(response, "status_code", None))
-        if any(str(status) == "402" for status in statuses) or "exceed_egress_quota" in str(exc).lower():
-            raise GamelogQuotaExhausted("Supabase gamelog quota exhausted (HTTP 402)") from exc
+        if any(str(status) in {"401", "403", "406", "429"} for status in statuses):
+            raise GamelogReadDenied("Supabase gamelog read denied or rate limited") from exc
+
+    def read_gamelogs(query, columns, limit):
+        return execute_budgeted_read(query.limit(limit), "prop_hunter_player_gamelogs", columns, limit)
 
     # Kombi-/Nicht-unterstützte Märkte: keine eigene DB-Spalte → nicht anreichern.
     SKIP_MARKETS = ("total hits, runs", "hits runs and rbi", "hits, runs and rbi",
@@ -1329,38 +1335,44 @@ def enrich_gamelogs_fairprob(props: list) -> list:
     # This cuts the enrichment phase from ~45-50s to a few seconds on Actions.
     _prefetched_rows = {}
     _binary_full_rows = {}
-    try:
-        wanted_names = sorted({norm_name(getattr(p, "player", "")) for p in props if getattr(p, "player", None)})
-        cols = ("normalized_name,player_name,league,season,game_id,source_game_id,game_date,team,opponent,raw,source,minutes,points,rebounds,assists,threes_made,"
-                "double_double,triple_double,home_runs,pitcher_hits_allowed,"
-                "strikeouts_batter,pitcher_strikeouts,total_bases,rbi,walks_batter,pa,"
-                "steals,blocks,stolen_bases,hits,runs,receptions,receiving_yards,targets,"
-                "rushing_yards,rushing_attempts,passing_yards,passing_touchdowns,rushing_touchdowns,"
-                "receiving_touchdowns,touchdowns,tackles,field_goals_made,kicking_points,"
-                "shots_on_goal,goalie_saves,goals,"
-                "assists_hockey,hockey_points")
-        chunk_size = max(10, min(int(os.getenv("PH_GAMELOG_PREFETCH_NAMES", "40")), 60))
-        for pos in range(0, len(wanted_names), chunk_size):
-            names_chunk = wanted_names[pos:pos + chunk_size]
-            try:
-                res = (c.table("prop_hunter_player_gamelogs").select(cols)
-                       .in_("normalized_name", names_chunk)
-                       .not_.is_("game_date", "null")
-                       .order("game_date", desc=True).limit(max(300, len(names_chunk) * 20)).execute())
-                for row in (res.data or []):
-                    nk = row.get("normalized_name")
-                    if nk:
-                        _prefetched_rows.setdefault(nk, []).append(row)
-            except Exception as exc:
-                abort_on_quota(exc)
-        for nk, rows0 in _prefetched_rows.items():
-            rows0.sort(key=lambda r: str(r.get("game_date") or ""), reverse=True)
-            _prefetched_rows[nk] = rows0
-        if _prefetched_rows:
-            log.info("Gamelog prefetch: %d players in batch", len(_prefetched_rows))
-    except Exception as exc:
-        abort_on_quota(exc)
-        _prefetched_rows = {}
+    # Never reuse values from a previous enrichment invocation after a
+    # fresh database read; only share computed values within this invocation.
+    _GAMELOG_CACHE.clear()
+    wanted_names = sorted({norm_name(getattr(p, "player", "")) for p in props if getattr(p, "player", None)})
+    cols = ("normalized_name,player_name,league,season,game_id,source_game_id,game_date,team,opponent,raw,source,minutes,points,rebounds,assists,threes_made,"
+            "double_double,triple_double,home_runs,pitcher_hits_allowed,"
+            "strikeouts_batter,pitcher_strikeouts,total_bases,rbi,walks_batter,pa,"
+            "steals,blocks,stolen_bases,hits,runs,receptions,receiving_yards,targets,"
+            "rushing_yards,rushing_attempts,passing_yards,passing_touchdowns,rushing_touchdowns,"
+            "receiving_touchdowns,touchdowns,tackles,field_goals_made,kicking_points,"
+            "shots_on_goal,goalie_saves,goals,"
+            "assists_hockey,hockey_points")
+    _complete_names = set()
+    chunk_size = max(10, min(int(os.getenv("PH_GAMELOG_PREFETCH_NAMES", "40")), 60))
+    for pos in range(0, len(wanted_names), chunk_size):
+        names_chunk = wanted_names[pos:pos + chunk_size]
+        limit = min(1000, max(300, len(names_chunk) * 20))
+        try:
+            rows = read_gamelogs(
+                c.table("prop_hunter_player_gamelogs").select(cols)
+                .in_("normalized_name", names_chunk)
+                .not_.is_("game_date", "null").order("game_date", desc=True),
+                cols, limit)
+        except Exception as exc:
+            abort_on_quota(exc)
+            # A failed batch is NOT equivalent to empty history. Never fan
+            # out to one request per player after a failed database read.
+            raise RuntimeError("Supabase gamelog batch read failed; no player retries") from exc
+        if len(rows) < limit:
+            _complete_names.update(names_chunk)
+        for row in rows:
+            nk = row.get("normalized_name")
+            if nk in names_chunk:
+                _prefetched_rows.setdefault(nk, []).append(row)
+    for nk, rows0 in _prefetched_rows.items():
+        rows0.sort(key=lambda r: str(r.get("game_date") or ""), reverse=True)
+    if _prefetched_rows:
+        log.info("Gamelog prefetch: %d players in batch", len(_prefetched_rows))
 
     # Kombi-Stats die aus Basisspalten berechnet werden müssen (keine eigene DB-Spalte)
     COMBO_STATS = {
@@ -1392,23 +1404,35 @@ def enrich_gamelogs_fairprob(props: list) -> list:
             cache_k = f"{sport_label}|{key}|{stat}|{str(reference)[:10]}"
             rows0 = _prefetched_rows.get(key)
             if rows0 is None:
-                res = (c.table("prop_hunter_player_gamelogs").select(cols)
-                       .eq("normalized_name", key).not_.is_("game_date", "null")
-                       .order("game_date", desc=True).limit(100).execute())
-                rows0 = list(res.data or [])
+                if key in _complete_names:
+                    # A non-truncated successful batch proved no rows for
+                    # this exact name. Do not query it again for every line.
+                    rows0 = []
+                else:
+                    # Only a saturated batch can hide another player's rows.
+                    try:
+                        rows0 = read_gamelogs(
+                            c.table("prop_hunter_player_gamelogs").select(cols)
+                            .eq("normalized_name", key).not_.is_("game_date", "null")
+                            .order("game_date", desc=True), cols, 100)
+                    except Exception as exc:
+                        abort_on_quota(exc)
+                        # Cache a negative lookup for this invocation so other
+                        # props cannot retry this failed name.
+                        rows0 = []
                 _prefetched_rows[key] = rows0
             fast_rows = select_form_rows(rows0, sport_label, reference)
-            if binary and len(fast_rows) < 15:
+            if binary and rows0 and len(fast_rows) < 15:
                 binary_key = (sport_label, key)
                 if binary_key not in _binary_full_rows and cache_k not in _GAMELOG_CACHE:
                     # A batch row budget is shared by many names and leagues.
                     # Re-read this exact player/league once before trusting a thin window.
                     try:
-                        res = (c.table("prop_hunter_player_gamelogs").select(cols)
-                               .eq("normalized_name", key).eq("league", sport_label)
-                               .not_.is_("game_date", "null").order("game_date", desc=True)
-                               .limit(100).execute())
-                        _binary_full_rows[binary_key] = list(res.data or [])
+                        _binary_full_rows[binary_key] = read_gamelogs(
+                            c.table("prop_hunter_player_gamelogs").select(cols)
+                            .eq("normalized_name", key).eq("league", sport_label)
+                            .not_.is_("game_date", "null").order("game_date", desc=True),
+                            cols, 100)
                     except Exception as exc:
                         abort_on_quota(exc)
                         _binary_full_rows[binary_key] = None
@@ -1654,6 +1678,8 @@ def enrich_gamelogs_fairprob(props: list) -> list:
             abort_on_quota(exc)
             continue
     if boosted: log.info("Gamelog fair_prob (Supabase DB): %d props", boosted)
+    from prop_hunter_shared_utils import log_local_payload_budget
+    log_local_payload_budget("gamelog enrichment")
     return props
 
 def gather_propcruncher_fallback(sport_filter=None) -> list:

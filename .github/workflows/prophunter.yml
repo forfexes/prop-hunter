@@ -217,6 +217,9 @@ jobs:
 
       - name: Build and post card
         env:
+          # Process-local serialized-response cap; optional repository variable.
+          # 0 leaves it disabled until a measured operational baseline exists.
+          PH_SUPABASE_RUN_EGRESS_BYTES: ${{ vars.PH_SUPABASE_RUN_EGRESS_BYTES || '0' }}
           PH_NBA_PREMIUM_V2: '1'  # use layered NBA masters for verified complete picks
           PH_NBA_PREMIUM_V2_REQUIRE: '1'  # strict premium-only; never use legacy image design
           PH_NBA_OWNER_ORIGINALS: '1'  # use approved actual user-original Singles Ladders and Builders
