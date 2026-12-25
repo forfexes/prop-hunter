@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
+import prop_hunter_shared_utils as shared
 
 
 def extract(core=None):
@@ -63,6 +65,15 @@ def prop(name="Fixture", binary=False):
 
 
 class LiveQuotaTests(unittest.TestCase):
+    def setUp(self):
+        self.guard = patch.multiple(shared, _SUPABASE_QUOTA_BLOCKED=False,
+                                   _EGRESS_BYTES=0, _MAX_EGRESS_ROW_BYTES={})
+        self.guard.start()
+        self.addCleanup(self.guard.stop)
+        self.env = patch.dict(os.environ, {"PH_SUPABASE_RUN_EGRESS_BYTES": "0"})
+        self.env.start()
+        self.addCleanup(self.env.stop)
+
     def setup_call(self, responses, props):
         db = FakeQuery(responses)
         ns = dict(_sb_read=lambda: db, _GAMELOG_CACHE={},
@@ -78,15 +89,34 @@ class LiveQuotaTests(unittest.TestCase):
             run()
         self.assertEqual(db.calls, 1)
 
+    def test_rate_limit_and_auth_denial_stop_before_another_query(self):
+        for status in (401, 403, 406, 429):
+            err = RuntimeError("request rejected")
+            err.response = SimpleNamespace(status_code=status)
+            db, run = self.setup_call([err], [prop(str(i)) for i in range(70)])
+            with self.assertRaisesRegex(RuntimeError, "denied or rate limited"):
+                run()
+            self.assertEqual(db.calls, 1)
+
+    def test_failed_saturated_name_is_not_retried_for_each_line(self):
+        rows = [dict(normalized_name="other", league="NBA", game_id=str(i),
+                     game_date="2026-12-23") for i in range(300)]
+        p, q = prop(), prop(binary=True)
+        db, run = self.setup_call([rows, RuntimeError("temporary")], [p, q, prop("Other")])
+        run()
+        self.assertEqual(db.calls, 2)
+        self.assertEqual((p.features["gamelog_l15_n"], q.features["gamelog_l15_n"]), (0, 0))
+
     def test_provider_marker_even_without_sdk_status(self):
         db, run = self.setup_call([RuntimeError("exceed_egress_quota")], [prop()])
         with self.assertRaisesRegex(RuntimeError, "quota exhausted"):
             run()
         self.assertEqual(db.calls, 1)
 
-    def test_402_on_per_player_fallback_stops_rest(self):
-        db, run = self.setup_call([RuntimeError("transient"), HTTP402()],
-                                  [prop(), prop("Other")])
+    def test_402_on_saturated_batch_player_lookup_stops_rest(self):
+        rows = [dict(normalized_name="other", league="NBA", game_id=str(i),
+                     game_date="2026-12-23") for i in range(300)]
+        db, run = self.setup_call([rows, HTTP402()], [prop(), prop("Other")])
         with self.assertRaisesRegex(RuntimeError, "quota exhausted"):
             run()
         self.assertEqual(db.calls, 2)
@@ -99,19 +129,42 @@ class LiveQuotaTests(unittest.TestCase):
             run()
         self.assertEqual(db.calls, 2)
 
-    def test_transient_error_still_uses_bounded_existing_fallback(self):
-        p = prop()
-        db, run = self.setup_call([RuntimeError("temporary"), []], [p])
-        self.assertEqual(run(), [p])
-        self.assertEqual(db.calls, 2)
-        self.assertEqual(p.features["gamelog_l15_n"], 0)
-        self.assertIs(p.features["gamelog_prob_rejected"], True)
+    def test_transient_batch_error_never_fans_out(self):
+        db, run = self.setup_call([RuntimeError("temporary")],
+                                  [prop(str(i)) for i in range(70)])
+        with self.assertRaisesRegex(RuntimeError, "no player retries"):
+            run()
+        self.assertEqual(db.calls, 1)
+
+    def test_cached_quota_marker_is_sticky_across_distinct_calls(self):
+        db, run = self.setup_call([RuntimeError("exceed_cached_egress_quota")], [prop()])
+        with self.assertRaisesRegex(RuntimeError, "quota exhausted"):
+            run()
+        db2, run2 = self.setup_call([[]], [prop()])
+        with self.assertRaises(shared.SupabaseQuotaError):
+            run2()
+        self.assertEqual((db.calls, db2.calls), (1, 0))
+
+    def test_budget_reserves_before_transport_and_measures_real_rows(self):
+        db, run = self.setup_call([[]], [prop()])
+        with patch.dict(os.environ, {"PH_SUPABASE_RUN_EGRESS_BYTES": "1000"}):
+            with self.assertRaises(shared.SupabaseBudgetError):
+                run()
+        self.assertEqual(db.calls, 0)
+        rows = [dict(normalized_name="fixture", league="NBA", raw={"payload": "x" * 200000})]
+        db, run = self.setup_call([rows], [prop()])
+        with patch.dict(os.environ, {"PH_SUPABASE_RUN_EGRESS_BYTES": "180000"}):
+            with self.assertRaises(shared.SupabaseBudgetError):
+                run()
+        self.assertEqual(db.calls, 1)
+        self.assertGreater(shared._EGRESS_BYTES, 180000)
+
 
     def test_empty_prefetch_and_no_player_history_remain_fail_closed(self):
         p = prop()
-        db, run = self.setup_call([[], []], [p])
-        self.assertEqual(run(), [p])
-        self.assertEqual(db.calls, 2)
+        db, run = self.setup_call([[]], [p, prop("Other")])
+        self.assertEqual(len(run()), 2)
+        self.assertEqual(db.calls, 1)
         self.assertIs(p.features["gamelog_prob_rejected"], True)
 
 
