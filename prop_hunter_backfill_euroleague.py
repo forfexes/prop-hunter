@@ -7,9 +7,10 @@ the newest 40 games per player. Later runs scan only recent/current-season games
 from __future__ import annotations
 
 import os
+import re
 import time
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from typing import Any, Dict, Iterable, List
 
 import requests
@@ -70,12 +71,15 @@ def _get(url: str, params: Dict[str, Any] | None = None) -> Any:
     return None
 
 
-def existing_rows() -> List[Dict[str, Any]]:
+def existing_rows(cutoff=None) -> List[Dict[str, Any]]:
     return select_rows(
         "prop_hunter_player_gamelogs",
         limit=None,
         filters={"league": LEAGUE},
         order_by="id",
+        minimums={"game_date": cutoff} if cutoff else None,
+        columns="id,game_id,source_game_id,game_date,season,source,normalized_name,team,minutes,points,rebounds,assists,pra,ra,pa,pr,threes_made,steals,blocks,turnovers,double_double,triple_double,raw",
+        strict=True,
     )
 
 
@@ -90,7 +94,7 @@ def season_games(season: str) -> List[Dict[str, Any]]:
             continue
         played = game.get("played")
         status = str(game.get("gameStatus") or "").lower()
-        if played is False or status in {"scheduled", "notstarted", "not_started"}:
+        if played is not True and status not in {"final", "finished", "completed"}:
             continue
         if game.get("gameCode") is None:
             continue
@@ -234,68 +238,118 @@ def _all_games(seasons: Iterable[str]) -> List[tuple[str, Dict[str, Any]]]:
     return out
 
 
-def main() -> None:
-    existing = existing_rows()
-    full_mode = len(existing) < INITIAL_COMPLETE_ROWS
-    seasons = _season_codes()
-    games = _all_games(seasons)
-    cap = FULL_EVENT_CAP if full_mode else INCREMENTAL_EVENT_CAP
-    games = games[:cap]
+def _identity(row):
+    raw = row.get("raw") or {}
+    if not isinstance(raw,dict):
+        return None
+    player = raw.get("player") or {}
+    if not isinstance(player,dict):
+        return None
+    person = player.get("person") or {}
+    if not isinstance(person, dict):
+        return None
+    # EuroLeague player code is a provider-native identity, not a name.
+    code = person.get("code")
+    if not isinstance(code, str) or not re.fullmatch(r"[0-9]+", code) or not int(code):
+        return None
+    player_season = player.get("season")
+    if not isinstance(player_season,dict):
+        return None
+    if (row.get("source") != "euroleague_v2_game_stats"
+            or row.get("game_id") != row.get("source_game_id")
+            or raw.get("competition") != "E"
+            or player_season.get("code") != row.get("season")
+            or str(raw.get("season_code")) != str(row.get("season"))
+            or str(row.get("game_id")) != f"{raw.get('season_code')}_{raw.get('game_code')}"):
+        return None
+    return code
 
-    counts: Counter = Counter()
-    existing_games = {str(r.get("game_id") or "") for r in existing if r.get("game_id")}
-    if full_mode:
-        for row in existing:
-            nk = str(row.get("normalized_name") or "").strip()
-            if nk:
-                counts[nk] += 1
 
-    before_skip = len(games)
-    games = [
-        (season, game) for season, game in games
-        if str(game.get("identifier") or f"{season}_{game.get('gameCode')}") not in existing_games
-    ]
-    log(
-        f"EuroLeague backfill mode={'full' if full_mode else 'incremental'} "
-        f"existing={len(existing)} seasons={seasons} events={len(games)}/{before_skip} cap={cap}"
-    )
-
-    pending: List[Dict[str, Any]] = []
-    processed = 0
-    written = 0
-    for season, game in games:
-        payload = game_stats(season, game.get("gameCode"))
-        rows = parse_stats(payload, season, game)
-        if not rows:
+def _write_candidates(rows, existing):
+    old = {}
+    seen = {}
+    old_native = {}
+    new_native = {}
+    for row in existing:
+        key = (row.get("season"), row.get("game_id"), row.get("normalized_name"))
+        old[key] = row if key not in old else None
+        if _identity(row):
+            old_native.setdefault((key[0],key[1],_identity(row)),set()).add(key)
+    for row in rows:
+        key = (row.get("season"), row.get("game_id"), row.get("normalized_name"))
+        seen[key] = row if key not in seen else None
+        if _identity(row):
+            new_native.setdefault((key[0],key[1],_identity(row)),set()).add(key)
+    for key, row in seen.items():
+        if row is None or not _identity(row):
             continue
+        native_key = (key[0],key[1],_identity(row))
+        if new_native.get(native_key) != {key} or old_native.get(native_key,{key}) != {key}:
+            continue
+        if key not in old:
+            yield row
+            continue
+        prior = old[key]
+        if (prior is None or _identity(prior) != _identity(row)
+                or prior.get("game_date") != row.get("game_date")):
+            continue
+        measurable = ("minutes","points","rebounds","assists","pra","ra","pa","pr","threes_made",
+                      "steals","blocks","turnovers","double_double","triple_double","team")
+        # No partial provider response may erase already known values.
+        if any(prior.get(k) is not None and row.get(k) is None for k in measurable):
+            continue
+        if any(prior.get(k) != row.get(k) for k in measurable) or prior.get("raw") != row.get("raw"):
+            yield row
+
+
+def main() -> int:
+    full_mode = os.getenv("PH_EUROLEAGUE_FULL_BACKFILL", "0") == "1"
+    days = max(1,min(30,int(os.getenv("PH_EUROLEAGUE_INCREMENTAL_DAYS", "7"))))
+    if full_mode:
+        days = max(30,min(730,int(os.getenv("PH_EUROLEAGUE_BACKFILL_DAYS","400"))))
+    cutoff = (datetime.now(timezone.utc).date()-timedelta(days=days)).isoformat()
+    # Read before any provider requests: timeout/quota never becomes "empty DB".
+    existing = existing_rows(cutoff)
+    seasons = _season_codes() if full_mode else _season_codes()[:1]
+    listed = _all_games(seasons)
+    by_fixture = {}
+    for season, game in listed:
+        key = season,str(game.get("gameCode"))
+        if key in by_fixture and by_fixture[key] != (season,game):
+            by_fixture[key] = None
+        elif key not in by_fixture:
+            by_fixture[key] = (season,game)
+    games = [item for item in by_fixture.values() if item is not None]
+    cap = FULL_EVENT_CAP if full_mode else INCREMENTAL_EVENT_CAP
+    if cutoff:
+        games = [(season,game) for season,game in games if _game_date(game) >= cutoff]
+    eligible = len(games)
+    games = games[:cap]
+    log(f"EuroLeague backfill mode={'manual' if full_mode else 'incremental'} existing={len(existing)} eligible={eligible} events={len(games)} cap={cap} cutoff={cutoff} oldest={min((_game_date(g) for _,g in games),default='none')}")
+
+    pending = []
+    written = 0
+    processed = 0
+    for season, game in games:
+        payload = game_stats(season,game.get("gameCode"))
+        rows = list(_write_candidates(parse_stats(payload,season,game),existing))
         processed += 1
-        for row in rows:
-            nk = str(row.get("normalized_name") or "")
-            if full_mode and counts.get(nk, 0) >= KEEP:
-                continue
-            pending.append(row)
-            if full_mode:
-                counts[nk] += 1
+        pending.extend(rows)
         if len(pending) >= BATCH:
-            upsert_rows(
-                "prop_hunter_player_gamelogs",
-                pending,
-                "sport,league,season,game_id,normalized_name",
-            )
+            upsert_rows("prop_hunter_player_gamelogs",pending,"sport,league,season,game_id,normalized_name",strict=True)
             written += len(pending)
             pending.clear()
-        if processed % 50 == 0:
-            log(f"EuroLeague backfill progress={processed}/{len(games)} written={written}")
-
     if pending:
-        upsert_rows(
-            "prop_hunter_player_gamelogs",
-            pending,
-            "sport,league,season,game_id,normalized_name",
-        )
+        upsert_rows("prop_hunter_player_gamelogs",pending,"sport,league,season,game_id,normalized_name",strict=True)
         written += len(pending)
     log(f"EuroLeague backfill done processed_events={processed} written_rows={written}")
+    return written
 
 
 if __name__ == "__main__":
-    main()
+    changed = main()
+    outputs = os.getenv("GITHUB_OUTPUT")
+    if outputs:
+        with open(outputs, "a", encoding="utf-8") as handle:
+            handle.write(f"changed={'true' if changed else 'false'}\n")
+            handle.write(f"weekly_refresh={'true' if datetime.now(timezone.utc).weekday() == 6 else 'false'}\n")
