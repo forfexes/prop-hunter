@@ -186,12 +186,16 @@ def main():
                   team='San Antonio Spurs', minutes=30,
                   raw={'stat_map':{'AST':'8'},'start_time_utc':'2026-10-29T01:00Z',
                        'fixture_home_away':{'away':['San Antonio Spurs'],'home':['Phoenix Suns']},
-                       'fixture_final':True,'athlete':{'id':'123','displayName':'Stephon Castle'}})
+                       'fixture_final':True,'fixture_athlete_name_unique':True,'athlete':{'id':'123','displayName':'Stephon Castle'}})
     unknown = dict(wanted, game_id='unknown', raw={'stat_map':{'AST':'5'}})
     wrong = dict(wanted, game_id='wrong', raw={'stat_map':{'AST':'5'},'start_time_utc':'2026-10-28T23:00Z'})
     assert find_gamelog(pick,[unknown,wanted]) == wanted
     assert find_gamelog(pick,[wrong,wanted]) == wanted
     assert find_gamelog(pick,[wrong]) is None
+    no_identity_proof = dict(wanted, raw={k: v for k, v in wanted['raw'].items() if k != 'fixture_athlete_name_unique'})
+    assert find_gamelog(pick,[no_identity_proof]) is None
+    ambiguous_identity = dict(wanted, raw=dict(wanted['raw'], fixture_athlete_name_unique=False))
+    assert find_gamelog(pick,[ambiguous_identity]) is None
     assert find_gamelog(pick,[wanted,dict(wanted,game_id='duplicate',source_game_id='duplicate')]) is None
     future = dict(wanted, game_date='2026-10-30')
     assert find_gamelog(pick,[future]) is None
