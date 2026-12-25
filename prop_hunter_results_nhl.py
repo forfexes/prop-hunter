@@ -2,9 +2,11 @@
 """PROP HUNTER — NHL official pending-pick result/gamelog collector."""
 from __future__ import annotations
 import os
+import re
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from prop_hunter_shared_utils import select_settlement_picks as select_pick_rows, upsert_rows, safe_json_write, log, warn, norm_name, http_json
-from prop_hunter_nhl_stat_preview import native, player_identity
+from prop_hunter_nhl_stat_preview import native, player_identity, game as native_game, team as native_team
 
 OUT='prop_hunter_results_nhl_raw.json'
 SEARCH='https://search.d3.nhle.com/api/v1/search/player'
@@ -70,7 +72,8 @@ def player_id(name):
 def observed_count(game, key):
     """Only a finite, nonnegative integer is an observed count; zero is real."""
     value = game.get(key)
-    if value is None or isinstance(value, bool):
+    if (type(value) not in (int, float)
+            and not (isinstance(value, str) and re.fullmatch(r"[0-9]+(?:\.0+)?", value.strip()))):
         return None
     try:
         count = float(value)
@@ -124,36 +127,107 @@ def observed_toi(value):
 
 
 def persist_gamelogs(rows):
-    # PostgREST bulk writes use the union of payload keys. Group by identical
-    # keys so unobserved fields cannot erase verified values on conflict.
+    # The storage key contains a normalized name, not a native athlete ID.
+    # Insert new verified appearances only; old rows cannot be overwritten
+    # until an exact existing-source identity is independently proven.
+    # Group equal payload keys so unknown fields do not become observations.
     groups = {}
     for row in rows:
+        if (row.get("source") != "nhl_official_api" or not player_identity(row)
+                or not native_game(row.get("game_id"), row.get("game_date"))
+                or not observed_toi(row.get("toi"))):
+            continue
         payload = {k: v for k, v in row.items() if k not in _NHL_OBSERVED_STATS or v is not None}
         if observed_toi(payload.get('toi')) is None:
             payload.pop('toi', None)
         groups.setdefault(tuple(sorted(payload)), []).append(payload)
     for keys in sorted(groups, key=len):
         upsert_rows('prop_hunter_player_gamelogs', groups[keys],
-                    'sport,league,season,game_id,normalized_name')
+                    'sport,league,season,game_id,normalized_name', insert_only=True)
+
+
+def _native_log_row(name, pid, g, today):
+    if not isinstance(g, dict):
+        return None
+    fixture = native_game(g.get("gameId"), g.get("gameDate"))
+    team, opponent = native_team(g.get("teamAbbrev")), native_team(g.get("opponentAbbrev"))
+    toi = observed_toi(g.get("toi"))
+    raw = {**g, "source_player_id": pid}
+    # Preserve contradictory supplied IDs as a rejection, not a re-label.
+    if (not fixture or not team or not opponent or team == opponent or not toi
+            or player_identity({"raw": g | {"source_player_id": g.get("source_player_id", pid)}}) != pid
+            or g.get("didNotPlay") is True):
+        return None
+    gid, day = fixture
+    if (any(native(g[k], 10) != gid for k in ("game_id", "source_game_id") if k in g)
+            or any(g[k] != day for k in ("game_date",) if k in g)
+            or any(g[k] != team for k in ("team",) if k in g)
+            or any(g[k] != opponent for k in ("opponent",) if k in g)):
+        return None
+    local_day = today.isoformat()
+    if day > local_day:
+        return None
+    if ("gameState" in g and str(g["gameState"]).upper() not in ("OFF", "FINAL")
+            or day == local_day and str(g.get("gameState") or "").upper() not in ("OFF", "FINAL")):
+        return None
+    season = f"{gid[:4]}{int(gid[:4])+1}"
+    if season_id(datetime.fromisoformat(day)) != season:
+        return None
+    if any(str(g[k]) != season for k in ("season", "seasonId") if k in g and g[k] is not None):
+        return None
+    goals, assists = observed_count(g, "goals"), observed_count(g, "assists")
+    points = hockey_points(g, goals, assists)
+    saves = goalie_saves(g)
+    direct, shots, against = (observed_count(g, k) for k in ("saves", "shotsAgainst", "goalsAgainst"))
+    if direct is not None and shots is not None and against is not None and direct != shots - against:
+        saves = None
+    ppp = observed_count(g, "powerPlayPoints")
+    if points is not None and ppp is not None and ppp > points:
+        ppp = None
+    return {"sport":"NHL","league":"NHL","season":season,"source":"nhl_official_api",
+            "source_game_id":gid,"game_id":gid,"game_date":day,
+            "player_name":name,"normalized_name":norm_name(name),"team":team,"opponent":opponent,
+            "goals":goals,"assists_hockey":assists,"hockey_points":points,
+            "shots_on_goal":observed_count(g, "shots"),"goalie_saves":saves,
+            "blocked_shots":blocked_shots(g),"power_play_points":ppp,
+            "toi":toi,"raw":raw}
 
 
 def logs_for(name,last_n=30):
-    pid=player_id(name)
-    if not pid: return []
+    pid=native(player_id(name), 7)
+    if not pid:
+        return []
     data=http_json(f'{API}/player/{pid}/game-log/now',retries=1) or {}
-    rows=[]; season=season_id()
-    for g in (data.get('gameLog') or [])[:last_n]:
-        goals=observed_count(g, 'goals'); assists=observed_count(g, 'assists')
-        rows.append({'sport':'NHL','league':'NHL','season':season,'source':'nhl_official_api',
-          'source_game_id':str(g.get('gameId') or ''),'game_id':str(g.get('gameId') or ''),
-          'game_date':str(g.get('gameDate') or '')[:10],'player_name':name,'normalized_name':norm_name(name),
-          'team':g.get('teamAbbrev'),'opponent':g.get('opponentAbbrev'),
-          'goals':goals,'assists_hockey':assists,'hockey_points':hockey_points(g, goals, assists),
-          'shots_on_goal':observed_count(g, 'shots'),'goalie_saves':goalie_saves(g),
-          'blocked_shots':blocked_shots(g),
-          'power_play_points':observed_count(g, 'powerPlayPoints'),
-          'toi':g.get('toi'),'raw':{**g,'source_player_id':str(pid)}})
-    return [r for r in rows if r['game_id'] and r['game_date']]
+    if not isinstance(data, dict) or not isinstance(data.get("gameLog"), list):
+        return []
+    if player_identity({"raw": {k:data[k] for k in ("playerId","player_id","source_player_id") if k in data}
+                      | ({"source_player_id":pid} if "source_player_id" not in data else {})}) != pid:
+        return []
+    today = datetime.now(timezone.utc).astimezone(ZoneInfo("America/New_York")).date()
+    by_game, rejected = {}, set()
+    # Validate the returned endpoint rows before truncating; a later conflicting
+    # occurrence must not silently leave the first row active.
+    for g in data["gameLog"]:
+        gid = native(g.get("gameId"), 10) if isinstance(g, dict) else None
+        row = _native_log_row(name, pid, g, today)
+        if row and any(str(data[k]) != row["season"] for k in ("season", "seasonId")
+                       if k in data and data[k] is not None):
+            row = None
+        if not row:
+            if gid:
+                rejected.add(gid)
+            continue
+        if gid in by_game and by_game[gid] != row:
+            rejected.add(gid)
+        by_game.setdefault(gid, row)
+    days = {}
+    for gid,row in by_game.items():
+        days.setdefault(row["game_date"],set()).add(gid)
+    for gids in days.values():
+        if len(gids)>1:
+            rejected.update(gids)
+    rows = [r for gid,r in by_game.items() if gid not in rejected]
+    return sorted(rows,key=lambda row:(row["game_date"],row["game_id"]),reverse=True)[:max(0,int(last_n))]
 
 def active_roster_players(day=None):
     """Aktive Skater der heutigen/naechsten NHL-Spiele ueber die offizielle API.
@@ -199,13 +273,14 @@ def active_roster_players(day=None):
         if len(names)>=cap: break
     return names[:cap]
 
-def _boxscore_blocks(row, box):
-    """Return an observed skater count only for the exact final official fixture."""
+def _boxscore_skater(row, box):
+    """Locate one played native skater in the exact final official fixture."""
     if not isinstance(box, dict) or str(box.get('gameState') or '').upper() not in ('OFF', 'FINAL'):
         return None
-    if str(box.get('id') or '') != row.get('game_id') or box.get('gameDate') != row.get('game_date'):
+    if (native_game(box.get("id"),box.get("gameDate")) is None
+            or str(box.get('id') or '') != row.get('game_id') or box.get('gameDate') != row.get('game_date')):
         return None
-    if str(row.get('source') or '') != 'nhl_official_api' or row.get('blocked_shots') is not None:
+    if str(row.get('source') or '') != 'nhl_official_api':
         return None
     raw = row.get('raw')
     if not isinstance(raw, dict):
@@ -216,12 +291,15 @@ def _boxscore_blocks(row, box):
     if ("source_game_id" in row and native(row["source_game_id"], 10) != row["game_id"]
             or "gameId" in raw and native(raw["gameId"], 10) != row["game_id"]
             or "gameDate" in raw and raw["gameDate"] != row["game_date"]
-            or "teamAbbrev" in raw and raw["teamAbbrev"] != row["team"]):
+            or "teamAbbrev" in raw and raw["teamAbbrev"] != row["team"]
+            or "opponentAbbrev" in raw and raw["opponentAbbrev"] != row.get("opponent")
+            or any(key in obj and obj[key] is not None and observed_toi(obj[key]) is None
+                   for obj in (row, raw) for key in ("toi",))):
         return None
     away, home = box.get('awayTeam'), box.get('homeTeam')
     if not isinstance(away, dict) or not isinstance(home, dict):
         return None
-    away, home = away.get('abbrev'), home.get('abbrev')
+    away, home = native_team(away.get('abbrev')), native_team(home.get('abbrev'))
     if not away or not home or away == home:
         return None
     if (row.get('team'), row.get('opponent')) == (away, home):
@@ -243,23 +321,35 @@ def _boxscore_blocks(row, box):
             if not isinstance(players, list):
                 return None
             for player in players:
-                if isinstance(player, dict) and native(player.get('playerId'), 7) == pid:
+                if isinstance(player, dict) and any(native(player.get(k),7)==pid
+                        for k in ("playerId","player_id","source_player_id")):
                     matches.append((side, group, player))
     if len(matches) != 1:
         return None
     side, group, player = matches[0]
-    if side != expected_side or group not in ('forwards', 'defense'):
+    if (side != expected_side or group not in ('forwards', 'defense')
+            or native(player.get("playerId"),7)!=pid or player_identity({"raw":player}) != pid):
         return None
     # Zero blocks is valid only for a skater who actually took the ice.
     toi = observed_toi(player.get('toi'))
-    count = player.get('blockedShots')
-    if toi is None or type(count) is not int or count < 0:
+    if toi is None:
         return None
-    return count, toi
+    return player, toi
+
+
+def _boxscore_blocks(row, box):
+    if row.get("blocked_shots") is not None:
+        return None
+    observed = _boxscore_skater(row, box)
+    if observed is None:
+        return None
+    player, toi = observed
+    count = player.get("blockedShots")
+    return (count, toi) if type(count) is int and count >= 0 else None
 
 
 def enrich_missing_blocks(rows, *, max_games=None, get_json=None):
-    """Bounded one-call-per-game official backup; never replace observed blocks."""
+    """Existing bounded blocks lookups may also supply explicit PPP at no extra cost."""
     if max_games is None:
         try:
             max_games = int(os.getenv('NHL_BLOCKS_BOXSCORE_GAME_CAP', '40'))
@@ -272,13 +362,27 @@ def enrich_missing_blocks(rows, *, max_games=None, get_json=None):
         game = str(row.get('game_id') or '')
         raw = row.get('raw')
         if (row.get('source') == 'nhl_official_api' and row.get('blocked_shots') is None
-                and game.isascii() and game.isdigit() and len(game) == 10
+                and native_game(game, row.get("game_date")) is not None
+                and native_team(row.get("team")) and native_team(row.get("opponent"))
+                and row.get("team") != row.get("opponent")
                 and isinstance(raw, dict) and player_identity(row) is not None
-                and native(raw.get('source_player_id'), 7) == player_identity(row)):
+                and native(raw.get('source_player_id'), 7) == player_identity(row)
+                and ("opponentAbbrev" not in raw or raw["opponentAbbrev"] == row.get("opponent"))
+                and ("teamAbbrev" not in raw or raw["teamAbbrev"] == row.get("team"))
+                and ("gameId" not in raw or native(raw["gameId"],10) == game)
+                and ("gameDate" not in raw or raw["gameDate"] == row.get("game_date"))
+                and ("source_game_id" not in row or native(row["source_game_id"],10) == game)
+                and all(obj.get("toi") is None or observed_toi(obj.get("toi")) for obj in (row, raw))):
             by_game.setdefault(game, []).append(row)
     games = sorted(by_game, key=lambda gid: (max(str(r.get('game_date') or '') for r in by_game[gid]), gid),
                    reverse=True)[:max_games]
-    queried, filled, failures = 0, 0, 0
+    # A player whose blocks are already present may share one of the games
+    # selected for another skater. PPP-only rows never add a new request.
+    for row in rows:
+        if (row.get("blocked_shots") is not None and row.get("power_play_points") is None
+                and row.get("game_id") in by_game):
+            by_game[row["game_id"]].append(row)
+    queried, filled, ppp_filled, failures = 0, 0, 0, 0
     for game_id in games:
         url = f'{API}/gamecenter/{game_id}/boxscore'
         queried += 1
@@ -293,19 +397,28 @@ def enrich_missing_blocks(rows, *, max_games=None, get_json=None):
             continue
         failures = 0
         for row in by_game[game_id]:
-            observed = _boxscore_blocks(row, box)
+            observed = _boxscore_skater(row, box)
             if observed is None:
                 continue
-            count, toi = observed
-            row['blocked_shots'] = count
-            row['raw'] = {**row['raw'], 'nhl_boxscore_blocks': {
+            player, toi = observed
+            identity = {
                 'source': url, 'game_id': game_id, 'game_date': row['game_date'],
                 'player_id': str(row['raw']['source_player_id']), 'team': row['team'],
-                'blocked_shots': count, 'toi': toi,
-            }}
-            filled += 1
+                'opponent': row['opponent'], 'toi': toi}
+            count = player.get("blockedShots")
+            if row.get("blocked_shots") is None and type(count) is int and count >= 0:
+                row["blocked_shots"] = count
+                row["raw"] = {**row["raw"], "nhl_boxscore_blocks": {**identity, "blocked_shots": count}}
+                filled += 1
+            ppp = player.get("powerPlayPoints")
+            points = row.get("hockey_points")
+            if (row.get("power_play_points") is None and type(ppp) is int and ppp >= 0
+                    and (points is None or ppp <= points)):
+                row["power_play_points"] = ppp
+                row["raw"] = {**row["raw"], "nhl_boxscore_ppp": {**identity, "power_play_points": ppp}}
+                ppp_filled += 1
     if by_game:
-        log(f'NHL official boxscore blocks: games={queried}/{len(by_game)} filled={filled}')
+        log(f'NHL official boxscore blocks: games={queried}/{len(by_game)} filled={filled} explicit_ppp={ppp_filled}')
     return filled
 
 
