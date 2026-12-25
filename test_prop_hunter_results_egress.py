@@ -307,5 +307,93 @@ class TargetedSettlementBudget(unittest.TestCase):
         self.global_read.assert_not_called()
 
 
+class ShadowEgress(unittest.TestCase):
+    def setUp(self):
+        import prop_hunter_shared_utils as U
+        self.U = U
+        self.enterContext(patch.object(U, "_SUPABASE_QUOTA_BLOCKED", False))
+        self.enterContext(patch.dict(os.environ, {"PH_SUPABASE_RUN_EGRESS_BYTES": "0"}))
+        self.script = next(step["run"] for step in
+                           workflow("prop_hunter_shadow_data.yml")["jobs"]["shadow-data"]["steps"]
+                           if step.get("name") == "Collect shadow league data")
+        self.code = self.script.split("python - <<'PY'\n", 1)[1].split("\nPY\n", 1)[0]
+        self.snapshot = self.enterContext(patch.object(U, "snapshot_supabase_client"))
+        self.primary = self.enterContext(patch.object(U, "supabase_client"))
+
+    def query(self, client, outcome):
+        sb, q = Mock(), Mock()
+        client.return_value = sb
+        sb.table.return_value = q
+        q.select.return_value = q
+        q.range.return_value = q
+        q.execute.side_effect = [outcome]
+        return sb, q
+
+    def run_preflight(self):
+        exec(compile(self.code, "<shadow preflight>", "exec"), {})
+
+    def test_healthy_empty_tables_one_read_per_actual_destination(self):
+        s, sq = self.query(self.snapshot, Mock(data=[]))
+        p, pq = self.query(self.primary, Mock(data=[]))
+        self.run_preflight()
+        s.table.assert_called_once_with("prop_hunter_prop_snapshots")
+        p.table.assert_called_once_with("prop_hunter_source_audit")
+        sq.select.assert_called_once_with("snapshot_id")
+        pq.select.assert_called_once_with("source_name")
+        for q in (sq, pq):
+            q.range.assert_called_once_with(0, 0)
+            q.execute.assert_called_once_with()
+            q.delete.assert_not_called()
+
+    def test_quota_on_secondary_aborts_before_primary_without_retry(self):
+        class Quota(RuntimeError):
+            code = "402"
+        _, q = self.query(self.snapshot, Quota("exceed_egress_quota"))
+        with self.assertRaises(self.U.SupabaseQuotaError):
+            self.run_preflight()
+        q.execute.assert_called_once_with()
+        self.primary.assert_not_called()
+        self.assertTrue(self.U._SUPABASE_QUOTA_BLOCKED)
+
+    def test_quota_on_primary_aborts_after_one_read_per_destination(self):
+        class Quota(RuntimeError):
+            code = "402"
+        _, sq = self.query(self.snapshot, Mock(data=[]))
+        _, pq = self.query(self.primary, Quota("exceed_egress_quota"))
+        with self.assertRaises(self.U.SupabaseQuotaError):
+            self.run_preflight()
+        sq.execute.assert_called_once_with()
+        pq.execute.assert_called_once_with()
+
+    def test_missing_secondary_and_nonquota_errors_fail_closed(self):
+        self.snapshot.return_value = None
+        with self.assertRaisesRegex(RuntimeError, "Supabase missing"):
+            self.run_preflight()
+        self.primary.assert_not_called()
+        _, q = self.query(self.snapshot, TimeoutError("synthetic"))
+        with self.assertRaises(TimeoutError):
+            self.run_preflight()
+        q.execute.assert_called_once_with()
+        self.primary.assert_not_called()
+
+    def test_actual_shell_never_calls_retention_or_providers_after_preflight_failure(self):
+        stub = 'python() { printf "%s\\n" "$*"; if [ "$1" = "-" ]; then cat >/dev/null; return "$STUB_RC"; fi; }\n'
+        for rc in ("0", "1"):
+            for gleague in ("0", "1"):
+                with self.subTest(rc=rc, gleague=gleague):
+                    proc = subprocess.run(["bash", "-c", stub + self.script],
+                                          env={**os.environ, "STUB_RC": rc,
+                                               "PH_GLEAGUE_DATA_ENABLED": gleague},
+                                          capture_output=True, text=True)
+                    expected = ["-"]
+                    if rc == "0":
+                        expected += ["prop_hunter_snapshot_retention.py --apply",
+                                     "prop_hunter_shadow_leagues.py"]
+                        if gleague == "1":
+                            expected += ["prop_hunter_backfill_gleague.py"]
+                    self.assertEqual(proc.returncode, int(rc))
+                    self.assertEqual(proc.stdout.splitlines(), expected)
+
+
 if __name__ == "__main__":
     unittest.main()

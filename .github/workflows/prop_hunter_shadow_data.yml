@@ -48,6 +48,15 @@ jobs:
           PH_GLEAGUE_LAST_N: '40'
           PH_GLEAGUE_DATA_ENABLED: '0'
         run: |
+          set -e
+          # Check both actual destinations before deleting stale data or fetching providers.
+          python - <<'PY'
+          from prop_hunter_shared_utils import select_rows
+
+          select_rows("prop_hunter_prop_snapshots", limit=1, columns="snapshot_id", strict=True)
+          select_rows("prop_hunter_source_audit", limit=1, columns="source_name", strict=True)
+          print("Shadow Supabase preflight OK")
+          PY
           python prop_hunter_snapshot_retention.py --apply
           python prop_hunter_shadow_leagues.py
           if [ "$PH_GLEAGUE_DATA_ENABLED" = "1" ]; then
