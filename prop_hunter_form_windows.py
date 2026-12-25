@@ -1,5 +1,8 @@
 """Current-season form windows, with retained older history kept for comparison."""
 from datetime import date,datetime,timedelta,timezone
+import re
+from collections import defaultdict
+from zoneinfo import ZoneInfo
 
 def reference_date(value=None):
     if isinstance(value,datetime):return value.date()
@@ -116,3 +119,137 @@ def select_prev_season_rows(rows,league,reference=None,limit=15):
         if prev_floor<=day<floor:out.append(row)
     out.sort(key=lambda x:(str(x.get('game_date')),str(x.get('game_id') or '')),reverse=True)
     return out[:limit]
+
+
+def _nfl_td_identity(row):
+    """Provider-native identity only; do not join ESPN and nflverse by name."""
+    raw = row.get("raw") if isinstance(row.get("raw"), dict) else {}
+    source = row.get("source")
+    gid = str(row.get("game_id") or "")
+    day = str(row.get("game_date") or "")
+    if not gid or (row.get("source_game_id") and str(row["source_game_id"]) != gid):
+        return None
+    if source in {"nflreadpy", "nflreadpy_backfill"}:
+        match = re.fullmatch(r"[0-9]{4}_[0-9]{2}_([A-Z]+)_([A-Z]+)", gid)
+        pid = str(raw.get("player_id") or "")
+        if not match or not re.fullmatch(r"[0-9]{2}-[0-9]+", pid):
+            return None
+        # nflverse weekly rows have native fixture IDs; the historical 365-day
+        # producer validated the original schedule before writing its native ID.
+        if (source == "nflreadpy" and not raw.get("game_id")) or (
+                raw.get("game_id") and str(raw["game_id"]) != gid):
+            return None
+        if raw.get("season_type") and str(raw["season_type"]).upper() not in {"REG", "POST"}:
+            return None
+        if any(str(v) != gid[:4] for v in (row.get("season"), raw.get("season")) if v):
+            return None
+        teams = {str(x) for x in (row.get("team"), raw.get("team"), raw.get("recent_team")) if x}
+        opponents = {str(x) for x in (row.get("opponent"), raw.get("opponent"), raw.get("opponent_team")) if x}
+        if len(teams) != 1 or len(opponents) != 1 or teams | opponents != set(match.groups()) or teams & opponents:
+            return None
+        if any(str(raw[k])[:10] != day for k in ("game_date", "gameday") if raw.get(k)):
+            return None
+        if raw.get("normalized_name") and raw["normalized_name"] != row.get("normalized_name"):
+            return None
+        original_name = raw.get("player_display_name") or raw.get("player_name")
+        if row.get("player_name") and original_name and str(original_name).strip().casefold() != str(row["player_name"]).strip().casefold():
+            return None
+        if row.get("player_id") and str(row["player_id"]) != pid:
+            return None
+        return ("nflverse", pid, gid, day, next(iter(teams)), next(iter(opponents)))
+    if source == "espn_nfl_summary":
+        # This collector records only a completed event, with the source's
+        # exact game and athlete IDs and scheduled UTC time. No GSIS crosswalk.
+        pid = str(raw.get("athlete_id") or "")
+        team = str(row.get("team") or "")
+        if not re.fullmatch(r"[1-9][0-9]*", gid) or not re.fullmatch(r"[1-9][0-9]*", pid) or not team:
+            return None
+        if raw.get("game_id") and str(raw["game_id"]) != gid:
+            return None
+        try:
+            start = datetime.fromisoformat(str(raw.get("start_time_utc") or "").replace("Z", "+00:00"))
+            if start.tzinfo is None or start.astimezone(ZoneInfo("America/New_York")).date().isoformat() != day:
+                return None
+        except (TypeError, ValueError):
+            return None
+        return ("espn", pid, gid, day, team, str(row.get("opponent") or ""))
+    return None
+
+
+def nfl_td_form_window(rows, reference, stat):
+    """Return one slot per NFL fixture-day, preserving ambiguity, never backfill a missing stat."""
+    from prop_hunter_td_parse import TD_STATS, row_value
+    if stat not in TD_STATS:
+        raise KeyError(stat)
+    ref = reference_date(reference)
+    # Native NFL gamedays are US Eastern dates. Same-day results may belong
+    # to the very fixture being priced, so only earlier local dates count.
+    try:
+        start = reference if isinstance(reference, datetime) else datetime.fromisoformat(str(reference).replace("Z", "+00:00"))
+        if start.tzinfo is not None:
+            ref = start.astimezone(ZoneInfo("America/New_York")).date()
+    except (TypeError, ValueError):
+        pass
+    floor = season_floor("NFL", ref)
+    prev = season_floor("NFL", floor - timedelta(days=200))
+    by_day = defaultdict(list)
+    games = defaultdict(set)
+    malformed_athletes = set()
+    for row in rows or []:
+        if str(row.get("league") or "").upper() != "NFL":
+            continue
+        try:
+            day = date.fromisoformat(str(row.get("game_date") or ""))
+        except (ValueError, TypeError):
+            # A malformed date on the same proven native athlete may conceal
+            # a newer appearance. Do not silently substitute an older game.
+            raw = row.get("raw") if isinstance(row.get("raw"), dict) else {}
+            source = row.get("source")
+            if source in {"nflreadpy", "nflreadpy_backfill"}:
+                pid = str(raw.get("player_id") or "")
+                if re.fullmatch(r"[0-9]{2}-[0-9]+", pid):
+                    malformed_athletes.add(("nflverse", pid))
+            elif source == "espn_nfl_summary":
+                pid = str(raw.get("athlete_id") or "")
+                if re.fullmatch(r"[1-9][0-9]*", pid):
+                    malformed_athletes.add(("espn", pid))
+            continue
+        # Previous-season supplements obey the existing regular-season floor.
+        if not (date(prev.year, 9, 1) <= day < ref):
+            continue
+        ident = _nfl_td_identity(row)
+        by_day[day].append((row, ident))
+        if ident:
+            games[ident[:3]].add(day)
+
+    def unknown(day):
+        # A slot is deliberately retained: a conflict or unproven appearance
+        # cannot be replaced with the sixteenth game.
+        return ({"league": "NFL", "game_date": day.isoformat()}, None)
+
+    def resolve(day):
+        batch = by_day[day]
+        identities = [ident for _, ident in batch]
+        if (not all(identities) or len(set(identities)) != 1
+                or len(games[identities[0][:3]]) != 1):
+            return unknown(day)
+        values = [row_value(row, stat) for row, _ in batch]
+        if any(value is None for value in values) or len(set(values)) != 1:
+            return unknown(day)
+        return batch[0]
+
+    current = [resolve(day) for day in sorted((d for d in by_day if floor <= d), reverse=True)][:15]
+    previous = []
+    if 3 <= len(current) < 15:
+        previous = [resolve(day) for day in sorted((d for d in by_day if d < floor), reverse=True)][:15-len(current)]
+    combined = current + previous
+    # Different provider namespaces or native athlete IDs cannot be combined
+    # without a verified crosswalk, even on different dates.
+    athlete_ids = {ident[:2] for _, ident in combined if ident}
+    if len(athlete_ids) > 1 or athlete_ids & malformed_athletes:
+        combined = [unknown(date.fromisoformat(row["game_date"])) for row, _ in combined]
+        current = combined[:len(current)]
+        previous = combined[len(current):]
+    proven_current = [row for row, ident in current if ident]
+    proven_previous = [row for row, ident in previous if ident]
+    return [row for row, _ in combined], proven_current, proven_previous

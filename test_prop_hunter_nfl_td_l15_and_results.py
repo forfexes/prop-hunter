@@ -41,10 +41,20 @@ def make_rows(n=16, override=None):
         day = date(2026, 12, 13) - timedelta(days=7 * i)
         if day < date(2026, 7, 1):
             break
-        row = dict(normalized_name="test receiver", league="NFL", season="2026", game_id=f"g{i}", game_date=day.isoformat(),
-                   source="nflreadpy", receiving_touchdowns=0, rushing_touchdowns=0, passing_touchdowns=0, touchdowns=0,
-                   raw={"receiving_tds": 0, "rushing_tds": 0, "passing_tds": 0})
-        row.update(override.get(i, {}))
+        gid = f"2026_{16-i:02d}_MIA_BUF"
+        raw = dict(game_id=gid, player_id="00-0123456", team="BUF", opponent_team="MIA",
+                   receiving_tds=0, rushing_tds=0, passing_tds=0)
+        row = dict(normalized_name="test receiver", league="NFL", season="2026", game_id=gid, game_date=day.isoformat(),
+                   source="nflreadpy", team="BUF", opponent="MIA",
+                   receiving_touchdowns=0, rushing_touchdowns=0, passing_touchdowns=0, touchdowns=0,
+                   raw=raw)
+        changes = dict(override.get(i, {}))
+        if "raw" in changes and changes.get("source", "nflreadpy") == "nflreadpy":
+            # Synthetic test fixtures retain native identity independently of
+            # the category-cell overrides under test.
+            identity = {k: raw[k] for k in ("game_id", "player_id", "team", "opponent_team")}
+            changes["raw"] = {**identity, **changes["raw"]}
+        row.update(changes)
         rows.append(row)
     return rows
 
@@ -234,9 +244,9 @@ def test_legacy_passing_tds_column_alias_stays_valid_but_strict():
 
 def test_live_l15_365_backfill_requires_raw_cells_and_exact_row_identity():
     # Use an authentic native ID shape and the same projection fields as live.
-    gid = "2026_15_MIA_BUF"
+    gid = "2026_17_MIA_BUF"
     raw = dict(game_id=gid, player_id="00-0123456", normalized_name="test receiver",
-               game_date="2026-12-13", receiving_tds=0, rushing_tds=0, passing_tds=0)
+               game_date="2026-12-13", team="BUF", opponent="MIA", receiving_tds=0, rushing_tds=0, passing_tds=0)
     base = dict(source="nflreadpy_backfill", game_id=gid, raw=raw)
     for market, cell in (("Receiving Touchdowns","receiving_tds"),
                          ("Rushing Touchdowns","rushing_tds"), ("Passing Touchdowns","passing_tds")):
@@ -248,3 +258,115 @@ def test_live_l15_365_backfill_requires_raw_cells_and_exact_row_identity():
         assert l15(make_rows(override={0:old}), market)["gamelog_l15_n"] == 14
         wrong = dict(base, raw={**raw, "game_id":"2026_16_MIA_BUF"})
         assert l15(make_rows(override={0:wrong}), market)["gamelog_l15_n"] == 14
+
+
+def test_td_l15_same_native_game_counts_only_once_before_window_limit():
+    rows = make_rows(n=15)
+    rows.insert(1, dict(rows[0]))
+    f = l15(rows, "Receiving Touchdowns")
+    # Fifteen distinct, valid games remain fifteen, not merely fourteen raw rows.
+    assert f["gamelog_l15_n"] == 15
+    # Fourteen distinct games cannot pass with a duplicate.
+    assert l15(rows[:-1], "Receiving Touchdowns")["gamelog_l15_n"] == 14
+
+
+def test_td_l15_conflicting_duplicate_keeps_unknown_slot_not_older_replacement():
+    rows = make_rows(n=16)
+    conflict = dict(rows[0], receiving_touchdowns=1,
+                    raw={**rows[0]["raw"], "receiving_tds":1})
+    rows.insert(1, conflict)
+    f = l15(rows, "Receiving Touchdowns")
+    assert f["gamelog_l15_n"] == 14 and f["gamelog_l15_hits"] == 0
+
+
+def test_td_l15_same_day_unmapped_or_provider_conflict_is_unknown():
+    for extra in (
+        dict(game_id="401932185", source="espn_nfl_summary",
+             raw={"athlete_id":"21926","start_time_utc":"2026-12-13T18:00:00Z",
+                  "categories":{"receiving":{"TD":0}}}),
+        dict(game_id="other", source="unknown", raw={}),
+    ):
+        rows = make_rows(n=16)
+        rows.insert(1, dict(rows[0], **extra))
+        assert l15(rows, "Receiving Touchdowns")["gamelog_l15_n"] == 14
+
+
+def test_td_l15_distinct_provider_athletes_not_merged_by_same_name():
+    rows = make_rows()
+    rows[0] = dict(rows[0], game_id="401932185", source="espn_nfl_summary",
+                   raw={"athlete_id":"21926","start_time_utc":"2026-12-13T18:00:00Z",
+                        "categories":{"receiving":{"TD":0}}})
+    assert l15(rows, "Receiving Touchdowns")["gamelog_l15_n"] == 0
+    rows = make_rows()
+    rows[0]["raw"]["player_id"] = "00-7654321"
+    assert l15(rows, "Receiving Touchdowns")["gamelog_l15_n"] == 0
+
+
+def test_td_l15_all_single_namespace_espn_final_games_keep_observed_zeros():
+    rows = make_rows()
+    for i, r in enumerate(rows):
+        r.update(source="espn_nfl_summary", game_id=str(401932185+i),
+                 raw={"athlete_id":"21926","start_time_utc":r["game_date"]+"T18:00:00Z",
+                      "categories":{"receiving":{"TD":0}}})
+    assert l15(rows, "Receiving Touchdowns")["gamelog_l15_n"] == 15
+
+
+def test_td_l15_identity_mismatch_same_game_id_different_dates_is_unknown():
+    rows = make_rows()
+    rows[1] = dict(rows[0], game_date=rows[1]["game_date"])
+    assert l15(rows, "Receiving Touchdowns")["gamelog_l15_n"] == 13
+    rows = make_rows()
+    rows[0]["raw"]["game_id"] = "2026_10_MIA_BUF"
+    assert l15(rows, "Receiving Touchdowns")["gamelog_l15_n"] == 14
+
+
+def test_td_l15_previous_season_supplement_never_merges_provider_identity():
+    from prop_hunter_form_windows import nfl_td_form_window
+    current = make_rows(n=3)
+    old = []
+    for i, r in enumerate(make_rows(n=12)):
+        gid = f"2025_{16-i:02d}_MIA_BUF"
+        d = (date(2025,12,14) - timedelta(days=i*7)).isoformat()
+        old.append(dict(r, season="2025", game_id=gid, game_date=d,
+                        raw={**r["raw"],"game_id":gid}))
+    window, c, p = nfl_td_form_window(current + old, date(2026,12,20), "receiving_touchdowns")
+    assert len(window) == 15 and len(c) == 3 and len(p) == 12
+    old[0]["raw"]["player_id"] = "00-7654321"
+    window, c, p = nfl_td_form_window(current + old, date(2026,12,20), "receiving_touchdowns")
+    assert len(window) == 15 and not c and not p
+
+
+def test_td_l15_conflict_invalidates_previously_cached_full_window():
+    rows = make_rows(n=15)
+    ns = harness(rows)
+    first = prop("Receiving Touchdowns", .5)
+    ns["enrich_gamelogs_fairprob"]([first])
+    assert first.features["gamelog_l15_n"] == 15
+    conflict = dict(rows[0], receiving_touchdowns=1,
+                    raw={**rows[0]["raw"],"receiving_tds":1})
+    rows.insert(1, conflict)
+    second = prop("Receiving Touchdowns", .5)
+    ns["enrich_gamelogs_fairprob"]([second])
+    assert second.features["gamelog_l15_n"] == 14
+
+
+def test_td_l15_excludes_target_local_gameday_and_future():
+    rows = make_rows(n=14)
+    for d in ("2026-12-19", "2026-12-20"):
+        # The pick starts Dec20 UTC, Dec19 Eastern. Neither local target-day
+        # nor future/UTC-day data may become the missing fifteenth appearance.
+        gid = "2026_17_MIA_BUF"
+        candidate = dict(rows[0], game_date=d, game_id=gid, receiving_touchdowns=1,
+                         raw={**rows[0]["raw"],"game_id":gid,"receiving_tds":1})
+        f = l15([candidate] + rows, "Receiving Touchdowns")
+        assert f["gamelog_l15_n"] == 14 and f["gamelog_l15_hits"] == 0
+
+
+def test_td_l15_malformed_date_same_native_athlete_cannot_hide_newer_appearance():
+    rows = make_rows(n=15)
+    bad = dict(rows[0], game_date="not-a-date", game_id="2026_17_MIA_BUF",
+               raw={**rows[0]["raw"],"game_id":"2026_17_MIA_BUF"})
+    assert l15([bad] + rows, "Receiving Touchdowns")["gamelog_l15_n"] == 0
+    other = dict(bad, raw={**bad["raw"],"player_id":"00-7654321"})
+    # A malformed unrelated native athlete is not evidence about this one.
+    assert l15([other] + rows, "Receiving Touchdowns")["gamelog_l15_n"] == 15
