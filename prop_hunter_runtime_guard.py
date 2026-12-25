@@ -84,6 +84,48 @@ def source_checks():
     ])
     if not all(fair_prob_for(x) and abs(fair_prob_for(x)-.5)<.001 for x in cons): fail("no-vig consensus")
 
+def mlb_singles_guard():
+    """Derived singles require observed batting opportunity and original cells."""
+    from copy import deepcopy
+    normalized = {"league":"MLB","hits":3,"doubles":1,"triples":0,"home_runs":1}
+    if stat_value(normalized,"singles") is not None:
+        fail("MLB normalized-only singles accepted without measured PA")
+    proved = dict(normalized, source="mlb_statsapi_boxscore_backfill",
+                  game_id="849803", source_game_id="849803", game_date="2026-09-18", pa=4,
+                  raw={"person_id":656775,"game_id":"849803","game_date":"2026-09-18",
+                       "plateAppearances":4,
+                       "batting":{"hits":3,"doubles":1,"triples":0,"homeRuns":1}})
+    if stat_value(proved,"singles") != 1:
+        fail("MLB measured singles derivation")
+    zero = deepcopy(proved)
+    zero["hits"] = zero["raw"]["batting"]["hits"] = 2
+    if stat_value(zero,"singles") != 0:
+        fail("MLB measured zero singles rejected")
+    for pa in (None,0,"0%",True):
+        unknown = deepcopy(proved)
+        unknown["pa"] = unknown["raw"]["plateAppearances"] = pa
+        if stat_value(unknown,"singles") is not None:
+            fail("MLB singles without positive measured PA accepted")
+    mismatched = deepcopy(proved)
+    mismatched["raw"]["batting"]["hits"] = 2
+    if stat_value(mismatched,"singles") is not None:
+        fail("MLB conflicting singles cells accepted")
+    missing = deepcopy(proved)
+    del missing["raw"]["batting"]["triples"]
+    if stat_value(missing,"singles") is not None:
+        fail("MLB missing component accepted")
+    wrong_game = deepcopy(proved)
+    wrong_game["raw"]["game_id"] = "849804"
+    if stat_value(wrong_game,"singles") is not None:
+        fail("MLB wrong-fixture singles accepted")
+    game_log = dict(normalized,source="mlb_statsapi",game_id="849803",
+                    source_game_id="849803",game_date="2026-09-18",pa=4,
+                    raw={"group":"hitting","split":{"date":"2026-09-18",
+                         "game":{"gamePk":849803},"player":{"id":656775},
+                         "stat":{"plateAppearances":4,"hits":3,"doubles":1,"triples":0,"homeRuns":1}}})
+    if stat_value(game_log,"singles") != 1:
+        fail("MLB measured native game-log singles derivation")
+
 def safety_checks():
     from types import SimpleNamespace
     if ph._source_prop_probability(SimpleNamespace(features={"model_prob":.63})) != .63: fail("source model probability path failed")
@@ -164,7 +206,7 @@ def safety_checks():
     if line_of_pick({"market":"Anytime TD"})!=0.5: fail("binary TD line fallback")
     if line_of_pick({"market":"Home Run Over 0.5","line":5000})!=0.5: fail("corrupt binary line guard")
     if stat_value({"league":"NFL","passing_tds":3},"passing_touchdowns")!=3: fail("NFL alias")
-    if stat_value({"league":"MLB","hits":3,"doubles":1,"triples":0,"home_runs":1},"singles")!=1: fail("MLB singles derivation")
+    mlb_singles_guard()
     logs=[{"player_name":"Shohei Ohtani","game_date":"2026-09-18","game_id":"a"},{"player_name":"Shohei Ohtani","game_date":"2026-09-18","game_id":"b"}]
     if find_gamelog({"player":"Shohei Ohtani","commence_time":"2026-09-19T01:00:00Z","market":"Hits Over .5"},logs) is not None: fail("doubleheader ambiguity")
     if not identity_match("Patrick Mahomes II","Patrick Mahomes",threshold=94): fail("identity")
