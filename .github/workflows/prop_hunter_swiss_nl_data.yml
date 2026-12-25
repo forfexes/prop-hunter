@@ -1,7 +1,12 @@
 name: Prop Hunter Swiss NL Data
 
 "on":
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      full_backfill:
+        description: Explicit bounded historical recovery
+        type: boolean
+        default: false
   schedule:
     - cron: '35 7 * * *'
 
@@ -27,20 +32,30 @@ jobs:
         run: pip install -r requirements_results.txt
       - name: Regression
         run: |
-          python -m py_compile prop_hunter_backfill_swiss_nl.py prop_hunter_gamelog_retention.py prop_hunter_feature_builder.py
+          python -m py_compile prop_hunter_hockey_incremental.py prop_hunter_backfill_swiss_nl.py prop_hunter_gamelog_retention.py prop_hunter_feature_builder.py
           python prop_hunter_backfill_swiss_nl_test.py
           python prop_hunter_hockey_feature_test.py
-      - name: Collect Swiss NL and rebuild features
+      - name: Collect SWISS_NL
+        id: collect
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           SUPABASE_SECONDARY_URL: ${{ secrets.SUPABASE_SECONDARY_URL }}
           SUPABASE_SECONDARY_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SECONDARY_SERVICE_ROLE_KEY }}
+          PH_SWISS_NL_FULL_BACKFILL: ${{ inputs.full_backfill && '1' || '0' }}
           PH_SWISS_NL_LAST_N: '40'
           PH_SWISS_NL_MAX_GAMES: '240'
           PH_GAMELOG_KEEP_PER_PLAYER: '40'
           PH_FEATURE_WRITE_BATCH: '400'
         run: |
           python prop_hunter_backfill_swiss_nl.py
-          python prop_hunter_gamelog_retention.py --apply
-          python prop_hunter_feature_builder.py
+      - name: Refresh SWISS_NL features
+        if: steps.collect.outputs.changed == 'true' || steps.collect.outputs.weekly_refresh == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          SUPABASE_SECONDARY_URL: ${{ secrets.SUPABASE_SECONDARY_URL }}
+          SUPABASE_SECONDARY_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SECONDARY_SERVICE_ROLE_KEY }}
+          PH_FEATURE_LEAGUE: 'SWISS_NL'
+          PH_FEATURE_WRITE_BATCH: '400'
+        run: python prop_hunter_feature_builder.py

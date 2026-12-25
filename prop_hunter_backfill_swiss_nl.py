@@ -12,13 +12,14 @@ import io
 import os
 import re
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from typing import Any, Dict, List, Tuple
 from urllib.parse import urljoin
 
 import requests
 
-from prop_hunter_shared_utils import log, norm_name, select_rows, to_float, upsert_rows
+from prop_hunter_shared_utils import log, norm_name
+from prop_hunter_hockey_incremental import existing_rows as history_rows, observed, minutes, new_candidates, persist
 
 BASE="https://www.sihf.ch"
 SCHEDULE=f"{BASE}/de/game-center/liga/spielplan/1-1"
@@ -29,6 +30,8 @@ LEAGUE="SWISS_NL"
 SPORT="ICE_HOCKEY"
 KEEP=max(30,min(40,int(os.getenv("PH_SWISS_NL_LAST_N","40"))))
 MAX_GAMES=max(80,min(300,int(os.getenv("PH_SWISS_NL_MAX_GAMES","240"))))
+INCREMENTAL_DAYS=max(2,min(14,int(os.getenv("PH_SWISS_NL_INCREMENTAL_DAYS","7"))))
+INCREMENTAL_GAME_CAP=max(10,min(100,int(os.getenv("PH_SWISS_NL_INCREMENTAL_MAX_GAMES","50"))))
 TIMEOUT=max(5,min(30,int(os.getenv("PH_SWISS_NL_TIMEOUT","15"))))
 COOLDOWN=max(0.02,min(0.5,float(os.getenv("PH_SWISS_NL_COOLDOWN","0.06"))))
 BATCH=max(100,min(1000,int(os.getenv("PH_SWISS_NL_BATCH","500"))))
@@ -45,17 +48,8 @@ def _session() -> requests.Session:
     return s
 
 
-def _minutes(value: Any) -> float | None:
-    text=str(value or "").strip()
-    if not text:
-        return None
-    if ":" in text:
-        try:
-            m,s=text.split(":",1)
-            return round(int(m)+int(s)/60.0,4)
-        except Exception:
-            return None
-    return to_float(text)
+def _minutes(value):
+    return minutes(value)
 
 
 def _display_name(raw: Any) -> str:
@@ -67,11 +61,8 @@ def _display_name(raw: Any) -> str:
     return " ".join(parts)
 
 
-def _float(row: Dict[str,str], key: str, default: float | None=None) -> float | None:
-    value=row.get(key)
-    if value in (None,"","-"):
-        return default
-    return to_float(str(value).replace("%",""),default)
+def _float(row,key,default=None):
+    return observed(row.get(key))
 
 
 def _date_from_html(html: str) -> str | None:
@@ -106,13 +97,15 @@ def _season(game_id: str, game_date: str | None) -> str:
         return ""
 
 
-def schedule_game_ids(session: requests.Session) -> List[str]:
+def schedule_game_ids(session: requests.Session, cutoff=None) -> List[str]:
     """Return newest completed official Swiss NL games from schedule CSV."""
     now=datetime.now(timezone.utc)
     today=now.date()
     current_season=now.year+1 if now.month>=7 else now.year
-    season_ids=(current_season,current_season-1)
+    season_ids=(current_season,) if cutoff else (current_season,current_season-1)
+    GAME_META.clear()
     pairs=[]
+    conflicts=set()
 
     for season_id in season_ids:
         r=session.get(
@@ -142,25 +135,30 @@ def schedule_game_ids(session: requests.Session) -> List[str]:
                 d=datetime.strptime(str(record.get("Datum") or "").strip(),"%d.%m.%Y").date()
             except Exception:
                 continue
-            if d>=today:
+            if d>=today or (cutoff and d.isoformat()<cutoff):
                 continue
-            GAME_META[gid]={
+            meta={
                 "date":d.isoformat(),
                 "home":str(record.get("Home") or "").strip(),
                 "away":str(record.get("Away") or "").strip(),
                 "phase":phase,
             }
+            if not meta["home"] or not meta["away"] or meta["home"]==meta["away"]:
+                continue
+            if gid in GAME_META and GAME_META[gid]!=meta:
+                conflicts.add(gid)
+            GAME_META[gid]=meta
             pairs.append((d,gid))
 
     seen=set()
     out=[]
     for _date,gid in sorted(pairs,reverse=True):
-        if gid in seen:
+        if gid in seen or gid in conflicts:
             continue
         seen.add(gid)
         out.append(gid)
     log(f"Swiss NL schedule export seasons={season_ids} completed_official={len(out)}")
-    return out[:MAX_GAMES]
+    return out[:INCREMENTAL_GAME_CAP if cutoff else MAX_GAMES]
 
 
 def _csv_rows(session: requests.Session, game_url: str, game_id: str, alias: str) -> List[Dict[str,str]]:
@@ -188,9 +186,11 @@ def _skater_rows(records: List[Dict[str,str]],game_id: str,game_date: str | None
         toi=_minutes(record.get("TOI Total"))
         if not name or toi is None or toi<=0:
             continue
-        goals=_float(record,"G",0.0) or 0.0
-        assists=_float(record,"A",0.0) or 0.0
-        points=_float(record,"PTS",goals+assists)
+        goals=_float(record,"G")
+        assists=_float(record,"A")
+        points=_float(record,"PTS")
+        if None not in (goals,assists,points) and goals+assists!=points:
+            goals=assists=points=None
         meta=GAME_META.get(game_id,{})
         is_home=alias.endswith("Home")
         team=meta.get("home") if is_home else meta.get("away")
@@ -201,12 +201,14 @@ def _skater_rows(records: List[Dict[str,str]],game_id: str,game_date: str | None
             "game_date":game_date,"player_name":name,"normalized_name":norm_name(name),
             "team":team or None,"opponent":opponent or None,
             "minutes":toi,"goals":goals,"assists_hockey":assists,
-            "hockey_points":points if points is not None else goals+assists,
+            "hockey_points":points,
             "shots_on_goal":_float(record,"SOG",0.0),
             "blocked_shots":_float(record,"BkS",0.0),
             "raw":{
                 "side":"home" if alias.endswith("Home") else "away",
                 "phase":meta.get("phase"),"sihf_name":record.get("Spieler"),"jersey":record.get("No"),
+                "fixture":{"game_id":game_id,"date":game_date,"home":meta.get("home"),"away":meta.get("away")},
+                "source_count_cells":{k:record.get(k) for k in ("G","A","PTS","SOG","BkS","TOI Total") if k in record},
                 "position":record.get("Pos"),"primary_assists":record.get("A1"),
                 "secondary_assists":record.get("A2"),"pim":record.get("PIM Total"),
                 "plus_minus":record.get("+/-"),"shots_missed":record.get("SHM Total"),
@@ -239,6 +241,8 @@ def _goalie_rows(records: List[Dict[str,str]],game_id: str,game_date: str | None
             "raw":{
                 "side":"home" if alias.endswith("Home") else "away",
                 "phase":meta.get("phase"),"sihf_name":record.get("Spieler"),"jersey":record.get("No"),
+                "fixture":{"game_id":game_id,"date":game_date,"home":meta.get("home"),"away":meta.get("away")},
+                "source_count_cells":{k:record.get(k) for k in ("SVS","MIP") if k in record},
                 "goals_against":record.get("GA"),"shots_against":record.get("SA"),
                 "save_pct":record.get("SVS%"),"gaa":record.get("GAA"),"pim":record.get("PIM"),
             },
@@ -247,11 +251,14 @@ def _goalie_rows(records: List[Dict[str,str]],game_id: str,game_date: str | None
 
 
 def fetch_game(session: requests.Session,game_id: str) -> List[Dict[str,Any]]:
+    meta=GAME_META.get(game_id)
+    if not meta or not meta.get("date") or not meta.get("home") or not meta.get("away"):
+        return []
     game_url=GAME_STATS.format(game_id=game_id)
     page=session.get(game_url,timeout=TIMEOUT)
     if page.status_code!=200:
         return []
-    game_date=(GAME_META.get(game_id) or {}).get("date") or _date_from_html(page.text)
+    game_date=meta["date"]
     rows=[]
     valid=False
     for alias in SKATER_ALIASES:
@@ -267,35 +274,35 @@ def fetch_game(session: requests.Session,game_id: str) -> List[Dict[str,Any]]:
     return rows if valid else []
 
 
-def existing_game_ids() -> set[str]:
-    rows=select_rows("prop_hunter_player_gamelogs",limit=None,filters={"league":LEAGUE},order_by="id")
-    return {str(r.get("game_id") or "") for r in rows if r.get("game_id")}
+def existing_game_ids():
+    # Retain this legacy helper, but never treat a failed read as empty.
+    return {str(r["game_id"]) for r in history_rows(LEAGUE,None) if r.get("game_id")}
 
 
-def main() -> None:
+def main():
+    full_mode=os.getenv("PH_SWISS_NL_FULL_BACKFILL","0")=="1"
+    cutoff=None if full_mode else (datetime.now(timezone.utc).date()-timedelta(days=INCREMENTAL_DAYS)).isoformat()
+    existing=history_rows(LEAGUE,cutoff)
     session=_session()
-    games=schedule_game_ids(session)
-    existing=existing_game_ids()
-    games=[g for g in games if g not in existing]
-    log(f"Swiss NL backfill schedule_games={len(games)} existing_games={len(existing)} max={MAX_GAMES}")
-    pending=[]
-    processed=written=0
+    games=schedule_game_ids(session,cutoff=cutoff)
+    log(f"Swiss NL mode={'manual' if full_mode else 'incremental'} games={len(games)} existing={len(existing)} cutoff={cutoff}")
+    pending=[]; processed=written=0
     for gid in games:
-        rows=fetch_game(session,gid)
-        if not rows:
-            continue
+        rows=list(new_candidates(fetch_game(session,gid),existing,KEEP if full_mode else None))
+        existing.extend(rows)
         processed+=1
         pending.extend(rows)
         if len(pending)>=BATCH:
-            upsert_rows("prop_hunter_player_gamelogs",pending,"sport,league,season,game_id,normalized_name")
-            written+=len(pending);pending.clear()
-        if processed%10==0:
-            log(f"Swiss NL backfill progress completed_games={processed} written={written}")
+            persist(pending); written+=len(pending); pending.clear()
     if pending:
-        upsert_rows("prop_hunter_player_gamelogs",pending,"sport,league,season,game_id,normalized_name")
-        written+=len(pending)
-    log(f"Swiss NL backfill done completed_games={processed} written_rows={written}")
+        persist(pending); written+=len(pending)
+    log(f"Swiss NL backfill done completed_games={processed} insert_candidates={written}")
+    return written
 
 
 if __name__=="__main__":
-    main()
+    changed=main()
+    if os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as handle:
+            handle.write(f"changed={'true' if changed else 'false'}\n")
+            handle.write(f"weekly_refresh={'true' if datetime.now(timezone.utc).weekday()==6 else 'false'}\n")
