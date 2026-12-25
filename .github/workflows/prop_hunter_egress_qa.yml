@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/prop_hunter_egress_qa.yml'
       - 'prop_hunter_shared_utils.py'
+      - 'prop_hunter_http.py'
+      - 'prop_hunter_odds_pp_ud.py'
+      - 'test_prop_hunter_http_denial.py'
       - 'prop_hunter_dual_supabase_test.py'
       - 'prop_hunter_coverage_watchdog.py'
       - 'prop_hunter_market_discovery.py'
@@ -116,3 +119,7 @@ jobs:
         run: |
           python -m py_compile prop_hunter_backfill_ahl.py prop_hunter_backfill_ahl_test.py
           python prop_hunter_backfill_ahl_test.py
+      - name: Hard HTTP access denials offline
+        run: |
+          python -m py_compile prop_hunter_http.py prop_hunter_odds_pp_ud.py prophunter_core_1391.py test_prop_hunter_http_denial.py
+          python -m unittest -v test_prop_hunter_http_denial
