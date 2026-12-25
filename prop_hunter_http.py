@@ -3,10 +3,10 @@
 
 Order:
 1) requests for normal public APIs/pages
-2) curl_cffi with ``impersonate='chrome'`` for public endpoints that reject a
-   plain Python TLS/browser fingerprint
+2) optional curl_cffi transport fallback only when no HTTP response exists
+   due to a genuine connection or timeout error
 
-This helper deliberately does not retry HTTP 429 with browser impersonation and
+This helper never retries an HTTP response through browser impersonation and
 is not a CAPTCHA/login/geo-bypass mechanism. Playwright remains a source-local
 last fallback where the existing collector already supports it.
 """
@@ -23,6 +23,9 @@ DEFAULT_HEADERS = {
 }
 
 
+HARD_DENIAL_STATUSES = frozenset({401, 402, 403, 406, 429})
+
+
 def get(
     url: str,
     *,
@@ -31,11 +34,10 @@ def get(
     timeout: int = 25,
     allow_curl_fallback: bool = True,
 ):
-    """GET a public resource, falling back to curl_cffi on browser-style denial.
+    """GET a public resource, falling back to curl_cffi only after a transport failure.
 
-    We only fall back for statuses commonly caused by client/fingerprint policy
-    (401/403/406) or transport exceptions. A 429 is returned untouched so the
-    caller respects the upstream rate limit.
+    Every HTTP response is returned unchanged, including hard denials. A
+    server response must never be bypassed with a different fingerprint.
     """
     hdr = dict(DEFAULT_HEADERS)
     if headers:
@@ -47,9 +49,13 @@ def get(
             setattr(resp, "_ph_transport", "requests")
         except Exception:
             pass
-        if resp.status_code not in {401, 403, 406} or not allow_curl_fallback:
-            return resp
-    except Exception as exc:  # network/TLS path; try browser-like transport
+        return resp
+    except (_requests.exceptions.ConnectionError, _requests.exceptions.Timeout) as exc:
+        # An exception carrying an HTTP response is not a transport-only error.
+        if getattr(exc, "response", None) is not None:
+            return exc.response
+        if isinstance(exc, (_requests.exceptions.SSLError, _requests.exceptions.ProxyError)):
+            raise
         first_exc = exc
         if not allow_curl_fallback:
             raise
@@ -84,4 +90,4 @@ def get_json(url: str, **kwargs):
         return None
 
 
-__all__ = ["get", "get_json", "DEFAULT_HEADERS"]
+__all__ = ["get", "get_json", "DEFAULT_HEADERS", "HARD_DENIAL_STATUSES"]
