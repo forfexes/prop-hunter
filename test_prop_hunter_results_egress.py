@@ -148,5 +148,164 @@ class ResultsEgress(unittest.TestCase):
         self.assertEqual(set(workflow("prop_hunter_egress_qa.yml")["on"]), {"pull_request"})
 
 
+class TargetedSettlementBudget(unittest.TestCase):
+    """Exercise the real settler retrieval, not a copy or any live transport."""
+
+    def setUp(self):
+        from prop_hunter_shared_utils import SupabaseQuotaError, SupabaseBudgetError
+        import prop_hunter_shared_utils as U
+        import prop_hunter_settler as S
+        from types import SimpleNamespace
+        self.U, self.S, self.Page = U, S, SimpleNamespace
+        self.QuotaError, self.BudgetError = SupabaseQuotaError, SupabaseBudgetError
+        self.pick = {"player_name":"Example Player","league":"NBA","date":"2020-01-01",
+                     "market":"Points Over 10.5","status":"pending"}
+        self.enterContext(patch.object(U, "_SUPABASE_QUOTA_BLOCKED", False))
+        self.enterContext(patch.object(U, "_EGRESS_BYTES", 0))
+        self.enterContext(patch.object(U, "_MAX_EGRESS_ROW_BYTES", {}))
+        self.enterContext(patch.dict(os.environ, {"PH_SUPABASE_RUN_EGRESS_BYTES":"0"}))
+        self.global_read = self.enterContext(patch.object(S, "select_rows"))
+
+    def query(self, *outcomes):
+        sb, query = Mock(), Mock()
+        sb.table.return_value = query
+        for method in ("select", "in_", "gte", "lte", "order", "range"):
+            getattr(query, method).return_value = query
+        query.execute.side_effect = outcomes
+        return sb, query
+
+    def test_empty_pick_list_skips_client_and_global_read(self):
+        with patch.object(self.S, "supabase_client") as client:
+            self.assertEqual(self.S._load_relevant_gamelogs([]), [])
+            self.assertEqual(self.S._load_relevant_gamelogs([{"date":"2020-01-01"}]), [])
+        client.assert_not_called()
+        self.global_read.assert_not_called()
+
+    def test_missing_client_fails_closed_no_global_read(self):
+        with patch.object(self.S, "supabase_client", return_value=None):
+            with self.assertRaisesRegex(RuntimeError, "picks remain pending"):
+                self.S._load_relevant_gamelogs([self.pick])
+        self.global_read.assert_not_called()
+
+    def test_targeted_paging_measures_and_reserves_each_page_once(self):
+        first = [{"id":j} for j in range(1000,0,-1)]
+        last = [{"id":0}]
+        sb, q = self.query(self.Page(data=first), self.Page(data=last))
+        with patch.object(self.S,"supabase_client",return_value=sb), \
+             patch.object(self.U,"_reserve_read",wraps=self.U._reserve_read) as reserve, \
+             patch.object(self.U,"_measure_read",wraps=self.U._measure_read) as measure:
+            self.assertEqual(self.S._load_relevant_gamelogs([self.pick]), first+last)
+        self.assertEqual(q.execute.call_count,2)
+        self.assertEqual([x.args for x in q.range.call_args_list],[(0,999),(1000,1999)])
+        self.assertEqual([x.args for x in sb.table.call_args_list],[("prop_hunter_player_gamelogs",)]*2)
+        self.assertEqual([x.args for x in q.select.call_args_list],[("*",)]*2)
+        self.assertEqual([(x.args,x.kwargs) for x in q.order.call_args_list],[(("id",),{"desc":True})]*2)
+        self.assertEqual([x.args for x in q.in_.call_args_list],
+                         [("normalized_name",["example player"])]*2)
+        self.assertEqual([x.args for x in q.gte.call_args_list],[("game_date","2019-12-31")]*2)
+        self.assertEqual([x.args for x in q.lte.call_args_list],[("game_date","2020-01-03")]*2)
+        self.assertEqual([x.args for x in reserve.call_args_list],[("prop_hunter_player_gamelogs","*",1000)]*2)
+        self.assertEqual([x.args for x in measure.call_args_list],
+                         [("prop_hunter_player_gamelogs","*",first),("prop_hunter_player_gamelogs","*",last)])
+        self.assertEqual(self.U._EGRESS_BYTES,self.U._row_bytes(first)+self.U._row_bytes(last))
+        self.global_read.assert_not_called()
+
+    def test_quota_latches_and_never_repeats_or_scans_global(self):
+        class Quota(RuntimeError):
+            code = "402"
+        sb,q = self.query(Quota("exceed_egress_quota"))
+        with patch.object(self.S,"supabase_client",return_value=sb) as client:
+            with self.assertRaises(self.QuotaError):
+                self.S._load_relevant_gamelogs([self.pick])
+            with self.assertRaises(self.QuotaError):
+                self.S._load_relevant_gamelogs([self.pick])
+            self.assertEqual(client.call_count,1)
+        self.assertEqual(q.execute.call_count,1)
+        self.assertTrue(self.U._SUPABASE_QUOTA_BLOCKED)
+        self.global_read.assert_not_called()
+
+    def test_permanent_and_transient_page_errors_no_global_retry(self):
+        for status in (401,403,429,500,503,None):
+            with self.subTest(status=status):
+                error = RuntimeError("synthetic failure") if status else TimeoutError("synthetic")
+                if status:
+                    error.status_code = status
+                sb,q = self.query(error)
+                with patch.object(self.S,"supabase_client",return_value=sb):
+                    with self.assertRaisesRegex(RuntimeError,"picks remain pending"):
+                        self.S._load_relevant_gamelogs([self.pick])
+                self.assertEqual(q.execute.call_count,1)
+        self.global_read.assert_not_called()
+
+    def test_budget_pre_reserve_and_post_measure_abort(self):
+        for cap, outcomes, calls in ((1, (), 0),
+                                    (4096100, (self.Page(data=[{"raw":"x"*4096200}]),), 1)):
+            with self.subTest(cap=cap), patch.dict(os.environ,{"PH_SUPABASE_RUN_EGRESS_BYTES":str(cap)}), \
+                    patch.object(self.U,"_EGRESS_BYTES",0), patch.object(self.U,"_MAX_EGRESS_ROW_BYTES",{}):
+                sb,q = self.query(*outcomes)
+                with patch.object(self.S,"supabase_client",return_value=sb):
+                    with self.assertRaises(self.BudgetError):
+                        self.S._load_relevant_gamelogs([self.pick])
+                self.assertEqual(q.execute.call_count,calls)
+        self.global_read.assert_not_called()
+
+    def test_local_budget_stops_before_second_page_without_settlement(self):
+        first = [{"id":i} for i in range(1000)]
+        cap = 4096000 + self.U._row_bytes(first) - 1
+        sb,q = self.query(self.Page(data=first),self.Page(data=[]))
+        with patch.dict(os.environ,{"PH_SUPABASE_RUN_EGRESS_BYTES":str(cap)}), \
+             patch.object(self.S,"load_picks",return_value=[self.pick]), \
+             patch.object(self.S,"supabase_client",return_value=sb), \
+             patch.object(self.S,"safe_json_write") as save, \
+             patch.object(self.S,"persist_settlements") as persist, \
+             patch.object(self.S,"_espn_fallback_gamelog") as fallback:
+            with self.assertRaises(self.BudgetError):
+                self.S.main()
+            for m in (save,persist,fallback):
+                m.assert_not_called()
+        self.assertEqual(q.execute.call_count,1)
+        self.assertEqual(self.U._EGRESS_BYTES,self.U._row_bytes(first))
+        self.global_read.assert_not_called()
+
+    def test_malformed_page_is_not_empty(self):
+        for malformed in (None, {}, [None], [{"id":i} for i in range(1001)]):
+            with self.subTest(malformed=malformed):
+                sb,q = self.query(self.Page(data=malformed))
+                with patch.object(self.S,"supabase_client",return_value=sb):
+                    with self.assertRaisesRegex(RuntimeError,"picks remain pending"):
+                        self.S._load_relevant_gamelogs([self.pick])
+                self.assertEqual(q.execute.call_count,1)
+        self.global_read.assert_not_called()
+
+    def test_duplicate_or_missing_page_ids_abort_instead_of_partial_results(self):
+        first = [{"id":i} for i in range(1000)]
+        for pages in ((self.Page(data=[{}]),),
+                      (self.Page(data=[{"id":1},{"id":1}]),),
+                      (self.Page(data=first),self.Page(data=[{"id":999}]))):
+            with self.subTest(pages=len(pages)):
+                sb,q = self.query(*pages)
+                with patch.object(self.S,"supabase_client",return_value=sb):
+                    with self.assertRaisesRegex(RuntimeError,"picks remain pending"):
+                        self.S._load_relevant_gamelogs([self.pick])
+                self.assertEqual(q.execute.call_count,len(pages))
+        self.global_read.assert_not_called()
+
+    def test_main_partial_page_failure_never_grades_or_writes(self):
+        first = [{"id":i} for i in range(1000)]
+        sb,q = self.query(self.Page(data=first), TimeoutError("second page failed"))
+        with patch.object(self.S,"load_picks",return_value=[self.pick]), \
+             patch.object(self.S,"supabase_client",return_value=sb), \
+             patch.object(self.S,"safe_json_write") as save, \
+             patch.object(self.S,"persist_settlements") as persist, \
+             patch.object(self.S,"_espn_fallback_gamelog") as fallback, \
+             patch.object(self.S,"learn_aliases") as aliases:
+            with self.assertRaisesRegex(RuntimeError,"picks remain pending"):
+                self.S.main()
+            for mock in (save,persist,fallback,aliases):
+                mock.assert_not_called()
+        self.assertEqual(q.execute.call_count,2)
+        self.global_read.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()

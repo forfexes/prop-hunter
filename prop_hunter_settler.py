@@ -547,22 +547,22 @@ def _load_relevant_gamelogs(picks: List[Dict[str, Any]]) -> List[Dict[str, Any]]
     and remain pending forever.  Filter by normalized player names + game date
     instead, then page deterministically.
     """
-    sb = supabase_client()
-    if sb is None:
-        return select_rows(
-            "prop_hunter_player_gamelogs",
-            limit=int(os.getenv("SETTLE_LOG_LIMIT", "20000")),
-            order_by="id",
-            desc=True,
-        )
-
     names = sorted({
         norm_name(p.get("player_name") or p.get("player") or p.get("selection"))
         for p in (picks or [])
         if norm_name(p.get("player_name") or p.get("player") or p.get("selection"))
     })
     if not names:
-        return []
+        return []  # No eligible player; do not initialize the database or touch history.
+
+    from prop_hunter_shared_utils import (
+        _check_quota, _raise_on_quota, _reserve_read, _measure_read,
+        SupabaseQuotaError, SupabaseBudgetError,
+    )
+    _check_quota()
+    sb = supabase_client()
+    if sb is None:
+        raise RuntimeError("Supabase unavailable for targeted settlement gamelogs; picks remain pending")
 
     dates = [d for d in (_pick_target_date(p) for p in (picks or [])) if d is not None]
     today = datetime.now(timezone.utc).date()
@@ -579,6 +579,7 @@ def _load_relevant_gamelogs(picks: List[Dict[str, Any]]) -> List[Dict[str, Any]]
     end = min(newest_pending, today + timedelta(days=2)) + timedelta(days=2)
 
     rows: List[Dict[str, Any]] = []
+    seen_ids = set()
     batch_size = max(20, min(100, int(os.getenv("PH_SETTLE_PLAYER_BATCH", "80"))))
     page_size = 1000
     try:
@@ -594,8 +595,19 @@ def _load_relevant_gamelogs(picks: List[Dict[str, Any]]) -> List[Dict[str, Any]]
                     .lte("game_date", end.isoformat())
                     .order("id", desc=True)
                 )
+                _check_quota()
+                _reserve_read("prop_hunter_player_gamelogs", "*", page_size)
                 res = q.range(start_row, start_row + page_size - 1).execute()
-                chunk = list(res.data or [])
+                chunk = getattr(res, "data", None)
+                if not isinstance(chunk, list) or len(chunk) > page_size or any(not isinstance(r, dict) for r in chunk):
+                    raise RuntimeError("targeted gamelog read returned malformed page")
+                _measure_read("prop_hunter_player_gamelogs", "*", chunk)
+                # Offset pagination across changing rows can repeat an id. Do
+                # not quietly accept a window with a missing/repeated row.
+                ids = [str(r["id"]) for r in chunk if r.get("id") is not None]
+                if len(ids) != len(chunk) or len(set(ids)) != len(ids) or seen_ids.intersection(ids):
+                    raise RuntimeError("targeted gamelog page has missing or repeated ids")
+                seen_ids.update(ids)
                 rows.extend(chunk)
                 if len(chunk) < page_size:
                     break
@@ -605,14 +617,13 @@ def _load_relevant_gamelogs(picks: List[Dict[str, Any]]) -> List[Dict[str, Any]]
             f"window={start.isoformat()}..{end.isoformat()} rows={len(rows)}"
         )
         return rows
+    except (SupabaseQuotaError, SupabaseBudgetError):
+        raise
     except Exception as exc:
-        warn(f"targeted settler gamelog read failed, using bounded fallback: {exc}")
-        return select_rows(
-            "prop_hunter_player_gamelogs",
-            limit=int(os.getenv("SETTLE_LOG_LIMIT", "20000")),
-            order_by="id",
-            desc=True,
-        )
+        _raise_on_quota(exc)
+        # A failed page is not an empty history. No partial rows or unrelated
+        # newest-N read may reach settlement/fallback grading.
+        raise RuntimeError("targeted settler gamelog read failed; picks remain pending") from exc
 
 
 def load_picks():
