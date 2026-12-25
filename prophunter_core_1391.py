@@ -489,13 +489,18 @@ def _cs_get(url, timeout=20):
             r = cs.get(url, timeout=timeout)
             if r.status_code == 200:
                 return r.text
+            if r.status_code in (401, 402, 403, 406, 429):
+                return None
         try:
             from prop_hunter_http import get as _ph_get
             r = _ph_get(url, headers=HTTP_H, timeout=timeout, allow_curl_fallback=True)
             if getattr(r, "status_code", 0) == 200:
                 return r.text
-        except Exception:
-            pass
+            if getattr(r, "status_code", 0) in (401, 402, 403, 406, 429):
+                return None
+        except Exception as exc:
+            if getattr(getattr(exc, "response", None), "status_code", 0) in (401, 402, 403, 406, 429):
+                return None
         r = requests.get(url, headers=HTTP_H, timeout=timeout)
         return r.text if r.status_code == 200 else None
     except Exception as e:
