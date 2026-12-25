@@ -1,5 +1,6 @@
 from collections import defaultdict
 from statistics import mean
+from datetime import date
 from prop_hunter_form_windows import select_form_rows, form_context
 from prop_hunter_shared_utils import select_rows, upsert_rows, safe_json_write, log, norm_name, to_float, hash_key, now_iso, supabase_client
 
@@ -138,11 +139,81 @@ def observed_nba_shot_context(items):
         return None
 
 
+# Scope-specific projection verified against the actual gamelog schema.
+# Keep every existing feature input, including original raw evidence, but
+# skip unrelated metadata and unused stat columns from the Swiss transfer.
+_SWISS_FEATURE_COLUMNS = ",".join(dict.fromkeys((
+    "id","sport","league","game_id","game_date","created_at","player_name",
+    "normalized_name","source","source_game_id","season","team","opponent","toi",
+    "minutes","raw","passing_tds",
+    *(stat for stat in STATS if stat != "hits_runs_rbis")
+)))
+
+
+class FeatureRefreshDeferred(RuntimeError):
+    """Scoped history could not be read completely; retain existing features."""
+
+
+def _swiss_feature_logs(client, page_size):
+    """Use the existing league/game-date index instead of a sparse global ID scan."""
+    from prop_hunter_shared_utils import execute_budgeted_read
+    table = "prop_hunter_player_gamelogs"
+    page_size = max(1, min(250, int(page_size)))
+    # With 12,005 retained rows in the observed cohort this leaves headroom,
+    # yet a growing table cannot turn one scheduled refresh into a full export.
+    max_rows, max_pages = 20000, 81
+    # Undated rows were previously visible through created_at. Do not silently
+    # drop them or manufacture ordering; defer until they can be reconciled.
+    undated = execute_budgeted_read(
+        client.table(table).select("id").eq("league","SWISS_NL").is_("game_date","null").limit(1),
+        table, "id", 1)
+    if undated:
+        raise FeatureRefreshDeferred("Swiss NL retained history has undated rows")
+    rows, cursor = [], None
+    for _ in range(max_pages):
+        query=(client.table(table).select(_SWISS_FEATURE_COLUMNS).eq("league","SWISS_NL")
+               .not_.is_("game_date","null").order("game_date",desc=True).order("id",desc=True)
+               .limit(page_size))
+        if cursor is not None:
+            day, row_id = cursor
+            # Cursor uses exactly the order above; ISO date + positive native
+            # integer ID only. No page offsets or retry with unscoped history.
+            query=query.lte("game_date",day).or_(
+                f"game_date.lt.{day},and(game_date.eq.{day},id.lt.{row_id})")
+        batch=execute_budgeted_read(query,table,_SWISS_FEATURE_COLUMNS,page_size)
+        if not batch:
+            # Existing feature builder received rows ordered by ascending id.
+            # Preserve that tie-breaker after the indexed date/id transport.
+            return sorted(rows,key=lambda row:row["id"])
+        for row in batch:
+            day = row.get("game_date")
+            row_id = row.get("id")
+            try:
+                valid_day = date.fromisoformat(day).isoformat() == day
+            except (TypeError, ValueError):
+                valid_day=False
+            if (row.get("league") != "SWISS_NL" or not valid_day
+                    or type(row_id) is not int or row_id <= 0):
+                raise FeatureRefreshDeferred("Swiss NL history page has invalid fixture cursor")
+            next_cursor=(day,row_id)
+            if cursor is not None and next_cursor >= cursor:
+                raise FeatureRefreshDeferred("Swiss NL history cursor did not advance")
+            cursor=next_cursor
+            rows.append(row)
+            if len(rows)>max_rows:
+                raise FeatureRefreshDeferred("Swiss NL history exceeds bounded row budget")
+        # Always request the next keyset page, even after a short page. Server
+        # row limits may be lower than the requested page size.
+    raise FeatureRefreshDeferred("Swiss NL history exceeds bounded page budget")
+
+
 def load_feature_logs(scope="", page_size=1000):
     """Read by immutable id, so concurrent pruning cannot shift row offsets."""
     client=supabase_client()
     if client is None:
         raise RuntimeError("Supabase required for feature rebuild")
+    if scope == "SWISS_NL":
+        return _swiss_feature_logs(client, page_size)
     rows=[]
     last_id=None
     while True:
@@ -164,7 +235,16 @@ def main():
     # Read the full retained history with deterministic paging. The retention job
     # caps each sport/league/player at 15 games, so L5/L10/L15 stay complete.
     scope = str(__import__("os").getenv("PH_FEATURE_LEAGUE", "")).strip().upper()
-    logs=load_feature_logs(scope)
+    try:
+        logs=load_feature_logs(scope)
+    except Exception as exc:
+        # Only this scoped refresh may defer on a DB statement timeout or
+        # proven incomplete history; fail closed before JSON/feature writes.
+        if scope == "SWISS_NL" and (isinstance(exc, FeatureRefreshDeferred)
+                                    or str(getattr(exc,"code","")) == "57014"):
+            log(f"FEATURE_REFRESH_SKIPPED scope=SWISS_NL reason={str(exc)[:200]}; existing features retained")
+            return
+        raise
     g=defaultdict(list)
     for r in logs:
         if scope and str(r.get("league") or "").upper() != scope:
