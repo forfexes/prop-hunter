@@ -32,8 +32,12 @@ def _pp_json(url: str):
         if r.status_code == 200:
             return r.json()
         warn(f"PP cloudscraper {r.status_code}")
+        if r.status_code in (401, 402, 403, 406, 429):
+            return None
     except Exception as e:
         warn(f"PP cloudscraper: {e}")
+        if getattr(getattr(e, "response", None), "status_code", 0) in (401, 402, 403, 406, 429):
+            return None
     # 2) curl_cffi: public endpoint with a real Chrome TLS/browser fingerprint
     try:
         from prop_hunter_http import get
@@ -41,8 +45,12 @@ def _pp_json(url: str):
         if r.status_code == 200:
             return r.json()
         warn(f"PP curl_cffi/http {r.status_code}")
+        if r.status_code in (401, 402, 403, 406, 429):
+            return None
     except Exception as e:
         warn(f"PP curl_cffi/http: {e}")
+        if getattr(getattr(e, "response", None), "status_code", 0) in (401, 402, 403, 406, 429):
+            return None
     # 3) Playwright fallback is maintenance-only. Normal card runs explicitly
     # disable browsers; do not even import/launch Playwright in that mode.
     browser_enabled = str(os.getenv("PH_BROWSER_ENABLED", "0")).lower() in {"1", "true", "yes", "on"}
