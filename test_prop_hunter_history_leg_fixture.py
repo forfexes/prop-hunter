@@ -174,7 +174,9 @@ class ProductionPathSmoke(unittest.TestCase):
         p = collect(dict(type="betbuilder", combo_scope="cross_game", sport="NBA",
                          legs=[leg("One", event_id="official-a", commence_time=TIP_A)]))[0]
         log = dict(player_name="One", normalized_name="one", league="NBA",
-                   game_id="official-a", game_date=DAY, points=20)
+                   game_id="official-a", game_date=DAY, points=20, source="espn_summary")
+        self.assertIsNone(S.find_gamelog(p, [log]))  # outer event ID alone is unbound
+        p["source"] = "espn_summary"
         self.assertEqual(S.find_gamelog(p, [log]), log)
         log["raw"] = {"start_time_utc": TIP_B}
         self.assertIsNone(S.find_gamelog(p, [log]))

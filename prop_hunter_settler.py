@@ -421,6 +421,98 @@ def _strict_fixture_date(pick, gl, quoted_start) -> bool:
                                     and actual == target - timedelta(days=1))
 
 
+def _ordered_fixture_match(pick, raw):
+    raw_pick = pick.get("raw") if isinstance(pick.get("raw"), dict) else {}
+    sides = re.split(r"\s+@\s+", str(pick.get("game") or raw_pick.get("game") or ""))
+    ordered = raw.get("fixture_home_away")
+    if (len(sides) != 2 or not isinstance(ordered, dict)
+            or not all(isinstance(ordered.get(k), list) for k in ("away", "home"))):
+        return None
+    away, home = [{norm_name(v) for v in ordered[k] if isinstance(v, str) and v}
+                  for k in ("away", "home")]
+    left, right = map(norm_name, sides)
+    if not (left and right and left != right and left in away and right in home
+            and left not in home and right not in away):
+        return None
+    return away, home
+
+
+def _event_namespace_needs_crosswalk(pick, gl):
+    """Do not regard equal values from unknown/bookmaker ID namespaces as native."""
+    raw = pick.get("raw") if isinstance(pick.get("raw"), dict) else {}
+    feature_maps = [f for f in (pick.get("features"), raw.get("features")) if isinstance(f, dict)]
+    if any(obj.get(key) for obj in [pick, raw, *feature_maps] for key in ("bookmaker", "book")):
+        return True
+    sources = {str(obj.get("source")).strip().lower() for obj in (pick, raw) if obj.get("source")}
+    if sources:
+        return sources != {str(gl.get("source") or "").strip().lower()}
+    if pick.get("source_event_id") or raw.get("source_event_id"):
+        return True
+    # Explicit game_id retains the existing native-ID path for older rows;
+    # event_id/source_game_id alone must either carry producer source or a crosswalk.
+    return not bool(pick.get("game_id"))
+
+
+def _unique_crosswalk_athlete(gl, player_logs):
+    """Require one observed native athlete identity for the exact ESPN fixture/name.
+
+    Another same-name ESPN row with a conflicting or missing athlete ID is
+    ambiguity, even if its other fields fail the crosswalk predicate.
+    """
+    game = str(gl.get("game_id") or "")
+    raw = gl.get("raw") if isinstance(gl.get("raw"), dict) else {}
+    athlete = raw.get("athlete") if isinstance(raw.get("athlete"), dict) else {}
+    wanted = str(athlete.get("id") or "")
+    if not wanted.isdigit() or int(wanted) <= 0:
+        return False
+    for other in player_logs:
+        if (not str(other.get("source") or "").startswith("espn")
+                or str(other.get("game_id") or other.get("source_game_id") or "") != game
+                or norm_name(other.get("player_name") or "") != norm_name(gl.get("player_name") or "")):
+            continue
+        other_raw = other.get("raw") if isinstance(other.get("raw"), dict) else {}
+        other_athlete = other_raw.get("athlete") if isinstance(other_raw.get("athlete"), dict) else {}
+        if str(other_athlete.get("id") or "") != wanted:
+            return False
+    return True
+
+
+def _verified_ordered_crosswalk(pick, gl, quoted_start) -> bool:
+    """A bookmaker ID is not an official game ID. Cross-source mapping needs
+    original completed NBA fixture sides, kickoff, date and exact athlete.
+    Do not infer home/away from the order of an unordered team list.
+    """
+    raw = gl.get("raw") if isinstance(gl.get("raw"), dict) else {}
+    raw_pick = pick.get("raw") if isinstance(pick.get("raw"), dict) else {}
+    if (gl.get("source") not in {"espn_summary", "espn_cdn_boxscore"}
+            or str(gl.get("league") or "").upper() != "NBA"
+            or str(pick.get("league") or pick.get("sport") or "").upper() != "NBA"
+            or not quoted_start or not _settlement_starts_match(quoted_start, raw.get("start_time_utc"))
+            or not _strict_fixture_date(pick, gl, quoted_start)
+            or raw.get("fixture_final") is not True
+            or raw.get("fixture_athlete_name_unique") is not True
+            or not gl.get("game_id") or str(gl.get("source_game_id") or "") != str(gl.get("game_id"))
+            or not (to_float(gl.get("minutes"), 0) > 0)):
+        return False
+    matched = _ordered_fixture_match(pick, raw)
+    if matched is None:
+        return False
+    away, home = matched
+    athlete = raw.get("athlete")
+    if not isinstance(athlete, dict) or not str(athlete.get("id") or "").isdigit():
+        return False
+    if int(athlete["id"]) <= 0:
+        return False
+    name = norm_name(pick.get("player_name") or pick.get("player") or "")
+    official_name = norm_name(athlete.get("displayName") or athlete.get("shortName") or "")
+    if not name or name != official_name or name != norm_name(gl.get("player_name") or ""):
+        return False
+    quoted_athlete = pick.get("official_player_id") or raw_pick.get("official_player_id")
+    if norm_name(gl.get("team") or "") not in (away | home):
+        return False
+    return quoted_athlete is None or str(quoted_athlete) == str(athlete["id"])
+
+
 def find_gamelog(
     pick: Dict[str, Any],
     logs: List[Dict[str, Any]],
@@ -430,8 +522,9 @@ def find_gamelog(
     pname = pick.get("player_name") or pick.get("player") or pick.get("selection")
     strict_fixture = pick.get("_require_exact_settlement_fixture") is True
     game_id = str(pick.get("game_id") or pick.get("source_game_id") or "")
-    if strict_fixture and not game_id:
-        game_id = str(pick.get("event_id") or "")
+    raw_pick = pick.get("raw") if isinstance(pick.get("raw"), dict) else {}
+    if not game_id:
+        game_id = str(pick.get("event_id") or raw_pick.get("source_event_id") or "")
     quoted_start = _pick_commence_dt(pick)
     player_logs: List[Dict[str, Any]] = []
     if pname and log_index is not None:
@@ -441,10 +534,11 @@ def find_gamelog(
             gl for gl in logs
             if (not pname or identity_match(pname, gl.get("player_name"), threshold=94, aliases=aliases))
         ]
-    player_logs = [gl for gl in player_logs if not unobserved_log(gl)]
     league = str(pick.get("league") or pick.get("sport") or "").upper()
     if league in {"NBA", "WNBA", "MLB", "NFL", "NHL", "NCAAB", "NCAAF", "EUROLEAGUE", "AHL", "SHL", "SWISS_NL"}:
         player_logs = [gl for gl in player_logs if not gl.get("league") or str(gl.get("league")).upper() == league]
+    identity_logs = list(player_logs)
+    player_logs = [gl for gl in player_logs if not unobserved_log(gl)]
     if not player_logs:
         return None
 
@@ -452,7 +546,7 @@ def find_gamelog(
         return None
 
     mapped_id = _explicit_nba_fixture_id(pick)
-    if mapped_id and not game_id:
+    if mapped_id and not (pick.get("game_id") or pick.get("source_game_id")):
         exact = [
             gl for gl in player_logs
             if str(gl.get("game_id") or gl.get("source_game_id") or "") == mapped_id
@@ -470,18 +564,27 @@ def find_gamelog(
             if str(gl.get("game_id") or gl.get("source_game_id") or "") == game_id
         ]
         if len(exact) == 1:
-            if strict_fixture:
-                if not _strict_fixture_date(pick, exact[0], quoted_start):
+            gl = exact[0]
+            if not _strict_fixture_date(pick, gl, quoted_start):
+                return None
+            if not pname or norm_name(pname) != norm_name(gl.get("player_name") or ""):
+                return None
+            raw_log = gl.get("raw") if isinstance(gl.get("raw"), dict) else {}
+            official = raw_log.get("start_time_utc")
+            if quoted_start and official and not _settlement_starts_match(quoted_start, official):
+                return None
+            if raw_log.get("fixture_teams") and (pick.get("game") or raw_pick.get("game")):
+                if not _strict_fixture_matchup(pick, raw_log):
                     return None
-                raw_log = exact[0].get("raw") if isinstance(exact[0].get("raw"), dict) else {}
-                official = raw_log.get("start_time_utc")
-                if quoted_start and official and not _settlement_starts_match(quoted_start, official):
-                    return None
-                raw_pick = pick.get("raw") if isinstance(pick.get("raw"), dict) else {}
-                if raw_log.get("fixture_teams") and (pick.get("game") or raw_pick.get("game")):
-                    if not _strict_fixture_matchup(pick, raw_log):
-                        return None
-            return exact[0]
+            if (not strict_fixture and raw_log.get("fixture_home_away")
+                    and " @ " in str(pick.get("game") or raw_pick.get("game") or "")
+                    and _ordered_fixture_match(pick, raw_log) is None):
+                return None
+            # Equal numeric IDs from distinct namespaces are not proof.
+            if _event_namespace_needs_crosswalk(pick, gl):
+                return gl if (_verified_ordered_crosswalk(pick, gl, quoted_start)
+                              and _unique_crosswalk_athlete(gl, identity_logs)) else None
+            return gl
         if len(exact) > 1:
             return None
 
@@ -503,7 +606,8 @@ def find_gamelog(
         # while nflverse uses the local US gameday.  Accept the immediately
         # previous official gameday for NFL as well, but never a later gamelog.
         league = str(pick.get("league") or pick.get("sport") or "").upper()
-        allow_previous_day = allow_previous_day or league in {"NFL", "AMERICAN_FOOTBALL"}
+        if strict_fixture:
+            allow_previous_day = allow_previous_day or league in {"NFL", "AMERICAN_FOOTBALL"}
         # Settlement may match the official event date, or the previous local
         # calendar date. Never match a later gamelog (+1/+2 days): that can
         # grade a future card against a different game by the same player.
@@ -517,27 +621,15 @@ def find_gamelog(
                 if not _settlement_starts_match(quoted_start, official_start):
                     continue
                 verified_start = True
-            if strict_fixture and (not verified_start or not _strict_fixture_matchup(pick, raw_log)):
+            if strict_fixture:
+                if not verified_start or not _strict_fixture_matchup(pick, raw_log):
+                    continue
+            elif not (_verified_ordered_crosswalk(pick, gl, quoted_start)
+                      and _unique_crosswalk_athlete(gl, identity_logs)):
                 continue
             dated.append((-1 if verified_start else abs(delta), 0 if delta == 0 else 1, gl))
     if not dated:
-        if strict_fixture:
-            return None  # Never reaccept a contradicted/unknown NBA Cross fixture by day alone.
-        # Fallback gegen falsche Spielzuordnung des Quoten-Feeds: wenn weder
-        # game_id noch die startzeit-verifizierte Datumssuche greifen (z.B. der
-        # Feed haengt einen Spieler ans falsche Spiel: falsche game_id UND
-        # falsche commence_time), es fuer DIESEN Spieler an GENAU EINEM Spieltag
-        # aber genau ein beobachtetes Gamelog gibt, das am Pick-Zieldatum liegt,
-        # ist die Zuordnung eindeutig — ein Spieler spielt pro Tag nur ein Spiel.
-        # Nur ein einziger exakter Datumstreffer zaehlt; alles andere bleibt offen.
-        if os.getenv("PH_SETTLE_NAME_DATE_FALLBACK", "1").lower() in {"1", "true", "yes", "on"}:
-            same_day = [
-                gl for gl in player_logs
-                if _date_only(gl.get("game_date") or gl.get("date")) == target
-            ]
-            if len(same_day) == 1:
-                return same_day[0]
-        return None
+        return None  # No name/day-only fallback after missing or conflicting fixture proof.
     dated.sort(key=lambda x: (x[0], x[1]))
     best_rank = dated[0][:2]
     best = [gl for dist, pref, gl in dated if (dist, pref) == best_rank]
@@ -677,40 +769,12 @@ def persist_settlements(rows):
 
 
 def _espn_fallback_gamelog(pick: Dict[str, Any], stat: str) -> Optional[Dict[str, Any]]:
-    """Build a gamelog dict from ESPN when the primary source has none.
+    """Legacy name/day service returns no official fixture or athlete crosswalk.
 
-    Mirrors NETRATTLER's multi-source ResultResolver: a second, independent
-    settlement source so feed mis-assignments don't strand a pick as pending.
-    Returns a dict shaped for stat_value(), or None. Fail-soft.
+    It cannot independently authorize a settlement. The normal collectors
+    may still supply verified source-native gamelogs for find_gamelog().
     """
-    if pick.get("_require_exact_settlement_fixture") is True:
-        # This backup takes player + date, not a source-verified fixture.
-        return None
-    if os.getenv("PH_ESPN_FALLBACK", "1").lower() not in {"1", "true", "yes", "on"}:
-        return None
-    try:
-        from prop_hunter_espn_boxscore import espn_player_statline
-    except Exception:
-        return None
-    player = pick.get("player_name") or pick.get("player")
-    sport = (pick.get("sport") or pick.get("league") or "").upper()
-    target = str(pick.get("date") or pick.get("commence_time") or "")[:10]
-    if not (player and sport and target):
-        return None
-    try:
-        line = espn_player_statline(player, sport, target)
-    except Exception:
-        line = None
-    if not line:
-        return None
-    # Nur zurueckgeben, wenn ESPN den konkret gefragten Stat kennt — sonst wuerde
-    # stat_value() spaeter None liefern und der Pick bliebe ohnehin offen.
-    probe = dict(line)
-    probe.update({"sport": sport, "league": sport, "player_name": player,
-                  "source": "espn_fallback", "game_id": None})
-    if stat_value(probe, stat) is None:
-        return None
-    return probe
+    return None
 
 
 def _nba_accumulator_legs(picks):
@@ -780,13 +844,8 @@ def main():
         dnd = _reviewed_george_dnd(p)
         gl = dnd or find_gamelog(p, logs, aliases=aliases, log_index=log_index)
         if not gl:
-            # ESPN-Fallback (NETRATTLER-Resolver-Muster): die primaere Quelle
-            # (nba_api / Sport-Collector) hat keinen Gamelog — z.B. weil der Feed
-            # den Spieler dem falschen Spiel zuordnete. Statt den Pick ungradet zu
-            # lassen, die Statline bei ESPN holen und daraus ein Gamelog bauen.
-            gl = _espn_fallback_gamelog(p, stat)
-            if not gl:
-                continue
+            # Only validated gamelogs or the individually reviewed DNP can grade.
+            continue
         value = None if dnd else stat_value(gl, stat)
         side = side_of_pick(p)
         line = line_of_pick(p)
