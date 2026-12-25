@@ -5125,10 +5125,15 @@ def load_ml_model():
 
 def ml_predict_proba(pick: Pick, sport_label: str) -> float | None:
     """Returns ML win-probability for a Pick, or None if no model / not enough data."""
+    import math
+    from numbers import Real
     payload = load_ml_model()
-    if not payload: return None
-    if payload.get("validated_for_live") is not True or payload.get("auc", 0) < 0.52:
-        return None  # model not better than coinflip — don't trust it
+    if not isinstance(payload, dict) or payload.get("validated_for_live") is not True:
+        return None
+    auc = payload.get("auc")
+    if (isinstance(auc, bool) or not isinstance(auc, Real)
+            or not 0.52 <= auc <= 1.0 or not math.isfinite(auc)):
+        return None  # invalid metric or model not better than coinflip
     feats = _pick_features({
         "odds": pick.odds, "stake": pick.stake, "tier": "stabil" if (pick.tier or 1)==2 else "value",
         "direction": pick.direction, "sport": sport_label,
@@ -5138,8 +5143,14 @@ def ml_predict_proba(pick: Pick, sport_label: str) -> float | None:
     if feats is None: return None
     try:
         import numpy as np
-        Xs = payload["scaler"].transform(np.array([feats]))
-        return float(payload["model"].predict_proba(Xs)[0][1])
+        X = np.array([feats], dtype=float)
+        if not np.isfinite(X).all():
+            return None
+        Xs = payload["scaler"].transform(X)
+        if not np.isfinite(Xs).all():
+            return None
+        prob = float(payload["model"].predict_proba(Xs)[0][1])
+        return prob if math.isfinite(prob) and 0.0 <= prob <= 1.0 else None
     except Exception:
         return None
 

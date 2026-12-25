@@ -27,6 +27,8 @@ on:
       - 'prop_hunter_binary_enrichment_test.py'
       - 'test_prop_hunter_binary_prefetch.py'
       - 'prop_hunter_basketball_boxscore_test.py'
+      - 'ml_validation.py'
+      - 'ml_validation_test.py'
 permissions:
   contents: read
 concurrency:
@@ -60,3 +62,8 @@ jobs:
           python prop_hunter_binary_enrichment_test.py
           python -m unittest test_prop_hunter_binary_prefetch.py
           python prop_hunter_basketball_boxscore_test.py
+      - name: ML runtime finite gate and synthetic chronology offline
+        run: |
+          python -m pip install 'scikit-learn==1.8.0'
+          python -m py_compile ml_validation.py ml_validation_test.py
+          python ml_validation_test.py
