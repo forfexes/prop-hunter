@@ -5,6 +5,8 @@ on:
       - 'prop_hunter_receipt_coverage.py'
       - 'test_prop_hunter_receipt_coverage.py'
       - 'prop_hunter_combo_prices.py'
+      - 'prop_hunter_crosswalk_coverage.py'
+      - 'test_prop_hunter_crosswalk_coverage.py'
       - '.github/workflows/prop_hunter_receipt_coverage_qa.yml'
 permissions:
   contents: read
@@ -19,4 +21,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m unittest -v test_prop_hunter_receipt_coverage.py
+      - run: python -m unittest -v test_prop_hunter_receipt_coverage.py test_prop_hunter_crosswalk_coverage.py
