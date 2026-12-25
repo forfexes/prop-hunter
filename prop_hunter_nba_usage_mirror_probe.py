@@ -17,6 +17,7 @@ from urllib.request import Request, urlopen
 BASE = "https://basketball-data.billmill.org/nba/stats/player_game_logs"
 LIMIT = 24 * 1024 * 1024
 SOURCE = "billmill_nba_playergamelogs_advanced"
+MIRROR_MAX_AGE_DAYS = 4
 
 def validated_games(rows, today, days=45):
     earliest=today-dt.timedelta(days=days)
@@ -128,7 +129,7 @@ def main():
     print(json.dumps(report,sort_keys=True))
     if not report["observations"]:
         raise SystemExit("No valid game usage observations")
-    if dt.date.fromisoformat(report["newest"]) < today-dt.timedelta(days=4):
+    if dt.date.fromisoformat(report["newest"]) < today-dt.timedelta(days=MIRROR_MAX_AGE_DAYS):
         raise SystemExit("Mirror stale; do not use for current NBA form")
     if args.import_supabase:
         count = upsert_observations(observations, url=os.getenv("SUPABASE_URL", ""),

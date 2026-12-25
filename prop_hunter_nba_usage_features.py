@@ -7,7 +7,7 @@ import math
 import unicodedata
 from datetime import date, timedelta
 
-from prop_hunter_nba_usage_mirror_probe import SOURCE as MIRROR_SOURCE
+from prop_hunter_nba_usage_mirror_probe import SOURCE as MIRROR_SOURCE, MIRROR_MAX_AGE_DAYS
 
 OFFICIAL_SOURCE = "nba_official_boxscore_usage_v3"
 WINDOWS = (5, 10, 15)
@@ -49,6 +49,8 @@ def attach_nba_usage_form(feature, nba_player_id, usage_by_id, *, source=OFFICIA
         except (TypeError, ValueError):
             continue
         if count == n and math.isfinite(value) and 0 <= value <= 100:
+            if source == MIRROR_SOURCE and enriched.get(f"nba_usage_l{n}_source") == OFFICIAL_SOURCE:
+                continue
             enriched[f"nba_usage_l{n}"] = value
             enriched[f"nba_usage_l{n}_source"] = source
     return enriched
@@ -79,12 +81,60 @@ def load_nba_usage_form(client, page_size=1000, *, mirror=False):
     return output
 
 
-def enrich_nba_usage(feature, player_id, official, mirror, *, today):
-    row = mirror.get(player_id, {})
+def _mirror_day(row):
     try:
-        day = date.fromisoformat(row.get("latest_game_date"))
-    except (TypeError, ValueError):
-        day = None
+        return date.fromisoformat(row.get("latest_game_date"))
+    except (AttributeError, TypeError, ValueError):
+        return None
+
+
+def current_mirror_usage(mirror, *, today):
+    """One source-wide check of already-loaded form; no extra IO.
+
+    Freshness requires a valid canonical row with a complete measured window.
+    Future/invalid dates or invalid IDs/counts/rates cannot revive stale data.
+    """
+    valid = {}
+    source_fresh = False
+    for player_id, row in mirror.items():
+        if type(player_id) is not int or player_id <= 0 or not isinstance(row, dict):
+            continue
+        if type(row.get("nba_player_id")) is not int or row["nba_player_id"] != player_id:
+            continue
+        day = _mirror_day(row)
+        if not day or not today - timedelta(days=14) <= day <= today:
+            continue
+        clean = {"nba_player_id": player_id, "latest_game_date": day.isoformat()}
+        for n in WINDOWS:
+            count, value = row.get(f"l{n}_observed"), row.get(f"usage_l{n}")
+            if type(count) is not int or count != n or isinstance(value, bool):
+                continue
+            try:
+                value = float(value)
+            except (TypeError, ValueError, OverflowError):
+                continue
+            if math.isfinite(value) and 0 <= value <= 100:
+                clean[f"l{n}_observed"] = n
+                clean[f"usage_l{n}"] = value
+        if len(clean) > 2:
+            valid[player_id] = clean
+            if day >= today - timedelta(days=MIRROR_MAX_AGE_DAYS):
+                source_fresh = True
+    return valid if source_fresh else {}
+
+
+def enrich_nba_usage(feature, player_id, official, mirror, *, today):
+    """Enrich using a mirror projection prevalidated by current_mirror_usage."""
+    # Rebuild mirror-only feature fields from validated current evidence; do not
+    # change any official-source or unrelated features when mirror is stale.
+    feature = dict(feature)
+    for n in WINDOWS:
+        prefix = f"nba_usage_l{n}"
+        if feature.get(f"{prefix}_source") == MIRROR_SOURCE:
+            feature.pop(prefix, None)
+            feature.pop(f"{prefix}_source", None)
+    row = mirror.get(player_id, {})
+    day = _mirror_day(row)
     if day and today - timedelta(days=14) <= day < today:
         feature = attach_nba_usage_form(feature, player_id, mirror, source=MIRROR_SOURCE)
     return attach_nba_usage_form(feature, player_id, official)
