@@ -72,6 +72,14 @@ def _resolve(evidence: Tuple[Optional[int], Optional[int]],
 TD_STATS = frozenset({"touchdowns", "receiving_touchdowns", "rushing_touchdowns", "passing_touchdowns"})
 
 
+def espn_athlete_id(value: Any) -> Optional[str]:
+    """Stable ESPN numeric athlete identity, not name or arbitrary placeholder."""
+    if isinstance(value, bool) or not isinstance(value, (str, numbers.Integral)):
+        return None
+    token = str(value)
+    return token if re.fullmatch(r"[1-9][0-9]{0,14}", token, re.ASCII) else None
+
+
 def part(gl: Dict[str, Any], which: str) -> Optional[int]:
     """One source-aware component ("receiving" | "rushing" | "passing") of a gamelog row."""
     name = f"{which}_touchdowns"
@@ -99,6 +107,13 @@ def part(gl: Dict[str, Any], which: str) -> Optional[int]:
         original = td_count(raw.get(f"{which}_tds"))
     elif source == "espn_summary" and str(gl.get("league") or "").upper() == "NCAAF":
         cats = raw.get("categories") if isinstance(raw.get("categories"), dict) else {}
+        pid = espn_athlete_id(raw.get("athlete_id"))
+        category_ids = raw.get("category_athlete_ids")
+        if (not pid or not isinstance(category_ids, dict) or category_ids.keys() != cats.keys()
+                or any(espn_athlete_id(value) != pid for value in category_ids.values())
+                or (gl.get("player_id") is not None and espn_athlete_id(gl["player_id"]) != pid)
+                or raw.get("didNotPlay") is True):
+            return None
         entries = [entry for key, entry in cats.items()
                    if str(key).lower() == which and isinstance(entry, dict)]
         if len(entries) != 1:
