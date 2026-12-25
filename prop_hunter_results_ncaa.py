@@ -210,11 +210,17 @@ def parse_ncaab_summary(payload: Dict[str, Any], wanted: Iterable[str] = ()) -> 
     return rows
 
 def parse_ncaaf_summary(payload: Dict[str, Any], wanted: Iterable[str] = ()) -> List[Dict[str, Any]]:
-    from prop_hunter_td_parse import part, producer_fields
+    from prop_hunter_td_parse import espn_athlete_id, part, producer_fields
     wanted_n = {norm_name(x) for x in wanted if x}
     event_id = str((payload.get("header") or {}).get("id") or payload.get("id") or "")
     game_date = _event_date(payload)
     rows = []
+    # Storage and settlement use normalized name per fixture; never emit a
+    # cross-team or cross-athlete collision under that key.
+    identities = {}
+    id_names = {}
+    blocked = set()
+    blocked_ids = set()
     for team_block in ((payload.get("boxscore") or {}).get("players") or []):
         team_obj = team_block.get("team") or {}
         team = team_obj.get("displayName") or team_obj.get("abbreviation") or ""
@@ -225,12 +231,30 @@ def parse_ncaaf_summary(payload: Dict[str, Any], wanted: Iterable[str] = ()) -> 
             for athlete in block.get("athletes") or []:
                 info = athlete.get("athlete") or {}
                 name = info.get("displayName") or info.get("shortName")
-                if not name or athlete.get("didNotPlay") is True:
+                pid = espn_athlete_id(info.get("id"))
+                if not name:
+                    if pid:
+                        blocked_ids.add(pid)
                     continue
                 nn = norm_name(name)
+                identity = (pid, team)
+                if not pid or not team or athlete.get("didNotPlay") is True:
+                    blocked.add(nn)
+                    if pid:
+                        blocked_ids.add(pid)
+                    continue
+                if nn in identities and identities[nn] != identity:
+                    blocked.add(nn)
+                identities[nn] = identity
+                names = id_names.setdefault(pid, set())
+                names.add(nn)
+                if len(names) > 1:
+                    blocked.update(names)
                 if wanted_n and nn not in wanted_n:
                     continue
-                rec = merged.setdefault(nn, {"name": name, "cats": {}})
+                rec = merged.setdefault(nn, {"name": name, "cats": {}, "athlete_id": pid})
+                if rec["athlete_id"] != pid:
+                    blocked.add(nn)
                 vals = {}
                 stats = athlete.get("stats") or []
                 for i, key in enumerate(keys):
@@ -260,11 +284,20 @@ def parse_ncaaf_summary(payload: Dict[str, Any], wanted: Iterable[str] = ()) -> 
                     row["receptions"] = get("rec", "receptions")
                     row["receiving_yards"] = get("yds", "yards")
                     row["targets"] = get("tgts", "targets")
-            row["raw"] = {"categories": raw_cats, "team": team_obj}
+            row["raw"] = {"categories": raw_cats, "team": team_obj,
+                          "athlete_id": rec["athlete_id"],
+                          "category_athlete_ids": {cat: rec["athlete_id"] for cat in raw_cats}}
             row["passing_touchdowns"] = part(row, "passing")
             row.update(producer_fields(part(row, "receiving"), part(row, "rushing")))
             rows.append(row)
-    return rows
+    emitted = set()
+    for row in rows:
+        nn = row["normalized_name"]
+        if nn in emitted:
+            blocked.add(nn)
+        emitted.add(nn)
+    return [row for row in rows if row["normalized_name"] not in blocked
+            and row["raw"]["athlete_id"] not in blocked_ids]
 
 def _resolve_events(league: str, picks: List[Dict[str, Any]]) -> Dict[str, Set[str]]:
     by_date: Dict[str, List[Dict[str, Any]]] = {}
