@@ -100,12 +100,18 @@ class WeeklyFixture:
         for i in range(6):
             yield i, {'player_display_name':'Unrequested Player','season':2026,'week':1,'team':'NO'}
         for week in (6,7,8):
-            yield week + 10, {'player_display_name':'Joey Slye','season':2026,'week':week,'team':'TEN','position':'K','fg_made':2,'pat_made':1}
-fixture_nfl = types.SimpleNamespace(load_player_stats=lambda **kw:WeeklyFixture())
-schedules = {('2026',str(w),'TEN'):{'game_id':f'2026_{w}_TEN_OPP','game_date':f'2026-10-{w:02}'} for w in (6,7,8)}
-with patch.dict(sys.modules, {'nflreadpy':fixture_nfl}), patch('prop_hunter_results_nfl._schedule_map',return_value=schedules), patch.dict(os.environ,{'NFL_RESULT_ROW_CAP':'2'}):
+            yield week + 10, {'player_display_name':'Joey Slye','player_id':'00-0123456','season':2026,
+                'week':week,'team':'TEN','opponent_team':'IND','game_id':f'2026_{week:02}_TEN_IND',
+                'season_type':'REG','position':'K','fg_made':2,'pat_made':1}
+class ScheduleFixture:
+    def iterrows(self):
+        for w in (6,7,8):
+            yield w, {'game_id':f'2026_{w:02}_TEN_IND','season':2026,'week':w,'gameday':f'2026-10-{w:02}',
+                      'away_team':'TEN','home_team':'IND','away_score':10,'home_score':20,'game_type':'REG'}
+fixture_nfl = types.SimpleNamespace(load_player_stats=lambda **kw:WeeklyFixture(),load_schedules=lambda **kw:ScheduleFixture())
+with patch.dict(sys.modules, {'nflreadpy':fixture_nfl}), patch.dict(os.environ,{'NFL_RESULT_ROW_CAP':'2'}):
     late = nflreadpy_weekly([2026], ['Joey Slye'])
-    assert [r['week'] for r in late] == ['6','7'], late
+    assert [r['week'] for r in late] == ['8','7'], late
     assert all(r['kicking_points'] == 7 and r['game_date'] for r in late)
 print('NFL LATE-WEEK ROW BUDGET TEST PASSED')
 

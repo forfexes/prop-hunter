@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from unittest.mock import patch
 
 import pytest
+import unittest
 
 import prop_hunter_feature_builder as FB
 import prop_hunter_results_nfl as R
@@ -20,7 +21,7 @@ import prophunter_results as P
 from prop_hunter_nfl_espn import summary_rows
 
 NAN = float("nan")
-GAME = "2026_08_BUF_MIA"
+GAME = "2026_08_MIA_BUF"
 
 
 class Frame:
@@ -33,11 +34,12 @@ class Frame:
 
 def produce(*, rec, rush, name="Test Receiver", passing=0):
     row = dict(season=2026, week=8, game_id=GAME, team="BUF", opponent_team="MIA", player_display_name=name,
+               player_id="00-0123456", season_type="REG",
                receiving_tds=rec, rushing_tds=rush, passing_tds=passing, gameday="2026-10-29")
     mod = types.ModuleType("nflreadpy")
     mod.load_player_stats = lambda **kw: Frame([row])
     mod.load_schedules = lambda **kw: Frame([dict(season=2026, week=8, away_team="MIA", home_team="BUF",
-                                                  game_id=GAME, gameday="2026-10-29")])
+                                                  game_id=GAME, gameday="2026-10-29", game_type="REG", away_score=20, home_score=21)])
     with patch.dict(sys.modules, {"nflreadpy": mod}):
         rows = R.nflreadpy_weekly([2026], [name])
     assert len(rows) == 1
@@ -345,3 +347,87 @@ def test_365_backfill_preserves_exact_source_cells_and_strict_identity():
     historical = dict(confirmed, raw={"player_id":"00-0123456","backfill_days":365})
     assert S.stat_value(historical, "anytime_td") is None
     assert FB.val(historical, "receiving_touchdowns") is None
+
+class NativeWeeklyRecovery(unittest.TestCase):
+    def fixtures(self):
+        from datetime import date, timedelta
+        rows, games = [], []
+        for week in range(1, 16):
+            day = (date(2026,9,10) + timedelta(days=(week-1)*7)).isoformat()
+            gid = f"2026_{week:02}_MIA_BUF"
+            games.append(dict(game_id=gid,season=2026,week=week,gameday=day,
+                              away_team="MIA",home_team="BUF",game_type="REG",
+                              away_score=10,home_score=21))
+            rows.append(dict(game_id=gid,season=2026,week=week,team="BUF",
+                             opponent_team="MIA",season_type="REG",player_id="00-0123456",
+                             player_display_name="Test Receiver",gameday=day,
+                             receiving_tds=0,rushing_tds=week % 2,passing_tds=2))
+        return rows,games
+
+    def collect(self, rows, games):
+        src=types.SimpleNamespace(load_player_stats=lambda **kw:Frame(rows),
+                                  load_schedules=lambda **kw:Frame(games))
+        with patch.dict(sys.modules,{"nflreadpy":src}), patch.object(R,"datetime",Clock20261225):
+            return R.nflreadpy_weekly([2026],["Test Receiver"])
+
+    def test_native_rows_feed_actual_l15_and_keep_measured_zero(self):
+        from prop_hunter_form_windows import nfl_td_form_window
+        from prop_hunter_td_parse import row_value
+        rows,games=self.fixtures()
+        saved=self.collect(rows,games)
+        self.assertEqual(len(saved),15)
+        self.assertEqual({row_value(r,"receiving_touchdowns") for r in saved},{0.})
+        self.assertEqual({row_value(r,"passing_touchdowns") for r in saved},{2.})
+        window, current, previous=nfl_td_form_window(saved,"2026-12-25T20:00Z","receiving_touchdowns")
+        self.assertEqual((len(window),len(current),len(previous)),(15,15,0))
+        self.assertTrue(all(row_value(r,"receiving_touchdowns")==0 for r in window))
+        self.assertEqual(saved[0]["raw"]["player_id"],"00-0123456")
+        self.assertEqual(saved[0]["source_game_id"],saved[0]["raw"]["game_id"])
+        rows[-1]["receiving_tds"]=None
+        saved=self.collect(rows,games)
+        window,current,previous=nfl_td_form_window(saved,"2026-12-25T20:00Z","receiving_touchdowns")
+        self.assertEqual(len(window),15)
+        self.assertEqual(len(current),14)
+        self.assertEqual(sum(row_value(r,"receiving_touchdowns") is not None for r in window),14)
+
+    def test_no_synthetic_id_unknown_status_future_or_ambiguous_fixture(self):
+        rows,games=self.fixtures()
+        base=rows[0]; fixture=games[0]
+        for altered in (dict(base,game_id=None),dict(base,player_id="00-1"),
+                        dict(base,game_id="2026_01_BUF_MIA"),dict(base,opponent_team="SF"),
+                        dict(base,season_type="PRE"),dict(base,gameday="2026-09-11"),
+                        dict(base,participated=False),dict(base,recent_team="NYJ")):
+            self.assertEqual(self.collect([altered],[fixture]),[])
+        for altered in (dict(fixture,home_score=None),dict(fixture,game_type="PRE"),
+                        dict(fixture,gameday="2026-12-26"),dict(fixture,status="LIVE"),
+                        dict(fixture,home_team="SF"),dict(fixture,completed=False)):
+            self.assertEqual(self.collect([base],[altered]),[])
+            # Conflicting duplicate poisons original ID even if valid record is first.
+            self.assertEqual(self.collect([base],[fixture,altered]),[])
+        conflicting_week=dict(fixture,game_id="2026_01_NYJ_BUF",away_team="NYJ")
+        self.assertEqual(self.collect([base],[fixture,conflicting_week]),[])
+        self.assertEqual(self.collect([base,dict(base,receiving_tds=1)],[fixture]),[])
+        self.assertEqual(self.collect([base,dict(base,player_id="00-7654321")],[fixture]),[])
+        self.assertEqual(len(self.collect([base,dict(base)],[fixture,dict(fixture)])),1)
+
+    def test_main_reuses_pick_scan_and_insert_only_no_null_overwrite(self):
+        rows,games=self.fixtures()
+        src=types.SimpleNamespace(load_player_stats=lambda **kw:Frame(rows),
+                                  load_schedules=lambda **kw:Frame(games))
+        picks=[dict(player_name="Test Receiver",league="NFL",status="pending")]
+        with patch.dict(sys.modules,{"nflreadpy":src}), patch.object(R,"datetime",Clock20261225), \
+             patch.object(R,"select_pick_rows",return_value=picks) as scan, \
+             patch("prop_hunter_nfl_espn.collect",return_value=[]) as espn, \
+             patch.object(R,"safe_json_write"), patch.object(R,"upsert_rows") as write:
+            R.main()
+        scan.assert_called_once()
+        espn.assert_called_once()
+        write.assert_called_once()
+        self.assertTrue(write.call_args.kwargs["insert_only"])
+        self.assertEqual(len(write.call_args.args[1]),15)
+
+
+class Clock20261225(datetime):
+    @classmethod
+    def now(cls,tz=None):
+        return cls(2026,12,25,12,0,tzinfo=timezone.utc)
