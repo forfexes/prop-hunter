@@ -1328,7 +1328,7 @@ def enrich_gamelogs_fairprob(props: list) -> list:
         wanted_names = sorted({norm_name(getattr(p, "player", "")) for p in props if getattr(p, "player", None)})
         cols = ("normalized_name,player_name,league,season,game_id,source_game_id,game_date,team,opponent,raw,source,minutes,points,rebounds,assists,threes_made,"
                 "double_double,triple_double,home_runs,pitcher_hits_allowed,"
-                "strikeouts_batter,pitcher_strikeouts,total_bases,rbi,walks_batter,"
+                "strikeouts_batter,pitcher_strikeouts,total_bases,rbi,walks_batter,pa,"
                 "steals,blocks,stolen_bases,hits,runs,receptions,receiving_yards,targets,"
                 "rushing_yards,rushing_attempts,passing_yards,passing_touchdowns,rushing_touchdowns,"
                 "receiving_touchdowns,touchdowns,tackles,field_goals_made,kicking_points,"
@@ -1419,6 +1419,10 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                     elif len(old_ids) == 1 and old_ids == new_ids and not (old_unknown or new_unknown):
                         rows0 = full_rows
                         fast_rows = select_form_rows(rows0, sport_label, reference)
+            from prop_hunter_mlb_pa import PA_STATS, batting_window
+            strict_mlb_pa = sport_label == "MLB" and stat in PA_STATS
+            if strict_mlb_pa:
+                fast_rows = batting_window(rows0, reference, stat)
             n_current = len(fast_rows)
             prev_used = 0
             # Thin early-season sample: pad (never replace) with the previous
@@ -1444,7 +1448,7 @@ def enrich_gamelogs_fairprob(props: list) -> list:
             feats.pop("nba_binary_l15_game_ids", None)
             feats.pop("nba_binary_l15_market", None)
             p.features = feats
-            if binary or strict_nfl_td or cache_k not in _GAMELOG_CACHE:
+            if binary or strict_nfl_td or strict_mlb_pa or cache_k not in _GAMELOG_CACHE:
                 # New duplicate/identity conflicts must not reuse a previously full TD window.
                 vals0 = []
                 for row in fast_rows:
@@ -1483,12 +1487,17 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                         value = row_value(row, stat)
                         if value is not None:
                             vals0.append(value)
+                    elif strict_mlb_pa:
+                        from prop_hunter_mlb_pa import batting_value
+                        value = batting_value(row, stat)
+                        if value is not None:
+                            vals0.append(value)
                     elif row.get(stat) is not None:
                         vals0.append(float(row[stat]))
                 _GAMELOG_CACHE[cache_k] = vals0
             vals = _GAMELOG_CACHE[cache_k]
             n = len(vals)
-            if n < 6 or n_current < 3:
+            if n < 6 or n_current < 3 or (strict_mlb_pa and n < 15):
                 feats = dict(getattr(p, "features", None) or {})
                 feats["gamelog_n"] = n
                 feats["gamelog_l15_n"] = n
@@ -1500,7 +1509,8 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                                   "monte_carlo_n", "recent_form", "gamelog_dd_rate"):
                     feats.pop(stale_key, None)
                 feats["gamelog_prob_rejected"] = True
-                feats["gamelog_skip_reason"] = "fewer_than_3_current_or_6_total_games"
+                feats["gamelog_skip_reason"] = ("mlb_batting_opportunity_l15_incomplete" if strict_mlb_pa
+                                                else "fewer_than_3_current_or_6_total_games")
                 p.features = feats
                 # An unpaired bookmaker quote is not a no-vig fair probability.
                 # Preserve independent existing evidence; never manufacture +4% EV.
@@ -6248,7 +6258,11 @@ def fetch_mlb_player_gamelogs(player_name: str, num_games: int = 30) -> list:
         # Spieler ID suchen
         search = statsapi.lookup_player(player_name)
         if not search: return []
-        pid = search[0]["id"]
+        from prop_hunter_mlb_pa import count as measured_count, native_id
+        exact = {native_id(x.get("id")) for x in search if norm_name(x.get("fullName") or "") == norm_name(player_name)}
+        exact.discard(None)
+        if len(exact) != 1: return []
+        pid = int(next(iter(exact)))
         # Game Logs der aktuellen Saison
         logs = statsapi.player_stat_data(pid, group="hitting", type="gameLog")
         result = []
@@ -6257,11 +6271,13 @@ def fetch_mlb_player_gamelogs(player_name: str, num_games: int = 30) -> list:
                 s = g.get("stat", {})
                 result.append({
                     "date": g.get("date", "")[:10],
-                    "hits": int(s.get("hits", 0) or 0),
-                    "hr": int(s.get("homeRuns", 0) or 0),
-                    "tb": int(s.get("totalBases", 0) or 0),
-                    "rbi": int(s.get("rbi", 0) or 0),
-                    "sb": int(s.get("stolenBases", 0) or 0),
+                    "hits": measured_count(s.get("hits")),
+                    "hr": measured_count(s.get("homeRuns")),
+                    "tb": measured_count(s.get("totalBases")),
+                    "rbi": measured_count(s.get("rbi")),
+                    "sb": measured_count(s.get("stolenBases")),
+                    "pa": measured_count(s.get("plateAppearances")),
+                    "game_id": native_id((g.get("game") or {}).get("gamePk") or (g.get("game") or {}).get("id")),
                     "opponent": g.get("opponent", {}).get("name", ""),
                     "is_home": g.get("isHome", False),
                     "team": g.get("team", {}).get("abbreviation", ""),
@@ -6375,6 +6391,26 @@ def player_ml_probability(player: str, sport: str, market: str,
         games = fetch_nba_api_gamelogs(player) or fetch_nba_player_gamelogs(player)
     elif sport == "MLB":
         games = fetch_mlb_player_gamelogs(player)
+        if stat_key in {"hits", "hr", "tb", "rbi"}:
+            from prop_hunter_mlb_pa import count as measured_count
+            # This fallback is also used by live prediction. Never let a thin
+            # or unknown PA window restore evidence rejected by DB enrichment.
+            ordered = sorted(games, key=lambda row: str(row.get("date") or ""), reverse=True)
+            measured, ids, days = [], set(), set()
+            for row in ordered:
+                if not row.get("game_id") or not row.get("date") or row["game_id"] in ids or row["date"] in days:
+                    return None
+                ids.add(row["game_id"])
+                days.add(row["date"])
+                pa = measured_count(row.get("pa"))
+                if pa == 0:
+                    continue
+                if pa is None or measured_count(row.get(stat_key)) is None:
+                    return None
+                measured.append(row)
+                if len(measured) == 15: break
+            if len(measured) != 15: return None
+            games = measured
     else:
         return None
 

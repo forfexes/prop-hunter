@@ -272,6 +272,35 @@ def _td_result_still_proven(row: dict) -> bool:
     return _td_row_certifiable(row, pick)
 
 
+def _mlb_pa_result_still_proven(row: dict) -> bool:
+    """Do not adopt an old batting result unless its stored snapshot proves a PA."""
+    from prop_hunter_mlb_pa import PA_STATS, count, evidence
+    from prop_hunter_settler import detect_stat, line_of_pick, result_for_value, side_of_pick, stat_value
+    pick = _result_pick(row) or {}
+    raw_log = row.get("result_raw") if isinstance(row.get("result_raw"), dict) else {}
+    league = str(pick.get("league") or pick.get("sport") or row.get("league") or row.get("sport") or raw_log.get("league") or "").upper()
+    stat = detect_stat(pick.get("source_market") or pick.get("market") or pick.get("prop_type") or pick.get("selection"))
+    if league not in {"MLB", "BASEBALL"} or stat not in PA_STATS:
+        return True
+    status = _result_status(row)
+    if status == "withdrawn" or (status == "void" and _explicit_dnp(row)):
+        return True
+    gl = row.get("result_raw")
+    if not isinstance(gl, dict):
+        return False
+    ev = evidence(gl)
+    if ev is None or ev[2] == 0 or str(row.get("game_id") or "") != ev[1]:
+        return False
+    names = {_norm(gl.get(k)) for k in ("player_name", "normalized_name") if gl.get(k)}
+    if not names or names != {_norm(pick.get("player") or pick.get("player_name"))}:
+        return False
+    value = stat_value(gl, stat)
+    if value is None or count(row.get("actual_value")) != value:
+        return False
+    proved = result_for_value(value, line_of_pick(pick), side_of_pick(pick))
+    return proved != "no_result" and _status_icon(proved) == _status_icon(status)
+
+
 def _index_results(rows: Iterable[dict], *, preserve_explicit_dnp=False):
     by_dedup: Dict[Tuple[str, str, str], dict] = {}
     by_signature: Dict[Tuple[Tuple[str, str, Optional[float], str], str, str], dict] = {}
@@ -281,7 +310,7 @@ def _index_results(rows: Iterable[dict], *, preserve_explicit_dnp=False):
             row = dict(row, result="withdrawn", actual_value=None, profit=None)
         if _result_status(row) not in CLOSED | {"withdrawn"}:
             continue
-        if not _td_result_still_proven(row):
+        if not _td_result_still_proven(row) or not _mlb_pa_result_still_proven(row):
             continue
         raw = _result_pick(row)
         if not _settlement_ready_time(raw or row):

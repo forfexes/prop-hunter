@@ -17,6 +17,7 @@ import unicodedata
 from datetime import datetime, timezone, timedelta
 from typing import Any, Dict, Iterable, List, Set, Tuple
 
+from prop_hunter_mlb_pa import count as measured_count
 from prop_hunter_shared_utils import (
     http_json,
     log,
@@ -172,6 +173,7 @@ def parse_hitting(name: str, split: Dict[str, Any], season: str) -> Dict[str, An
     stat = split.get("stat") or {}
     row = base_row(name, split, season)
     row.update({
+        "pa": measured_count(stat.get("plateAppearances")),
         "hits": to_float(stat.get("hits")),
         "doubles": to_float(stat.get("doubles")),
         "triples": to_float(stat.get("triples")),

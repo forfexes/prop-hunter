@@ -99,6 +99,7 @@ def espn_basketball(league):
     flush(rows); return total
 
 def mlb():
+    from prop_hunter_mlb_pa import count as measured_count, STAT_FIELDS
     rows=[]; games=0
     start=CUTOFF.isoformat(); end=datetime.now(timezone.utc).date().isoformat()
     data=http_json("https://statsapi.mlb.com/api/v1/schedule",
@@ -122,7 +123,9 @@ def mlb():
                          "player_name":name,"normalized_name":norm_name(name),"team":tab,
                          "raw":{"person_id":person.get("id"),"backfill_days":DAYS}}
                     if bat:
-                        row.update({"hits":to_float(bat.get("hits")),"doubles":to_float(bat.get("doubles")),
+                        row["raw"].update({"game_id":gid,"game_date":gd,"plateAppearances":bat.get("plateAppearances"),
+                                           "batting":{key:bat.get(key) for key in STAT_FIELDS.values()}})
+                        row.update({"pa":measured_count(bat.get("plateAppearances")),"hits":to_float(bat.get("hits")),"doubles":to_float(bat.get("doubles")),
                          "triples":to_float(bat.get("triples")),"total_bases":to_float(bat.get("totalBases")),
                          "home_runs":to_float(bat.get("homeRuns")),"rbi":to_float(bat.get("rbi")),
                          "runs":to_float(bat.get("runs")),"strikeouts_batter":to_float(bat.get("strikeOuts")),
