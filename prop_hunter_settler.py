@@ -129,6 +129,10 @@ def _touchdown_result(gl: Dict[str, Any], stat: str) -> Optional[bool]:
 
 
 def stat_value(gl: Dict[str, Any], stat: str) -> Any:
+    if str(gl.get("league") or gl.get("sport") or "").upper() in {"MLB", "BASEBALL"}:
+        from prop_hunter_mlb_pa import PA_STATS, batting_value
+        if stat in PA_STATS:
+            return batting_value(gl, stat)  # unknown or no batting opportunity is not a loss/win/void
     if stat == "goalie_saves" and str(gl.get("league") or "").upper() == "NHL" and gl.get("goalie_saves") is None and gl.get("saves") is None and gl.get("source") == "nhl_official_api":
         from prop_hunter_results_nhl import goalie_saves
         return goalie_saves(gl.get("raw") or {})

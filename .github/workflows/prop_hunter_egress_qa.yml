@@ -37,6 +37,11 @@ on:
       - 'test_prop_hunter_provider_status.py'
       - 'prop_hunter_learning_update.py'
       - 'test_prop_hunter_learning_unique_results.py'
+      - 'prop_hunter_mlb_pa.py'
+      - 'prop_hunter_results_mlb.py'
+      - 'prop_hunter_backfill_365.py'
+      - 'prophunter_results.py'
+      - 'test_prop_hunter_mlb_pa.py'
 permissions:
   contents: read
 concurrency:
@@ -83,3 +88,7 @@ jobs:
         run: |
           python -m py_compile prop_hunter_learning_update.py test_prop_hunter_learning_unique_results.py
           python -m unittest -v test_prop_hunter_learning_unique_results
+      - name: MLB batting opportunity offline
+        run: |
+          python -m py_compile prop_hunter_mlb_pa.py prop_hunter_results_mlb.py prop_hunter_backfill_365.py prop_hunter_settler.py prophunter_core_1391.py prophunter_results.py test_prop_hunter_mlb_pa.py
+          python -m unittest -v test_prop_hunter_mlb_pa
