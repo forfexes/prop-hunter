@@ -44,9 +44,9 @@ def test_ncaaf():
             "team": {"displayName": "Alabama"},
             "statistics": [
                 {"name": "passing", "labels": ["C/ATT","YDS","AVG","TD","INT","QBR"],
-                 "athletes": [{"athlete": {"displayName": "QB X"}, "stats": ["20/30","250","8.3","3","1","80"]}]},
+                 "athletes": [{"athlete": {"displayName": "QB X", "id": "123456"}, "stats": ["20/30","250","8.3","3","1","80"]}]},
                 {"name": "rushing", "labels": ["CAR","YDS","AVG","TD","LONG"],
-                 "athletes": [{"athlete": {"displayName": "QB X"}, "stats": ["8","45","5.6","1","20"]}]},
+                 "athletes": [{"athlete": {"displayName": "QB X", "id": "123456"}, "stats": ["8","45","5.6","1","20"]}]},
             ]
         }]}
     }
@@ -58,7 +58,51 @@ def test_ncaaf():
     check(r["anytime_td"] == 1.0, f"NCAAF TD alias={r}")
     check(detect_extra_stat("2+ touchdowns") == "touchdowns", "generic TD threshold detection")
     check(extra_line_of_pick({"market":"2+ touchdowns"}, "touchdowns") == 1.5, "2+ TD line normalization")
-    check(result_for_value(extra_stat_value(r,"touchdowns"), 0.5, "over") == "win", "NCAAF TD grading")
+    check(r["touchdowns"] is None and extra_stat_value(r,"touchdowns") is None,
+          "NCAAF missing receiving evidence cannot establish exact total")
+    legacy = dict(r, receiving_touchdowns=0, touchdowns=1)
+    check(extra_stat_value(legacy,"touchdowns") is None, "NCAAF legacy normalized zero must not rescue missing raw evidence")
+    check(result_for_value(extra_stat_value(r,"touchdowns"), 0.5, "over") == "no_result",
+          "NCAAF partial exact-total grading must stay open")
+    block = payload["boxscore"]["players"][0]["statistics"]
+    block.append({"name":"receiving","labels":["REC","YDS","TD"],
+                  "athletes":[{"athlete":{"displayName":"QB X","id":"123456"},"stats":["0","0","0"]}]})
+    r = parse_ncaaf_summary(payload, ["QB X"])[0]
+    check(r["touchdowns"] == 1 and extra_stat_value(r,"touchdowns") == 1,
+          "NCAAF explicit receiving zero establishes exact count")
+    check(result_for_value(extra_stat_value(r,"touchdowns"), 0.5, "over") == "win", "NCAAF exact TD grading")
+    block[-1]["athletes"][0]["stats"][2] = "0%"
+    r = parse_ncaaf_summary(payload, ["QB X"])[0]
+    check(r["receiving_touchdowns"] is None and extra_stat_value(r,"touchdowns") is None,
+          "NCAAF malformed cell must not be zero")
+    block[-1]["athletes"][0]["stats"][2] = "0"
+    block[-1]["athletes"][0]["didNotPlay"] = True
+    check(not parse_ncaaf_summary(payload, ["QB X"]), "NCAAF DNP conflicts with played categories")
+    block[-1]["athletes"][0].pop("didNotPlay")
+    block[-1]["athletes"][0]["athlete"]["id"] = "654321"
+    check(not parse_ncaaf_summary(payload, ["QB X"]), "NCAAF same name different athlete IDs must not merge")
+    block[-1]["athletes"][0]["athlete"].pop("id")
+    check(not parse_ncaaf_summary(payload, ["QB X"]), "NCAAF missing native category ID must not merge")
+    block[-1]["athletes"][0]["athlete"]["id"] = "123456"
+    r = parse_ncaaf_summary(payload, ["QB X"])[0]
+    check(r["raw"]["athlete_id"] == "123456" and set(r["raw"]["category_athlete_ids"].values()) == {"123456"},
+          "NCAAF native athlete receipts must be persisted")
+    from prop_hunter_td_parse import part, components, decide
+    from copy import deepcopy
+    legacy = deepcopy(r)
+    legacy["raw"].pop("athlete_id")
+    legacy["raw"].pop("category_athlete_ids")
+    check(extra_stat_value(legacy,"touchdowns") is None and decide(*components(legacy), "anytime_td") is None,
+          "NCAAF unverifiable legacy identity must not grade exact or binary TD")
+    conflicting = deepcopy(r)
+    conflicting["raw"]["category_athlete_ids"]["receiving"] = "654321"
+    check(part(conflicting, "rushing") is None and part(conflicting, "receiving") is None,
+          "NCAAF conflicting category identity must suppress all TD evidence")
+    other = deepcopy(payload["boxscore"]["players"][0])
+    other["team"] = {"displayName":"Other"}
+    other["statistics"][0]["athletes"][0]["athlete"]["id"] = "987654"
+    payload["boxscore"]["players"].append(other)
+    check(not parse_ncaaf_summary(payload, ["QB X"]), "NCAAF cross-team name collision must not emit a row")
 
 
 def test_mlb_extra():
