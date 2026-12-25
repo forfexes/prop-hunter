@@ -120,7 +120,7 @@ class ProductionPathSmoke(unittest.TestCase):
         def event(eid, *teams):
             return {"id": eid, "date":TIP_A if eid=="401910001" else TIP_B,
                     "status": {"type": {"completed": True}},
-                    "competitions": [{"competitors": [{"team": {"abbreviation": n}} for n in teams]}]}
+                    "competitions": [{"competitors": [{"homeAway":side,"team": {"abbreviation": n}} for side,n in zip(("away","home"),teams)]}]}
         events = [event("401910001", "AAA", "BBB"), event("401910002", "CCC", "DDD")]
         wanted = {"401910001": ("One", TIP_A, "20"), "401910002": ("Two", TIP_B, "11")}
         def payload(eid):
@@ -137,7 +137,7 @@ class ProductionPathSmoke(unittest.TestCase):
         with patch.object(U, "select_pick_rows", return_value=[]), patch.object(
             U, "safe_json_load", return_value=history
         ), patch.dict(os.environ, {"PH_NBA_API_RESULTS_ENABLED": "0", "PH_SETTLE_NAME_DATE_FALLBACK": "1"}):
-            with patch.object(NBA, "espn_scoreboard", return_value=events), patch.object(
+            with patch.object(NBA, "espn_scoreboard", side_effect=lambda day:events if day=="20261216" else []), patch.object(
                 NBA, "_espn_game_payload", side_effect=payload
             ), patch.object(NBA, "safe_json_write") as nba_out, patch.object(NBA, "upsert_rows"):
                 NBA.main()
