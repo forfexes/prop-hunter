@@ -75,6 +75,47 @@ class NHLBlocksWriteTest(unittest.TestCase):
         self.assertEqual(collector.hockey_points({'points': 2}, 1, None), 2)
 
 
+    def test_actual_shared_upsert_omits_invalid_toi_and_keeps_row_shape(self):
+        from prop_hunter_shared_utils import __name__ as utils_module
+        common = {'gameDate':'2026-12-13','teamAbbrev':'MTL','opponentAbbrev':'BUF'}
+        values = [None, '', '00:00', '12:60', True, 17, 'bad', '0:09', '12:34']
+        data = {'gameLog': [dict(common, gameId=2026020400+i, toi=v, blockedShots=0)
+                            for i, v in enumerate(values)]}
+        stored = {str(2026020400+i): {'toi':'19:13'} for i in range(len(values))}
+        batch_shapes = []
+
+        class FakeDB:
+            def table(self, table):
+                assert table == 'prop_hunter_player_gamelogs'
+                return self
+
+            def upsert(self, rows, on_conflict, returning):
+                assert on_conflict == 'sport,league,season,game_id,normalized_name'
+                assert returning == 'minimal'
+                assert all(set(r) == set(rows[0]) for r in rows)
+                batch_shapes.append(set(rows[0]))
+                for row in rows:
+                    stored[row['game_id']].update(row)
+                return self
+
+            def execute(self):
+                return None
+
+        with patch.object(collector,'pending_players',return_value=['Test Skater']), \
+             patch.object(collector,'active_roster_players',return_value=[]), \
+             patch.object(collector,'player_id',return_value=123), \
+             patch.object(collector,'http_json',return_value=data), \
+             patch.object(collector,'safe_json_write'), \
+             patch(utils_module + '.table_supabase_client',return_value=FakeDB()):
+            collector.main()
+
+        self.assertEqual([stored[str(2026020400+i)]['toi'] for i in range(len(values))],
+                         ['19:13']*7 + ['0:09','12:34'])
+        self.assertEqual(['toi' in keys for keys in batch_shapes], [False, True])
+        self.assertTrue(all(r['blocked_shots'] == 0 for r in stored.values()))
+        self.assertTrue(all(r['raw']['source_player_id'] == '123' for r in stored.values()))
+
+
 class OfficialBoxscoreBlocksTest(unittest.TestCase):
     # Exact public boxscore field layout observed for game 2026020547 (16 Dec 2026).
     def row(self, pid='8476461', team='PHI', opponent='NYR', **values):

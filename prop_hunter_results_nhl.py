@@ -106,12 +106,29 @@ _NHL_OBSERVED_STATS = (
 )
 
 
+def observed_toi(value):
+    """Accept exact positive NHL MM:SS on-ice participation, not null or DNP."""
+    if not isinstance(value, str) or not value.isascii():
+        return None
+    fields = value.split(':')
+    if len(fields) != 2:
+        return None
+    minutes, seconds = fields
+    if (not minutes.isdigit() or not seconds.isdigit() or len(minutes) > 3
+            or len(seconds) != 2 or int(seconds) >= 60
+            or int(minutes) * 60 + int(seconds) == 0):
+        return None
+    return value
+
+
 def persist_gamelogs(rows):
     # PostgREST bulk writes use the union of payload keys. Group by identical
     # keys so unobserved fields cannot erase verified values on conflict.
     groups = {}
     for row in rows:
         payload = {k: v for k, v in row.items() if k not in _NHL_OBSERVED_STATS or v is not None}
+        if observed_toi(payload.get('toi')) is None:
+            payload.pop('toi', None)
         groups.setdefault(tuple(sorted(payload)), []).append(payload)
     for keys in sorted(groups, key=len):
         upsert_rows('prop_hunter_player_gamelogs', groups[keys],
