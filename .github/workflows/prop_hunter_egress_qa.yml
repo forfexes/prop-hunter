@@ -89,6 +89,7 @@ jobs:
           python -m py_compile prop_hunter_shared_utils.py prop_hunter_dual_supabase_test.py prop_hunter_coverage_watchdog.py prop_hunter_market_discovery.py
           python prop_hunter_dual_supabase_test.py
           python test_prop_hunter_results_egress.py
+          python prop_hunter_snapshot_retention_test.py
           python -m py_compile prophunter_core_1391.py test_prop_hunter_live_gamelog_quota.py
           python test_prop_hunter_live_gamelog_quota.py
           python -m unittest -v test_prop_hunter_matchup_gaps

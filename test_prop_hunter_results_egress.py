@@ -394,6 +394,18 @@ class ShadowEgress(unittest.TestCase):
                     self.assertEqual(proc.returncode, int(rc))
                     self.assertEqual(proc.stdout.splitlines(), expected)
 
+    def test_actual_shell_never_collects_after_retention_timeout(self):
+        stub = ('python() { printf "%s\\n" "$*"; '
+                'if [ "$1" = "-" ]; then cat >/dev/null; return 0; fi; '
+                'if [ "$1" = "prop_hunter_snapshot_retention.py" ]; then return 1; fi; }\n')
+        for gleague in ("0", "1"):
+            with self.subTest(gleague=gleague):
+                proc = subprocess.run(["bash", "-c", stub + self.script],
+                                      env={**os.environ, "PH_GLEAGUE_DATA_ENABLED": gleague},
+                                      capture_output=True, text=True)
+                self.assertEqual(proc.returncode, 1)
+                self.assertEqual(proc.stdout.splitlines(), ["-", "prop_hunter_snapshot_retention.py --apply"])
+
 
 if __name__ == "__main__":
     unittest.main()
