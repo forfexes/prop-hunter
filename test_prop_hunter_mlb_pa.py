@@ -152,5 +152,95 @@ class MLBPA(unittest.TestCase):
         rows[0]["pa"]=None
         self.assertIsNone(ns["player_ml_probability"]("Test Player","MLB","hits",.5))
 
+
+class MLBPitcherOuts(unittest.TestCase):
+    @staticmethod
+    def split(innings="5.2", **cells):
+        return dict(date="2026-10-27", game={"gamePk":849803},
+                    player={"id":656775}, team={"abbreviation":"TB"},
+                    opponent={"abbreviation":"MIL"},
+                    stat=dict(inningsPitched=innings, battersFaced=20, **cells))
+
+    def test_actual_current_and_historical_producers_same_seventeen_outs(self):
+        import hashlib
+        import json
+        split=self.split(outs=17)
+        current=R.parse_pitching("Test Player",split,"2026")
+        self.assertEqual(current["pitcher_innings"],5.2)
+        source=Path(__file__).with_name("prop_hunter_history_scraper.py").read_text()
+        funcs=[n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef)
+               and n.name in {"parse_pitching","innings_to_float"}]
+        ns=dict(hashlib=hashlib,json=json,norm_name=str.lower,to_num=lambda x:float(x) if x is not None else None)
+        exec(compile(ast.Module(body=funcs,type_ignores=[]),"history","exec"),ns)
+        legacy=ns["parse_pitching"]("Test Player",split,"2026")
+        self.assertAlmostEqual(legacy["pitcher_innings"],5+2/3)
+        for gl in (current,legacy):
+            self.assertEqual(S.stat_value(gl,"pitcher_outs"),17)
+            self.assertEqual(S.result_for_value(S.stat_value(gl,"pitcher_outs"),16.5,"over"),"win")
+
+    def test_real_zero_and_invalid_or_conflicting_innings(self):
+        for raw, expected in (("0.0",0),("3.0",9),("5.1",16),("5.2",17),("7",21)):
+            with self.subTest(raw=raw):
+                # Both known-source producer representations agree for a valid appearance.
+                gl=R.parse_pitching("Test Player",self.split(raw),"2026")
+                self.assertEqual(S.stat_value(gl,"pitcher_outs"),expected)
+        for invalid in (None,True,"5.3","5.9","-1","5.22","nan","Infinity"):
+            gl=R.parse_pitching("Test Player",self.split(invalid),"2026")
+            self.assertIsNone(S.stat_value(gl,"pitcher_outs"))
+        for updates in ({"pitcher_innings":5.1},{"pitcher_outs":16},{"game_id":"9999"},
+                        {"source":"other"},{"game_date":"2026-10-28"},{"did_not_play":True}):
+            gl=R.parse_pitching("Test Player",self.split(),"2026")
+            gl.update(updates)
+            self.assertIsNone(S.stat_value(gl,"pitcher_outs"))
+        split=self.split("0.0")
+        split["stat"].pop("battersFaced")
+        self.assertIsNone(S.stat_value(R.parse_pitching("Test Player",split,"2026"),"pitcher_outs"))
+        split=self.split("5.2",outs=16)
+        self.assertIsNone(S.stat_value(R.parse_pitching("Test Player",split,"2026"),"pitcher_outs"))
+
+    def test_two_way_raw_identity_and_duplicate_conflict(self):
+        r=R.parse_pitching("Test Player",self.split(),"2026")
+        hit=row()
+        merged=R.merge_rows([hit,r])[0]
+        self.assertEqual(S.stat_value(merged,"pitcher_outs"),17)
+        merged["raw"]["pitching"]["official_player_id"]=999
+        self.assertIsNone(S.stat_value(merged,"pitcher_outs"))
+        # Contradictory duplicate pitching wrappers cannot override evidence.
+        r=R.parse_pitching("Test Player",self.split(),"2026")
+        r["raw"]["pitching"]=R.parse_pitching("Test Player",self.split("5.1"),"2026")["raw"]
+        self.assertIsNone(S.stat_value(r,"pitcher_outs"))
+
+    def test_actual_boxscore_backfill_native_notation(self):
+        source=Path(__file__).with_name("prop_hunter_backfill_365.py").read_text()
+        func=next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name=="mlb")
+        player={"person":{"id":656775,"fullName":"Test Player"},"stats":{"pitching":{"inningsPitched":"5.2"}}}
+        schedule={"dates":[{"date":"2026-10-27","games":[{"gamePk":849803,"status":{"abstractGameState":"Final"}}]}]}
+        box={"teams":{"home":{"team":{"abbreviation":"TB"},"players":{"ID656775":player}}}}
+        out=[]
+        ns=dict(http_json=lambda url,**kw:box if "boxscore" in url else schedule,flush=lambda rows:out.extend(rows),
+                CUTOFF=date(2026,1,1),datetime=datetime,timezone=timezone,BATCH=100,DAYS=365,log=lambda *a:None,
+                norm_name=str.lower,to_float=lambda x:float(x) if x is not None else None)
+        exec(compile(ast.Module(body=[func],type_ignores=[]),"backfill","exec"),ns)
+        ns["mlb"]()
+        self.assertEqual(S.stat_value(out[0],"pitcher_outs"),17)
+        for innings in (0,5.6667,5.9):
+            out[0]["pitcher_innings"]=innings
+            self.assertIsNone(S.stat_value(out[0],"pitcher_outs"))
+
+    def test_stale_wrong_outs_not_adopted_by_actual_reporter(self):
+        gl=R.parse_pitching("Test Player",self.split(),"2026")
+        gl["pitcher_innings"]=5+2/3
+        def result(actual,status):
+            return dict(result=status,actual_value=actual,game_id="849803",result_raw=gl,
+                pick_raw=dict(player="Test Player",league="MLB",market="Pitcher Outs Recorded",
+                              line=16.5,direction="over",date="2026-10-27",
+                              game_id="849803",dedup_key="t"))
+        good=result(17,"win")
+        self.assertTrue(PR._mlb_pa_result_still_proven(good))
+        self.assertEqual(tuple(map(len,PR._index_results([good]))),(1,1))
+        for stale in (result(15,"loss"),result(17,"loss")):
+            self.assertFalse(PR._mlb_pa_result_still_proven(stale))
+            self.assertEqual(tuple(map(len,PR._index_results([stale]))),(0,0))
+
 if __name__=="__main__":
     unittest.main()
