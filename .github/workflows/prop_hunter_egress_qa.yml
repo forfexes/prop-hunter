@@ -52,6 +52,7 @@ on:
       - 'prop_hunter_backfill_365.py'
       - 'prophunter_results.py'
       - 'test_prop_hunter_mlb_pa.py'
+      - 'test_prop_hunter_mlb_batter_k.py'
       - 'prop_hunter_combo_prices.py'
       - 'prop_hunter_source_orchestrator.py'
       - 'prophunter.py'
@@ -115,7 +116,7 @@ jobs:
       - name: MLB batting opportunity offline
         run: |
           python -m py_compile prop_hunter_mlb_pa.py prop_hunter_results_mlb.py prop_hunter_backfill_365.py prop_hunter_settler.py prophunter_core_1391.py prophunter_results.py test_prop_hunter_mlb_pa.py
-          python -m unittest -v test_prop_hunter_mlb_pa
+          python -m unittest -v test_prop_hunter_mlb_pa test_prop_hunter_mlb_batter_k
       - name: Original quote receipt age offline
         run: |
           python -m py_compile prop_hunter_combo_prices.py prop_hunter_source_orchestrator.py prop_hunter_source_orchestrator_core_1392.py prophunter.py prophunter_core_1391.py prophunter_core_1392.py test_prop_hunter_snapshot_age.py
