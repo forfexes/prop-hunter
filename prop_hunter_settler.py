@@ -132,7 +132,7 @@ def _baseball_innings_outs(value):
     """Native baseball notation: 5.2 is five innings and two outs, not 5.2 innings."""
     if isinstance(value, bool) or not isinstance(value, (int, float, str)):
         return None
-    match = re.fullmatch(r"(0|[1-9][0-9]*)(?:\\.([012])0*)?", str(value).strip())
+    match = re.fullmatch(r"(0|[1-9][0-9]{0,2})(?:\.([012])0*)?", str(value).strip())
     if not match:
         return None
     return int(match.group(1)) * 3 + int(match.group(2) or 0)
