@@ -1,11 +1,32 @@
 {
-  "generated_at": "2026-12-26T12:47:29.356109+00:00",
-  "unresolved": 33,
+  "generated_at": "2026-12-26T16:30:36.011639+00:00",
+  "unresolved": 37,
   "counts": {
+    "awaiting_game_completion": 4,
     "no_unique_official_game": 30,
     "awaiting_combo_legs": 3
   },
   "picks": [
+    {
+      "pick_id": "890f2978da5e095b9e761fbf227de707",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-26",
+      "league": "NBA",
+      "player": "Dyson Daniels + Donovan Clingan",
+      "market": "2-Leg SAFE ACCA",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "488a46a3ecab95ca3a5978fbad4670f5",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-26",
+      "league": "NBA",
+      "player": "Ryan Kalkbrenner",
+      "market": "points Under 8.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
     {
       "pick_id": "425a318368f75bad11c4d35537f2acc1",
       "source": "prop_hunter_picks",
@@ -802,13 +823,33 @@
           "2026-12-21"
         ]
       }
+    },
+    {
+      "pick_id": "513caad794270a09a1bdd8489666b543",
+      "source": "history_leg",
+      "date": "2026-12-26",
+      "league": "NBA",
+      "player": "Dyson Daniels",
+      "market": "Points Over 9.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "df774a42d0cee8315f466e07f5664d48",
+      "source": "history_leg",
+      "date": "2026-12-26",
+      "league": "NBA",
+      "player": "Donovan Clingan",
+      "market": "Points Over 10.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
     }
   ],
   "history_pending_counts": {
-    "kombis": 9,
-    "picks": 8
+    "kombis": 10,
+    "picks": 9
   },
-  "history_pending_total": 17,
+  "history_pending_total": 19,
   "history_pending": [
     {
       "group": "kombis",
@@ -927,6 +968,20 @@
       "date": "2026-12-26",
       "player": "Matthew Stafford",
       "market": "passing_yards Over 197.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-26",
+      "player": "Ryan Kalkbrenner",
+      "market": "points Under 8.5",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2026-12-26",
+      "player": "Dyson Daniels + Donovan Clingan",
+      "market": "2-Leg SAFE ACCA",
       "id": null
     }
   ]

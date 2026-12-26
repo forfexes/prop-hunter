@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-26T12:47:56.442756+00:00",
+  "updated_at": "2026-12-26T16:31:07.039974+00:00",
   "markets": [
     {
       "market_base": "points",
       "sample": "points",
-      "observations": 3155,
+      "observations": 3161,
       "sports": {
-        "NBA": 2570,
+        "NBA": 2576,
         "NHL": 546,
         "EUROLEAGUE": 31,
         "NCAAB": 8
@@ -17,9 +17,9 @@
     {
       "market_base": "rebounds",
       "sample": "rebounds",
-      "observations": 1471,
+      "observations": 1470,
       "sports": {
-        "NBA": 1440,
+        "NBA": 1439,
         "NCAAB": 9,
         "EUROLEAGUE": 22
       },
@@ -72,9 +72,9 @@
     {
       "market_base": "shots on goal",
       "sample": "shots_on_goal",
-      "observations": 816,
+      "observations": 817,
       "sports": {
-        "NHL": 816
+        "NHL": 817
       },
       "status": "shadow",
       "auto_enable": false
@@ -82,9 +82,9 @@
     {
       "market_base": "goals",
       "sample": "goals",
-      "observations": 668,
+      "observations": 667,
       "sports": {
-        "NHL": 668
+        "NHL": 667
       },
       "status": "shadow",
       "auto_enable": false
@@ -92,9 +92,9 @@
     {
       "market_base": "pa",
       "sample": "pa",
-      "observations": 659,
+      "observations": 658,
       "sports": {
-        "NBA": 659
+        "NBA": 658
       },
       "status": "shadow",
       "auto_enable": false
@@ -102,9 +102,9 @@
     {
       "market_base": "ra",
       "sample": "ra",
-      "observations": 606,
+      "observations": 605,
       "sports": {
-        "NBA": 606
+        "NBA": 605
       },
       "status": "shadow",
       "auto_enable": false
@@ -123,9 +123,9 @@
     {
       "market_base": "threes",
       "sample": "threes",
-      "observations": 504,
+      "observations": 503,
       "sports": {
-        "NBA": 493,
+        "NBA": 492,
         "EUROLEAGUE": 11
       },
       "status": "known",
@@ -145,9 +145,9 @@
     {
       "market_base": "alternate spread",
       "sample": "alternate_spread",
-      "observations": 347,
+      "observations": 346,
       "sports": {
-        "NBA": 265,
+        "NBA": 264,
         "NFL": 82
       },
       "status": "shadow",
@@ -343,18 +343,18 @@
       "auto_enable": false
     },
     {
-      "market_base": "interceptions thrown by the player including overtime",
-      "sample": "2_interceptions_thrown_by_the_player_including_overtime",
-      "observations": 10,
+      "market_base": "field goals made",
+      "sample": "field_goals_made",
+      "observations": 9,
       "sports": {
-        "NFL": 10
+        "NFL": 9
       },
       "status": "shadow",
       "auto_enable": false
     },
     {
-      "market_base": "field goals made",
-      "sample": "field_goals_made",
+      "market_base": "interceptions thrown by the player including overtime",
+      "sample": "2_interceptions_thrown_by_the_player_including_overtime",
       "observations": 9,
       "sports": {
         "NFL": 9

@@ -526818,7 +526818,8 @@
             "line": 6.5
           }
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "tg_gone": true
       }
     ]
   },
@@ -616929,7 +616930,7 @@
         "commence_time": "2026-12-26 18:00:00+00:00",
         "event_id": null,
         "probability": 0.3678,
-        "result": "pending",
+        "result": "withdrawn",
         "created_at": "2026-12-26T14:30:37.656992+00:00",
         "dedup_key": "4b1cf9bdb6fd6d5ed0c6d99e28f4db815c624f06",
         "combo_id": "1c7043c2d2caba5d",
@@ -616942,7 +616943,15 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "quote_original_result": "pending",
+        "quote_original_profit": null,
+        "quote_invalidated": true,
+        "settlement_invalidated": true,
+        "quote_invalidation_reason": "Same-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote",
+        "status": "withdrawn",
+        "profit": null,
+        "actual_value": null
       },
       {
         "type": "betbuilder",
@@ -617090,7 +617099,7 @@
         "commence_time": "2026-12-26 20:30:00+00:00",
         "event_id": null,
         "probability": 0.3373,
-        "result": "pending",
+        "result": "withdrawn",
         "created_at": "2026-12-26T14:30:38.722513+00:00",
         "dedup_key": "2e9ac13950ba1bfe741319872ce9a793ab06b519",
         "combo_id": "2fd7333b7ada7095",
@@ -617103,7 +617112,15 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "quote_original_result": "pending",
+        "quote_original_profit": null,
+        "quote_invalidated": true,
+        "settlement_invalidated": true,
+        "quote_invalidation_reason": "Same-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote",
+        "status": "withdrawn",
+        "profit": null,
+        "actual_value": null
       },
       {
         "type": "betbuilder",
@@ -617269,7 +617286,8 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": true,
         "combo_scope": "cross_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-26"
       }
     ],
     "cards": [
@@ -617400,11 +617418,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3431",
-          "upload_sha256": "7ec6bea6b220e02bebff54331feb81cdbf61060fe5d10efd0d4f67eac01edca7"
+          "upload_sha256": "7e14a2f729de87f44fab7a80f0b434c994b1eedab49084d63dcfe9108f3a62c1"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 26.12.2026\n\n🏈 Matthew Stafford\n🏟 Los Angeles Rams @ Seattle Seahawks\n\n• passing_yards Over 197.5 @1.83 → 1.0u\n📈 Prob 58% · Edge +3.1% · Confidence 67/100\n💡 src:betandyou | Form L5 2/5 · L15(+3 Vorsaison) avg 255.0, 66% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-26T12:46:44.329573+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 26.12.2026\n\n🏈 Matthew Stafford\n🏟 Los Angeles Rams @ Seattle Seahawks\n\n• passing_yards Over 197.5 @1.83 → 1.0u\n📈 Prob 58% · Edge +3.1% · Confidence 67/100\n💡 src:betandyou | Form L5 2/5 · L15(+3 Vorsaison) avg 255.0, 66% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-26T16:30:04.741978+00:00"
       },
       {
         "created_at": "2026-12-26T01:07:38.807592+00:00",
@@ -617681,13 +617699,13 @@
             "venue": "State Farm Arena|Atlanta"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-26T20:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-26",
           "team": "",
           "combo_scope": null,
           "probability": 0.7462,
@@ -617700,7 +617718,16 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3433",
+          "upload_sha256": "03ddeeec35431514e974706466d70af1c018ab82103a5a640065c105c6ade054"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 26.12.2026\n\n🏀 Ryan Kalkbrenner\n🏟 Charlotte Hornets @ Atlanta Hawks\n\n• points Under 8.5 @1.76 → 1.0u\n📈 Prob 75% · Edge +17.8% · Confidence 90/100\n💡 src:22bet | Form L5 5/5 · L15 avg 4.3, 100% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-26T16:30:15.390884+00:00"
       },
       {
         "created_at": "2026-12-26T14:30:40.728002+00:00",
@@ -617853,7 +617880,7 @@
               "commence_time": "2026-12-26 18:00:00+00:00"
             }
           ],
-          "result": null,
+          "result": "withdrawn",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
@@ -618022,7 +618049,7 @@
               "commence_time": "2026-12-26 20:30:00+00:00"
             }
           ],
-          "result": null,
+          "result": "withdrawn",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
@@ -618196,13 +618223,13 @@
               "market_family": "points"
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
-          "date": null,
+          "date": "2026-12-26",
           "team": "",
           "combo_scope": null,
           "probability": 0.35663,
