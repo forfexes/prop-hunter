@@ -1457,6 +1457,13 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                 from prop_hunter_form_windows import ahl_native_window, ahl_measured_value
                 fast_rows = ahl_native_window(rows0, reference)
             n_current = len(fast_rows)
+            wnba_unproven_slots = False
+            if sport_label == "WNBA":
+                from prop_hunter_basketball_boxscore import wnba_measured_participation
+                # Unknown participation still consumes its chronological slot.
+                # Do not re-read or substitute an older 16th game to fill L15.
+                n_current = sum(wnba_measured_participation(row) for row in fast_rows)
+                wnba_unproven_slots = n_current != len(fast_rows)
             prev_used = 0
             # Thin early-season sample: pad (never replace) with the previous
             # regular season, clearly flagged. Preseason is never used.
@@ -1494,6 +1501,8 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                 # New duplicate/identity conflicts must not reuse a previously full TD window.
                 vals0 = []
                 for row in fast_rows:
+                    if sport_label == "WNBA" and not wnba_measured_participation(row):
+                        continue
                     if strict_ahl:
                         value = ahl_measured_value(row, stat)
                         if value is not None:
@@ -1543,7 +1552,7 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                 _GAMELOG_CACHE[cache_k] = vals0
             vals = _GAMELOG_CACHE[cache_k]
             n = len(vals)
-            if n < 6 or n_current < 3 or ((strict_mlb_pa or strict_ahl) and n < 15):
+            if n < 6 or n_current < 3 or wnba_unproven_slots or ((strict_mlb_pa or strict_ahl) and n < 15):
                 feats = dict(getattr(p, "features", None) or {})
                 feats["gamelog_n"] = n
                 feats["gamelog_l15_n"] = n
@@ -1555,7 +1564,12 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                                   "monte_carlo_n", "recent_form", "gamelog_dd_rate"):
                     feats.pop(stale_key, None)
                 feats["gamelog_prob_rejected"] = True
-                feats["gamelog_skip_reason"] = ("ahl_measured_l15_incomplete" if strict_ahl else
+                if wnba_unproven_slots:
+                    for stale_key in ("gamelog_l10_n", "gamelog_l10_hits", "gamelog_l10_rate",
+                                      "gamelog_l15_rate"):
+                        feats.pop(stale_key, None)
+                feats["gamelog_skip_reason"] = ("wnba_unproven_participation" if wnba_unproven_slots else
+                                                 "ahl_measured_l15_incomplete" if strict_ahl else
                                                  "mlb_batting_opportunity_l15_incomplete" if strict_mlb_pa
                                                 else "fewer_than_3_current_or_6_total_games")
                 p.features = feats

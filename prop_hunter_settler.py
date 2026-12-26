@@ -246,6 +246,10 @@ def _pitcher_outs_value(row):
 
 
 def stat_value(gl: Dict[str, Any], stat: str) -> Any:
+    if str(gl.get("league") or gl.get("sport") or "").upper() == "WNBA":
+        from prop_hunter_basketball_boxscore import wnba_measured_participation
+        if not wnba_measured_participation(gl):
+            return None
     if stat == "pitcher_outs":
         return _pitcher_outs_value(gl)
     if str(gl.get("league") or gl.get("sport") or "").upper() in {"MLB", "BASEBALL"}:
@@ -678,6 +682,10 @@ def find_gamelog(
         ]
         if len(exact) == 1:
             gl = exact[0]
+            if league == "WNBA" or str(gl.get("league") or gl.get("sport") or "").upper() == "WNBA":
+                from prop_hunter_basketball_boxscore import wnba_measured_participation
+                if not wnba_measured_participation(gl):
+                    return None
             if not _strict_fixture_date(pick, gl, quoted_start):
                 return None
             if not pname or norm_name(pname) != norm_name(gl.get("player_name") or ""):
@@ -746,7 +754,14 @@ def find_gamelog(
     dated.sort(key=lambda x: (x[0], x[1]))
     best_rank = dated[0][:2]
     best = [gl for dist, pref, gl in dated if (dist, pref) == best_rank]
-    return best[0] if len(best) == 1 else None
+    if len(best) != 1:
+        return None
+    chosen = best[0]
+    if league == "WNBA" or str(chosen.get("league") or chosen.get("sport") or "").upper() == "WNBA":
+        from prop_hunter_basketball_boxscore import wnba_measured_participation
+        if not wnba_measured_participation(chosen):
+            return None
+    return chosen
 
 def _load_relevant_gamelogs(picks: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Load only current gamelogs for players that actually have pending picks.

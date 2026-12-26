@@ -21,6 +21,10 @@ def _raw_mlb_stat(r,k):
     return None
 
 def val(r,k):
+    if str(r.get('league') or '').upper() == 'WNBA':
+        from prop_hunter_basketball_boxscore import wnba_measured_participation
+        if not wnba_measured_participation(r):
+            return None
     if str(r.get('league') or '').upper() == 'AHL':
         from prop_hunter_form_windows import ahl_measured_value
         return ahl_measured_value(r,k)
@@ -69,6 +73,10 @@ VOLUME_FIELDS = {
 
 def volume_value(row, field):
     import math
+    if str(row.get("league") or "").upper() == "WNBA":
+        from prop_hunter_basketball_boxscore import wnba_measured_participation
+        if not wnba_measured_participation(row):
+            return None
     for key in VOLUME_FIELDS[field]:
         raw = row.get(key)
         try:
@@ -267,8 +275,12 @@ def main():
             historical = items[:15]
             items = select_form_rows(items, league)
             historical_name = historical[0].get('player_name')
-        feat={"games_total":len(items),"retained_games_total":len(historical),
-              "last_game_date":items[0].get("game_date") if items else None,
+        current_observed = items
+        if league == "WNBA":
+            from prop_hunter_basketball_boxscore import wnba_measured_participation
+            current_observed = [r for r in items if wnba_measured_participation(r)]
+        feat={"games_total":len(current_observed),"retained_games_total":len(historical),
+              "last_game_date":current_observed[0].get("game_date") if current_observed else None,
               **form_context(historical,league)}
         if league == "AHL":
             feat.update(form_games_available=len(items),
@@ -289,7 +301,7 @@ def main():
                 for line in LINES.get(st,[]):
                     h=hit(sub,st,line)
                     if h is not None: feat[f"last_{n}"][f"{st}_over_{str(line).replace('.','_')}_hit_rate"]=h
-        rows.append({"feature_id":hash_key(sport,league,nk),"sport":sport,"league":league,"player_name":historical_name,"normalized_name":nk,"games_total":len(items),"features":feat,"updated_at":now_iso()})
+        rows.append({"feature_id":hash_key(sport,league,nk),"sport":sport,"league":league,"player_name":historical_name,"normalized_name":nk,"games_total":len(current_observed),"features":feat,"updated_at":now_iso()})
     safe_json_write(OUT,rows)
     for start in range(0,len(rows),FEATURE_WRITE_BATCH):
         batch=rows[start:start+FEATURE_WRITE_BATCH]
