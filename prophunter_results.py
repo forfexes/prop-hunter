@@ -1381,17 +1381,184 @@ def _card_pick(card,picks,combos):
     return obj
 
 
+def _legacy_ladder_settled_rungs(image_pick, linked):
+    """Overlay grades only when original, history and verified rungs bind exactly."""
+    import math
+    old = image_pick.get("leg_details") or image_pick.get("picks") or image_pick.get("ladder_legs")
+    archived = linked.get("ladder_legs")
+    settled = linked.get("settlement_legs")
+    if (any(linked.get(k) for k in ("settlement_invalidated", "quote_invalidated", "quality_invalidated"))
+            or not all(isinstance(v, list) for v in (old, archived, settled))
+            or not 2 <= len(old) == len(archived) == len(settled) <= 12):
+        return None
+
+    def native_identity(leg, parent):
+        # Compare explicit IDs, not a name-derived athlete identity. Native
+        # namespace fields distinguish independently assigned provider IDs.
+        def layers(obj):
+            return [obj] + [obj[k] for k in ("raw", "features") if isinstance(obj.get(k), dict)]
+
+        def clean(value):
+            if isinstance(value, bool) or not isinstance(value, (str, int)):
+                raise ValueError("invalid native ID")
+            value = str(value).strip()
+            if not value or value.lower() in ("none", "null", "nan", "inf", "unknown", "0", "-1") or any(c.isspace() for c in value):
+                raise ValueError("invalid native ID")
+            return value
+
+        all_layers = layers(leg) + layers(parent)
+        athlete = {}
+        events = set()
+        event_sources = set()
+        try:
+            for data in all_layers:
+                for name, namespace in (
+                    ("nba_player_id", "nba"), ("nhl_player_id", "nhl"),
+                    ("mlbam_player_id", "mlbam"), ("mlb_player_id", "mlbam"),
+                    ("espn_player_id", "espn"), ("espn_athlete_id", "espn"),
+                    ("nflverse_player_id", "nflverse"),
+                ):
+                    if data.get(name) is not None:
+                        value = clean(data[name])
+                        if namespace in {"nba", "nhl", "mlbam", "espn"} and (not value.isascii() or not value.isdigit() or int(value) <= 0):
+                            return None
+                        athlete.setdefault(namespace, set()).add(value)
+                generic = [clean(data[k]) for k in ("player_id", "athlete_id", "source_player_id", "person_id")
+                           if data.get(k) is not None]
+                if generic:
+                    sources = {clean(data[k]).lower() for k in ("player_id_source", "athlete_id_source", "player_provider", "player_id_provider")
+                               if data.get(k) is not None}
+                    # Generic aliases without a namespace are not independent proof.
+                    if len(sources) != 1:
+                        return None
+                    namespace = next(iter(sources))
+                    athlete.setdefault(namespace, set()).update(generic)
+                for field in ("event_id", "game_id", "source_game_id", "source_event_id"):
+                    if data.get(field) is not None:
+                        events.add(clean(data[field]))
+                for field in ("event_source", "fixture_source", "event_provider", "source_event_provider", "fixture_provider", "fixture_namespace", "event_namespace"):
+                    if data.get(field) is not None:
+                        event_sources.add(clean(data[field]).lower())
+        except ValueError:
+            return None
+        if (not athlete or any(len(values) != 1 for values in athlete.values())
+                or len(events) != 1 or len(event_sources) != 1):
+            return None
+        # At least one athlete ID must have been independently persisted
+        # on this leg; don't synthesize leg identity from the parent name/ID.
+        if not any(k in layer and layer[k] is not None for layer in layers(leg)
+                   for k in ("nba_player_id", "nhl_player_id", "mlbam_player_id", "mlb_player_id",
+                             "espn_player_id", "espn_athlete_id", "nflverse_player_id",
+                             "player_id", "athlete_id", "source_player_id", "person_id")):
+            return None
+        return (tuple(sorted((ns, next(iter(ids))) for ns, ids in athlete.items())),
+                next(iter(events)), tuple(sorted(event_sources)))
+
+    def key(leg, parent):
+        if not isinstance(leg, dict):
+            return None
+        native = native_identity(leg, parent)
+        if native is None:
+            return None
+        row = dict(leg)
+        # One-player ladder may inherit its own archived fixture, never another.
+        for field in ("game", "event_id", "game_id", "source_game_id",
+                      "date", "sent_date", "created_at", "commence_time",
+                      "player", "sport"):
+            if not row.get(field) and parent.get(field):
+                row[field] = parent[field]
+        day, event = _result_context(row)
+        parent_day, parent_event = _result_context(parent)
+        if ((parent_day and day != parent_day) or (parent_event and event != parent_event)
+                or any(parent.get(f) and row.get(f) and _norm(parent[f]) != _norm(row[f])
+                       for f in ("player", "game", "sport"))
+                or (_commence_dt(parent) is not None and _commence_dt(row) != _commence_dt(parent))):
+            return None
+        numeric = [row[k] for k in ("line", "point", "prop_line", "threshold", "odds", "stake") if k in row and row[k] is not None]
+        if any(isinstance(v, bool) or _to_float(v) is None or not math.isfinite(_to_float(v)) for v in numeric):
+            return None
+        lines = {_to_float(row[k]) for k in ("line", "point", "prop_line", "threshold") if row.get(k) is not None}
+        if len(lines) != 1:
+            return None
+        line, odds = next(iter(lines)), _to_float(row.get("odds"))
+        side = _explicit_combo_side(row)
+        stake = _to_float(row.get("stake"))
+        player = " ".join(str(row.get("player") or "").casefold().split())
+        market = " ".join(str(row.get("market") or "").casefold().split())
+        game = _norm(row.get("game"))
+        sport = _norm(row.get("sport"))
+        start = _commence_dt(row)
+        if (not all((day, event, side, player, market, game, sport, start))
+                or line is None or odds is None or odds <= 1 or stake is None or stake <= 0
+                or not math.isfinite(line) or not math.isfinite(odds) or not math.isfinite(stake)):
+            return None
+        return day, event, game, start, sport, player, market, line, side, native, odds, stake
+
+    result, seen = [], set()
+    for o, a, s in zip(old, archived, settled):
+        identity = key(o, image_pick)
+        if (identity is None or identity != key(a, linked) or identity != key(s, linked)
+                or identity[:-2] in seen):
+            return None
+        seen.add(identity[:-2])
+        status = str(s.get("result") or "").lower()
+        actual = s.get("actual_value")
+        if status == "void":
+            if actual is not None or s.get("void_reason") not in ("dnp", "did_not_play"):
+                return None
+        elif status in ("win", "won", "loss", "lost", "push"):
+            if isinstance(actual, bool) or not isinstance(actual, (int, float)) or not math.isfinite(actual):
+                return None
+            side, line = identity[8], identity[7]
+            if side not in ("over", "under"):
+                return None
+            if (identity[4] in {"nba", "wnba", "basketball nba", "basketball wnba"}
+                    and (actual < 0 or line < 0)):
+                return None
+            if s.get("void_reason"):
+                return None
+            expected = ("push" if actual == line else "win"
+                        if (actual > line if side == "over" else actual < line) else "loss")
+            if expected != {"won": "win", "lost": "loss"}.get(status, status):
+                return None
+        else:
+            return None
+        if any(o.get(field) not in (None, "", s.get(field))
+               for field in ("result", "actual_value", "void_reason")
+               if not (field == "result" and o.get(field) == "pending")):
+            return None
+        # Keep archived pick presentation and prices; attach only verified grade.
+        rung = dict(o)
+        for field in ("result", "actual_value", "void_reason"):
+            if field in s:
+                rung[field] = s[field]
+        result.append(rung)
+    profit = round(sum(_profit_for(rung, rung["result"]) for rung in result), 2)
+    expected_parent = "win" if profit > 0 else "loss" if profit < 0 else "push"
+    if (str(linked.get("result") or "").lower() != expected_parent
+            or _to_float(linked.get("profit")) != profit):
+        return None
+    return result
+
+
 def _card_visual_with_history(image_pick: dict, linked: dict) -> dict:
     """Keep the original layout and use the linked, evidence-bearing legs."""
     visual = dict(image_pick)
+    visual.pop("_legacy_ladder_proof_unverified", None)
     for key in ("result", "actual_value", "profit", "leg_details", "ladder_legs", "settlement_decisive_leg"):
         if key in linked:
             visual[key] = linked[key]
     for key in ("commence_time", "game_date", "date"):
         if not visual.get(key) and linked.get(key):
             visual[key] = linked[key]
-    if visual.get("type") == "ladder" and not visual.get("leg_details"):
-        if linked.get("ladder_legs"):
+    if visual.get("type") == "ladder":
+        if str(linked.get("result") or "").lower() in CLOSED and not linked.get("leg_details"):
+            verified = _legacy_ladder_settled_rungs(image_pick, linked)
+            if verified is None:
+                visual["_legacy_ladder_proof_unverified"] = True
+            else:
+                visual["leg_details"] = verified
+        elif not visual.get("leg_details") and linked.get("ladder_legs"):
             visual["leg_details"] = linked["ladder_legs"]
     return visual
 
@@ -1666,6 +1833,9 @@ def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=No
         return False
     if not TG_TOKEN or not message_id:
         _EDIT_STATE["reason"] = "missing_telegram_token_or_message_id"
+        return False
+    if isinstance(image_pick, dict) and image_pick.get("_legacy_ladder_proof_unverified"):
+        _EDIT_STATE["reason"] = "legacy_ladder_proof_unverified"
         return False
     target = str(chat_id or TG_CHAT or "").strip()
     if not target:
