@@ -10,7 +10,6 @@ from __future__ import annotations
 import os
 import re
 import time
-import urllib3
 from collections import Counter, deque
 from datetime import datetime, timedelta, timezone
 from io import BytesIO
@@ -36,26 +35,25 @@ COOLDOWN = max(0.02, min(0.5, float(os.getenv("PH_SHL_COOLDOWN", "0.06"))))
 BATCH = max(100, min(1000, int(os.getenv("PH_SHL_BATCH", "500"))))
 HEADERS = {"Accept": "text/html,application/pdf,*/*", "User-Agent": "PROP-HUNTER/shl-data"}
 
-# Statnet currently serves an incomplete certificate chain on GitHub runners.
-# This bypass is deliberately scoped to the single hard-coded public read-only
-# host above and is never used by other PROP HUNTER sources.
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-
-
 def _get(url: str) -> requests.Response | None:
     if not str(url).startswith(BASE):
         return None
     try:
-        r = requests.get(url, headers=HEADERS, timeout=TIMEOUT, verify=False)
-        if r.status_code in {401, 403, 404, 429}:
-            log(f"SHL Statnet HTTP {r.status_code} {url}")
+        r = requests.get(url, headers=HEADERS, timeout=TIMEOUT, allow_redirects=False)
+        if r.status_code in {401, 403, 429}:
+            raise RuntimeError(f"SHL source access denied HTTP {r.status_code}")
+        if r.status_code == 404:
+            log("SHL Statnet HTTP 404")
             return None
+        if 300 <= r.status_code < 400:
+            raise RuntimeError("SHL source redirect requires validation")
         r.raise_for_status()
         time.sleep(COOLDOWN)
         return r
+    except RuntimeError:
+        raise
     except Exception as exc:
-        log(f"SHL Statnet request failed: {type(exc).__name__}: {exc}")
-        return None
+        raise RuntimeError(f"SHL Statnet request failed: {type(exc).__name__}") from exc
 
 
 def existing_rows(cutoff=None):
@@ -269,6 +267,17 @@ def main():
     games=discover_full_games() if full_mode else discover_recent_games()
     cap=FULL_EVENT_CAP if full_mode else INCREMENTAL_EVENT_CAP
     games=list(dict.fromkeys(games))[:cap]
+    if not full_mode and not games:
+        # Existing same-source fixture IDs in exactly the scanned window
+        # demonstrate this is not a verified empty schedule.
+        now = datetime.now(timezone.utc).date().isoformat()
+        known = {row["game_id"] for row in existing if row.get("source") == "shl_statnet_playerreport"
+                 and isinstance(row.get("game_date"), str) and cutoff <= row["game_date"] < now
+                 and isinstance(row.get("game_id"), str) and row.get("source_game_id") == row["game_id"]
+                 and re.fullmatch(r"SHL_[0-9]{8}_[A-Z0-9]{2,6}-[A-Z0-9]{2,6}", row["game_id"])
+                 and row["game_id"].split("_")[1] == row["game_date"].replace("-", "")}
+        if known:
+            raise RuntimeError(f"SHL_DISCOVERY_CONTRADICTION: no games discovered; {len(known)} known source fixtures in scanned date window")
     log(f"SHL mode={'manual' if full_mode else 'incremental'} existing={len(existing)} games={len(games)} cap={cap} cutoff={cutoff}")
     pending=[]; processed=written=0
     for day,game in games:

@@ -19,7 +19,6 @@ import requests
 from prop_hunter_shared_utils import log, norm_name, select_rows, upsert_rows
 
 BASE = "https://api-live.euroleague.net/v2/competitions/E/seasons"
-MIRROR_BASE = "https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons"
 LEAGUE = "EUROLEAGUE"
 SPORT = "BASKETBALL"
 KEEP = max(30, min(40, int(os.getenv("PH_EUROLEAGUE_LAST_N", "40"))))
@@ -43,9 +42,9 @@ def _season_codes() -> List[str]:
 
 def _request_json(url: str, params: Dict[str, Any] | None = None) -> tuple[Any, int]:
     try:
-        r = requests.get(url, params=params or {}, headers=HEADERS, timeout=TIMEOUT)
+        r = requests.get(url, params=params or {}, headers=HEADERS, timeout=TIMEOUT, allow_redirects=False)
         status = int(r.status_code)
-        if status in {401, 403, 404, 429}:
+        if status in {401, 403, 404, 429} or 300 <= status < 400:
             return None, status
         r.raise_for_status()
         return r.json(), status
@@ -58,15 +57,8 @@ def _get(url: str, params: Dict[str, Any] | None = None) -> Any:
     data, status = _request_json(url, params)
     if data is not None:
         return data
-    if status == 429 and url.startswith(BASE):
-        mirror = url.replace(BASE, MIRROR_BASE, 1)
-        time.sleep(0.35)
-        data2, status2 = _request_json(mirror, params)
-        if data2 is not None:
-            log(f"EuroLeague mirror fallback OK {mirror}")
-            return data2
-        log(f"EuroLeague mirror HTTP {status2} {mirror}")
-        return None
+    if status in {401, 403, 429}:
+        raise RuntimeError(f"EuroLeague source access denied HTTP {status}")
     if status:
         log(f"EuroLeague HTTP {status} {url}")
     return None
@@ -86,9 +78,9 @@ def existing_rows(cutoff=None) -> List[Dict[str, Any]]:
 
 def season_games(season: str) -> List[Dict[str, Any]]:
     payload = _get(f"{BASE}/{season}/games", {"Limit": 1000, "Offset": 0})
-    if not isinstance(payload, dict):
-        return []
-    rows = payload.get("data") or []
+    if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
+        raise RuntimeError(f"EuroLeague {season}: schedule unavailable or invalid response shape")
+    rows = payload["data"]
     out = []
     for game in rows if isinstance(rows, list) else []:
         if not isinstance(game, dict):
@@ -96,6 +88,7 @@ def season_games(season: str) -> List[Dict[str, Any]]:
         if not _completed_fixture(season,game):
             continue
         out.append(game)
+    log(f"EuroLeague {season}: schedule_rows={len(rows)} completed_games={len(out)}")
     return out
 
 
@@ -375,6 +368,15 @@ def main() -> int:
     if cutoff:
         games = [(season,game) for season,game in games if _game_date(game) >= cutoff]
     eligible = len(games)
+    if not full_mode and not eligible:
+        now = datetime.now(timezone.utc).date().isoformat()
+        known = {row["game_id"] for row in existing if row.get("source") == "euroleague_v2_game_stats"
+                 and row.get("season") in seasons and isinstance(row.get("game_date"), str)
+                 and cutoff <= row["game_date"] <= now and isinstance(row.get("game_id"), str)
+                 and row.get("source_game_id") == row["game_id"]
+                 and re.fullmatch(re.escape(row["season"]) + r"_[1-9][0-9]*", row["game_id"])}
+        if known:
+            raise RuntimeError(f"EUROLEAGUE_DISCOVERY_CONTRADICTION: no eligible games; {len(known)} known source fixtures in scanned season/date window")
     games = games[:cap]
     log(f"EuroLeague backfill mode={'manual' if full_mode else 'incremental'} existing={len(existing)} eligible={eligible} events={len(games)} cap={cap} cutoff={cutoff} oldest={min((_game_date(g) for _,g in games),default='none')}")
 

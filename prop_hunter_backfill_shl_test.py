@@ -64,3 +64,33 @@ assert list(helper.new_candidates([dict(jack,raw=dict(jack["raw"],report_url="wr
 assert list(helper.new_candidates([dict(jack,team="HV71",opponent="FBK")],[]))==[]
 
 assert list(helper.new_candidates([jack],[dict(jack,normalized_name="unclear",raw={})]))==[]
+
+
+# Discovery must not report a normal empty scan when the same already-stored
+# source fixture is in the exact requested date window.
+from datetime import timedelta,timezone
+from unittest.mock import Mock
+day=(shl.datetime.now(timezone.utc).date()-timedelta(days=1)).isoformat()
+gid="SHL_"+day.replace("-","")+"_FBK-HV71"
+known=dict(source="shl_statnet_playerreport",game_date=day,game_id=gid,source_game_id=gid)
+for retained,blocked in (([known],True),([],False),([dict(known,source="other")],False)):
+    with patch.dict(shl.os.environ,{"PH_SHL_FULL_BACKFILL":"0"}), \
+         patch.object(shl,"existing_rows",return_value=retained), \
+         patch.object(shl,"discover_recent_games",return_value=[]), \
+         patch.object(shl,"fetch_game") as fetch,patch.object(shl,"persist") as write:
+        if blocked:
+            try: shl.main()
+            except RuntimeError as exc: assert "SHL_DISCOVERY_CONTRADICTION" in str(exc)
+            else: raise AssertionError("known fixture silently lost")
+        else: assert shl.main()==0
+        fetch.assert_not_called();write.assert_not_called()
+# Actual transport wrapper: access denied once; no insecure TLS override or redirect.
+with patch.object(shl.requests.adapters.HTTPAdapter,"send",side_effect=AssertionError("no network")), \
+     patch.object(shl.requests,"get",return_value=Mock(status_code=429)) as get:
+    try: shl.discover_recent_games(7)
+    except RuntimeError as exc: assert "HTTP 429" in str(exc)
+    else: raise AssertionError("rate limit hidden")
+    get.assert_called_once()
+    assert get.call_args.kwargs.get("verify",True) is True
+    assert get.call_args.kwargs["allow_redirects"] is False
+print("SHL DISCOVERY CONTRADICTION AND ACCESS STOP TEST PASSED")
