@@ -127,10 +127,46 @@ def test_first_send_rules_are_unchanged():
     assert prices.current_formula_quote(sent_card(), NOW) is None
 
 
+def decisive_receipt(data):
+    leg = data["leg_details"][1]
+    return {"player": leg["player"], "market": leg["market"], "actual_value": leg["actual_value"],
+            "result_id": "r1", "official_game_id": "official1",
+            "fixture": [KICKOFF.date().isoformat(), leg["event_id"]],
+            "side": leg["direction"], "line": leg["point"]}
+
+
+def test_explicit_open_pending_legs_in_decisively_lost_archive():
+    for status in ("pending", "open", None):
+        data = sent_card()
+        data["leg_details"][0].update(result=status, actual_value=None)
+        data["settlement_decisive_leg"] = decisive_receipt(data)
+        archive, reason = prices.archived_formula_settlement(data)
+        assert reason is None and archive["leg_results"] == ["open", "loss", "win"]
+        png, labels = render(data)
+        assert png and "OFFEN" in labels and "Ist: 6 · VERLOREN" in labels
+        assert "NICHT EINGESETZT" not in labels and "FORMELQUOTE" in labels
+        assert "KEINE BUCHMACHERQUOTE" in labels
+        for ticket in ("win", "push", "pending"):
+            changed = deepcopy(data); changed["result"] = ticket
+            assert prices.archived_formula_settlement(changed)[0] is None
+        # Partial or contradictory proof cannot qualify the unresolved leg.
+        for key, bad in (("player", "other"), ("market", "Points"), ("actual_value", 5),
+                         ("actual_value", float("nan")), ("line", 9.5), ("side", "under"),
+                         ("fixture", ["2026-12-01", "other"]), ("result_id", ""),
+                         ("official_game_id", "")):
+            changed = deepcopy(data); changed["settlement_decisive_leg"][key] = bad
+            assert prices.archived_formula_settlement(changed)[0] is None
+        for field in ("settlement_result_id", "settlement_official_game_id"):
+            changed = deepcopy(data); changed["leg_details"][1][field] = "other"
+            assert prices.archived_formula_settlement(changed)[0] is None
+        changed = deepcopy(data); changed["leg_details"][0]["actual_value"] = 0
+        assert prices.archived_formula_settlement(changed)[0] is None
+
+
 def test_lost_ticket_keeps_unevidenced_leg_visibly_open_when_a_verified_leg_decided_it():
     data = sent_card()
     data["leg_details"][0].pop("result"); data["leg_details"][0]["actual_value"] = None
-    data["settlement_decisive_leg"] = {"player": "Sengun", "actual_value": 6, "result_id": "r1"}
+    data["settlement_decisive_leg"] = decisive_receipt(data)
     archive, reason = prices.archived_formula_settlement(data)
     assert reason is None and archive["leg_results"] == ["open", "loss", "win"]
     png, labels = render(data)
@@ -145,7 +181,7 @@ def test_results_visual_carries_decisive_leg_from_history():
     import prophunter_results as results
     linked = sent_card()
     linked["leg_details"][0].pop("result"); linked["leg_details"][0]["actual_value"] = None
-    linked["settlement_decisive_leg"] = {"player": "Sengun", "actual_value": 6, "result_id": "r1"}
+    linked["settlement_decisive_leg"] = decisive_receipt(linked)
     snapshot = {k: v for k, v in linked.items() if k not in ("leg_details", "settlement_decisive_leg", "result")}
     visual = results._card_visual_with_history(snapshot, linked)
     assert visual["settlement_decisive_leg"]["result_id"] == "r1"
