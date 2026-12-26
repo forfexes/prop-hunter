@@ -26,10 +26,10 @@ def weekly(**fields):
     with patch.dict(sys.modules, {'nflreadpy':nfl}):
         return R.nflreadpy_weekly([2024],[NAME])
 
-def summary(total='7', labels=None, names=None):
+def summary(total='7', labels=None, names=None, component='3'):
     labels=['TOT','SOLO'] if labels is None else labels
     group={'name':'defensive','labels':labels,
-           'athletes':[{'athlete':{'id':'17','displayName':NAME},'stats':[total,'3']}]}
+           'athletes':[{'athlete':{'id':'17','displayName':NAME},'stats':[total,component]}]}
     if names is not None: group['names']=names
     return {'header':{'id':'123','competitions':[deepcopy(EVENT)]},
             'boxscore':{'players':[{'team':{'abbreviation':'BUF'},'statistics':[group]}]}}
@@ -55,12 +55,20 @@ class TackleTests(unittest.TestCase):
         for bad in (None, True, -1, 1.5, float('nan'), '1,0', '--', '0%', ' 7 '):
             with self.subTest(bad=bad): self.assertIsNone(weekly(def_tackles=bad)[0]['tackles'])
 
+    def test_weekly_component_cannot_exceed_explicit_total(self):
+        for key in ('def_tackles_solo','def_tackles_with_assist','def_tackle_assists'):
+            with self.subTest(key=key):
+                self.assertIsNone(weekly(def_tackles=2,**{key:3})[0]['tackles'])
+                self.assertEqual(weekly(def_tackles=0,**{key:0})[0]['tackles'],0)
+                self.assertEqual(weekly(def_tackles=2,**{key:None})[0]['tackles'],2)
+                self.assertEqual(weekly(def_tackles=2,**{key:'--'})[0]['tackles'],2)
+
     def test_weekly_dnp_keeps_existing_guard(self):
         self.assertEqual(weekly(def_tackles=0,did_not_play=True),[])
 
     def test_espn_defensive_only_and_zero(self):
         for val in ('0','7'):
-            row=rows(summary(val,names=['totalTackles','soloTackles']))[0]
+            row=rows(summary(val,names=['totalTackles','soloTackles'],component='0'))[0]
             self.assertEqual(row['tackles'],int(val))
             self.assertEqual(row['raw']['categories']['defensive']['TOT'],val)
             self.assertEqual(row['source'],'espn_nfl_summary')
@@ -71,6 +79,22 @@ class TackleTests(unittest.TestCase):
         self.assertEqual(rows(summary(labels=['SOLO','AST'])),[])
         self.assertEqual(rows(summary(labels=['TOT','TOT'])),[])
         self.assertEqual(rows(summary(names=['soloTackles','totalTackles'])),[])
+
+    def test_espn_explicit_component_cannot_exceed_total(self):
+        for label in ('SOLO','AST'):
+            with self.subTest(label=label):
+                self.assertEqual(rows(summary('2',labels=['TOT',label],component='3')),[])
+                self.assertEqual(rows(summary('0',labels=['TOT',label],component='0'))[0]['tackles'],0)
+                self.assertEqual(rows(summary('2',labels=['TOT',label],component='--'))[0]['tackles'],2)
+                self.assertEqual(rows(summary('2',labels=['TOT','SACK'],component='9'))[0]['tackles'],2)
+        bare=summary('2',labels=['TOT']);bare['boxscore']['players'][0]['statistics'][0]['athletes'][0]['stats']=['2']
+        self.assertEqual(rows(bare)[0]['tackles'],2)
+        # A contradictory duplicate must not be silently ignored when another row is valid.
+        s=summary('2',component='1')
+        bad=deepcopy(s['boxscore']['players'][0]['statistics'][0])
+        bad['athletes'][0]['stats'][1]='3'
+        s['boxscore']['players'][0]['statistics'].append(bad)
+        self.assertEqual(rows(s),[])
 
     def test_espn_unrelated_tot_not_mapped(self):
         s=summary()
