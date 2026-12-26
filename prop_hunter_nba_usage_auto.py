@@ -98,6 +98,10 @@ def fetch_completed_log(today, days):
     return completed_log_games(rows, today, days)
 
 
+class OfficialUsageUnavailable(RuntimeError):
+    """Official fixture discovery yielded no verified completed games."""
+
+
 def discover(today, days, fetch=get_json, fetch_log=fetch_completed_log):
     for url in SCHEDULE_URLS:
         try:
@@ -117,7 +121,7 @@ def discover(today, days, fetch=get_json, fetch_log=fetch_completed_log):
             return games
     except Exception as exc:
         print("NBA team game log unavailable:", type(exc).__name__)
-    raise RuntimeError("No accessible official NBA schedule or completed game log")
+    raise OfficialUsageUnavailable("No accessible official NBA schedule or completed game log")
 
 def existing_counts(url, key, earliest, fetch=get_json):
     if urlparse(url).scheme != "https" or not key:
@@ -162,7 +166,7 @@ def collect(games, counts, *, url, key, today, max_games=24,
         if any(r.get("game_id")!=gid or r.get("game_date")!=day.isoformat() for r in rows):
             raise ValueError("Official usage fixture mismatch")
         imported+=upsert(rows,url=url,service_key=key)
-    summary={"completed_games":len(games),"attempted":len(chosen),
+    summary={"source":"official_nba","stage":"game_usage","completed_games":len(games),"attempted":len(chosen),
              "previous_games_with_16_plus_rows":sum(counts.get(g,0)>=16 for g,_ in games),
              "rows_upserted":imported,"unavailable_games":failures,
              "unattempted_incomplete_games":len(missing)-len(chosen)}
@@ -182,7 +186,21 @@ def main():
         print("USAGE IMPORT BLOCKED: Supabase credentials missing")
         return 1
     today=dt.datetime.now(dt.timezone.utc).date()
-    games=discover(today,a.days)
+    try:
+        games=discover(today,a.days)
+    except OfficialUsageUnavailable:
+        print(json.dumps({
+            "source":"official_nba",
+            "stage":"fixture_discovery",
+            "status":"official_unavailable",
+            "reason":"no_verified_completed_games",
+            "attempted":0,
+            "rows_upserted":0,
+            "official_source_checked":True,
+            "mirror_used_as_official":False,
+        },sort_keys=True))
+        # Exit nonzero; a mirror success cannot turn this official run green.
+        return 3
     counts=existing_counts(url,key,today-dt.timedelta(days=a.days))
     s=collect(games,counts,url=url,key=key,today=today,max_games=a.max_games)
     # No silent green when every attempted source call failed.
