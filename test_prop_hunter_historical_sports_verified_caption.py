@@ -19,7 +19,8 @@ class HistoricalSportsVerifiedCaption(unittest.TestCase):
         pick = {"dedup_key":"exact","result":current,"type":"single"}
         keys = {("pick","exact")} if known else set()
         reply = SimpleNamespace(status_code=200,json=lambda:{"ok":True,"result":{
-            "message_id":42 if bad else 41,"photo":[{"file_id":"mock"}]}})
+            "message_id":42 if bad else 41,"chat":{"id":-1},
+            "caption":"@prophunter" if media else caption,"photo":[{"file_id":"mock"}]}})
         with patch.dict(os.environ,{"PH_MASTER_CARDS":"1","PH_MASTER_SETTLE_IMAGE":"1",
               "PH_OWNER_PIXEL_QA":"1","PH_TELEGRAM_EDIT_DELAY":"0"}), \
             patch.object(R,"TG_TOKEN","OFFLINE"), patch.dict(R._EDIT_STATE,{},clear=True), \
