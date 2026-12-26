@@ -143,13 +143,13 @@ def _ordered_teams(competition):
         names = sorted({norm_name(team.get(k)) for k in
                         ("displayName", "shortDisplayName", "name", "abbreviation") if team.get(k)})
         native = _native_id(team.get("id"))
-        if not names or (team.get("id") is not None and native is None):
+        if not names or native is None:
             return None
         roles[role] = {"id": native, "names": names}
     if set(roles) != {"home", "away"}:
         return None
     a, h = roles["away"], roles["home"]
-    if (a["id"] and a["id"] == h["id"]) or set(a["names"]) & set(h["names"]):
+    if a["id"] == h["id"] or set(a["names"]) & set(h["names"]):
         return None
     return roles
 
@@ -158,13 +158,28 @@ def _made(value):
     if isinstance(value, str) and re.fullmatch(r"[0-9]+[-/][0-9]+", value.strip()):
         made, attempted = map(int, re.split(r"[-/]", value.strip(), maxsplit=1))
         return made if made <= attempted else None
-    return measured_count(value)
+    return None  # 3PT is made-attempted, not a verified made-only scalar
 
 
-def _optional_value(stat_map, names, parser):
+def _optional_value(stat_map, parsers):
     """Preserve measured zero; explicit conflicting/malformed aliases stay unknown."""
-    values = [parser(stat_map[k]) for k in names if k in stat_map and stat_map[k] not in (None, "", "--")]
+    values = [parser(stat_map[k]) for k, parser in parsers if k in stat_map and stat_map[k] not in (None, "", "--")]
     return values[0] if values and None not in values and len(set(values)) == 1 else None
+
+
+def _box_team_role(team_info, fixture_identity):
+    if not isinstance(team_info, dict):
+        return None
+    team = team_info.get("displayName") or team_info.get("abbreviation")
+    native = _native_id(team_info.get("id"))
+    roles = [role for role, identity in fixture_identity.items() if native and identity["id"] == native]
+    if not team or len(roles) != 1 or norm_name(team) not in fixture_identity[roles[0]]["names"]:
+        return None
+    aliases = {norm_name(team_info[k]) for k in
+               ("displayName", "shortDisplayName", "name", "abbreviation") if team_info.get(k)}
+    if any(aliases & set(identity["names"]) for role, identity in fixture_identity.items() if role != roles[0]):
+        return None
+    return roles[0]
 
 
 def espn_summary_players(game_id, wanted):
@@ -203,10 +218,11 @@ def espn_summary_players(game_id, wanted):
         return []
     # Count EVERY original identity before filtering DNP or invalid stat lines.
     # A duplicate name cannot become unique merely because one row is ignored.
-    name_ids, id_names, dnp_ids = {}, {}, set()
+    name_ids, id_names, id_roles, dnp_ids = {}, {}, {}, set()
     for tb in teams:
         if not isinstance(tb, dict):
             continue
+        box_role = _box_team_role(tb.get("team"), fixture_identity)
         for group in tb.get("statistics") or []:
             for ath in group.get("athletes") or []:
                 info = ath.get("athlete") or {}
@@ -214,27 +230,21 @@ def espn_summary_players(game_id, wanted):
                 aid = _native_id(info.get("id"))
                 if name:
                     name_ids.setdefault(name, set()).add(aid)
-                    if aid:
-                        id_names.setdefault(aid, set()).add(name)
-                        if ath.get("didNotPlay") is True:
-                            dnp_ids.add(aid)
+                if aid:
+                    id_names.setdefault(aid, set()).add(name or None)
+                    id_roles.setdefault(aid, set()).add(box_role)
+                    if ath.get("didNotPlay") is True:
+                        dnp_ids.add(aid)
     rows, conflicts = {}, set()
     for tb in teams:
         if not isinstance(tb, dict):
             continue
         team_info = tb.get("team") or {}
-        team = team_info.get("displayName") or team_info.get("abbreviation")
-        aliases = {norm_name(team_info[k]) for k in
-                   ("displayName", "shortDisplayName", "name", "abbreviation") if team_info.get(k)}
-        roles = [role for role, identity in fixture_identity.items() if aliases & set(identity["names"])]
-        box_id = _native_id(team_info.get("id"))
-        if (not team or len(roles) != 1 or norm_name(team) not in fixture_identity[roles[0]]["names"]
-                or (team_info.get("id") is not None and not box_id)
-                or (box_id and fixture_identity[roles[0]]["id"]
-                    and box_id != fixture_identity[roles[0]]["id"])
-                or (box_id and any(role != roles[0] and identity["id"] == box_id
-                                   for role, identity in fixture_identity.items()))):
+        role = _box_team_role(team_info, fixture_identity)
+        if role is None:
             continue
+        team = team_info.get("displayName") or team_info.get("abbreviation")
+        box_id = _native_id(team_info.get("id"))
         for group in tb.get("statistics") or []:
             labels = group.get("labels") or group.get("keys") or []
             for ath in group.get("athletes") or []:
@@ -246,6 +256,7 @@ def espn_summary_players(game_id, wanted):
                 aid = _native_id(info.get("id"))
                 values = ath.get("stats")
                 if (not aid or aid in dnp_ids or name_ids.get(normalized) != {aid} or id_names.get(aid) != {normalized}
+                        or id_roles.get(aid) != {role}
                         or not isinstance(labels, list) or not labels or not isinstance(values, list)
                         or len(labels) != len(values)):
                     continue
@@ -264,14 +275,14 @@ def espn_summary_players(game_id, wanted):
                     "player_name": name, "normalized_name": normalized, "team": team,
                     "minutes": minutes, "points": pts, "rebounds": reb, "assists": ast,
                     "pra": observed["pra"], "ra": observed["ra"],
-                    "threes_made": _optional_value(sm, ("3PM", "3PT"), _made),
+                    "threes_made": _optional_value(sm, (("3PM", measured_count), ("3PT", _made))),
                     "steals": observed["steals"], "blocks": observed["blocks"],
-                    "turnovers": _optional_value(sm, ("TO", "TOV"), measured_count),
+                    "turnovers": _optional_value(sm, (("TO", measured_count), ("TOV", measured_count))),
                     "double_double": observed["double_double"], "triple_double": observed["triple_double"],
                     "raw": {"stat_map": sm, "athlete": info, "start_time_utc": start_time,
                             "fixture_event_id": native, "fixture_final": True,
                             "fixture_ordered_identity": fixture_identity, "boxscore_team_id": box_id,
-                            "boxscore_team_role": roles[0], "fixture_athlete_name_unique": True},
+                            "boxscore_team_role": role, "fixture_athlete_name_unique": True},
                 }
                 if normalized in rows and rows[normalized] != row:
                     conflicts.add(normalized)
