@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/prop_hunter_egress_qa.yml'
       - 'prop_hunter_shared_utils.py'
+      - 'prop_hunter_form_quality.py'
+      - 'test_prop_hunter_usage_history_evidence.py'
       - 'prop_hunter_nba_usage_features.py'
       - 'prop_hunter_nba_usage_features_test.py'
       - 'prop_hunter_nba_usage_mirror_probe.py'
@@ -153,6 +155,7 @@ jobs:
         run: |
           python -m py_compile prop_hunter_nba_usage_features.py prop_hunter_nba_usage_mirror_probe.py prop_hunter_nba_live_context.py prop_hunter_nba_usage_features_test.py
           python prop_hunter_nba_usage_features_test.py
+          python test_prop_hunter_usage_history_evidence.py
           python prop_hunter_nba_usage_mirror_probe_test.py
       - name: Snapshot migration manifest offline
         run: |
