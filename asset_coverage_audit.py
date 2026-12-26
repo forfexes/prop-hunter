@@ -58,7 +58,11 @@ def endpoint(url, key, table, columns):
                     continue
                 response.raise_for_status()
                 break
-            except requests.RequestException:
+            except requests.RequestException as exc:
+                # Never retry denied credentials or exhausted project quota.
+                if (isinstance(exc, requests.HTTPError) and exc.response is not None
+                        and exc.response.status_code in (401, 402, 403)):
+                    raise
                 if retry == 2:
                     raise
                 time.sleep(2 * (retry + 1))
