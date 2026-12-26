@@ -461,7 +461,21 @@ def render_nba_pick(pick, rows, teams, *, formula_preview=False, formula_product
                 date, local_time = _tipoff({"commence_time": kickoff})
                 values[f"leg_{i}_game"] = f"{game} · {date} {local_time}"
             if family in ("builder", "cross_game", "lottery"):
-                images[f"leg_{i}_photo"] = _photo(row.get("photo"), f"leg_{i}_photo")
+                try:
+                    images[f"leg_{i}_photo"] = _photo(row.get("photo"), f"leg_{i}_photo")
+                except PremiumDataMissing:
+                    from prop_hunter_asset_identity import log_nba_photo_failure
+                    # The exact name match above already succeeded. A receipt's
+                    # player_id is candidate metadata, not a new ESPN identity.
+                    photo = row.get("photo")
+                    reason = ("missing" if photo is None else
+                              "unexpected_type" if not isinstance(photo, Image.Image)
+                              else "failed_photo_validation")
+                    log_nba_photo_failure("NBA_LEG_PHOTO_DEFERRED", declared_name,
+                                          reason=reason, slot=i,
+                                          candidate_id=_get(detail, "player_id"),
+                                          fixture_id=_get(detail, "fixture_id"))
+                    raise
         if typ == "ladder":
             # A ladder contains several DIFFERENT thresholds. Never present
             # the first rung's form as if it described every rung.
