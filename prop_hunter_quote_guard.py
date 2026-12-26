@@ -301,7 +301,7 @@ def sanitize_row(row: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         # invent a replacement market key in an existing quote receipt.
         if (exact_market or exact_original) and (
                 (exact_market and exact_original and exact_market != exact_original)
-                or canon != (exact_market or exact_original)):
+                or nhl_exact_form_market(canon) != (exact_market or exact_original)):
             return None
     # Basketball player-points lines of 1.5/2.5 are almost always mislabeled
     # made-threes/alt props. Fail closed centrally; genuine threes remain valid.
