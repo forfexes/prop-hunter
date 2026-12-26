@@ -273,14 +273,14 @@ def _td_result_still_proven(row: dict) -> bool:
 
 
 def _mlb_pa_result_still_proven(row: dict) -> bool:
-    """Do not adopt an old batting result unless its stored snapshot proves a PA."""
+    """Do not adopt an old MLB outcome without its required PA or pitcher-outs proof."""
     from prop_hunter_mlb_pa import PA_STATS, count, evidence
     from prop_hunter_settler import detect_stat, line_of_pick, result_for_value, side_of_pick, stat_value
     pick = _result_pick(row) or {}
     raw_log = row.get("result_raw") if isinstance(row.get("result_raw"), dict) else {}
     league = str(pick.get("league") or pick.get("sport") or row.get("league") or row.get("sport") or raw_log.get("league") or "").upper()
     stat = detect_stat(pick.get("source_market") or pick.get("market") or pick.get("prop_type") or pick.get("selection"))
-    if league not in {"MLB", "BASEBALL"} or stat not in PA_STATS:
+    if league not in {"MLB", "BASEBALL"} or (stat not in PA_STATS and stat != "pitcher_outs"):
         return True
     status = _result_status(row)
     if status == "withdrawn" or (status == "void" and _explicit_dnp(row)):
@@ -288,9 +288,13 @@ def _mlb_pa_result_still_proven(row: dict) -> bool:
     gl = row.get("result_raw")
     if not isinstance(gl, dict):
         return False
-    ev = evidence(gl)
-    if ev is None or ev[2] == 0 or str(row.get("game_id") or "") != ev[1]:
-        return False
+    if stat == "pitcher_outs":
+        if str(row.get("game_id") or "") != str(gl.get("game_id") or ""):
+            return False
+    else:
+        ev = evidence(gl)
+        if ev is None or ev[2] == 0 or str(row.get("game_id") or "") != ev[1]:
+            return False
     names = {_norm(gl.get(k)) for k in ("player_name", "normalized_name") if gl.get(k)}
     if not names or names != {_norm(pick.get("player") or pick.get("player_name"))}:
         return False

@@ -128,7 +128,126 @@ def _touchdown_result(gl: Dict[str, Any], stat: str) -> Optional[bool]:
     return _td_decide(*_td_components(gl), stat)
 
 
+def _baseball_innings_outs(value):
+    """Native baseball notation: 5.2 is five innings and two outs, not 5.2 innings."""
+    if isinstance(value, bool) or not isinstance(value, (int, float, str)):
+        return None
+    match = re.fullmatch(r"(0|[1-9][0-9]{0,2})(?:\.([012])0*)?", str(value).strip())
+    if not match:
+        return None
+    return int(match.group(1)) * 3 + int(match.group(2) or 0)
+
+
+def _pitcher_outs_value(row):
+    """Use actual pitching evidence, not ambiguous mixed-unit legacy numbers."""
+    from prop_hunter_mlb_pa import count, native_id
+
+    if str(row.get("league") or row.get("sport") or "").upper() not in {"MLB", "BASEBALL"}:
+        return None
+    raw = row.get("raw")
+    gid = native_id(row.get("game_id"))
+    day = str(row.get("game_date") or "")
+    if not isinstance(raw, dict) or not gid or gid != native_id(row.get("source_game_id")):
+        return None
+    try:
+        if date.fromisoformat(day).isoformat() != day:
+            return None
+    except ValueError:
+        return None
+
+    def no_appearance(record):
+        return (record.get("did_not_play") is True or record.get("didNotPlay") is True
+                or record.get("participated") is False or record.get("played") is False)
+
+    if no_appearance(row) or no_appearance(raw):
+        return None
+    source = row.get("source")
+
+    def ids(record, keys):
+        values = [record[k] for k in keys if record.get(k) is not None]
+        normalized = {native_id(v) for v in values}
+        return normalized if None not in normalized and len(normalized) <= 1 else None
+
+    row_players = ids(row, ("player_id", "native_player_id", "official_player_id", "source_player_id"))
+    if row_players is None:
+        return None
+    if source == "mlb_statsapi":
+        # Current results wrap split/group; older history kept the raw split.
+        # A two-way player can also have the pitching wrapper nested by merge_rows.
+        wrappers = [raw, raw.get("pitching")]
+        candidates = []
+        player_ids = set(row_players)
+        for wrapped in wrappers:
+            if not isinstance(wrapped, dict):
+                continue
+            if wrapped.get("group") == "pitching":
+                split = wrapped.get("split")
+            elif wrapped is raw and "group" not in raw and "stat" in raw:
+                split = raw
+            else:
+                continue
+            if not isinstance(split, dict) or no_appearance(split) or no_appearance(wrapped):
+                return None
+            game, cells = split.get("game"), split.get("stat")
+            if (not isinstance(game, dict) or not isinstance(cells, dict)
+                    or ids(game, ("gamePk", "id")) != {gid}
+                    or str(split.get("date") or "") != day or no_appearance(cells)):
+                return None
+            player = split.get("player") or {}
+            if not isinstance(player, dict):
+                return None
+            wrapper_ids = ids(wrapped, ("official_player_id", "player_id", "native_player_id", "source_player_id"))
+            native_ids = ids(player, ("id",))
+            if wrapper_ids is None or native_ids is None:
+                return None
+            candidate_ids = wrapper_ids | native_ids
+            if len(candidate_ids) != 1:
+                return None  # older raw split without an athlete ID stays unknown
+            player_ids.update(candidate_ids)
+            outs = _baseball_innings_outs(cells.get("inningsPitched"))
+            if outs is None or (cells.get("outs") is not None and count(cells["outs"]) != outs):
+                return None
+            if outs == 0 and not any((count(cells.get(key)) or 0) > 0
+                                     for key in ("battersFaced", "numberOfPitches")):
+                return None  # zero outs without positive participation is not evidence
+            candidates.append(outs)
+        if not candidates or len(set(candidates)) != 1 or len(player_ids) != 1:
+            return None
+        outs = candidates[0]
+        normalized = row.get("pitcher_innings")
+        if normalized is not None:
+            # Historical history_scraper stored true fractional innings, whereas
+            # results_mlb stored baseball notation. Both must agree with raw.
+            numeric = to_float(normalized)
+            decimal_matches = (not isinstance(normalized, bool) and numeric is not None
+                               and math.isfinite(numeric)
+                               and (math.isclose(numeric, outs / 3, rel_tol=0, abs_tol=1e-6)
+                                    or numeric == round(outs / 3, 2)))
+            if _baseball_innings_outs(normalized) != outs and not decimal_matches:
+                return None
+    elif source == "mlb_statsapi_boxscore_backfill":
+        # Existing backfill stores the provider's native notation directly,
+        # but its lifetime schema omitted raw pitching cells. Never infer a
+        # played zero from that incomplete evidence.
+        raw_person = native_id(raw.get("person_id"))
+        if (raw_person is None or len(row_players | {raw_person}) != 1
+                or (raw.get("game_id") is not None and native_id(raw["game_id"]) != gid)
+                or (raw.get("game_date") is not None and str(raw["game_date"]) != day)):
+            return None
+        outs = _baseball_innings_outs(row.get("pitcher_innings"))
+        if outs is None or outs == 0:
+            return None
+    else:
+        return None
+
+    if row.get("pitcher_outs") is not None and count(row["pitcher_outs"]) != outs:
+        return None
+    return outs
+
+
 def stat_value(gl: Dict[str, Any], stat: str) -> Any:
+    if stat == "pitcher_outs":
+        return _pitcher_outs_value(gl)
     if str(gl.get("league") or gl.get("sport") or "").upper() in {"MLB", "BASEBALL"}:
         from prop_hunter_mlb_pa import PA_STATS, batting_value
         if stat in PA_STATS:
@@ -186,14 +305,6 @@ def stat_value(gl: Dict[str, Any], stat: str) -> Any:
     if stat == "ra":
         vals = [to_float(gl.get(x)) for x in ("rebounds", "assists")]
         return sum(vals) if all(v is not None for v in vals) else None
-    if stat == "pitcher_outs":
-        inn = to_float(gl.get("pitcher_innings"))
-        if inn is None:
-            return None
-        whole = int(inn)
-        frac = round(inn - whole, 2)
-        extra = 1 if 0.09 <= frac < 0.19 else 2 if 0.19 <= frac < 0.29 else 0
-        return whole * 3 + extra
     aliases = {
         "passing_touchdowns": ("passing_touchdowns", "passing_tds"),
         "nhl_assists": ("assists", "nhl_assists", "assists_hockey"),
