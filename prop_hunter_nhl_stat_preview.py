@@ -53,6 +53,33 @@ def count(value):
     return value if type(value) is int and value >= 0 else None
 
 
+def retained_field_agrees(raw, metric, observed, key, final_teams):
+    """Absent observations are not conflicts; persisted contradictory proof is."""
+    direct, receipt_key = {
+        "blocked_shots": (("blockedShots","blocked_shots","blocks"), "nhl_boxscore_blocks"),
+        "power_play_points": (("powerPlayPoints","power_play_points","ppp"), "nhl_boxscore_ppp"),
+    }[metric]
+    for alias in direct:
+        value = raw.get(alias)
+        if value is not None and count(value) != observed:
+            return False
+    if receipt_key not in raw:
+        return True
+    receipt = raw[receipt_key]
+    if not isinstance(receipt, dict):
+        return False
+    gid, day, code, pid = key
+    opponent = team(receipt.get("opponent"))
+    return (count(receipt.get(metric)) == observed
+            and native(receipt.get("game_id"), 10) == gid
+            and receipt.get("game_date") == day
+            and native(receipt.get("player_id"), 7) == pid
+            and team(receipt.get("team")) == code
+            and opponent is not None and opponent != code and opponent in final_teams
+            and played(receipt.get("toi"))
+            and receipt.get("source") == f"https://api-web.nhle.com/v1/gamecenter/{gid}/boxscore")
+
+
 def preview(payload, *, authorised=False):
     """Return null-only proposed patches. Does not open network or database."""
     if authorised is not True:
@@ -107,7 +134,9 @@ def preview(payload, *, authorised=False):
         if row is None:
             continue
         received = {"blocked_shots": blocks.get(key), "power_play_points": ppp.get(key)}
-        patch = {name: value for name, value in received.items() if row.get(name) is None and value is not None}
+        patch = {name: value for name, value in received.items()
+                 if row.get(name) is None and value is not None
+                 and retained_field_agrees(row["raw"], name, value, key, final[key[:2]])}
         if patch:
             result.append({"id": row["id"], **patch})
     return result
