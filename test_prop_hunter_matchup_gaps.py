@@ -1,0 +1,117 @@
+"""Offline actual matchup-enrichment function with only provider responses mocked."""
+import ast
+from collections import defaultdict
+from copy import deepcopy
+import json
+import logging
+import os
+from pathlib import Path
+import sys
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch
+
+
+def extract(core=None):
+    source = core if core is not None else Path("prophunter_core_1391.py").read_text(encoding="utf-8")
+    wanted = {"enrich_matchup", "_norm_team"}
+    nodes = [node for node in ast.parse(source).body
+             if isinstance(node, ast.FunctionDef) and node.name in wanted]
+    assert {node.name for node in nodes} == wanted
+    return compile(ast.Module(body=nodes, type_ignores=[]), "matchup-live", "exec")
+
+
+def pick(team=None, home="Atlanta Hawks", away="Boston Celtics", market="points", sport="NBA"):
+    features = {"fair_prob": 0.6}
+    if team is not None:
+        features["player_team"] = team
+    return SimpleNamespace(player="NOT_LOGGED", sport=sport, market=market, direction="over",
+                           home=home, away=away, features=features)
+
+
+def run(props, rating=None, combined=None, source=None):
+    warm = Mock(return_value={"ATL": {}, "BOS": {}})
+    rating = rating or Mock(return_value=None)
+    combined = combined or Mock(return_value=None)
+    fake = SimpleNamespace(_ranked=warm, matchup_rating=rating, combo_matchup_rating=combined,
+                           STAT_MATCH={"NBA": {"points": "points", "rebounds": "rebounds"}},
+                           COMBO_STATS={"pr": ["points", "rebounds"]})
+    logger = Mock(spec=logging.Logger)
+    ns = dict(defaultdict=defaultdict, json=json, os=os, log=logger, _espn_abbr=lambda value: value)
+    exec(extract(source), ns)
+    with patch.dict(sys.modules, {"prop_hunter_matchup": fake}), patch.dict(
+            os.environ, {"PH_MATCHUP_DEBUG": "", "PH_MATCHUP_PROB_WEIGHT": "0.06"}):
+        output = ns["enrich_matchup"](props)
+    return output, logger, warm, rating, combined
+
+
+def gap_report(logger):
+    matches = [c.args for c in logger.info.call_args_list
+               if c.args[0] == "MATCHUP_ENRICHMENT_GAPS %s"]
+    assert len(matches) == 1
+    return json.loads(matches[0][1])
+
+
+class MatchupGapTests(unittest.TestCase):
+    def test_exclusive_reasons_and_unchanged_rating_calls(self):
+        def rate(_sport, opponent, _stat, _direction):
+            if opponent == "Boston Celtics":
+                return dict(favourability=0.75, label="Test rating", rank=2, of=30)
+            if opponent == "Throws":
+                raise RuntimeError("PRIVATE ERROR TEXT")
+            return None
+
+        props = [pick(), pick("Boston Celtics", home=""),
+                 pick("Unmatched Club"), pick("Atlanta Hawks", market="unmapped"),
+                 pick("Boston Celtics"), pick("Atlanta Hawks", away="Throws"),
+                 pick("Atlanta Hawks")]
+        before = deepcopy(props)
+        result, log, warm, rating, combined = run(props, rating=Mock(side_effect=rate))
+        self.assertIs(result, props)
+        self.assertEqual(gap_report(log), {
+            "total": 7, "rated": 1, "rejected": {
+                "missing_player_team": 1, "missing_fixture_side": 1,
+                "team_mismatch": 1, "unknown_stat": 1, "no_rating": 1, "exception": 1}})
+        self.assertEqual(props[:6], before[:6])
+        self.assertEqual(props[-1].features["fair_prob"], 0.615)
+        self.assertEqual(props[-1].features["matchup_rank"], 2)
+        self.assertEqual([c.args[1] for c in rating.call_args_list],
+                         ["Atlanta Hawks", "Throws", "Boston Celtics"])
+        combined.assert_not_called()
+        self.assertEqual(warm.call_count, 2)
+        self.assertNotIn("NOT_LOGGED", repr(log.info.call_args_list))
+        self.assertNotIn("PRIVATE ERROR TEXT", repr(log.info.call_args_list))
+
+    def test_native_no_team_in_snapshot_shape_not_guessed(self):
+        p = pick(market="unmapped")
+        p.features.update({"source_event_id": "native-event", "home_team": p.home,
+                           "away_team": p.away, "native_player_id": "999"})
+        before = deepcopy(p)
+        result, log, _, rating, combined = run([p])
+        self.assertEqual(gap_report(log)["rejected"], {"missing_player_team": 1})
+        self.assertEqual(result, [before])
+        rating.assert_not_called()
+        combined.assert_not_called()
+
+    def test_combo_path_counts_rating_and_preserves_adjustment_behavior(self):
+        p = pick("Atlanta Hawks", market="points+rebounds")
+        p.features["matchup_adj"] = 0.02
+        combo = Mock(return_value=dict(favourability=0.8, label="Combination", components=2))
+        result, log, _, rating, combined = run([p], combined=combo)
+        self.assertEqual(gap_report(log), {"total": 1, "rated": 1, "rejected": {}})
+        self.assertEqual(result[0].features["fair_prob"], 0.6)
+        self.assertEqual(result[0].features["matchup_components"], 2)
+        combined.assert_called_once_with("NBA", "Boston Celtics", ["points", "rebounds"], "over")
+        rating.assert_not_called()
+
+    def test_empty_batch_no_warm_or_log(self):
+        result, log, warm, rating, combined = run([])
+        self.assertEqual(result, [])
+        warm.assert_not_called()
+        rating.assert_not_called()
+        combined.assert_not_called()
+        log.info.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()
