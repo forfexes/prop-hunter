@@ -358,7 +358,7 @@ def _persist_rows(rows):
 
 
 def main() -> None:
-    # Check complete retained identity inventory before contacting the provider.
+    # Raise on lookup errors before contacting the provider; keep existing paging.
     existing = existing_player_ids()
     seasons = resolve_regular_seasons()
     if not seasons:
