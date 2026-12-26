@@ -280,47 +280,90 @@ def fetch_profile(player_id: str, season: int) -> Any:
 
 
 def existing_player_ids() -> Counter:
-    """Read only identity evidence, with exact count and stable row order.
+    """Complete bounded AHL inventory via the existing league/date index.
 
-    Exact counts detect partial/changing page totals, not an atomic snapshot.
+    Exact totals before/after detect count drift, not an atomic snapshot.
+    Never return a partial inventory or infer a missing native player ID.
     """
-    table, columns, page_size = "prop_hunter_player_gamelogs", "id,raw", 1000
+    table = "prop_hunter_player_gamelogs"
+    columns = "id,league,game_date,player_id:raw->player_id"
+    page_size, max_rows = 500, 50000
     _check_quota()
     client = table_supabase_client(table)
     if client is None:
         raise RuntimeError("AHL inventory: Supabase unavailable")
-    counts: Counter = Counter()
-    start, last_id, total = 0, 0, None
-    while total is None or start < total:
+
+    def read(query, projection, size):
         _check_quota()
         try:
-            _reserve_read(table, columns, page_size)
-            response = (client.table(table).select(columns, count="exact")
-                        .eq("league", LEAGUE).order("id").range(start, start + page_size - 1).execute())
+            _reserve_read(table, projection, size)
+            response = query.execute()
         except Exception as exc:
             _raise_on_quota(exc)
             raise
-        batch = response.data
-        if not isinstance(batch, list):
+        if not isinstance(response.data, list):
             raise RuntimeError("AHL inventory: invalid page")
-        _measure_read(table, columns, batch)
-        observed_total = response.count
-        if type(observed_total) is not int or observed_total < 0 or (total is not None and total != observed_total):
-            raise RuntimeError("AHL inventory: missing or changed exact count")
-        total = observed_total
-        if len(batch) != min(page_size, total - start):
+        _measure_read(table, projection, response.data)
+        return response
+
+    def exact_total():
+        response = read(client.table(table).select("id", count="exact")
+                        .eq("league", LEAGUE).limit(1), "id", 1)
+        total = response.count
+        if (type(total) is not int or not 0 <= total <= max_rows
+                or len(response.data) != min(1, total)):
+            raise RuntimeError("AHL inventory: missing or out-of-budget exact count")
+        return total
+
+    total = exact_total()
+    # Do not silently omit undated rows while changing the cursor ordering.
+    undated = read(client.table(table).select("id").eq("league", LEAGUE)
+                   .is_("game_date", "null").limit(1), "id", 1)
+    if undated.data:
+        raise RuntimeError("AHL inventory: retained history has undated rows")
+    counts: Counter = Counter()
+    cursor, seen = None, set()
+    # One extra empty end probe also covers a count exactly on a page boundary.
+    for _ in range(max_rows // page_size + 1):
+        query = (client.table(table).select(columns).eq("league", LEAGUE)
+                 .not_.is_("game_date", "null").order("game_date", desc=True)
+                 .order("id", desc=True).limit(page_size))
+        if cursor:
+            day, row_id = cursor
+            query = query.lte("game_date", day).or_(
+                f"game_date.lt.{day},and(game_date.eq.{day},id.lt.{row_id})")
+        response = read(query, columns, page_size)
+        batch = response.data
+        if len(batch) != min(page_size, total - len(seen)):
             raise RuntimeError("AHL inventory: incomplete or oversized page")
+        if not batch:
+            if exact_total() != total:
+                raise RuntimeError("AHL inventory: exact count changed")
+            return counts
         for row in batch:
-            if (not isinstance(row, dict) or type(row.get("id")) is not int
-                    or not last_id < row["id"] <= 9223372036854775807 or "raw" not in row):
-                raise RuntimeError("AHL inventory: invalid or non-monotonic row identity")
-            last_id = row["id"]
-            raw = row["raw"] if isinstance(row["raw"], dict) else {}
-            pid = str(raw.get("player_id") or "").strip()
+            if not isinstance(row, dict):
+                raise RuntimeError("AHL inventory: invalid page row")
+            row_id, day = row.get("id"), row.get("game_date")
+            try:
+                valid_day = isinstance(day, str) and date.fromisoformat(day).isoformat() == day
+            except (TypeError, ValueError):
+                valid_day = False
+            if (type(row_id) is not int or not 0 < row_id <= 9223372036854775807
+                    or row_id in seen or not valid_day or row.get("league") != LEAGUE
+                    or "player_id" not in row):
+                raise RuntimeError("AHL inventory: invalid or duplicate row identity")
+            next_cursor = (day, row_id)
+            if cursor and next_cursor >= cursor:
+                raise RuntimeError("AHL inventory: non-monotonic row identity")
+            cursor = next_cursor
+            seen.add(row_id)
+            # JSON (not text) projection preserves the prior native cell type,
+            # including null/missing cells; do not infer values from aliases.
+            pid = str(row["player_id"] or "").strip()
             if pid:
                 counts[pid] += 1
-        start += len(batch)
-    return counts
+    raise RuntimeError("AHL inventory: bounded page budget exhausted")
+
 
 def profile_to_rows(profile: Any, player: Dict[str, Any], season: int) -> List[Dict[str, Any]]:
     pid = _native_id(player.get("_player_id"))
