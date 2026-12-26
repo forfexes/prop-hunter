@@ -46,9 +46,26 @@ try:
         before={}
         for p in props or []:
             feats=dict(getattr(p,'features',{}) or {})
-            before[id(p)]=(feats.get('fair_prob'),feats.get('fair_prob_source'),getattr(p,'enrichment',None))
-            try:p.market=_canonical_market(getattr(p,'market',''))
+            try:
+                from prop_hunter_nhl_stat_preview import nhl_exact_form_market
+                original = getattr(p,'market','')
+                if (str(getattr(p,'sport','') or '').upper() == 'NHL'
+                        and nhl_exact_form_market(original)):
+                    # Full-game special-stat offers keep their original label.
+                    # Fail closed even if core exits before any history read.
+                    if any(k.startswith("gamelog_") for k in feats):
+                        feats.pop("fair_prob", None)
+                        feats.pop("fair_prob_source", None)
+                    for k in list(feats):
+                        if k.startswith("gamelog_") or k in {"recent_form","monte_carlo_prob","monte_carlo_n"}:
+                            feats.pop(k, None)
+                    feats["gamelog_prob_rejected"] = True
+                    feats["gamelog_skip_reason"] = "nhl_measured_l15_unverified"
+                    p.features=feats
+                else:
+                    p.market=_canonical_market(original)
             except Exception:pass
+            before[id(p)]=(feats.get('fair_prob'),feats.get('fair_prob_source'),getattr(p,'enrichment',None))
         out=_enrich_gamelogs_fairprob_base(props)
         for p in out or []:
             feats=dict(getattr(p,'features',{}) or {})

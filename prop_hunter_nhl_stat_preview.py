@@ -142,6 +142,101 @@ def preview(payload, *, authorised=False):
     return result
 
 
+def nhl_exact_form_market(market):
+    """Exact full-game NHL-specific names; don't infer from generic points/blocks."""
+    if not isinstance(market, str):
+        return None
+    label = " ".join(re.sub(r"[_-]+", " ", market.lower()).split())
+    # The production market registry supplies both display names and native
+    # player_* keys. Only exact known full-game aliases are admitted.
+    aliases = {
+        "blocked shots": "blocked_shots", "player blocked shots": "blocked_shots",
+        "player blocked shots alternate": "blocked_shots",
+        "power play points": "power_play_points", "powerplay points": "power_play_points",
+        "player power play points": "power_play_points",
+        "player power play points alternate": "power_play_points",
+    }
+    exact = aliases.get(label)
+    if exact is not None:
+        return exact
+    suffix = re.fullmatch(r"(.+) (?:over|under)(?: [0-9]+(?:[.,][0-9]+)?)?", label)
+    return aliases.get(suffix.group(1)) if suffix else None
+
+
+def _toi_seconds(value):
+    if not played(value):
+        return None
+    mm, ss = map(int, value.split(":"))
+    return mm * 60 + ss
+
+
+def _normalized_count(value):
+    if type(value) is int:
+        return value if value >= 0 else None
+    if type(value) is float and value >= 0 and value.is_integer():
+        return int(value)
+    return None
+
+
+def nhl_measured_form_values(rows, stat, reference, expected_id=None):
+    """Strict current window only; observed zero counts, missing evidence does not."""
+    if stat not in {"blocked_shots","power_play_points"} or not rows:
+        return []
+    try:
+        before = date.fromisoformat(str(reference)[:10])
+    except (TypeError, ValueError):
+        return []
+    if len(rows) > 15:
+        return []
+    identities = {player_identity(row) for row in rows}
+    if (len(identities) != 1 or None in identities
+            or (expected_id is not None and native(expected_id, 7) not in identities)):
+        return []
+    pid = next(iter(identities))
+    fixtures = [game(row.get("game_id"), row.get("game_date")) for row in rows]
+    if (None in fixtures or len({f[0] for f in fixtures}) != len(rows)
+            or len({f[1] for f in fixtures}) != len(rows)
+            or any(date.fromisoformat(f[1]) >= before for f in fixtures)):
+        return []
+    output = []
+    raw_key, receipt_key = (
+        ("blockedShots", "nhl_boxscore_blocks") if stat == "blocked_shots"
+        else ("powerPlayPoints", "nhl_boxscore_ppp")
+    )
+    for row, (gid, day) in zip(rows, fixtures):
+        raw = row.get("raw")
+        code, opponent = team(row.get("team")), team(row.get("opponent"))
+        if (row.get("league") != "NHL" or row.get("source") != "nhl_official_api"
+                or not code or not opponent or code == opponent
+                or native(row.get("source_game_id"),10) != gid
+                or native(raw.get("source_player_id"),7) != pid
+                or native(raw.get("gameId"),10) != gid or raw.get("gameDate") != day
+                or raw.get("teamAbbrev") != code or raw.get("opponentAbbrev") != opponent):
+            continue
+        seconds = _toi_seconds(raw.get("toi"))
+        if (seconds is None or _toi_seconds(row.get("toi")) != seconds
+                or type(row.get("minutes")) not in (int,float)
+                or row["minutes"] != seconds / 60):
+            continue
+        value = _normalized_count(row.get(stat))
+        if value is None:
+            continue
+        receipt = raw.get(receipt_key)
+        if raw.get(raw_key) is None and receipt is None:
+            continue
+        if not retained_field_agrees(raw, stat, value, (gid,day,code,pid), {code,opponent}):
+            continue
+        if receipt is not None and (receipt.get("opponent") != opponent
+                or _toi_seconds(receipt.get("toi")) != seconds):
+            continue
+        if stat == "power_play_points" and row.get("hockey_points") is not None:
+            total = _normalized_count(row["hockey_points"])
+            if total is None or value > total:
+                continue
+        output.append(value)
+    return output
+
+
 def main():
     cli = argparse.ArgumentParser(description="Preview NHL enrichment from authorised JSON")
     cli.add_argument("--authorised-source", action="store_true")
