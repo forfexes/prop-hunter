@@ -1392,8 +1392,73 @@ def _legacy_ladder_settled_rungs(image_pick, linked):
             or not 2 <= len(old) == len(archived) == len(settled) <= 12):
         return None
 
+    def native_identity(leg, parent):
+        # Compare explicit IDs, not a name-derived athlete identity. Native
+        # namespace fields distinguish independently assigned provider IDs.
+        def layers(obj):
+            return [obj] + [obj[k] for k in ("raw", "features") if isinstance(obj.get(k), dict)]
+
+        def clean(value):
+            if isinstance(value, bool) or not isinstance(value, (str, int)):
+                raise ValueError("invalid native ID")
+            value = str(value).strip()
+            if not value or value.lower() in ("none", "null", "nan", "inf", "unknown", "0", "-1") or any(c.isspace() for c in value):
+                raise ValueError("invalid native ID")
+            return value
+
+        all_layers = layers(leg) + layers(parent)
+        athlete = {}
+        events = set()
+        event_sources = set()
+        try:
+            for data in all_layers:
+                for name, namespace in (
+                    ("nba_player_id", "nba"), ("nhl_player_id", "nhl"),
+                    ("mlbam_player_id", "mlbam"), ("mlb_player_id", "mlbam"),
+                    ("espn_player_id", "espn"), ("espn_athlete_id", "espn"),
+                    ("nflverse_player_id", "nflverse"),
+                ):
+                    if data.get(name) is not None:
+                        value = clean(data[name])
+                        if namespace in {"nba", "nhl", "mlbam", "espn"} and (not value.isascii() or not value.isdigit() or int(value) <= 0):
+                            return None
+                        athlete.setdefault(namespace, set()).add(value)
+                generic = [clean(data[k]) for k in ("player_id", "athlete_id", "source_player_id", "person_id")
+                           if data.get(k) is not None]
+                if generic:
+                    sources = {clean(data[k]).lower() for k in ("player_id_source", "athlete_id_source", "player_provider", "player_id_provider")
+                               if data.get(k) is not None}
+                    # Generic aliases without a namespace are not independent proof.
+                    if len(sources) != 1:
+                        return None
+                    namespace = next(iter(sources))
+                    athlete.setdefault(namespace, set()).update(generic)
+                for field in ("event_id", "game_id", "source_game_id", "source_event_id"):
+                    if data.get(field) is not None:
+                        events.add(clean(data[field]))
+                for field in ("event_source", "fixture_source", "event_provider", "source_event_provider", "fixture_provider", "source_namespace", "provider", "source"):
+                    if data.get(field) is not None:
+                        event_sources.add(clean(data[field]).lower())
+        except ValueError:
+            return None
+        if (not athlete or any(len(values) != 1 for values in athlete.values())
+                or len(events) != 1 or len(event_sources) > 1):
+            return None
+        # At least one athlete ID must have been independently persisted
+        # on this leg; don't synthesize leg identity from the parent name/ID.
+        if not any(k in layer and layer[k] is not None for layer in layers(leg)
+                   for k in ("nba_player_id", "nhl_player_id", "mlbam_player_id", "mlb_player_id",
+                             "espn_player_id", "espn_athlete_id", "nflverse_player_id",
+                             "player_id", "athlete_id", "source_player_id", "person_id")):
+            return None
+        return (tuple(sorted((ns, next(iter(ids))) for ns, ids in athlete.items())),
+                next(iter(events)), tuple(sorted(event_sources)))
+
     def key(leg, parent):
         if not isinstance(leg, dict):
+            return None
+        native = native_identity(leg, parent)
+        if native is None:
             return None
         row = dict(leg)
         # One-player ladder may inherit its own archived fixture, never another.
@@ -1409,7 +1474,13 @@ def _legacy_ladder_settled_rungs(image_pick, linked):
                        for f in ("player", "game", "sport"))
                 or (_commence_dt(parent) is not None and _commence_dt(row) != _commence_dt(parent))):
             return None
-        line, odds = _line_of_pick(row), _to_float(row.get("odds"))
+        numeric = [row[k] for k in ("line", "point", "prop_line", "threshold", "odds", "stake") if k in row and row[k] is not None]
+        if any(isinstance(v, bool) or _to_float(v) is None or not math.isfinite(_to_float(v)) for v in numeric):
+            return None
+        lines = {_to_float(row[k]) for k in ("line", "point", "prop_line", "threshold") if row.get(k) is not None}
+        if len(lines) != 1:
+            return None
+        line, odds = next(iter(lines)), _to_float(row.get("odds"))
         side = _explicit_combo_side(row)
         stake = _to_float(row.get("stake"))
         player = " ".join(str(row.get("player") or "").casefold().split())
@@ -1421,7 +1492,7 @@ def _legacy_ladder_settled_rungs(image_pick, linked):
                 or line is None or odds is None or odds <= 1 or stake is None or stake <= 0
                 or not math.isfinite(line) or not math.isfinite(odds) or not math.isfinite(stake)):
             return None
-        return day, event, game, start, sport, player, market, line, side, odds, stake
+        return day, event, game, start, sport, player, market, line, side, native, odds, stake
 
     result, seen = [], set()
     for o, a, s in zip(old, archived, settled):
@@ -1440,6 +1511,11 @@ def _legacy_ladder_settled_rungs(image_pick, linked):
                 return None
             side, line = identity[8], identity[7]
             if side not in ("over", "under"):
+                return None
+            if (identity[4] in {"nba", "wnba", "basketball nba", "basketball wnba"}
+                    and (actual < 0 or line < 0)):
+                return None
+            if s.get("void_reason"):
                 return None
             expected = ("push" if actual == line else "win"
                         if (actual > line if side == "over" else actual < line) else "loss")
@@ -1758,6 +1834,9 @@ def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=No
     if not TG_TOKEN or not message_id:
         _EDIT_STATE["reason"] = "missing_telegram_token_or_message_id"
         return False
+    if isinstance(image_pick, dict) and image_pick.get("_legacy_ladder_proof_unverified"):
+        _EDIT_STATE["reason"] = "legacy_ladder_proof_unverified"
+        return False
     target = str(chat_id or TG_CHAT or "").strip()
     if not target:
         _EDIT_STATE["reason"] = "missing_target_chat"
@@ -1781,9 +1860,6 @@ def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=No
                           "caption":str(text),"reply_markup":{"inline_keyboard":[]}},
                     timeout=TIMEOUT)
             elif image_pick:
-                if image_pick.get("_legacy_ladder_proof_unverified"):
-                    _EDIT_STATE["reason"] = "legacy_ladder_proof_unverified"
-                    return False
                 import json
                 if media_payload is None:
                     from prop_hunter_image_cards import settled_image
