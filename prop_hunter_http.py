@@ -12,6 +12,9 @@ last fallback where the existing collector already supports it.
 """
 from __future__ import annotations
 
+import atexit
+import json
+from threading import Lock
 from typing import Any, Dict, Optional
 
 import requests as _requests
@@ -24,6 +27,76 @@ DEFAULT_HEADERS = {
 
 
 HARD_DENIAL_STATUSES = frozenset({401, 402, 403, 406, 429})
+
+# Fixed-size process-local counters only. Neither request arguments, source
+# URLs, headers nor response bodies are recorded. A 2xx is a transport result,
+# not evidence of a usable record, verified quote or completed import.
+_COUNTER_KEYS = ("attempts", "http_2xx", "http_refused", "http_other",
+                 "unknown_status", "exceptions", "exceptions_without_response")
+_TRANSPORT_COUNTS = {
+    name: dict.fromkeys(_COUNTER_KEYS, 0) for name in ("requests", "curl_cffi")
+}
+_COUNTER_LOCK = Lock()
+
+
+def _record_transport(transport, response, *, raised=False):
+    try:
+        status = getattr(response, "status_code", None)
+    except Exception:
+        status = None
+    with _COUNTER_LOCK:
+        counters = _TRANSPORT_COUNTS[transport]
+        counters["attempts"] += 1
+        if raised:
+            counters["exceptions"] += 1
+            if response is None:
+                counters["exceptions_without_response"] += 1
+                return
+        if type(status) is not int or not 100 <= status <= 599:
+            counters["unknown_status"] += 1
+        elif status in HARD_DENIAL_STATUSES:
+            counters["http_refused"] += 1
+        elif 200 <= status < 300:
+            counters["http_2xx"] += 1
+        else:
+            counters["http_other"] += 1
+
+
+def _transport_call(transport, request, *args, **kwargs):
+    """Observe precisely one existing transport invocation, unchanged."""
+    try:
+        response = request(*args, **kwargs)
+    except Exception as exc:
+        try:
+            attached = getattr(exc, "response", None)
+        except Exception:
+            attached = None
+        _record_transport(transport, attached, raised=True)
+        raise
+    _record_transport(transport, response)
+    return response
+
+
+def _transport_summary():
+    with _COUNTER_LOCK:
+        counts = {name: dict(values) for name, values in _TRANSPORT_COUNTS.items()}
+    return {"scope": "shared_http_helper_only", "parsed_rows": "unknown",
+            "transports": counts}
+
+
+def _emit_transport_summary():
+    summary = _transport_summary()
+    if not any(row["attempts"] for row in summary["transports"].values()):
+        return
+    try:
+        print("PH_HTTP_TRANSPORT_SUMMARY " + json.dumps(summary, sort_keys=True), flush=True)
+    except Exception:
+        # A closed log stream must not affect the collector's exit status.
+        pass
+
+
+# One aggregate per normal process exit (no extra request, DB or file write).
+atexit.register(_emit_transport_summary)
 
 
 def get(
@@ -44,7 +117,7 @@ def get(
         hdr.update(headers)
     first_exc = None
     try:
-        resp = _requests.get(url, params=params, headers=hdr, timeout=timeout)
+        resp = _transport_call("requests", _requests.get, url, params=params, headers=hdr, timeout=timeout)
         try:
             setattr(resp, "_ph_transport", "requests")
         except Exception:
@@ -62,8 +135,8 @@ def get(
 
     try:
         from curl_cffi import requests as curl_requests
-        resp = curl_requests.get(
-            url,
+        resp = _transport_call(
+            "curl_cffi", curl_requests.get, url,
             params=params,
             headers=hdr,
             timeout=timeout,
