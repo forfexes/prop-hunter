@@ -61,3 +61,67 @@ def test_nflverse_order_sequence_handles_inserted_timeout():
     assert len(run([one("G1")], plays=rows)) == 1
     rows[0].pop("order_sequence")
     assert run([one("G1")], plays=rows) == []
+
+def test_rejects_duplicate_fixture_rows_regardless_of_order():
+    malformed = dict(SCHEDULE[0], home_score=None)
+    for other in (malformed, SCHEDULE[0], dict(SCHEDULE[0], away_team="OTHER")):
+        for schedule in ([other, SCHEDULE[0]], [SCHEDULE[0], other]):
+            assert not run([one(), one("G1")], schedule=schedule)
+
+
+def test_rejects_conflicting_snap_rows_regardless_of_order():
+    for other in (dict(SNAPS[0], st_snaps=0),
+                  dict(SNAPS[0], st_snaps=1),
+                  dict(SNAPS[0], st_snaps=None),
+                  dict(SNAPS[0], team="OTHER"),
+                  dict(SNAPS[0], team="AWAY", st_snaps=0),
+                  dict(SNAPS[0], team="AWAY", st_snaps=2)):
+        for snaps in ([other, SNAPS[0]], [SNAPS[0], other]):
+            assert not run([one()], snaps=snaps)
+
+
+def test_identical_snaps_stay_valid_but_missing_or_zero_does_not_prove_play():
+    assert run([one()], snaps=SNAPS + SNAPS)[0]["values"]["touchdowns"] == 0
+    assert not run([one()], snaps=[])
+    assert not run([one()], snaps=[dict(SNAPS[0], st_snaps=None)])
+    assert not run([one()], snaps=[dict(SNAPS[0], st_snaps=0)])
+    assert run([one("G1")], snaps=[])[0]["values"]["touchdowns"] == 1
+
+
+def test_cli_local_snapshots_no_provider_request():
+    import csv
+    import io
+    import json
+    from contextlib import redirect_stdout
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+    from unittest.mock import patch
+    import prop_hunter_nfl_td_gap_preview as preview
+
+    with TemporaryDirectory() as temp:
+        root = Path(temp)
+        (root / "requests.json").write_text(json.dumps([one(), one("G1")]))
+        inputs = {"schedules": SCHEDULE, "players": PLAYERS,
+                  "snaps": SNAPS + [dict(SNAPS[0], st_snaps=0)], "pbp": PLAYS}
+        argv = ["preview", "--season", "2026", "--requests", str(root / "requests.json")]
+        for name, rows in inputs.items():
+            path = root / (name + ".csv")
+            with path.open("w", newline="") as file:
+                writer = csv.DictWriter(file, sorted(set().union(*(row.keys() for row in rows))))
+                writer.writeheader()
+                writer.writerows(rows)
+            argv.extend(["--" + name, str(path)])
+        output = io.StringIO()
+        with patch("sys.argv", argv), patch.object(preview, "urlopen") as network, redirect_stdout(output):
+            preview.main()
+        network.assert_not_called()
+        result = json.loads(output.getvalue())
+        assert [row["gsis_id"] for row in result] == ["G1"]
+        assert result[0]["values"]["touchdowns"] == 1
+
+
+def load_tests(loader, tests, pattern):
+    import unittest
+    return unittest.TestSuite(unittest.FunctionTestCase(func)
+                              for name, func in sorted(globals().items())
+                              if name.startswith("test_") and callable(func))

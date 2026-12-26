@@ -21,3 +21,4 @@ jobs:
       - run: python -m pip install requests
       - run: python -m py_compile prop_hunter_backfill_365.py prop_hunter_shared_utils.py test_prop_hunter_nfl_backfill.py
       - run: python -m unittest -v test_prop_hunter_nfl_backfill
+      - run: python -m unittest -v prop_hunter_nfl_td_gap_preview_test
