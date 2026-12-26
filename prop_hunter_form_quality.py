@@ -79,12 +79,25 @@ def filter_singles(picks):
     return kept,rejected
 
 def evidence(features):
-    return {k:v for k,v in (features or {}).items() if k in {
+    features = features or {}
+    retained = {k:v for k,v in features.items() if k in {
         'recent_form','gamelog_n','gamelog_l15_n','gamelog_l15_line',
         'gamelog_l15_direction','gamelog_l15_hits','gamelog_dd_rate',
         'gamelog_prob_rejected','form_window_policy','form_last_game_date',
         'form_reference_date','form_season_start',
         'matchup_label','matchup_favourability','matchup_rank','matchup_of','matchup_stat','matchup_adj','venue'}}
+    # Retain only already-attached, valid usage rate/source pairs. These are
+    # historical evidence, not eligibility, price, model or display changes.
+    from prop_hunter_nba_usage_features import OFFICIAL_SOURCE, MIRROR_SOURCE, WINDOWS
+    for n in WINDOWS:
+        rate_key = f"nba_usage_l{n}"
+        source_key = f"{rate_key}_source"
+        rate, source = features.get(rate_key), features.get(source_key)
+        if (type(rate) in (int, float) and 0 <= rate <= 100 and math.isfinite(rate)
+                and type(source) is str and source in (OFFICIAL_SOURCE, MIRROR_SOURCE)):
+            retained[rate_key] = rate
+            retained[source_key] = source
+    return retained
 
 def filter_tickets(picks):
     picks,counts=filter_singles(picks)
