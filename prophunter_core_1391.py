@@ -1330,6 +1330,12 @@ def enrich_gamelogs_fairprob(props: list) -> list:
         return None
     boosted = 0
 
+    from prop_hunter_nhl_stat_preview import nhl_exact_form_market, nhl_measured_form_values, native as nhl_native_id
+    nhl_target_names = {norm_name(p.player) for p in props
+                        if str(getattr(p, "sport", "") or "").upper() == "NHL"
+                        and nhl_exact_form_market(getattr(p, "market", None))
+                        and getattr(p, "player", None)}
+
     # FAST PATH: preload the last gamelogs for all players in a few Supabase
     # requests instead of doing one HTTP query per player/stat combination.
     # This cuts the enrichment phase from ~45-50s to a few seconds on Actions.
@@ -1347,17 +1353,21 @@ def enrich_gamelogs_fairprob(props: list) -> list:
             "receiving_touchdowns,touchdowns,tackles,field_goals_made,kicking_points,"
             "shots_on_goal,goalie_saves,goals,"
             "assists_hockey,hockey_points")
+    def projection(names):
+        return cols + ",blocked_shots,power_play_points,toi" if nhl_target_names.intersection(names) else cols
+
     _complete_names = set()
     chunk_size = max(10, min(int(os.getenv("PH_GAMELOG_PREFETCH_NAMES", "40")), 60))
     for pos in range(0, len(wanted_names), chunk_size):
         names_chunk = wanted_names[pos:pos + chunk_size]
+        batch_cols = projection(names_chunk)
         limit = min(1000, max(300, len(names_chunk) * 20))
         try:
             rows = read_gamelogs(
-                c.table("prop_hunter_player_gamelogs").select(cols)
+                c.table("prop_hunter_player_gamelogs").select(batch_cols)
                 .in_("normalized_name", names_chunk)
                 .not_.is_("game_date", "null").order("game_date", desc=True),
-                cols, limit)
+                batch_cols, limit)
         except Exception as exc:
             abort_on_quota(exc)
             # A failed batch is NOT equivalent to empty history. Never fan
@@ -1385,8 +1395,11 @@ def enrich_gamelogs_fairprob(props: list) -> list:
         try:
             point = getattr(p, "point", None)
             mkt = (p.market or "").lower()
+            sport_label = (getattr(p, "sport", "") or "").upper()
+            strict_nhl = (sport_label == "NHL" and nhl_exact_form_market(mkt) is not None)
             binary = _basket_binary_special(p)
-            stat = binary[0].replace(" ", "_") if binary else _detect_stat(mkt)
+            stat = (nhl_exact_form_market(mkt) if strict_nhl else
+                    binary[0].replace(" ", "_") if binary else _detect_stat(mkt))
             if not stat: continue
             # Binary DD/TD markets intentionally have no numeric line.
             # They are evaluated from the real L15 P/R/A history below.
@@ -1411,10 +1424,11 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                 else:
                     # Only a saturated batch can hide another player's rows.
                     try:
+                        lookup_cols = projection([key])
                         rows0 = read_gamelogs(
-                            c.table("prop_hunter_player_gamelogs").select(cols)
+                            c.table("prop_hunter_player_gamelogs").select(lookup_cols)
                             .eq("normalized_name", key).not_.is_("game_date", "null")
-                            .order("game_date", desc=True), cols, 100)
+                            .order("game_date", desc=True), lookup_cols, 100)
                     except Exception as exc:
                         abort_on_quota(exc)
                         # Cache a negative lookup for this invocation so other
@@ -1478,6 +1492,15 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                 fast_rows, confirmed_current, confirmed_previous = nfl_td_form_window(rows0, reference, stat)
                 n_current, prev_used = len(confirmed_current), len(confirmed_previous)
             feats = dict(getattr(p, "features", None) or {})
+            if strict_nhl:
+                # Old generic-stat L15 and its blended probability are not evidence
+                # of this NHL market. Never reuse them on an incomplete new window.
+                if any(k.startswith("gamelog_") and k not in {"gamelog_prob_rejected", "gamelog_skip_reason"} for k in feats):
+                    feats.pop("fair_prob", None)
+                    feats.pop("fair_prob_source", None)
+                for stale in list(feats):
+                    if stale.startswith("gamelog_") or stale in {"recent_form", "monte_carlo_prob", "monte_carlo_n"}:
+                        feats.pop(stale, None)
             if strict_ahl:
                 # Do not let historical evidence survive a new unproven window.
                 for stale in list(feats):
@@ -1497,7 +1520,20 @@ def enrich_gamelogs_fairprob(props: list) -> list:
             feats.pop("nba_binary_l15_game_ids", None)
             feats.pop("nba_binary_l15_market", None)
             p.features = feats
-            if binary or strict_nfl_td or strict_mlb_pa or strict_ahl or cache_k not in _GAMELOG_CACHE:
+            if strict_nhl:
+                # Validate exact native source receipts in the latest 15 already
+                # selected games. Unknown slots are never replaced with game 16.
+                native_ids = [feats[k] for k in ("nhl_player_id", "official_nhl_player_id")
+                              if k in feats]
+                expected_id = native_ids[0] if native_ids else None
+                vals0 = ([] if (not native_ids or any(nhl_native_id(v,7) is None for v in native_ids)
+                                        or len({str(v) for v in native_ids}) > 1) else
+                         nhl_measured_form_values(fast_rows, stat, reference, expected_id))
+                _GAMELOG_CACHE[cache_k] = vals0
+                n_current = len(vals0)
+                feats["form_current_games"] = n_current
+                feats["form_games_available"] = n_current
+            elif binary or strict_nfl_td or strict_mlb_pa or strict_ahl or cache_k not in _GAMELOG_CACHE:
                 # New duplicate/identity conflicts must not reuse a previously full TD window.
                 vals0 = []
                 for row in fast_rows:
@@ -1552,7 +1588,7 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                 _GAMELOG_CACHE[cache_k] = vals0
             vals = _GAMELOG_CACHE[cache_k]
             n = len(vals)
-            if n < 6 or n_current < 3 or wnba_unproven_slots or ((strict_mlb_pa or strict_ahl) and n < 15):
+            if n < 6 or n_current < 3 or wnba_unproven_slots or ((strict_mlb_pa or strict_ahl or strict_nhl) and n < 15):
                 feats = dict(getattr(p, "features", None) or {})
                 feats["gamelog_n"] = n
                 feats["gamelog_l15_n"] = n
@@ -1570,6 +1606,7 @@ def enrich_gamelogs_fairprob(props: list) -> list:
                         feats.pop(stale_key, None)
                 feats["gamelog_skip_reason"] = ("wnba_unproven_participation" if wnba_unproven_slots else
                                                  "ahl_measured_l15_incomplete" if strict_ahl else
+                                                 "nhl_measured_l15_incomplete" if strict_nhl else
                                                  "mlb_batting_opportunity_l15_incomplete" if strict_mlb_pa
                                                 else "fewer_than_3_current_or_6_total_games")
                 p.features = feats
