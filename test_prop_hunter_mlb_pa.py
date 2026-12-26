@@ -220,6 +220,32 @@ class MLBPitcherOuts(unittest.TestCase):
         r["raw"]["pitching"]=R.parse_pitching("Test Player",self.split("5.1"),"2026")["raw"]
         self.assertIsNone(S.stat_value(r,"pitcher_outs"))
 
+    def test_native_id_required_and_all_raw_aliases_agree(self):
+        r=R.parse_pitching("Test Player",self.split(),"2026")
+        split=r["raw"]["split"]
+        split.pop("player")
+        self.assertIsNone(S.stat_value(r,"pitcher_outs"))
+        r["raw"]["official_player_id"]=656775
+        self.assertEqual(S.stat_value(r,"pitcher_outs"),17)
+        r["player_id"]=123
+        self.assertIsNone(S.stat_value(r,"pitcher_outs"))
+
+        r=R.parse_pitching("Test Player",self.split(),"2026")
+        other=R.parse_pitching("Test Player",self.split(),"2026")["raw"]
+        other["split"]["player"]["id"]=123
+        r["raw"]["pitching"]=other
+        self.assertIsNone(S.stat_value(r,"pitcher_outs"))
+        r["raw"].pop("pitching")
+        r["raw"]["split"]["game"]["id"]=9999
+        self.assertIsNone(S.stat_value(r,"pitcher_outs"))
+        r["raw"]["split"]["game"]["id"]=849803
+        self.assertEqual(S.stat_value(r,"pitcher_outs"),17)
+        r["raw"]["split"]["date"]="2026-10-27invalid"
+        self.assertIsNone(S.stat_value(r,"pitcher_outs"))
+        r["raw"]["split"]["date"]="2026-10-27"
+        r["game_date"]="2026-10-27invalid"
+        self.assertIsNone(S.stat_value(r,"pitcher_outs"))
+
     def test_actual_boxscore_backfill_native_notation(self):
         source=Path(__file__).with_name("prop_hunter_backfill_365.py").read_text()
         func=next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name=="mlb")
