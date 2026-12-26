@@ -83,6 +83,14 @@ def endpoint(url, key, table, columns):
         else:
             start += len(rows)
 
+def visible_image(im, transparent=False):
+    """Audit-only geometry and alpha evidence; a fully invisible PNG is not coverage."""
+    if min(im.size) < 48:
+        return False
+    low, high = im.convert("RGBA").getchannel("A").getextrema()
+    return high > 0 and (not transparent or low < 255)
+
+
 def image_ok(url, transparent=False):
     """Actually download and decode bounded image bytes; reject HTML and tiny placeholders."""
     if not isinstance(url, str) or not url.startswith("https://"):
@@ -107,14 +115,7 @@ def image_ok(url, transparent=False):
                     return False
         im = Image.open(io.BytesIO(blob))
         im.load()
-        if im.width < 48 or im.height < 48:
-            return False
-        if transparent:
-            if "A" not in im.convert("RGBA").getbands():
-                return False
-            if im.convert("RGBA").getchannel("A").getextrema()[0] == 255:
-                return False
-        return True
+        return visible_image(im, transparent=transparent)
     except (requests.RequestException, OSError, ValueError):
         return False
 
@@ -151,9 +152,11 @@ def main():
     secondary_key = os.getenv("SUPABASE_SECONDARY_SERVICE_ROLE_KEY") or os.getenv("SUPABASE_SECONDARY_KEY") or ""
     people, teams = {}, {}
     counts, blank = collections.Counter(), collections.Counter()
+    team_reference_breakdown = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
+    team_reference_summary = collections.Counter()
     priority = collections.Counter()
     existing_crests = {}
-    from prop_hunter_asset_identity import resolve_provider, normalized_team
+    from prop_hunter_asset_identity import resolve_provider, normalized_team, ESPN_LEAGUES
     from prop_hunter_hockey_source_candidates import roster_source
 
     def person(name, team="", sport="", boost=0, competition=""):
@@ -238,29 +241,114 @@ def main():
                         club(side, "SOCCER", 30)
         load("netrattler_builder_picks", "legs", builder)
     else:
-        def add(r, boost):
-            league = str(r.get("league") or "").upper()
-            sport = league if league in {"NBA","WNBA","NHL","NFL","MLB","NCAAF","NCAAB","EUROLEAGUE"} else str(r.get("sport") or "").upper()
-            p = r.get("player_name") or r.get("player")
-            team = r.get("team") or ""
+        # The API projection is part of the audit contract. Feature rows do not
+        # have team/opponent in their selected schema; legacy prop_picks has no
+        # selected opponent. Neither omission is a malformed team.
+        projected_roles = {
+            "prop_hunter_player_gamelogs": ("team", "opponent"),
+            "prop_hunter_player_features": (),
+            "prop_hunter_picks": ("team", "opponent"),
+            "prop_picks": ("team",),
+            "prop_hunter_prop_snapshots": ("team", "opponent", "home_team", "away_team"),
+        }
+        league_labels = {
+            "NBA", "WNBA", "NHL", "NFL", "MLB", "NCAAF", "NCAAB",
+            "EUROLEAGUE", "SWISS_NL", "SHL", "AHL",
+            "ICE_HOCKEY", "BASKETBALL", "FOOTBALL",
+        }
+
+        def team_kind(value):
+            if value is None or (isinstance(value, str) and not value.strip()):
+                return "missing_value"
+            if not isinstance(value, str):
+                return "malformed_value"
+            if value.strip().upper() in league_labels:
+                return "league_label"
+            n = norm(value)
+            if not n or n in {"unknown", "none", "null", "na", "home", "away"}:
+                return "malformed_value"
+            return "candidate"
+
+        def record_team_reference(table, role, category):
+            team_reference_breakdown[table][role][category] += 1
+            team_reference_summary[category] += 1
+
+        def add(r, boost, table):
             competition = str(r.get("league") or "").upper()
-            person(p, team, sport, boost, competition=competition)
-            club(team, sport, boost, competition=competition)
-            club(r.get("opponent"), sport, boost, competition=competition)
-        load("prop_hunter_player_gamelogs", "sport,league,player_name,team,opponent", lambda r: add(r, 0))
-        load("prop_hunter_player_features", "sport,league,player_name", lambda r: add(r, 0))
-        load("prop_hunter_picks", "sport,league,player_name,player,team,opponent", lambda r: add(r, 80))
-        load("prop_picks", "sport,league,player_name,player,team", lambda r: add(r, 40))
+            supplied_sport = str(r.get("sport") or "").upper()
+            # Same identity key for every role in a row; retain a genuinely
+            # contradictory specific sport so resolve_provider can reject it.
+            if supplied_sport in ESPN_LEAGUES and competition and supplied_sport != competition:
+                sport = supplied_sport
+            else:
+                sport = competition if competition in ESPN_LEAGUES else supplied_sport
+            p = r.get("player_name") or r.get("player")
+            player_team = r.get("team")
+            person(p, player_team if team_kind(player_team) == "candidate" else "",
+                   sport, boost, competition=competition)
+            selected = projected_roles[table]
+            roles = ("team", "opponent", "home_team", "away_team") if table == "prop_hunter_prop_snapshots" else ("team", "opponent")
+            home, away = r.get("home_team"), r.get("away_team")
+            event_sides = (table == "prop_hunter_prop_snapshots"
+                           and team_kind(home) == team_kind(away) == "candidate"
+                           and norm(home) != norm(away))
+            # Keep actual role conflicts observable even while deduplicating
+            # crest identities; a team cannot be its own opponent.
+            for left, right, flag in (
+                    ("team", "opponent", "same_team_opponent_reference"),
+                    ("home_team", "away_team", "same_snapshot_home_away_reference")):
+                if (left in selected and right in selected
+                        and team_kind(r.get(left)) == team_kind(r.get(right)) == "candidate"
+                        and norm(r[left]) == norm(r[right])):
+                    blank[flag] += 1
+            seen = set()
+            for role in roles:
+                if role not in selected:
+                    record_team_reference(table, role, "schema_not_projected")
+                    continue
+                if role not in r:
+                    record_team_reference(table, role, "missing_projected_key")
+                    blank["missing_projected_team_key"] += 1
+                    continue
+                value = r[role]
+                kind = team_kind(value)
+                if kind == "missing_value":
+                    # A snapshot can know both event teams while lacking the
+                    # player's exact team link. This is not a missing crest.
+                    if event_sides and role in ("team", "opponent"):
+                        record_team_reference(table, role, "optional_snapshot_player_team_unlinked")
+                    else:
+                        record_team_reference(table, role, "missing_value")
+                        blank["missing_team_reference"] += 1
+                    continue
+                if kind == "malformed_value":
+                    record_team_reference(table, role, kind)
+                    blank["invalid_team"] += 1
+                    continue
+                if kind == "league_label":
+                    record_team_reference(table, role, kind)
+                    blank["league_label_not_team"] += 1
+                    continue
+                identity = norm(value)
+                if identity in seen:
+                    record_team_reference(table, role, "duplicate_in_row")
+                    continue
+                seen.add(identity)
+                record_team_reference(table, role, "inventory_reference")
+                club(value, sport, boost, competition=competition)
+
+        load("prop_hunter_player_gamelogs", "sport,league,player_name,team,opponent",
+             lambda r: add(r, 0, "prop_hunter_player_gamelogs"))
+        load("prop_hunter_player_features", "sport,league,player_name",
+             lambda r: add(r, 0, "prop_hunter_player_features"))
+        load("prop_hunter_picks", "sport,league,player_name,player,team,opponent",
+             lambda r: add(r, 80, "prop_hunter_picks"))
+        load("prop_picks", "sport,league,player_name,player,team",
+             lambda r: add(r, 40, "prop_picks"))
         if secondary and secondary_key:
-            def snap(r):
-                add(r, 1)
-                sport = str(r.get("sport") or "").upper()
-                competition = str(r.get("league") or "").upper()
-                club(r.get("home_team"), sport, 1, competition=competition)
-                club(r.get("away_team"), sport, 1, competition=competition)
             load("prop_hunter_prop_snapshots",
-                "sport,league,player_name,team,opponent,home_team,away_team", snap,
-                secondary, secondary_key)
+                 "sport,league,player_name,team,opponent,home_team,away_team",
+                 lambda r: add(r, 1, "prop_hunter_prop_snapshots"), secondary, secondary_key)
         else:
             blank["secondary_not_configured"] += 1
 
@@ -271,6 +359,13 @@ def main():
               "photo_checked": 0, "crest_checked": 0, "not_probed_photo": 0,
               "not_probed_crest": 0, "missing_photo_samples": [],
               "missing_crest_samples": [], "telegram": "DISABLED", "writes": "NONE"}
+    if args.bot == "prop":
+        report["team_reference_scope"] = "per projected field; not-projected and duplicate references are informational"
+        report["team_reference_summary"] = dict(team_reference_summary)
+        report["team_reference_breakdown"] = {
+            table: {role: dict(cats) for role, cats in roles.items()}
+            for table, roles in team_reference_breakdown.items()
+        }
     if args.bot == "netrattler":
         # These are stored references only. HTTP and alpha check performed below.
         report["cached_crest_urls"] = len(existing_crests)
@@ -300,8 +395,8 @@ def main():
             if img is None:
                 return False, "not_found"
             # Real premium layouts require genuinely transparent portraits.
-            a = img.convert("RGBA").getchannel("A")
-            return a.getextrema()[0] < 255 and min(img.size) >= 48, "provider_match"
+            ok = visible_image(img, transparent=True)
+            return ok, "provider_match" if ok else "image_invalid_size_or_alpha"
         except Exception:
             return False, "provider_error"
 
@@ -316,7 +411,8 @@ def main():
                     return False, "not_found"
                 im = Image.open(io.BytesIO(payload)).convert("RGBA")
                 im.load()
-                return min(im.size) >= 48 and im.getchannel("A").getextrema()[0] < 255, "provider_fallback"
+                ok = visible_image(im, transparent=True)
+                return ok, "provider_fallback" if ok else "image_invalid_size_or_alpha"
             except Exception:
                 return False, "provider_error"
         league, league_reason, competition = resolve_provider(t["sport"], t.get("leagues") or ())
@@ -329,7 +425,8 @@ def main():
             img = card.team_logo(name, league)
             if img is None:
                 return False, "not_found"
-            return min(img.size) >= 48 and img.convert("RGBA").getchannel("A").getextrema()[0] < 255, "provider_match"
+            ok = visible_image(img, transparent=True)
+            return ok, "provider_match" if ok else "image_invalid_size_or_alpha"
         except Exception:
             return False, "provider_error"
 
