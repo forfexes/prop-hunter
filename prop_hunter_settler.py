@@ -969,7 +969,12 @@ def main():
     aliases = learn_aliases(list(picks) + list(logs))
     log_index = build_log_index(logs)
     for p in picks:
-        stat = detect_stat(p.get("market") or p.get("prop_type") or p.get("selection"))
+        from prop_hunter_mlb_pa import batter_k_scope
+        batter_scope = batter_k_scope(p)
+        if batter_scope == "blocked":
+            continue
+        stat = "strikeouts_batter" if batter_scope == "batter" else detect_stat(
+            p.get("market") or p.get("prop_type") or p.get("selection"))
         if not stat:
             continue
         dnd = _reviewed_george_dnd(p)
