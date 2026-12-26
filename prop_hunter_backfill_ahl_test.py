@@ -112,3 +112,24 @@ with patch.object(collector,"upsert_rows") as upsert:
 assert upsert.call_count == 2
 assert not any("goals" in group[0] for _,group,_ in [call.args for call in upsert.call_args_list] if group[0] is row)
 print("AHL NATIVE OBSERVATION TESTS PASSED")
+
+# The previous full-row lookup could exhaust egress; only raw is used.
+sample_existing = [{"raw":{"player_id":"1234","extra":"payload"}}, {"raw":{"player_id":1234}}, {"raw":{"player_id":"5678"}}, {"raw":None}, {"raw":{}}, {"raw":"bad"}]
+with patch.object(collector,"select_rows",return_value=sample_existing) as select:
+    ids = collector.existing_player_ids()
+assert ids == {"1234":2,"5678":1}
+select.assert_called_once_with("prop_hunter_player_gamelogs",limit=None,filters={"league":"AHL"},order_by="id",columns="raw",strict=True)
+# Any incomplete database inventory aborts before provider calls or writes.
+with patch.object(collector,"select_rows",side_effect=RuntimeError("incomplete read")), \
+     patch.object(collector,"resolve_regular_seasons") as seasons_call, \
+     patch.object(collector,"current_players") as players_call, \
+     patch.object(collector,"fetch_profile") as profile_call, \
+     patch.object(collector,"upsert_rows") as writes:
+    try:
+        collector.main()
+    except RuntimeError as exc:
+        assert str(exc) == "incomplete read"
+    else:
+        raise AssertionError("partial inventory was accepted")
+    assert not any(mock.called for mock in (seasons_call,players_call,profile_call,writes))
+print("AHL EGRESS AND FAIL-CLOSED INVENTORY TESTS PASSED")
