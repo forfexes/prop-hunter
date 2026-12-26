@@ -6442,6 +6442,11 @@ def player_ml_probability(player: str, sport: str, market: str,
     Hauptfunktion: berechnet ML-Wahrscheinlichkeit für einen Player Prop.
     Gibt None zurück wenn zu wenig Daten.
     """
+    # This legacy direct fallback uses only NBA endpoints (including fuzzy
+    # NBA name lookup). WNBA may use its own measured DB form, never NBA data.
+    if str(sport or "").strip().upper() == "WNBA":
+        return None
+
     # Stat Key aus Markt ableiten
     STAT_MAP = {
         # MLB
@@ -6466,7 +6471,7 @@ def player_ml_probability(player: str, sport: str, market: str,
     if not stat_key: return None
 
     # Game Logs laden
-    if sport in ("NBA", "WNBA"):
+    if sport == "NBA":
         # nba_api zuerst (direkter NBA.com), dann balldontlie als Fallback
         games = fetch_nba_api_gamelogs(player) or fetch_nba_player_gamelogs(player)
     elif sport == "MLB":
