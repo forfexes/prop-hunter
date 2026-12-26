@@ -15,6 +15,16 @@ import prop_hunter_settler as S
 import prop_hunter_mlb_pa as P
 import prophunter_results as PR
 
+# All actual producer/settler entrypoints in this module are executed with canned data.
+# Catch an omitted HTTP mock before it can touch a provider or database.
+_HTTP_GUARD = patch("requests.adapters.HTTPAdapter.send", side_effect=AssertionError("offline MLB test — HTTP forbidden"))
+
+def setUpModule():
+    _HTTP_GUARD.start()
+
+def tearDownModule():
+    _HTTP_GUARD.stop()
+
 def row(i=0, pa=4, hits=0):
     day = (date(2026,10,27)-timedelta(days=i)).isoformat()
     split = dict(date=day, game={"gamePk":849803-i}, player={"id":656775},
