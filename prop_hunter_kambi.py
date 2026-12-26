@@ -44,16 +44,13 @@ def _get(url,params=None):
     key=f"{url}|{sorted((params or {}).items())}";cached=_CACHE.get(key)
     if cached and time.time()-cached[0]<TTL:return cached[1]
     h={'Accept':'application/json,text/plain,*/*','User-Agent':'Mozilla/5.0 PROP-HUNTER'}
+    data=None
     try:
         r=requests.get(url,params=params or {},headers=h,timeout=TIMEOUT)
-        if r.status_code==200:_CACHE[key]=(time.time(),r.json());return _CACHE[key][1]
-        if r.status_code not in (403,406,429):_CACHE[key]=(time.time(),None);return None
+        if r.status_code==200:data=r.json()
     except Exception:pass
-    try:
-        from curl_cffi import requests as creq
-        r=creq.get(url,params=params or {},headers=h,impersonate='chrome120',timeout=TIMEOUT)
-        data=r.json() if r.status_code==200 else None;_CACHE[key]=(time.time(),data);return data
-    except Exception:_CACHE[key]=(time.time(),None);return None
+    # No response, denied response, or invalid payload: do not retry with a different fingerprint.
+    _CACHE[key]=(time.time(),data);return data
 def _norm_market(v):
     s=re.sub(r'\b(over|under|yes|no)\b',' ',str(v or '').lower());return re.sub(r'[^a-z0-9]+','_',s).strip('_') or 'player_prop'
 def _looks_prop(offer,outcome):
