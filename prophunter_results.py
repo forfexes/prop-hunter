@@ -771,9 +771,19 @@ def _fixture_guard_reason(leg, row):
             raw_evidence = evidence if isinstance(evidence, dict) else {}
             raw = raw_evidence.get("raw") if isinstance(raw_evidence.get("raw"), dict) else {}
             source = raw_evidence.get("source")
-            known_sources = {"nba_api", "nba_official_injury_report", "espn_summary",
-                             "espn_cdn_boxscore", "nhl_api", "mlb_api", "nflverse",
-                             "mlb_statsapi", "wnba_api", "hockeytech"}
+            # Fixed retained-result producer labels, not arbitrary source text.
+            # The NBA injury-report label also occurs in natural Results #744.
+            known_sources = {
+                "nba_api", "nba_official_injury_report", "official_nba_final_book",
+                "espn_summary", "espn_cdn_boxscore", "espn_summary_backfill",
+                "espn_final_team_score", "espn_nfl_summary",
+                "nhl_official_api", "nhl_official_boxscore_backfill",
+                "nflreadpy", "nflreadpy_backfill",
+                "mlb_statsapi", "mlb_statsapi_boxscore_backfill",
+                "euroleague_v2_game_stats", "nba_stats_gleague", "espn_gleague_summary",
+                "ahl_hockeytech_profile", "shl_statnet_playerreport",
+                "sihf_game_player_csv", "sihf_game_goalie_csv",
+            }
             source_category = (source if isinstance(source, str) and source in known_sources
                                else "unknown")
             return ("no_game_id_or_result_id gid=%s rid=%s raw_game_id=%s "
