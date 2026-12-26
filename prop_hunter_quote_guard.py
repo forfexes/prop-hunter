@@ -293,6 +293,16 @@ def sanitize_row(row: Dict[str, Any]) -> Optional[Dict[str, Any]]:
 
     canon = canonical_market(market, original_market)
     sport = str(out.get("sport") or out.get("league") or "").upper().strip()
+    if sport == "NHL":
+        from prop_hunter_nhl_stat_preview import nhl_exact_form_market
+        exact_market = nhl_exact_form_market(market)
+        exact_original = nhl_exact_form_market(original_market)
+        # Never turn a verified PP/blocks offer into generic points/blocks or
+        # invent a replacement market key in an existing quote receipt.
+        if (exact_market or exact_original) and (
+                (exact_market and exact_original and exact_market != exact_original)
+                or canon != (exact_market or exact_original)):
+            return None
     # Basketball player-points lines of 1.5/2.5 are almost always mislabeled
     # made-threes/alt props. Fail closed centrally; genuine threes remain valid.
     if sport in {"NBA", "WNBA"} and canon == "points" and float(line) < 5.0:
