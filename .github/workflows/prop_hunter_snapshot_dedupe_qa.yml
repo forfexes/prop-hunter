@@ -1,6 +1,16 @@
 name: PROP HUNTER Snapshot Dedupe QA
 "on":
   workflow_dispatch: {}
+  pull_request:
+    branches: [main]
+    paths:
+      - 'prop_hunter_hard_test.py'
+      - 'prophunter.py'
+      - 'prop_hunter_shared_utils.py'
+      - 'prop_hunter_market_consensus.py'
+      - 'prop_hunter_quote_guard.py'
+      - 'prop_hunter_combo_prices.py'
+      - '.github/workflows/prop_hunter_snapshot_dedupe_qa.yml'
   push:
     branches: [main]
     paths:
@@ -35,3 +45,15 @@ jobs:
         run: python -m py_compile prophunter.py prop_hunter_hard_test.py prop_hunter_shared_utils.py
       - name: Validate bookmaker best-price dedup and no-vig fair, offline
         run: python prop_hunter_hard_test.py
+      - name: Remaining Daily Control offline integrity checks (PR only)
+        if: github.event_name == 'pull_request'
+        run: |
+          python -m compileall -q .
+          python prop_hunter_ladder_l15_test.py
+          python prop_hunter_runtime_guard.py
+          python prop_hunter_market_regression_test.py
+          python prop_hunter_expansion_test.py
+          python prop_hunter_euroleague_test.py
+          python prop_hunter_event_market_test.py
+          python prop_hunter_acca_test.py
+          python prop_hunter_daily_control.py --check
