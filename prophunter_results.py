@@ -1335,7 +1335,7 @@ def _decorate_card(card: dict, picks: list, combos: list) -> Optional[str]:
     return text if len(text) <= 4096 else None
 
 
-def _card_visual_text(card: dict, picks: list, combos: list) -> Optional[str]:
+def _card_visual_text(card: dict, picks: list, combos: list, *, allow_pending_design=True) -> Optional[str]:
     """Allow pending PHOTO-only design edits without inventing a settlement.
 
     The settlement formatter intentionally returns None for still-open tickets;
@@ -1351,6 +1351,12 @@ def _card_visual_text(card: dict, picks: list, combos: list) -> Optional[str]:
     if not linked or linked.get("quality_invalidated") or linked.get("quote_invalidated"):
         return None
     if str(linked.get("result") or "pending").lower() != "pending":
+        return None
+    # A pending formula cannot enter archived-result rendering: the original
+    # quote is historical, and there is no terminal outcome to render. Keep
+    # explicit visual migrations, and leave settlement/retraction paths intact.
+    if (not allow_pending_design and linked.get("calculated_display_quote") is not None
+            and str(linked.get("type") or "").lower() not in {"single", "longshot", "ladder"}):
         return None
     for leg in (linked.get("settlement_legs") or linked.get("leg_details") or []):
         if isinstance(leg,dict) and str(leg.get("result") or "pending").lower()!="pending":
@@ -2374,7 +2380,8 @@ def main() -> int:
         for card in entry.get("cards") or []:
             if card.get("tg_gone"):
                 continue
-            text = _card_visual_text(card, picks, combos)
+            text = _card_visual_text(card, picks, combos, allow_pending_design=(
+                os.getenv("PH_CARD_VISUAL_MIGRATIONS", "0") in {"1", "today"}))
             if not text:
                 continue
             cards_ready += 1
