@@ -17,7 +17,7 @@ import unicodedata
 from datetime import datetime, timezone, timedelta
 from typing import Any, Dict, Iterable, List, Set, Tuple
 
-from prop_hunter_mlb_pa import count as measured_count
+from prop_hunter_mlb_pa import count as measured_count, explicit_batter_strikeouts
 from prop_hunter_shared_utils import (
     http_json,
     log,
@@ -89,7 +89,8 @@ def pending_player_groups(limit: int = 5000) -> List[Tuple[str, Set[str]]]:
             continue
         key = norm_name(player)
         market = str(row.get("market") or row.get("prop_type") or row.get("selection") or "").lower()
-        group = "pitching" if any(tok in market for tok in PITCH_MARKET_TOKENS) else "hitting"
+        group = "hitting" if explicit_batter_strikeouts(market) else (
+            "pitching" if any(tok in market for tok in PITCH_MARKET_TOKENS) else "hitting")
         rec = grouped.setdefault(key, {"player": player, "groups": set(), "date": d or today})
         rec["groups"].add(group)
         if d and d < rec["date"]:
