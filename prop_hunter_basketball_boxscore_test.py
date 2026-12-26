@@ -32,9 +32,9 @@ def main():
     absent = {'athlete': {'displayName': 'Missing Player'}, 'stats': []}
     payload = {'header': {'id':'401910001','competitions': [{'id':'401910001','date': '2026-08-12T02:00Z',
                 'status': {'type': {'completed':True,'state':'post'}},'competitors':[
-                    {'homeAway':'away','team':{'displayName':'A'}},
-                    {'homeAway':'home','team':{'displayName':'B'}}]}]},
-               'boxscore': {'players': [{'team': {'displayName': 'A'},
+                    {'homeAway':'away','team':{'id':'10','displayName':'A'}},
+                    {'homeAway':'home','team':{'id':'20','displayName':'B'}}]}]},
+               'boxscore': {'players': [{'team': {'id':'10','displayName': 'A'},
                   'statistics': [{'labels': labels, 'athletes': [played, dnp, absent]}]}]}}
     with patch.object(wnba, 'http_json', return_value=payload):
         wr = wnba.espn_summary_players('401910001', [])
@@ -47,7 +47,7 @@ def main():
         assert r['points'] == 11 and r['rebounds'] == 7 and r['threes_made'] == 2
         assert r['raw']['start_time_utc'] == '2026-08-12T02:00Z'
     malformed = dict(played, stats=['27','11','7','2','2-4',True,'2%','1'])
-    malformed_payload = dict(payload, boxscore={'players': [{'team': {'displayName': 'A'},
+    malformed_payload = dict(payload, boxscore={'players': [{'team': {'id':'10','displayName': 'A'},
                   'statistics': [{'labels': labels, 'athletes': [malformed]}]}]})
     with patch.object(wnba, 'http_json', return_value=malformed_payload):
         wr_bad = wnba.espn_summary_players('401910001', [])
