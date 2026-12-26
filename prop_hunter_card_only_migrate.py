@@ -89,25 +89,26 @@ def migrate():
                         visual[k]=latest[k]
             if card.get("media_type")=="photo":
                 ok=_edit_message(card["message_id"],text,card.get("chat_id"),image_pick=visual)
-                if ok:
+                receipt = _EDIT_STATE.get("typed_receipt") or {}
+                if ok and _EDIT_STATE.get("unchanged"):
+                    counts["photo_unchanged"]+=1
+                    print(f"TELEGRAM_CARD_ALREADY_IDENTICAL date={day} message_id={card['message_id']} version={VERSION}",flush=True)
+                elif ok and receipt.get("method") == "image":
                     card["card_design_version"]=VERSION
                     card["image_pick"]=visual
                     card["settlement_text"]=text
                     card["settlement_updated_at"]=now.isoformat()
-                    if _EDIT_STATE.get("unchanged"):
-                        counts["photo_unchanged"]+=1
-                        print(f"TELEGRAM_CARD_ALREADY_IDENTICAL date={day} message_id={card['message_id']} version={VERSION}",flush=True)
-                    else:
-                        counts["photo_updated"]+=1
-                        counts["updated_message_ids"].append(int(card["message_id"]))
-                        print(f"TELEGRAM_CARD_REPAINT_OK date={day} message_id={card['message_id']} kind={visual.get('type','?')} version={VERSION}",flush=True)
+                    card["settlement_transport_receipt_v1"]=dict(receipt)
+                    counts["photo_updated"]+=1
+                    counts["updated_message_ids"].append(int(card["message_id"]))
+                    print(f"TELEGRAM_CARD_REPAINT_OK date={day} message_id={card['message_id']} kind={visual.get('type','?')} version={VERSION}",flush=True)
                     _save_history(history)
                 else:
                     counts["failed"]+=1
                     counts["failed_cards"].append({"message_id":int(card["message_id"]),
                         "date":entry.get("date"),
                         "kind":str(card.get("card_kind") or visual.get("type") or "unknown")[:32],
-                        "reason":str(_EDIT_STATE.get("reason") or "unclassified")[:180]})
+                        "reason":str(_EDIT_STATE.get("reason") or ("caption_only_no_photo" if ok and receipt.get("method") == "caption" else "unverified_transport"))[:180]})
             elif card.get("media_type","text")=="text":
                 ok=_replace_recent_text_with_photo(card,visual,text)
                 if ok:

@@ -2,10 +2,23 @@ name: PROP HUNTER Settlement Original-Integrity QA
 
 "on":
   workflow_dispatch: {}
+  pull_request:
+    paths:
+      - "prophunter_results.py"
+      - "prop_hunter_card_only_migrate.py"
+      - "prop_hunter_card_only_targeted_test.py"
+      - "test_prop_hunter_historical_sports_caption.py"
+      - "test_prop_hunter_historical_sports_verified_caption.py"
+      - "prop_hunter_media_settlement_test.py"
+      - ".github/workflows/prop_hunter_settlement_original_integrity_qa.yml"
   push:
     branches: [main]
     paths:
       - "prophunter_results.py"
+      - "prop_hunter_card_only_migrate.py"
+      - "prop_hunter_card_only_targeted_test.py"
+      - "test_prop_hunter_historical_sports_caption.py"
+      - "test_prop_hunter_historical_sports_verified_caption.py"
       - "test_prop_hunter_recent_original_photo_refresh.py"
       - "test_prop_hunter_owner_rung_safe_migration.py"
       - "prop_hunter_media_settlement_test.py"
@@ -38,6 +51,8 @@ jobs:
         run: python -m py_compile prophunter_results.py prop_hunter_media_settlement_test.py test_prop_hunter_recent_original_photo_refresh.py test_prop_hunter_owner_rung_safe_migration.py
       - name: Test exact original message and caption-only settlement
         run: |
+          python -m unittest test_prop_hunter_historical_sports_caption test_prop_hunter_historical_sports_verified_caption
+          python prop_hunter_card_only_targeted_test.py
           python prop_hunter_media_settlement_test.py
           python test_prop_hunter_recent_original_photo_refresh.py
           python test_prop_hunter_owner_rung_safe_migration.py

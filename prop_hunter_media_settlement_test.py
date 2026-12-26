@@ -51,9 +51,14 @@ assert img.size==(1080,1440)
 sent=[]
 def post(url,**kw):
     sent.append((url,kw))
-    mid=(kw.get('data') or kw.get('json') or {}).get('message_id')
-    return N(status_code=200,text='',content=b'{}',
-             json=lambda:{'ok':True,'result':{'message_id':mid,'photo':[{'file_id':'new-photo'}]}})
+    req=kw.get('data') or kw.get('json') or {}
+    result={'message_id':req.get('message_id'),'chat':{'id':req.get('chat_id')}}
+    if url.endswith('/editMessageText'):
+        result['text']=req.get('text')
+    else:
+        result['photo']=[{'file_id':'new-photo'}]
+        result['caption']=json.loads(req['media'])['caption'] if 'media' in req else req.get('caption')
+    return N(status_code=200,text='',content=b'{}',json=lambda:{'ok':True,'result':result})
 results.TG_TOKEN='TEST';results.TG_CHAT='TEST'
 with patch.object(cards,'settled_image',return_value=closed), \
      patch.object(results.requests,'post',side_effect=post), \
@@ -71,7 +76,7 @@ responses=[
     N(status_code=400,text='Bad Request: there is no text in the message to edit'),
     N(status_code=429,text='Too Many Requests',json=lambda:{'parameters':{'retry_after':1}}),
     N(status_code=200,text='',json=lambda:{'ok':True,'result':{
-        'message_id':123,'photo':[{'file_id':'new-photo'}]}})
+        'message_id':123,'chat':{'id':'TEST'},'caption':'@prophunter','photo':[{'file_id':'new-photo'}]}})
 ]
 def retry(url,**kw):
     sent.append(url)
