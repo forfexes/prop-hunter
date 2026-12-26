@@ -1,0 +1,23 @@
+name: Prop Hunter Puck Nightly Forward Shadow QA
+on:
+  pull_request:
+    paths:
+      - 'prop_hunter_puck_nightly_forward.py'
+      - 'test_prop_hunter_puck_nightly_forward.py'
+      - 'prop_hunter_puck_nightly_audit.py'
+      - 'test_prop_hunter_puck_nightly_audit.py'
+      - '.github/workflows/prop_hunter_puck_nightly_forward_qa.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_prop_hunter_puck_nightly_audit test_prop_hunter_puck_nightly_forward
