@@ -29,7 +29,8 @@ def _csv(src, zipped=False):
     source = urlopen(src, timeout=40) if src.startswith("https://") else open(src, "rb")
     with source:
         with (gzip.GzipFile(fileobj=source) if zipped else source) as stream:
-            yield from csv.DictReader(TextIOWrapper(stream, encoding="utf-8-sig", newline=""))
+            with TextIOWrapper(stream, encoding="utf-8-sig", newline="") as text:
+                yield from csv.DictReader(text)
 
 
 def _players(rows):
@@ -47,12 +48,14 @@ def _players(rows):
 def _completed(schedules, requested):
     games = {}
     duplicate = set()
+    seen = set()
     for row in schedules:
         game = _txt(row, "game_id")
         if game not in requested:
             continue
-        if game in games:
+        if game in seen:
             duplicate.add(game)
+        seen.add(game)
         game_date = _txt(row, "gameday")
         home, away = _txt(row, "home_team"), _txt(row, "away_team")
         hs, av = _int(row.get("home_score")), _int(row.get("away_score"))
@@ -115,17 +118,25 @@ def propose(requests, schedules, players, snaps, plays):
     ids = _players(players)
     played = set()
     conflicts = set()
+    observed = {}
     for row in snaps:
         game, team = _txt(row, "game_id"), _txt(row, "team")
         gsis = ids.get(_txt(row, "pfr_player_id"))
-        if game not in games or not gsis or team not in games[game][1:3]:
+        if game not in games or not gsis:
             continue
-        stats = [_int(row.get(key)) for key in ("offense_snaps", "defense_snaps", "st_snaps")]
-        if not any(n is not None and n > 0 for n in stats):
+        identity = (game, gsis)
+        # Compare all observations before checking participation. A zero,
+        # incomplete or different-team record cannot silently disappear.
+        stats = tuple(_int(row.get(key)) for key in ("offense_snaps", "defense_snaps", "st_snaps"))
+        evidence = (team, stats)
+        if team not in games[game][1:3]:
+            conflicts.add(identity)
             continue
-        if (game, games[game][1] if team == games[game][2] else games[game][2], gsis) in played:
-            conflicts.add((game, gsis))
-        played.add((game, team, gsis))
+        if identity in observed and observed[identity] != evidence:
+            conflicts.add(identity)
+        observed[identity] = evidence
+        if any(n is not None and n > 0 for n in stats):
+            played.add((game, team, gsis))
     grouped = defaultdict(list)
     for row in plays:
         game = _txt(row, "game_id")
