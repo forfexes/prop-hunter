@@ -25,18 +25,38 @@ def test_keyless_betrivers_relabel():
 
 def test_snapshot_consensus_and_bad_row_filter():
     import prophunter as ph
-    now=datetime.now(timezone.utc).isoformat()
-    kickoff=(datetime.now(timezone.utc)+timedelta(hours=2)).isoformat()
-    started=(datetime.now(timezone.utc)-timedelta(minutes=2)).isoformat()
+    from prop_hunter_combo_prices import mark_direct_snapshot_quote, verified_snapshot_observation
+    clock=datetime.now(timezone.utc)
+    now=clock.isoformat()
+    kickoff=(clock+timedelta(hours=2)).isoformat()
+    started=(clock-timedelta(minutes=2)).isoformat()
+    observed=(clock-timedelta(minutes=5)).isoformat()
     rows=[
-        {"sport":"MLB","league":"MLB","source_event_id":"e1","player_name":"Player X","market":"hits","market_key":"hits","direction":"over","line":.5,"odds_decimal":1.91,"commence_time":kickoff,"created_at":now,"home_team":"Home","away_team":"Away","bookmaker":"book_a","source":"fixture","raw":{}},
-        {"sport":"MLB","league":"MLB","source_event_id":"e1","player_name":"Player X","market":"hits","market_key":"hits","direction":"under","line":.5,"odds_decimal":1.91,"commence_time":kickoff,"created_at":now,"home_team":"Home","away_team":"Away","bookmaker":"book_a","source":"fixture","raw":{}},
-        {"sport":"MLB","league":"MLB","source_event_id":"e1","player_name":"Player X","market":"hits","market_key":"hits","direction":"over","line":.5,"odds_decimal":2.05,"commence_time":kickoff,"created_at":now,"home_team":"Home","away_team":"Away","bookmaker":"book_b","source":"fixture","raw":{}},
-        {"sport":"MLB","league":"MLB","source_event_id":"e1","player_name":"Over 0.5","market":"hits","market_key":"hits","direction":"over","line":.5,"odds_decimal":9.99,"commence_time":kickoff,"created_at":now,"home_team":"Home","away_team":"Away","bookmaker":"bad","source":"fixture","raw":{}},
+        {"sport":"MLB","league":"MLB","source_event_id":"e1","player_name":"Player X","market":"hits","market_key":"hits","direction":"over","line":.5,"odds_decimal":1.91,"commence_time":kickoff,"created_at":now,"home_team":"Home","away_team":"Away","bookmaker":"fanduel","source":"fanduel_direct","raw":{}},
+        {"sport":"MLB","league":"MLB","source_event_id":"e1","player_name":"Player X","market":"hits","market_key":"hits","direction":"under","line":.5,"odds_decimal":1.91,"commence_time":kickoff,"created_at":now,"home_team":"Home","away_team":"Away","bookmaker":"fanduel","source":"fanduel_direct","raw":{}},
+        {"sport":"MLB","league":"MLB","source_event_id":"e1","player_name":"Player X","market":"hits","market_key":"hits","direction":"over","line":.5,"odds_decimal":2.05,"commence_time":kickoff,"created_at":now,"home_team":"Home","away_team":"Away","bookmaker":"draftkings","source":"draftkings_direct","raw":{}},
+        {"sport":"MLB","league":"MLB","source_event_id":"e1","player_name":"Over 0.5","market":"hits","market_key":"hits","direction":"over","line":.5,"odds_decimal":9.99,"commence_time":kickoff,"created_at":now,"home_team":"Home","away_team":"Away","bookmaker":"betrivers","source":"betrivers_direct","raw":{}},
         # This bookmaker price is real-looking, but the match started:
         # it must NEVER be promoted into a fresh pre-match recommendation.
-        {"sport":"MLB","league":"MLB","source_event_id":"e2","player_name":"Started Player","market":"hits","market_key":"hits","direction":"over","line":.5,"odds_decimal":2.40,"commence_time":started,"created_at":now,"home_team":"Home2","away_team":"Away2","bookmaker":"book_c","source":"fixture","raw":{}},
+        {"sport":"MLB","league":"MLB","source_event_id":"e2","player_name":"Started Player","market":"hits","market_key":"hits","direction":"over","line":.5,"odds_decimal":2.40,"commence_time":started,"created_at":now,"home_team":"Home2","away_team":"Away2","bookmaker":"bovada","source":"bovada_direct","raw":{}},
     ]
+    # All prices above are invented test fixtures, not live data. Exercise the
+    # actual direct-observation constructor, including proof for the row whose
+    # game subsequently began. The DB insertion clock is not a receipt.
+    rows=[mark_direct_snapshot_quote(row,observed) for row in rows]
+    check(all(r.get("raw",{}).get("direct_response_receipt_v1") for r in rows),
+          "test fixture did not acquire an exact mock receipt")
+    check(all(verified_snapshot_observation(r,clock,12) for r in rows[:3]),
+          "valid fixture receipt rejected before selection")
+    unproved=dict(rows[2],odds_decimal=5.0,raw={},snapshot_ts=now)
+    old=mark_direct_snapshot_quote(dict(rows[2],odds_decimal=6.0,raw={}),
+                                   (clock-timedelta(hours=13)).isoformat())
+    check(old.get("raw",{}).get("direct_response_receipt_v1"),
+          "stale fixture missing original receipt")
+    check(verified_snapshot_observation(unproved,clock,12) is None
+          and verified_snapshot_observation(old,clock,12) is None,
+          "unproved/stale fixture accepted")
+    rows.extend([unproved,old])
     class R:
         def __init__(self,data): self.data=data
     class Q:
@@ -56,7 +76,8 @@ def test_snapshot_consensus_and_bad_row_filter():
     # client. Mock THAT exact read boundary, not the obsolete ph._sb_read
     # (which silently returned no rows and invalidated this entire test).
     import prop_hunter_shared_utils as shared
-    with patch.object(shared, "snapshot_supabase_client", return_value=SB()):
+    with patch.object(shared, "snapshot_supabase_client", return_value=SB()), \
+         patch("requests.adapters.HTTPAdapter.send", side_effect=AssertionError("offline snapshot test: HTTP forbidden")):
         props=ph.fetch_snapshot_props("MLB")
     check(all(p.player!="Over 0.5" for p in props),"bad player row leaked")
     check(all(p.player!="Started Player" for p in props),"pre-match quote from started game leaked")
