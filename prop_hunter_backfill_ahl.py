@@ -279,7 +279,7 @@ def fetch_profile(player_id: str, season: int) -> Any:
 
 
 def existing_player_ids() -> Counter:
-    rows = select_rows("prop_hunter_player_gamelogs", limit=None, filters={"league": LEAGUE}, order_by="id")
+    rows = select_rows("prop_hunter_player_gamelogs", limit=None, filters={"league": LEAGUE}, order_by="id", columns="raw", strict=True)
     counts: Counter = Counter()
     for row in rows:
         raw = row.get("raw") if isinstance(row.get("raw"), dict) else {}
@@ -358,13 +358,14 @@ def _persist_rows(rows):
 
 
 def main() -> None:
+    # Check complete retained identity inventory before contacting the provider.
+    existing = existing_player_ids()
     seasons = resolve_regular_seasons()
     if not seasons:
         log("AHL backfill: no regular seasons resolved")
         return
     current, previous = seasons[0], seasons[1] if len(seasons) > 1 else seasons[0]
     players = current_players(current)
-    existing = existing_player_ids()
     # Any stored row means the player's two-season profile completed in an
     # earlier batch. Players can legitimately have fewer than 30 career games,
     # so using a "<30" threshold would re-download them forever and starve the
