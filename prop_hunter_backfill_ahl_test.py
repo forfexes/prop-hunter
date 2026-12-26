@@ -114,82 +114,141 @@ assert not any("goals" in group[0] for _,group,_ in [call.args for call in upser
 print("AHL NATIVE OBSERVATION TESTS PASSED")
 
 
-# Exact count plus PK order detects malformed, truncated and drifting pages.
+# Exact totals, indexed date/id cursor and scalar JSON player ID projection.
 from types import SimpleNamespace
 from contextlib import ExitStack
 from collections import Counter
 
+PAGE=500
+COLS="id,league,game_date,player_id:raw->player_id"
+
 class InventoryClient:
     def __init__(self, pages):
         self.pages = iter(pages)
-        self.ranges = []
+        self.queries = []
+        self.ops = None
     def table(self, name):
         assert name == "prop_hunter_player_gamelogs"
+        self.ops=[]
         return self
-    def select(self, columns, count):
-        assert columns == "id,raw" and count == "exact"
+    def select(self, columns, count=None):
+        assert (columns,count) in (("id","exact"),("id",None),(COLS,None))
+        self.ops.append(("select",columns,count))
         return self
     def eq(self, column, value):
         assert (column,value) == ("league","AHL")
+        self.ops.append(("eq",column,value))
         return self
-    def order(self, column):
-        assert column == "id"
+    @property
+    def not_(self):
+        self.ops.append(("not",))
         return self
-    def range(self, start, end):
-        self.ranges.append((start,end))
+    def is_(self, column, value):
+        assert (column,value)==("game_date","null")
+        self.ops.append(("is",column,value))
+        return self
+    def order(self, column, desc=False):
+        assert (column,desc) in (("game_date",True),("id",True))
+        self.ops.append(("order",column,desc))
+        return self
+    def limit(self, limit):
+        assert limit in (1,PAGE)
+        self.ops.append(("limit",limit))
+        return self
+    def lte(self, column, value):
+        assert column=="game_date"
+        self.ops.append(("lte",column,value))
+        return self
+    def or_(self, predicate):
+        self.ops.append(("or",predicate))
         return self
     def execute(self):
-        response = next(self.pages)
+        self.queries.append(list(self.ops))
+        response=next(self.pages)
         if isinstance(response,Exception):
             raise response
         return response
 
-def page(rows,count):
+def page(rows,count=None):
     return SimpleNamespace(data=rows,count=count)
 
+def exact_count(n):
+    return page([{"id":1}] if n else [],n)
+
+def inventory_pages(rows):
+    return [exact_count(len(rows)),page([]),
+            *[page(rows[i:i+PAGE]) for i in range(0,len(rows),PAGE)],
+            page([]),exact_count(len(rows))]
+
 def valid_inventory(pages):
-    client = InventoryClient(pages)
+    client=InventoryClient(pages)
     with patch.object(collector,"table_supabase_client",return_value=client), \
          patch.object(collector,"_check_quota"), patch.object(collector,"_reserve_read"), \
          patch.object(collector,"_measure_read"):
-        result = collector.existing_player_ids()
-    return result, client.ranges
+        result=collector.existing_player_ids()
+    return result,client.queries
 
-sample = [{"id":i,"raw":{"player_id":str(i%17+1)}} for i in range(1,2002)]
-result, ranges = valid_inventory([page(sample[:1000],2001), page(sample[1000:2000],2001),page(sample[2000:],2001)])
-assert result == Counter(row["raw"]["player_id"] for row in sample)
-assert ranges == [(0,999),(1000,1999),(2000,2999)]
-assert valid_inventory([page([],0)]) == (Counter(),[(0,999)])
-assert valid_inventory([page(sample[:1000],1000)])[1] == [(0,999)]
-result, _ = valid_inventory([page([{"id":1,"raw":{"player_id":1234}},{"id":2,"raw":{}},{"id":3,"raw":None}],3)])
-assert result == {"1234":1}
+sample=[{"id":i,"league":"AHL","game_date":"2026-12-20" if i>1000 else "2026-12-19",
+         "player_id":str(i%17+1)} for i in range(2001,0,-1)]
+result,queries=valid_inventory(inventory_pages(sample))
+assert result==Counter(row["player_id"] for row in sample)
+assert len(queries)==9 # 2 exact counts + undated probe + 5 pages + end
+count_query=[("select","id","exact"),("eq","league","AHL"),("limit",1)]
+assert queries[0]==queries[-1]==count_query
+assert queries[1]==[("select","id",None),("eq","league","AHL"),
+                    ("is","game_date","null"),("limit",1)]
+base_query=[("select",COLS,None),("eq","league","AHL"),("not",),
+            ("is","game_date","null"),("order","game_date",True),("order","id",True),("limit",PAGE)]
+assert queries[2]==base_query
+for index in range(3,8):
+    row=sample[min((index-2)*PAGE,len(sample))-1]
+    day,rid=row["game_date"],row["id"]
+    assert queries[index]==base_query+[("lte","game_date",day),
+            ("or",f"game_date.lt.{day},and(game_date.eq.{day},id.lt.{rid})")]
+assert valid_inventory(inventory_pages([]))[0]==Counter()
+assert len(valid_inventory(inventory_pages(sample[:1000]))[1])==6 # exact-page end probe
+json_cells=[dict(sample[0],player_id=1234),dict(sample[1],player_id=None),
+            dict(sample[2],player_id="")]
+assert valid_inventory(inventory_pages(json_cells))[0]=={"1234":1}
 
-# HTTP failures are propagated with no retry, no provider calls/writes.
+# Every malformed, truncated, duplicate, drifting or denied response aborts
+# before *any* provider collection or write. No same-head retry.
 class HTTPFailure(RuntimeError):
     def __init__(self,status):
         super().__init__("HTTP "+str(status))
         self.status_code=status
 
-bad_pages = [
-    [page([],1)], [page(None,0)], [page([],None)], [page([],False)], [page([], -1)],
-    [page([sample[0]],0)], [page([sample[0]],2)],
-    [page([sample[0],sample[0]],2)], [page([sample[1],sample[0]],2)],
-    [page([{"id":False,"raw":{}}],1)], [page([{"id":"1","raw":{}}],1)],
-    [page([{"id":1}],1)], [page([{"id":0,"raw":{}}],1)],
-    [page(sample[:1000],2001),page(sample[1000:2000],2000)],
-    [page(sample[:1000],2001),page(sample[999:1999],2001)],
-    [page(sample[:1000],2001),page([],2001)],
-    [page(sample[:1000],2001),HTTPFailure(402)], [HTTPFailure(429)],
+bad_pages=[
+    [page([],1)], [page(None,0)], [page([],None)], [page([],False)], [page([],-1)],
+    [page([{"id":1}],0)], [exact_count(50001)],
+    [exact_count(1),page([{"id":1}])],  # undated
+    [exact_count(2),page([]),page([sample[0]])],
+    [exact_count(1),page([]),page(sample[:2])],
+    [exact_count(2),page([]),page([sample[0],sample[0]])],
+    [exact_count(2),page([]),page([sample[1],sample[0]])],
+    [exact_count(2),page([]),page([sample[0],dict(sample[1],id=sample[0]["id"],game_date="2026-12-19")])],
+    [exact_count(1),page([]),page([dict(sample[0],id=False)])],
+    [exact_count(1),page([]),page([dict(sample[0],id="1")])],
+    [exact_count(1),page([]),page([dict(sample[0],game_date=None)])],
+    [exact_count(1),page([]),page([dict(sample[0],league="NHL")])],
+    [exact_count(1),page([]),page([{"id":1,"league":"AHL","game_date":"2026-12-20"}])],
+    [exact_count(1),page([]),page([sample[0]]),page([sample[1]])],  # nonempty end
+    [exact_count(1),page([]),page([sample[0]]),page([]),exact_count(2)],  # count drift
+    [exact_count(1000),page([]),page(sample[:500]),page(sample[499:999])], # overlapping cursor
+    [exact_count(1000),page([]),page(sample[:500]),page([])],
+    [exact_count(1000),page([]),page(sample[:500]),HTTPFailure(402)],
+    [HTTPFailure(429)],
 ]
 for pages in bad_pages:
-    client = InventoryClient(pages)
+    client=InventoryClient(pages)
     with ExitStack() as stack:
         stack.enter_context(patch.object(collector,"table_supabase_client",return_value=client))
         stack.enter_context(patch.object(collector,"_check_quota"))
         stack.enter_context(patch.object(collector,"_reserve_read"))
         stack.enter_context(patch.object(collector,"_measure_read"))
-        quota = stack.enter_context(patch.object(collector,"_raise_on_quota"))
-        blocked = [stack.enter_context(patch.object(collector,name)) for name in ("resolve_regular_seasons","current_players","fetch_profile","upsert_rows")]
+        quota=stack.enter_context(patch.object(collector,"_raise_on_quota"))
+        blocked=[stack.enter_context(patch.object(collector,name)) for name in
+                 ("resolve_regular_seasons","current_players","fetch_profile","upsert_rows")]
         try:
             collector.main()
         except RuntimeError:
@@ -197,15 +256,45 @@ for pages in bad_pages:
         else:
             raise AssertionError("invalid inventory accepted")
         assert not any(mock.called for mock in blocked)
-        assert len(client.ranges) == len(pages)
+        assert len(client.queries)==len(pages), (client.queries,len(pages))
         if isinstance(pages[-1],HTTPFailure):
             quota.assert_called_once_with(pages[-1])
-print("AHL EXACT COUNT, PAGINATION AND FAIL-CLOSED INVENTORY TESTS PASSED")
+print("AHL INDEXED COUNT, CURSOR AND FAIL-CLOSED INVENTORY TESTS PASSED")
+
+# Actual SDK URL/JSON decoding, with a deliberately unroutable dummy endpoint.
+# No real HTTP request or key: the entire HTTPX send is replaced.
+import httpx
+from postgrest import SyncPostgrestClient
+wire=[]
+responses=iter(inventory_pages(json_cells))
+def mock_send(self,request,*args,**kwargs):
+    assert request.url.host=="qa.invalid" and request.method=="GET"
+    wire.append(request)
+    value=next(responses)
+    headers={}
+    if value.count is not None:
+        headers["content-range"]=f"0-0/{value.count}" if value.count else "*/0"
+    return httpx.Response(200,json=value.data,headers=headers,request=request)
+with patch("httpx.Client.send",new=mock_send), \
+     patch.object(collector,"table_supabase_client",return_value=SyncPostgrestClient("https://qa.invalid")), \
+     patch.object(collector,"_check_quota"), patch.object(collector,"_reserve_read"), \
+     patch.object(collector,"_measure_read"):
+    assert collector.existing_player_ids()=={"1234":1}
+assert len(wire)==5
+assert wire[0].url.params.get("select")=="id" and "count=exact" in wire[0].headers.get("prefer","")
+assert wire[1].url.params.get("game_date")=="is.null"
+assert wire[2].url.params.get("select")==COLS
+assert wire[2].url.params.get("order")=="game_date.desc,id.desc"
+assert wire[2].url.params.get("game_date")=="not.is.null"
+assert wire[3].url.params.get("or")==f"(game_date.lt.{json_cells[-1]['game_date']},and(game_date.eq.{json_cells[-1]['game_date']},id.lt.{json_cells[-1]['id']}))"
+assert "count=exact" in wire[-1].headers.get("prefer","")
+assert not any("raw" in (req.url.params.get("select") or "").split(",") for req in wire)
+print("AHL REAL SDK PROJECTED JSON AND INDEX QUERY CONTRACT PASSED")
 
 # Exercise the real quota detector's sticky state with the actual entrypoint.
 import prop_hunter_shared_utils as shared
 for status in (402,429):
-    client = InventoryClient([HTTPFailure(status)])
+    client=InventoryClient([HTTPFailure(status)])
     with patch.object(shared,"_SUPABASE_QUOTA_BLOCKED",False), \
          patch.object(collector,"table_supabase_client",return_value=client), \
          patch.object(collector,"_reserve_read"), patch.object(collector,"_measure_read"), \
@@ -213,10 +302,10 @@ for status in (402,429):
         try:
             collector.main()
         except shared.SupabaseQuotaError:
-            assert status == 402 and shared._SUPABASE_QUOTA_BLOCKED
+            assert status==402 and shared._SUPABASE_QUOTA_BLOCKED
         except HTTPFailure as exc:
-            assert status == 429 and exc.status_code == 429 and not shared._SUPABASE_QUOTA_BLOCKED
+            assert status==429 and exc.status_code==429 and not shared._SUPABASE_QUOTA_BLOCKED
         else:
             raise AssertionError("HTTP failure accepted")
-        assert len(client.ranges) == 1 and not resolve.called
+        assert len(client.queries)==1 and not resolve.called
 print("AHL REAL QUOTA GUARD TESTS PASSED")
