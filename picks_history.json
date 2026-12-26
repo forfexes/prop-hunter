@@ -616543,6 +616543,74 @@
           "gamelog_n": 15,
           "venue": "Lumen Field|Seattle"
         }
+      },
+      {
+        "date": "2026-12-26",
+        "player": "Ryan Kalkbrenner",
+        "team": "",
+        "market": "points Under 8.5",
+        "sport": "NBA",
+        "odds": 1.76,
+        "stake": 1.0,
+        "direction": "under",
+        "probability": 0.7462,
+        "dedup_key": "ryan kalkbrenner|points under 8.5|8.5|under",
+        "point": 8.5,
+        "line": 8.5,
+        "game": "Charlotte Hornets @ Atlanta Hawks",
+        "game_id": "782537127",
+        "event_id": "782537127",
+        "commence_time": "2026-12-26T20:30:00+00:00",
+        "bookmaker": "22bet",
+        "source": "22bet_linefeed",
+        "raw": {
+          "game": "Charlotte Hornets @ Atlanta Hawks",
+          "commence_time": "2026-12-26T20:30:00+00:00",
+          "source_event_id": "782537127",
+          "bookmaker": "22bet",
+          "source": "22bet_linefeed"
+        },
+        "result": "pending",
+        "profit": null,
+        "closing_odds": null,
+        "clv_pct": null,
+        "created_at": "2026-12-26T14:30:36.355008+00:00",
+        "features": {
+          "form_window_policy": "current_season",
+          "form_reference_date": "2026-12-26",
+          "form_season_start": "2026-10-20",
+          "form_last_game_date": "2026-12-10",
+          "gamelog_l15_hits": 15,
+          "gamelog_l15_n": 15,
+          "gamelog_l15_line": 8.5,
+          "gamelog_l15_direction": "under",
+          "recent_form": {
+            "version": 1,
+            "line": 8.5,
+            "direction": "under",
+            "l5": {
+              "n": 5,
+              "hits": 5,
+              "avg": 4.0
+            },
+            "l10": {
+              "n": 10,
+              "hits": 10,
+              "avg": 3.9
+            },
+            "l15": {
+              "n": 15,
+              "hits": 15,
+              "avg": 4.3333
+            },
+            "previous": {
+              "n": 10,
+              "hits": 10
+            }
+          },
+          "gamelog_n": 15,
+          "venue": "State Farm Arena|Atlanta"
+        }
       }
     ],
     "kombis": [
@@ -616714,6 +616782,494 @@
         "status": "withdrawn",
         "profit": null,
         "actual_value": null
+      },
+      {
+        "type": "betbuilder",
+        "category": "value",
+        "player": "Donovan Clingan + Deni Avdija",
+        "market": "2-Leg VALUE",
+        "sport": "NBA",
+        "legs": [
+          "Donovan Clingan Points Over 10.5 @1.93",
+          "Deni Avdija Points Over 23.5 @1.67"
+        ],
+        "leg_details": [
+          {
+            "player": "Donovan Clingan",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 10.5",
+            "direction": "over",
+            "point": 10.5,
+            "odds": 1.93,
+            "probability": 0.5956,
+            "bookmaker": "22bet",
+            "game": "Portland Trail Blazers @ Washington Wizards",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-26",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-19",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 10.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 10.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 9.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 10.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 11.3333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Capital One Arena|Washington",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782536316-washington-wizards-portland-trail-blazers",
+              "quote_observed_at": "2026-12-26T14:26:24.078305+00:00"
+            },
+            "event_id": "782536316",
+            "commence_time": "2026-12-26 18:00:00+00:00"
+          },
+          {
+            "player": "Deni Avdija",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 23.5",
+            "direction": "over",
+            "point": 23.5,
+            "odds": 1.67,
+            "probability": 0.6423,
+            "bookmaker": "22bet",
+            "game": "Portland Trail Blazers @ Washington Wizards",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-26",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-17",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 23.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 23.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 23.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 5,
+                  "avg": 23.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 25.0
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Capital One Arena|Washington",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782536316-washington-wizards-portland-trail-blazers",
+              "quote_observed_at": "2026-12-26T14:26:24.078305+00:00"
+            },
+            "event_id": "782536316",
+            "commence_time": "2026-12-26 18:00:00+00:00"
+          }
+        ],
+        "odds": 3.2231,
+        "stake": 0.0,
+        "features": {
+          "odds_observed": true,
+          "price_type": "calculated_from_leg_odds",
+          "bookmaker": "22bet",
+          "builder_odds_estimated_from_legs": true,
+          "combo_scope": "same_game",
+          "formula_indicative_leg_product": 3.2231,
+          "formula_joint_probability": null,
+          "formula_fair_odds": null,
+          "formula_method": "insufficient_probability_or_dependence_data",
+          "formula_scope": "shared_game_correlated",
+          "formula_ev_real_ticket_only": null,
+          "formula_individual_odds_verified": true,
+          "combined_odds_observed": false,
+          "calculated_combined_odds": 3.2231
+        },
+        "game": "Portland Trail Blazers @ Washington Wizards",
+        "commence_time": "2026-12-26 18:00:00+00:00",
+        "event_id": null,
+        "probability": 0.3678,
+        "result": "pending",
+        "created_at": "2026-12-26T14:30:37.656992+00:00",
+        "dedup_key": "4b1cf9bdb6fd6d5ed0c6d99e28f4db815c624f06",
+        "combo_id": "1c7043c2d2caba5d",
+        "edge_pct": 18.5,
+        "ev": 0.1855,
+        "analysis": "VALUE · gemeinsame Prob 36.8% · Korrelation 0.92 · 22bet (48+ Settlements)",
+        "bookmaker": "22bet",
+        "source": null,
+        "builder_profile": null,
+        "builder_odds_estimated_from_legs": true,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": "same_game",
+        "same_player_multistat": false
+      },
+      {
+        "type": "betbuilder",
+        "category": "value",
+        "player": "Dyson Daniels + Onyeka Okongwu",
+        "market": "2-Leg VALUE",
+        "sport": "NBA",
+        "legs": [
+          "Dyson Daniels Points Over 9.5 @1.83",
+          "Onyeka Okongwu Points Over 15.5 @1.98"
+        ],
+        "leg_details": [
+          {
+            "player": "Dyson Daniels",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 9.5",
+            "direction": "over",
+            "point": 9.5,
+            "odds": 1.83,
+            "probability": 0.6173,
+            "bookmaker": "22bet",
+            "game": "Charlotte Hornets @ Atlanta Hawks",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-26",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-17",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 9.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 9.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 11.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 10.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 10.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "State Farm Arena|Atlanta",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782537127-atlanta-hawks-charlotte-hornets",
+              "quote_observed_at": "2026-12-26T14:26:25.396011+00:00"
+            },
+            "event_id": "782537127",
+            "commence_time": "2026-12-26 20:30:00+00:00"
+          },
+          {
+            "player": "Onyeka Okongwu",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 15.5",
+            "direction": "over",
+            "point": 15.5,
+            "odds": 1.98,
+            "probability": 0.5683,
+            "bookmaker": "22bet",
+            "game": "Charlotte Hornets @ Atlanta Hawks",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-26",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-17",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 15.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 15.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 14.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 4,
+                  "avg": 13.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 14.9333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "State Farm Arena|Atlanta",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782537127-atlanta-hawks-charlotte-hornets",
+              "quote_observed_at": "2026-12-26T14:26:25.396011+00:00"
+            },
+            "event_id": "782537127",
+            "commence_time": "2026-12-26 20:30:00+00:00"
+          }
+        ],
+        "odds": 3.6234,
+        "stake": 0.0,
+        "features": {
+          "odds_observed": true,
+          "price_type": "calculated_from_leg_odds",
+          "bookmaker": "22bet",
+          "builder_odds_estimated_from_legs": true,
+          "combo_scope": "same_game",
+          "formula_indicative_leg_product": 3.6234,
+          "formula_joint_probability": null,
+          "formula_fair_odds": null,
+          "formula_method": "insufficient_probability_or_dependence_data",
+          "formula_scope": "shared_game_correlated",
+          "formula_ev_real_ticket_only": null,
+          "formula_individual_odds_verified": true,
+          "combined_odds_observed": false,
+          "calculated_combined_odds": 3.6234
+        },
+        "game": "Charlotte Hornets @ Atlanta Hawks",
+        "commence_time": "2026-12-26 20:30:00+00:00",
+        "event_id": null,
+        "probability": 0.3373,
+        "result": "pending",
+        "created_at": "2026-12-26T14:30:38.722513+00:00",
+        "dedup_key": "2e9ac13950ba1bfe741319872ce9a793ab06b519",
+        "combo_id": "2fd7333b7ada7095",
+        "edge_pct": 22.2,
+        "ev": 0.2221,
+        "analysis": "VALUE · gemeinsame Prob 33.7% · Korrelation 0.92 · 22bet (48+ Settlements)",
+        "bookmaker": "22bet",
+        "source": null,
+        "builder_profile": null,
+        "builder_odds_estimated_from_legs": true,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": "same_game",
+        "same_player_multistat": false
+      },
+      {
+        "type": "betbuilder",
+        "category": "acca_safe",
+        "player": "Dyson Daniels + Donovan Clingan",
+        "market": "2-Leg SAFE ACCA",
+        "sport": "NBA",
+        "legs": [
+          "Dyson Daniels Points Over 9.5 @1.83",
+          "Donovan Clingan Points Over 10.5 @1.93"
+        ],
+        "leg_details": [
+          {
+            "player": "Dyson Daniels",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 9.5",
+            "direction": "over",
+            "point": 9.5,
+            "odds": 1.83,
+            "probability": 0.6173,
+            "bookmaker": "22bet",
+            "game": "Charlotte Hornets @ Atlanta Hawks",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-26",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-17",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 9.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 9.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 11.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 10.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 10.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "State Farm Arena|Atlanta",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782537127-atlanta-hawks-charlotte-hornets",
+              "quote_observed_at": "2026-12-26T14:26:25.396011+00:00"
+            },
+            "event_id": "782537127",
+            "commence_time": "2026-12-26 20:30:00+00:00",
+            "market_family": "points"
+          },
+          {
+            "player": "Donovan Clingan",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 10.5",
+            "direction": "over",
+            "point": 10.5,
+            "odds": 1.93,
+            "probability": 0.5956,
+            "bookmaker": "22bet",
+            "game": "Portland Trail Blazers @ Washington Wizards",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-26",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-19",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 10.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 10.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 9.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 10.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 11.3333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Capital One Arena|Washington",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782536316-washington-wizards-portland-trail-blazers",
+              "quote_observed_at": "2026-12-26T14:26:24.078305+00:00"
+            },
+            "event_id": "782536316",
+            "commence_time": "2026-12-26 18:00:00+00:00",
+            "market_family": "points"
+          }
+        ],
+        "odds": 3.5319,
+        "stake": 0.0,
+        "features": {
+          "odds_observed": false,
+          "price_type": "calculated_from_leg_odds",
+          "bookmaker": "22bet",
+          "builder_profile": "safe",
+          "combo_scope": "cross_game",
+          "leg_count": 2,
+          "acca_odds_estimated_from_legs": true,
+          "builder_odds_estimated_from_legs": true,
+          "formula_indicative_leg_product": 3.5319,
+          "formula_joint_probability": 0.36766388,
+          "formula_fair_odds": 2.7198755559017656,
+          "formula_method": "independence_assumption",
+          "formula_scope": "separate_games_independence_assumed",
+          "formula_ev_real_ticket_only": null,
+          "formula_individual_odds_verified": true,
+          "combined_odds_observed": false,
+          "calculated_combined_odds": 3.5319
+        },
+        "game": "MULTI-GAME",
+        "commence_time": null,
+        "event_id": null,
+        "probability": 0.35663,
+        "result": "pending",
+        "created_at": "2026-12-26T14:30:39.726334+00:00",
+        "dedup_key": "94118b658d896189a48e2028626011ef70ea1ac6",
+        "combo_id": "03f534c04117c6f5",
+        "edge_pct": 26.0,
+        "ev": 0.2596,
+        "analysis": "SAFE ACCA · 2 echte +EV Legs · NBA · 22bet · Cross-Game, konservative Unabhängigkeits-Haircut; finale ACCA-Quote beim Book prüfen",
+        "bookmaker": "22bet",
+        "source": null,
+        "builder_profile": "safe",
+        "builder_odds_estimated_from_legs": true,
+        "acca_odds_estimated_from_legs": true,
+        "combo_scope": "cross_game",
+        "same_player_multistat": false
       }
     ],
     "cards": [
@@ -617012,6 +617568,645 @@
           "combo_scope": null,
           "probability": 0.4172,
           "edge_pct": 30.4,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-26T14:30:40.727981+00:00",
+        "message_id": 3433,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — SINGLE — 26.12.2026\n\n🏀 Ryan Kalkbrenner\n🏟 Charlotte Hornets @ Atlanta Hawks\n\n• points Under 8.5 @1.76 → 1.0u\n📈 Prob 75% · Edge +17.8% · Confidence 90/100\n💡 src:22bet | Form L5 5/5 · L15 avg 4.3, 100% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "pick_keys": [
+          "ryan kalkbrenner|points under 8.5|8.5|under"
+        ],
+        "combo_ids": [],
+        "card_kind": "single",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "single",
+          "player": "Ryan Kalkbrenner",
+          "market": "points Under 8.5",
+          "direction": "under",
+          "point": 8.5,
+          "odds": 1.76,
+          "game": "Charlotte Hornets @ Atlanta Hawks",
+          "source_sport": "NBA",
+          "sport": "NBA",
+          "features": {
+            "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782537127-atlanta-hawks-charlotte-hornets",
+            "odds_observed": true,
+            "price_type": "bookmaker",
+            "bookmaker": "22bet",
+            "source": "22bet_linefeed",
+            "sport": "NBA",
+            "league": "NBA",
+            "source_event_id": "782537127",
+            "commence_time": "2026-12-26T20:30:00+00:00",
+            "home_team": "Atlanta Hawks",
+            "away_team": "Charlotte Hornets",
+            "event_market": false,
+            "confirmed_builder_quotes": [],
+            "consensus_sources": 1,
+            "consensus_books": 1,
+            "paired_book_count": 1,
+            "consensus_fair_method": "paired_books",
+            "opening_line": 8.5,
+            "current_line": 8.5,
+            "opening_odds": 1.76,
+            "current_odds": 1.76,
+            "line_move": 0.0,
+            "price_move_prob": 0.0,
+            "snapshots": 1,
+            "window_minutes": 0.0,
+            "steam": false,
+            "movement_strength": 0.0,
+            "quote_observed_at": "2026-12-26T14:26:25.396011+00:00",
+            "fair_prob": 0.7462,
+            "fair_prob_source": "market_no_vig_consensus",
+            "form_window_policy": "current_season",
+            "form_reference_date": "2026-12-26",
+            "form_season_start": "2026-10-20",
+            "form_games_available": 15,
+            "form_first_game_date": "2026-10-23",
+            "form_last_game_date": "2026-12-10",
+            "form_current_games": 15,
+            "form_prev_season_games": 0,
+            "gamelog_l15_hits": 15,
+            "gamelog_l15_n": 15,
+            "gamelog_l15_empirical_rate": 1.0,
+            "gamelog_l15_line": 8.5,
+            "gamelog_l15_direction": "under",
+            "recent_form": {
+              "version": 1,
+              "line": 8.5,
+              "direction": "under",
+              "l5": {
+                "n": 5,
+                "hits": 5,
+                "avg": 4.0
+              },
+              "l10": {
+                "n": 10,
+                "hits": 10,
+                "avg": 3.9
+              },
+              "l15": {
+                "n": 15,
+                "hits": 15,
+                "avg": 4.3333
+              },
+              "previous": {
+                "n": 10,
+                "hits": 10
+              }
+            },
+            "monte_carlo_prob": 0.98,
+            "monte_carlo_n": 15,
+            "gamelog_model_rate": 0.9605,
+            "gamelog_l15_rate": 1.0,
+            "gamelog_l10_n": 10,
+            "gamelog_l10_hits": 10,
+            "gamelog_l10_rate": 1.0,
+            "gamelog_n": 15,
+            "nba_usage_l5": 12.76,
+            "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+            "nba_usage_l10": 10.9,
+            "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+            "nba_usage_l15": 10.2067,
+            "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+            "venue": "State Farm Arena|Atlanta"
+          },
+          "leg_details": null,
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 1.0,
+          "commence_time": "2026-12-26T20:30:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.7462,
+          "edge_pct": 17.8,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_nba_usage_single_v1": false,
+          "_owner_layered_original_v1": true,
+          "_owner_single_master_20261122": true,
+          "_owner_single_centered_20261125": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-26T14:30:40.728002+00:00",
+        "message_id": 3434,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — BUILDER — 26.12.2026\n\n🏟 Portland Trail Blazers @ Washington Wizards\n• 2-Leg VALUE · Berechnete Gesamtquote @3.22\n  ├ Donovan Clingan Points Over 10.5 @1.93\n  └ Deni Avdija Points Over 23.5 @1.67\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "1c7043c2d2caba5d"
+        ],
+        "card_kind": "betbuilder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "betbuilder",
+          "player": "Donovan Clingan + Deni Avdija",
+          "market": "2-Leg VALUE",
+          "direction": "over",
+          "point": null,
+          "odds": 3.2231,
+          "game": "Portland Trail Blazers @ Washington Wizards",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": true,
+            "price_type": "calculated_from_leg_odds",
+            "bookmaker": "22bet",
+            "builder_odds_estimated_from_legs": true,
+            "combo_scope": "same_game",
+            "formula_indicative_leg_product": 3.2231,
+            "formula_joint_probability": null,
+            "formula_fair_odds": null,
+            "formula_method": "insufficient_probability_or_dependence_data",
+            "formula_scope": "shared_game_correlated",
+            "formula_ev_real_ticket_only": null,
+            "formula_individual_odds_verified": true,
+            "combined_odds_observed": false,
+            "calculated_combined_odds": 3.2231
+          },
+          "leg_details": [
+            {
+              "player": "Donovan Clingan",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 10.5",
+              "direction": "over",
+              "point": 10.5,
+              "odds": 1.93,
+              "probability": 0.5956,
+              "bookmaker": "22bet",
+              "game": "Portland Trail Blazers @ Washington Wizards",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-26",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-19",
+                "gamelog_l15_hits": 9,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 10.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 10.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 9.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 6,
+                    "avg": 10.6
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 9,
+                    "avg": 11.3333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 6
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Capital One Arena|Washington",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782536316-washington-wizards-portland-trail-blazers",
+                "quote_observed_at": "2026-12-26T14:26:24.078305+00:00"
+              },
+              "event_id": "782536316",
+              "commence_time": "2026-12-26 18:00:00+00:00"
+            },
+            {
+              "player": "Deni Avdija",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 23.5",
+              "direction": "over",
+              "point": 23.5,
+              "odds": 1.67,
+              "probability": 0.6423,
+              "bookmaker": "22bet",
+              "game": "Portland Trail Blazers @ Washington Wizards",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-26",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-17",
+                "gamelog_l15_hits": 10,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 23.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 23.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 2,
+                    "avg": 23.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 5,
+                    "avg": 23.6
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 10,
+                    "avg": 25.0
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 8
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Capital One Arena|Washington",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782536316-washington-wizards-portland-trail-blazers",
+                "quote_observed_at": "2026-12-26T14:26:24.078305+00:00"
+              },
+              "event_id": "782536316",
+              "commence_time": "2026-12-26 18:00:00+00:00"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 0.0,
+          "commence_time": "2026-12-26 18:00:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.3678,
+          "edge_pct": 18.5,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-26T14:30:40.728010+00:00",
+        "message_id": 3435,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — BUILDER — 26.12.2026\n\n🏟 Charlotte Hornets @ Atlanta Hawks\n• 2-Leg VALUE · Berechnete Gesamtquote @3.62\n  ├ Dyson Daniels Points Over 9.5 @1.83\n  └ Onyeka Okongwu Points Over 15.5 @1.98\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "2fd7333b7ada7095"
+        ],
+        "card_kind": "betbuilder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "betbuilder",
+          "player": "Dyson Daniels + Onyeka Okongwu",
+          "market": "2-Leg VALUE",
+          "direction": "over",
+          "point": null,
+          "odds": 3.6234,
+          "game": "Charlotte Hornets @ Atlanta Hawks",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": true,
+            "price_type": "calculated_from_leg_odds",
+            "bookmaker": "22bet",
+            "builder_odds_estimated_from_legs": true,
+            "combo_scope": "same_game",
+            "formula_indicative_leg_product": 3.6234,
+            "formula_joint_probability": null,
+            "formula_fair_odds": null,
+            "formula_method": "insufficient_probability_or_dependence_data",
+            "formula_scope": "shared_game_correlated",
+            "formula_ev_real_ticket_only": null,
+            "formula_individual_odds_verified": true,
+            "combined_odds_observed": false,
+            "calculated_combined_odds": 3.6234
+          },
+          "leg_details": [
+            {
+              "player": "Dyson Daniels",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 9.5",
+              "direction": "over",
+              "point": 9.5,
+              "odds": 1.83,
+              "probability": 0.6173,
+              "bookmaker": "22bet",
+              "game": "Charlotte Hornets @ Atlanta Hawks",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-26",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-17",
+                "gamelog_l15_hits": 9,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 9.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 9.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 4,
+                    "avg": 11.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 10.4
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 9,
+                    "avg": 10.4
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 5
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "State Farm Arena|Atlanta",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782537127-atlanta-hawks-charlotte-hornets",
+                "quote_observed_at": "2026-12-26T14:26:25.396011+00:00"
+              },
+              "event_id": "782537127",
+              "commence_time": "2026-12-26 20:30:00+00:00"
+            },
+            {
+              "player": "Onyeka Okongwu",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 15.5",
+              "direction": "over",
+              "point": 15.5,
+              "odds": 1.98,
+              "probability": 0.5683,
+              "bookmaker": "22bet",
+              "game": "Charlotte Hornets @ Atlanta Hawks",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-26",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-17",
+                "gamelog_l15_hits": 9,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 15.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 15.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 2,
+                    "avg": 14.4
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 4,
+                    "avg": 13.7
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 9,
+                    "avg": 14.9333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 7
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "State Farm Arena|Atlanta",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782537127-atlanta-hawks-charlotte-hornets",
+                "quote_observed_at": "2026-12-26T14:26:25.396011+00:00"
+              },
+              "event_id": "782537127",
+              "commence_time": "2026-12-26 20:30:00+00:00"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 0.0,
+          "commence_time": "2026-12-26 20:30:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.3373,
+          "edge_pct": 22.2,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-26T14:30:40.728016+00:00",
+        "message_id": 3436,
+        "chat_id": "-1003861013124",
+        "text": "🌐 PROP HUNTER PRO TIP — CROSS MIX — 26.12.2026\n\n🏟 MULTI-GAME\n• 2-Leg SAFE ACCA · Berechnete Gesamtquote @3.53\n  ├ Dyson Daniels Points Over 9.5 @1.83\n  └ Donovan Clingan Points Over 10.5 @1.93\n🌐 Cross-Game\nEinzelquoten multipliziert · keine Buchmacherquote\n\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "03f534c04117c6f5"
+        ],
+        "card_kind": "betbuilder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "betbuilder",
+          "player": "Dyson Daniels + Donovan Clingan",
+          "market": "2-Leg SAFE ACCA",
+          "direction": "over",
+          "point": null,
+          "odds": 3.5319,
+          "game": "MULTI-GAME",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": false,
+            "price_type": "calculated_from_leg_odds",
+            "bookmaker": "22bet",
+            "builder_profile": "safe",
+            "combo_scope": "cross_game",
+            "leg_count": 2,
+            "acca_odds_estimated_from_legs": true,
+            "builder_odds_estimated_from_legs": true,
+            "formula_indicative_leg_product": 3.5319,
+            "formula_joint_probability": 0.36766388,
+            "formula_fair_odds": 2.7198755559017656,
+            "formula_method": "independence_assumption",
+            "formula_scope": "separate_games_independence_assumed",
+            "formula_ev_real_ticket_only": null,
+            "formula_individual_odds_verified": true,
+            "combined_odds_observed": false,
+            "calculated_combined_odds": 3.5319
+          },
+          "leg_details": [
+            {
+              "player": "Dyson Daniels",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 9.5",
+              "direction": "over",
+              "point": 9.5,
+              "odds": 1.83,
+              "probability": 0.6173,
+              "bookmaker": "22bet",
+              "game": "Charlotte Hornets @ Atlanta Hawks",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-26",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-17",
+                "gamelog_l15_hits": 9,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 9.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 9.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 4,
+                    "avg": 11.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 10.4
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 9,
+                    "avg": 10.4
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 5
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "State Farm Arena|Atlanta",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782537127-atlanta-hawks-charlotte-hornets",
+                "quote_observed_at": "2026-12-26T14:26:25.396011+00:00"
+              },
+              "event_id": "782537127",
+              "commence_time": "2026-12-26 20:30:00+00:00",
+              "market_family": "points"
+            },
+            {
+              "player": "Donovan Clingan",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 10.5",
+              "direction": "over",
+              "point": 10.5,
+              "odds": 1.93,
+              "probability": 0.5956,
+              "bookmaker": "22bet",
+              "game": "Portland Trail Blazers @ Washington Wizards",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-26",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-19",
+                "gamelog_l15_hits": 9,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 10.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 10.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 9.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 6,
+                    "avg": 10.6
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 9,
+                    "avg": 11.3333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 6
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Capital One Arena|Washington",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782536316-washington-wizards-portland-trail-blazers",
+                "quote_observed_at": "2026-12-26T14:26:24.078305+00:00"
+              },
+              "event_id": "782536316",
+              "commence_time": "2026-12-26 18:00:00+00:00",
+              "market_family": "points"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 0.0,
+          "commence_time": null,
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.35663,
+          "edge_pct": 26.0,
           "confidence_score": null,
           "model_confidence": null,
           "picks": [],
