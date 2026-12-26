@@ -91,7 +91,6 @@ def make_session(client):
     if client == "curl_cffi":
         return curl_requests.Session(
             trust_env=False, http_version=CurlHttpVersion.V1_1,
-            accept_encoding="identity",
         )
     raise ValueError(client)
 
@@ -101,7 +100,10 @@ def trial(server, client, expected, count):
     before_conn, before_served = server.counts()
 
     def get_and_validate(session):
-        response = session.get(url, headers=HEADERS, timeout=3, allow_redirects=False)
+        options = {"accept_encoding": "identity"} if client == "curl_cffi" else {}
+        response = session.get(
+            url, headers=HEADERS, timeout=3, allow_redirects=False, **options
+        )
         if response.status_code != 200 or response.content != server.data:
             raise AssertionError(f"{client}: status or exact bytes differ")
         if response.headers.get("content-type") != "application/json":
