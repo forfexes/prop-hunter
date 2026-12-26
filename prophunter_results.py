@@ -1381,9 +1381,94 @@ def _card_pick(card,picks,combos):
     return obj
 
 
+def _legacy_ladder_settled_rungs(image_pick, linked):
+    """Overlay grades only when original, history and verified rungs bind exactly."""
+    import math
+    old = image_pick.get("leg_details") or image_pick.get("picks") or image_pick.get("ladder_legs")
+    archived = linked.get("ladder_legs")
+    settled = linked.get("settlement_legs")
+    if (any(linked.get(k) for k in ("settlement_invalidated", "quote_invalidated", "quality_invalidated"))
+            or not all(isinstance(v, list) for v in (old, archived, settled))
+            or not 2 <= len(old) == len(archived) == len(settled) <= 12):
+        return None
+
+    def key(leg, parent):
+        if not isinstance(leg, dict):
+            return None
+        row = dict(leg)
+        # One-player ladder may inherit its own archived fixture, never another.
+        for field in ("game", "event_id", "game_id", "source_game_id",
+                      "date", "sent_date", "created_at", "commence_time",
+                      "player", "sport"):
+            if not row.get(field) and parent.get(field):
+                row[field] = parent[field]
+        day, event = _result_context(row)
+        parent_day, parent_event = _result_context(parent)
+        if ((parent_day and day != parent_day) or (parent_event and event != parent_event)
+                or any(parent.get(f) and row.get(f) and _norm(parent[f]) != _norm(row[f])
+                       for f in ("player", "game", "sport"))
+                or (_commence_dt(parent) is not None and _commence_dt(row) != _commence_dt(parent))):
+            return None
+        line, odds = _line_of_pick(row), _to_float(row.get("odds"))
+        side = _explicit_combo_side(row)
+        stake = _to_float(row.get("stake"))
+        player = " ".join(str(row.get("player") or "").casefold().split())
+        market = " ".join(str(row.get("market") or "").casefold().split())
+        game = _norm(row.get("game"))
+        sport = _norm(row.get("sport"))
+        start = _commence_dt(row)
+        if (not all((day, event, side, player, market, game, sport, start))
+                or line is None or odds is None or odds <= 1 or stake is None or stake <= 0
+                or not math.isfinite(line) or not math.isfinite(odds) or not math.isfinite(stake)):
+            return None
+        return day, event, game, start, sport, player, market, line, side, odds, stake
+
+    result, seen = [], set()
+    for o, a, s in zip(old, archived, settled):
+        identity = key(o, image_pick)
+        if (identity is None or identity != key(a, linked) or identity != key(s, linked)
+                or identity[:-2] in seen):
+            return None
+        seen.add(identity[:-2])
+        status = str(s.get("result") or "").lower()
+        actual = s.get("actual_value")
+        if status == "void":
+            if actual is not None or s.get("void_reason") not in ("dnp", "did_not_play"):
+                return None
+        elif status in ("win", "won", "loss", "lost", "push"):
+            if isinstance(actual, bool) or not isinstance(actual, (int, float)) or not math.isfinite(actual):
+                return None
+            side, line = identity[8], identity[7]
+            if side not in ("over", "under"):
+                return None
+            expected = ("push" if actual == line else "win"
+                        if (actual > line if side == "over" else actual < line) else "loss")
+            if expected != {"won": "win", "lost": "loss"}.get(status, status):
+                return None
+        else:
+            return None
+        if any(o.get(field) not in (None, "", s.get(field))
+               for field in ("result", "actual_value", "void_reason")
+               if not (field == "result" and o.get(field) == "pending")):
+            return None
+        # Keep archived pick presentation and prices; attach only verified grade.
+        rung = dict(o)
+        for field in ("result", "actual_value", "void_reason"):
+            if field in s:
+                rung[field] = s[field]
+        result.append(rung)
+    profit = round(sum(_profit_for(rung, rung["result"]) for rung in result), 2)
+    expected_parent = "win" if profit > 0 else "loss" if profit < 0 else "push"
+    if (str(linked.get("result") or "").lower() != expected_parent
+            or _to_float(linked.get("profit")) != profit):
+        return None
+    return result
+
+
 def _card_visual_with_history(image_pick: dict, linked: dict) -> dict:
     """Keep the original layout and use the linked, evidence-bearing legs."""
     visual = dict(image_pick)
+    visual.pop("_legacy_ladder_proof_unverified", None)
     for key in ("result", "actual_value", "profit", "leg_details", "ladder_legs", "settlement_decisive_leg"):
         if key in linked:
             visual[key] = linked[key]
@@ -1391,7 +1476,13 @@ def _card_visual_with_history(image_pick: dict, linked: dict) -> dict:
         if not visual.get(key) and linked.get(key):
             visual[key] = linked[key]
     if visual.get("type") == "ladder" and not visual.get("leg_details"):
-        if linked.get("ladder_legs"):
+        if str(linked.get("result") or "").lower() in CLOSED:
+            verified = _legacy_ladder_settled_rungs(image_pick, linked)
+            if verified is None:
+                visual["_legacy_ladder_proof_unverified"] = True
+            else:
+                visual["leg_details"] = verified
+        elif linked.get("ladder_legs"):
             visual["leg_details"] = linked["ladder_legs"]
     return visual
 
@@ -1690,6 +1781,9 @@ def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=No
                           "caption":str(text),"reply_markup":{"inline_keyboard":[]}},
                     timeout=TIMEOUT)
             elif image_pick:
+                if image_pick.get("_legacy_ladder_proof_unverified"):
+                    _EDIT_STATE["reason"] = "legacy_ladder_proof_unverified"
+                    return False
                 import json
                 if media_payload is None:
                     from prop_hunter_image_cards import settled_image
