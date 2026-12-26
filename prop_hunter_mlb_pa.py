@@ -6,12 +6,49 @@ import re
 PA_STATS = frozenset(("hits", "home_runs", "total_bases", "rbi", "doubles", "triples",
                       "singles", "strikeouts_batter", "walks_batter", "hits_runs_rbis"))
 
+def _market_name(value):
+    if not isinstance(value, str):
+        return ""
+    return re.sub(r"[\s_-]+", " ", value.lower().strip()).strip()
+
+
 def explicit_batter_strikeouts(market):
     """Only existing full-game batter-K names; never infer an unqualified K."""
-    if not isinstance(market, str):
-        return False
-    name = re.sub(r"[\s_-]+", " ", market.lower().strip()).strip()
-    return name in {"batter strikeouts", "strikeouts batter"}
+    return _market_name(market) in {"batter strikeouts", "strikeouts batter"}
+
+
+def batter_k_scope(pick):
+    """Resolve only batter K: 'batter', 'blocked' or None (unchanged market).
+
+    The producer and reporter preserve original source_market ahead of the
+    display label. Exact source evidence may explain a generic display, but
+    an ambiguous/contradictory label must not consume a pitching fetch or
+    authorize settlement. Never accept a non-exact full-game batter market.
+    """
+    labels = [(key, _market_name(pick.get(key))) for key in
+              ("source_market", "market", "prop_type", "selection")]
+    labels = [(key, label) for key, label in labels if label]
+    mentions = any(re.search(r"\bbatter\b", label)
+                   and re.search(r"\b(?:strikeouts?|ks?)\b", label)
+                   for _, label in labels)
+    if not mentions:
+        return None
+    if not labels or not explicit_batter_strikeouts(labels[0][1]):
+        return "blocked"
+    for _, label in labels[1:]:
+        # Display text may add a player/team name or line to the exact
+        # source market. Only explicit conflicting market/scope evidence
+        # blocks; ordinary descriptive text cannot change the source.
+        if re.search(r"\bpitcher\b", label):
+            return "blocked"
+        if re.search(r"\b(?:innings?|periods?|season|first|last|1st|2nd|3rd|[4-9]th)\b", label):
+            return "blocked"
+        other_stat = re.search(r"\b(?:hits|walks|runs|rbi|rbis|bases)\b", label)
+        k_stat = re.search(r"\b(?:strikeouts?|ks?)\b", label)
+        if (other_stat and ((re.search(r"\bbatter\b", label) and not k_stat)
+                            or (k_stat and re.search(r"[+/&]|\band\b|\bplus\b", label)))):
+            return "blocked"
+    return "batter"
 
 
 def count(value):
