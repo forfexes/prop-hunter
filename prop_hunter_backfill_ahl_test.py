@@ -119,7 +119,7 @@ with patch.object(collector,"select_rows",return_value=sample_existing) as selec
     ids = collector.existing_player_ids()
 assert ids == {"1234":2,"5678":1}
 select.assert_called_once_with("prop_hunter_player_gamelogs",limit=None,filters={"league":"AHL"},order_by="id",columns="raw",strict=True)
-# Any incomplete database inventory aborts before provider calls or writes.
+# A raised database read error aborts before provider calls or writes.
 with patch.object(collector,"select_rows",side_effect=RuntimeError("incomplete read")), \
      patch.object(collector,"resolve_regular_seasons") as seasons_call, \
      patch.object(collector,"current_players") as players_call, \
