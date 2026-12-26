@@ -1436,13 +1436,13 @@ def _legacy_ladder_settled_rungs(image_pick, linked):
                 for field in ("event_id", "game_id", "source_game_id", "source_event_id"):
                     if data.get(field) is not None:
                         events.add(clean(data[field]))
-                for field in ("event_source", "fixture_source", "event_provider", "source_event_provider", "fixture_provider", "source_namespace", "provider", "source"):
+                for field in ("event_source", "fixture_source", "event_provider", "source_event_provider", "fixture_provider", "fixture_namespace", "event_namespace"):
                     if data.get(field) is not None:
                         event_sources.add(clean(data[field]).lower())
         except ValueError:
             return None
         if (not athlete or any(len(values) != 1 for values in athlete.values())
-                or len(events) != 1 or len(event_sources) > 1):
+                or len(events) != 1 or len(event_sources) != 1):
             return None
         # At least one athlete ID must have been independently persisted
         # on this leg; don't synthesize leg identity from the parent name/ID.
@@ -1551,14 +1551,14 @@ def _card_visual_with_history(image_pick: dict, linked: dict) -> dict:
     for key in ("commence_time", "game_date", "date"):
         if not visual.get(key) and linked.get(key):
             visual[key] = linked[key]
-    if visual.get("type") == "ladder" and not visual.get("leg_details"):
-        if str(linked.get("result") or "").lower() in CLOSED:
+    if visual.get("type") == "ladder":
+        if str(linked.get("result") or "").lower() in CLOSED and not linked.get("leg_details"):
             verified = _legacy_ladder_settled_rungs(image_pick, linked)
             if verified is None:
                 visual["_legacy_ladder_proof_unverified"] = True
             else:
                 visual["leg_details"] = verified
-        elif linked.get("ladder_legs"):
+        elif not visual.get("leg_details") and linked.get("ladder_legs"):
             visual["leg_details"] = linked["ladder_legs"]
     return visual
 
