@@ -122,3 +122,26 @@ def test_nba_photo_diagnostic_omits_non_public_fields(capsys):
     line,=capsys.readouterr().out.splitlines()
     assert json.loads(line.split(" ",1)[1]) == {"reason":"missing","leg_slot":3}
     assert "SECRET" not in line
+
+def test_nba_lookup_unavailable_distinct_from_empty_search(capsys):
+    import json
+    for response, reason in ((None,"search_unavailable"), ({"items":[]},"no_unique_player_identity")):
+        cards._CACHE.clear()
+        with patch.object(cards,"_get_json",return_value=response) as search, \
+             patch.object(cards,"_get_image",side_effect=AssertionError("Unexpected image fetch")):
+            assert cards.player_photo("Alex Smith",cards.LEAGUES["nba"]) is None
+            assert search.call_count == 1
+        line,=capsys.readouterr().out.splitlines()
+        assert json.loads(line.split(" ",1)[1]) == {"player":"Alex Smith","reason":reason}
+        assert not cards._CACHE
+
+
+def test_nba_lookup_fallback_timeout_is_not_empty_search(capsys):
+    import json
+    cards._CACHE.clear()
+    with patch.object(cards,"_get_json",side_effect=[{"items":[]},None]) as search, \
+         patch.object(cards,"_get_image",side_effect=AssertionError("Unexpected image fetch")):
+        assert cards.player_photo("É. Smith",cards.LEAGUES["nba"]) is None
+        assert search.call_count == 2
+    line,=capsys.readouterr().out.splitlines()
+    assert json.loads(line.split(" ",1)[1]) == {"player":"É. Smith","reason":"search_unavailable"}
