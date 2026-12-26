@@ -121,3 +121,36 @@ with patch.dict(c.os.environ,{"PH_EUROLEAGUE_FULL_BACKFILL":"1"}), patch.object(
     assert c.main() == 1
     assert write.call_args.args[1][0]["points"] == 23
 print("EUROLEAGUE STRICT OBSERVATION AND KEEP TEST PASSED")
+
+
+from unittest.mock import Mock
+from datetime import timedelta,timezone
+day=(c.datetime.now(timezone.utc).date()-timedelta(days=1)).isoformat()
+season=c._season_codes()[0]
+gid=season+"_123"
+known=dict(source="euroleague_v2_game_stats",season=season,game_date=day,game_id=gid,source_game_id=gid)
+for retained,blocked in (([known],True),([],False),([dict(known,source="other")],False)):
+    with patch.dict(c.os.environ,{"PH_EUROLEAGUE_FULL_BACKFILL":"0"}), \
+         patch.object(c,"existing_rows",return_value=retained), \
+         patch.object(c,"_all_games",return_value=[]), \
+         patch.object(c,"game_stats") as fetch,patch.object(c,"upsert_rows") as write:
+        if blocked:
+            try: c.main()
+            except RuntimeError as exc: assert "EUROLEAGUE_DISCOVERY_CONTRADICTION" in str(exc)
+            else: raise AssertionError("known fixture silently lost")
+        else: assert c.main()==0
+        fetch.assert_not_called();write.assert_not_called()
+for value in (None,{},{"data":{}},{"data":None}):
+    with patch.object(c,"_get",return_value=value):
+        try: c.season_games(season)
+        except RuntimeError as exc: assert "schedule unavailable" in str(exc)
+        else: raise AssertionError("bad schedule envelope accepted")
+with patch.object(c,"_get",return_value={"data":[]}):
+    assert c.season_games(season)==[]
+with patch.object(c.requests.adapters.HTTPAdapter,"send",side_effect=AssertionError("no network")), \
+     patch.object(c,"_request_json",return_value=(None,429)) as get:
+    try: c.season_games(season)
+    except RuntimeError as exc: assert "HTTP 429" in str(exc)
+    else: raise AssertionError("rate limit hidden")
+    get.assert_called_once()
+print("EUROLEAGUE DISCOVERY CONTRADICTION AND ACCESS STOP TEST PASSED")
