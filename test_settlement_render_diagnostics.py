@@ -40,6 +40,31 @@ class DiagnosticTests(unittest.TestCase):
         row["result_raw"]["source"] = "private\nlog"
         self.assertTrue(ns["_fixture_guard_reason"]({}, row).endswith("source=unknown"))
 
+    def test_actual_producer_labels_and_unknown_or_injected_values(self):
+        ns = scope()
+        # Current production and retained-history producer literals in the repository.
+        producers = (
+            "nba_api", "nba_official_injury_report", "official_nba_final_book",
+            "espn_summary", "espn_cdn_boxscore", "espn_summary_backfill",
+            "espn_final_team_score", "espn_nfl_summary", "nhl_official_api",
+            "nhl_official_boxscore_backfill", "nflreadpy", "nflreadpy_backfill",
+            "mlb_statsapi", "mlb_statsapi_boxscore_backfill",
+            "euroleague_v2_game_stats", "nba_stats_gleague", "espn_gleague_summary",
+            "ahl_hockeytech_profile", "shl_statnet_playerreport",
+            "sihf_game_player_csv", "sihf_game_goalie_csv",
+        )
+        for source in producers:
+            with self.subTest(source=source):
+                reason = ns["_fixture_guard_reason"]({}, {"result_id": "synthetic",
+                    "result_raw": {"source": source, "source_game_id": "synthetic"}})
+                self.assertTrue(reason.startswith("no_game_id_or_result_id gid=False rid=True "))
+                self.assertTrue(reason.endswith("source=" + source))
+        for source in ("unknown_provider", "nhl_api", "mlb_api", "wnba_api", "nflverse",
+                       "hockeytech", "espn_summary\nprivate-data", "espn_summary extra"):
+            with self.subTest(source=source):
+                reason = ns["_fixture_guard_reason"]({}, {"result_raw": {"source": source}})
+                self.assertTrue(reason.endswith("source=unknown"))
+
     def test_malformed_source_and_raw_safe(self):
         ns = scope()
         for raw in (None, [], {"source": [], "raw": "bad"}):
