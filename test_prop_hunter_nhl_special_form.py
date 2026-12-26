@@ -170,6 +170,9 @@ class Tests(unittest.TestCase):
         self.assertIsNone(sanitize(row("power_play_points","Blocked Shots")))
         self.assertIsNone(sanitize(row("Power Play Points 1st period")))
         for entry in (row("blocked_shots","Blocked Shots"),
+                      row("player_blocked_shots","Blocked Shots"),
+                      row("player_blocked_shots_alternate","Blocked Shots"),
+                      row("player_blocked_shots_alternate","player_blocked_shots_alternate"),
                       row("points","Points"),row("blocks","Blocks","NBA")):
             result=sanitize(entry)
             self.assertIsNotNone(result)
