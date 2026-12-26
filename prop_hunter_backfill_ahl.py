@@ -18,7 +18,8 @@ from typing import Any, Dict, Iterable, List
 import requests
 
 from prop_hunter_shared_utils import (
-    log, norm_name, select_rows, to_float, upsert_rows,
+    log, norm_name, to_float, upsert_rows, table_supabase_client,
+    _check_quota, _reserve_read, _measure_read, _raise_on_quota,
 )
 
 BASE = "https://lscluster.hockeytech.com/feed/index.php"
@@ -279,15 +280,47 @@ def fetch_profile(player_id: str, season: int) -> Any:
 
 
 def existing_player_ids() -> Counter:
-    rows = select_rows("prop_hunter_player_gamelogs", limit=None, filters={"league": LEAGUE}, order_by="id", columns="raw", strict=True)
-    counts: Counter = Counter()
-    for row in rows:
-        raw = row.get("raw") if isinstance(row.get("raw"), dict) else {}
-        pid = str(raw.get("player_id") or "").strip()
-        if pid:
-            counts[pid] += 1
-    return counts
+    """Read only identity evidence, with exact count and stable row order.
 
+    Exact counts detect partial/changing page totals, not an atomic snapshot.
+    """
+    table, columns, page_size = "prop_hunter_player_gamelogs", "id,raw", 1000
+    _check_quota()
+    client = table_supabase_client(table)
+    if client is None:
+        raise RuntimeError("AHL inventory: Supabase unavailable")
+    counts: Counter = Counter()
+    start, last_id, total = 0, 0, None
+    while total is None or start < total:
+        _check_quota()
+        try:
+            _reserve_read(table, columns, page_size)
+            response = (client.table(table).select(columns, count="exact")
+                        .eq("league", LEAGUE).order("id").range(start, start + page_size - 1).execute())
+        except Exception as exc:
+            _raise_on_quota(exc)
+            raise
+        batch = response.data
+        if not isinstance(batch, list):
+            raise RuntimeError("AHL inventory: invalid page")
+        _measure_read(table, columns, batch)
+        observed_total = response.count
+        if type(observed_total) is not int or observed_total < 0 or (total is not None and total != observed_total):
+            raise RuntimeError("AHL inventory: missing or changed exact count")
+        total = observed_total
+        if len(batch) != min(page_size, total - start):
+            raise RuntimeError("AHL inventory: incomplete or oversized page")
+        for row in batch:
+            if (not isinstance(row, dict) or type(row.get("id")) is not int
+                    or not last_id < row["id"] <= 9223372036854775807 or "raw" not in row):
+                raise RuntimeError("AHL inventory: invalid or non-monotonic row identity")
+            last_id = row["id"]
+            raw = row["raw"] if isinstance(row["raw"], dict) else {}
+            pid = str(raw.get("player_id") or "").strip()
+            if pid:
+                counts[pid] += 1
+        start += len(batch)
+    return counts
 
 def profile_to_rows(profile: Any, player: Dict[str, Any], season: int) -> List[Dict[str, Any]]:
     pid = _native_id(player.get("_player_id"))
