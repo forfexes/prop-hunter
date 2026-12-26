@@ -24,8 +24,11 @@ def apply_retention(days: int = DAYS, batch_size: int = 500, max_batches: int = 
     batch_size = max(1, min(1000, int(batch_size)))
     total = 0
     for _ in range(max(1, int(max_batches))):
-        # Bound each transaction. The former all-at-once DELETE timed out.
-        rows = sb.table(TABLE).select("snapshot_id").lt("created_at", cutoff).limit(batch_size).execute().data or []
+        # Oldest first uses the existing created_at index (backward scan).
+        # An unordered LIMIT can plan a sequential scan of a large stale backlog.
+        # Keep all existing batch/cutoff bounds and fail closed on read errors.
+        rows = (sb.table(TABLE).select("snapshot_id").lt("created_at", cutoff)
+                .order("created_at", desc=False).limit(batch_size).execute().data or [])
         ids = [row["snapshot_id"] for row in rows]
         if not ids:
             log(f"snapshot retention complete requested={total} cutoff={cutoff}")
