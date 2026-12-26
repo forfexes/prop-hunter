@@ -53,21 +53,22 @@ def _league_ok(sport: str, row: Dict[str, Any]) -> bool:
     if sport == "NCAAF": return any(x in text for x in ("ncaa","college","ncaaf"))
     return True
 
+_SOURCE_DENIED = False
+_DENIAL_STATUSES = frozenset({401, 402, 403, 406, 429})
 def _get_json(url: str) -> Any:
+    global _SOURCE_DENIED
+    if _SOURCE_DENIED:return None
     try:
         r=requests.get(url, headers={"Accept":"application/json,text/plain,*/*","User-Agent":"Mozilla/5.0 PROP-HUNTER"}, timeout=TIMEOUT)
-        if r.status_code == 200:
+        if r.status_code in _DENIAL_STATUSES:
+            _SOURCE_DENIED = True
+        elif r.status_code == 200:
             return r.json()
-        if r.status_code not in (403,406,429):
-            return None
-    except Exception:
-        pass
-    try:
-        from curl_cffi import requests as creq
-        r=creq.get(url, headers={"Accept":"application/json,text/plain,*/*","User-Agent":"Mozilla/5.0"}, impersonate="chrome", timeout=TIMEOUT)
-        return r.json() if r.status_code == 200 else None
-    except Exception:
-        return None
+    except Exception as exc:
+        if getattr(getattr(exc, "response", None), "status_code", 0) in _DENIAL_STATUSES:
+            _SOURCE_DENIED = True
+    # No response, denied response, or invalid payload: do not retry with a different fingerprint.
+    return None
 
 def _list_events(host: str, sport_id: int) -> List[Dict[str, Any]]:
     variants = (

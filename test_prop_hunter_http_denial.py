@@ -101,4 +101,163 @@ class GuardTests(unittest.TestCase):
                 self.assertEqual(self.req.get.call_count, 0 if first else 1)
                 self.curl.requests.get.assert_not_called()
 
+    def _legacy_direct_entrypoints(self):
+        from typing import Any
+        import time
+        from urllib.parse import urlsplit
+        for path, name, cache_key in (
+            ("prop_hunter_kambi.py", "_get", "_CACHE"),
+            ("prop_hunter_1xbet.py", "_get_json", None),
+            ("prop_hunter_keyless_books.py", "_get", "CACHE"),
+        ):
+            ns = {"requests": self.req, "Any": Any, "time": time, "TTL": 900,
+                  "TIMEOUT": 4, "HEADERS": {"Accept": "application/json"},
+                  "_SOURCE_DENIED": False, "_DENIED_HOSTS": set(),
+                  "_DENIAL_STATUSES": frozenset(DENIALS), "urlsplit": urlsplit}
+            if cache_key:
+                ns[cache_key] = {}
+            fn = load_func(path, name, ns)
+            yield path, fn, ns, cache_key
+
+    def test_legacy_direct_denial_has_one_plain_request_no_fingerprint(self):
+        for path, fn, ns, cache in self._legacy_direct_entrypoints():
+            for code in DENIALS + (404, 500):
+                with self.subTest(path=path, code=code):
+                    if cache:
+                        ns[cache].clear()
+                    ns["_SOURCE_DENIED"] = False
+                    ns["_DENIED_HOSTS"].clear()
+                    self.req.get.reset_mock()
+                    self.req.get.side_effect = None
+                    resp = Mock(status_code=code)
+                    self.req.get.return_value = resp
+                    self.assertIsNone(fn("https://example.invalid"))
+                    self.req.get.assert_called_once()
+                    resp.json.assert_not_called()
+                    if cache:
+                        self.assertIsNone(fn("https://example.invalid"))
+                        self.req.get.assert_called_once()
+        self.curl.requests.get.assert_not_called()
+
+    def test_legacy_direct_errors_and_null_json_have_no_second_transport(self):
+        for path, fn, ns, cache in self._legacy_direct_entrypoints():
+            denial = Conn()
+            denial.response = Mock(status_code=403)
+            for error in (Conn(), Timed(), SSL(), Proxy(), denial, ValueError()):
+                with self.subTest(path=path, error=type(error).__name__):
+                    if cache:
+                        ns[cache].clear()
+                    ns["_SOURCE_DENIED"] = False
+                    ns["_DENIED_HOSTS"].clear()
+                    self.req.get.reset_mock()
+                    self.req.get.side_effect = error
+                    self.assertIsNone(fn("https://example.invalid"))
+                    self.req.get.assert_called_once()
+            for json_error in (None, ValueError("invalid JSON")):
+                if cache:
+                    ns[cache].clear()
+                ns["_SOURCE_DENIED"] = False
+                ns["_DENIED_HOSTS"].clear()
+                self.req.get.reset_mock()
+                self.req.get.side_effect = None
+                self.req.get.return_value = Mock(status_code=200)
+                self.req.get.return_value.json.side_effect = json_error
+                self.req.get.return_value.json.return_value = None
+                self.assertIsNone(fn("https://example.invalid"))
+                self.req.get.assert_called_once()
+        self.curl.requests.get.assert_not_called()
+
+    def test_legacy_direct_plain_success_keeps_payload_and_observation(self):
+        for path, fn, ns, cache in self._legacy_direct_entrypoints():
+            with self.subTest(path=path):
+                payload = {"events": [{"id": "fixture"}]}
+                self.req.get.reset_mock()
+                self.req.get.side_effect = None
+                self.req.get.return_value = Mock(status_code=200)
+                self.req.get.return_value.json.return_value = payload
+                url = "https://example.invalid"
+                self.assertIs(fn(url), payload)
+                self.req.get.assert_called_once()
+                if cache:
+                    self.assertIs(fn(url), payload)
+                    self.req.get.assert_called_once()
+                if path == "prop_hunter_keyless_books.py":
+                    from datetime import datetime, timezone
+                    ns.update(datetime=datetime, timezone=timezone)
+                    observed = load_func(path, "_get_observed", ns)
+                    cached_payload, stamp = observed(url)
+                    self.assertIs(cached_payload, payload)
+                    self.assertAlmostEqual(stamp.timestamp(), ns[cache][f"{url}|[]"][0], delta=0.000001)
+                    self.req.get.assert_called_once()
+        self.curl.requests.get.assert_not_called()
+
+    def test_legacy_direct_denials_stay_sticky_across_paths_and_same_source(self):
+        for path, fn, ns, cache in self._legacy_direct_entrypoints():
+            for status in DENIALS:
+                for via_exception in (False, True):
+                    with self.subTest(path=path, status=status, via_exception=via_exception):
+                        ns["_SOURCE_DENIED"] = False
+                        ns["_DENIED_HOSTS"].clear()
+                        if cache:
+                            ns[cache].clear()
+                        self.req.get.reset_mock()
+                        response = Mock(status_code=status)
+                        exc = Conn()
+                        exc.response = response
+                        self.req.get.side_effect = exc if via_exception else None
+                        self.req.get.return_value = response
+                        self.assertIsNone(fn("https://example.invalid/first"))
+                        self.assertIsNone(fn("https://example.invalid/second"))
+                        if path != "prop_hunter_keyless_books.py":
+                            self.assertIsNone(fn("https://other.invalid/variant"))
+                        self.req.get.assert_called_once()
+        self.curl.requests.get.assert_not_called()
+
+    def test_legacy_collectors_do_not_retry_other_paths_after_refusal(self):
+        from typing import Any, Dict, List
+        for path, fn, ns, cache in self._legacy_direct_entrypoints():
+            if path == "prop_hunter_keyless_books.py":
+                continue
+            ns.update(Any=Any, Dict=Dict, List=List, ENABLED=True,
+                      HOSTS=["https://example.invalid", "https://other.invalid"])
+            if path == "prop_hunter_kambi.py":
+                ns.update(SPORT_PATHS={"NBA": ("first", "second")}, BRANDS=["one", "two"],
+                          MAX_BRANDS=2, BUDGET=60, parse_offer=Mock(return_value=[]))
+                collect=load_func(path, "fetch_kambi_props", ns)
+            else:
+                ns.update(SPORT_IDS={"NBA": 3}, MAX_EVENTS=2, parse_game=Mock(return_value=[]))
+                load_func(path, "_list_events", ns)
+                load_func(path, "_game", ns)
+                collect=load_func(path, "fetch_1xbet_props", ns)
+            self.req.get.reset_mock()
+            self.req.get.side_effect = None
+            self.req.get.return_value = Mock(status_code=403)
+            self.assertEqual(collect("NBA"), [])
+            self.req.get.assert_called_once()
+        self.curl.requests.get.assert_not_called()
+
+    def test_legacy_ordinary_missing_does_not_poison_next_request(self):
+        for path, fn, ns, cache in self._legacy_direct_entrypoints():
+            self.req.get.reset_mock()
+            missing = Mock(status_code=404)
+            good = Mock(status_code=200)
+            good.json.return_value = {"events": []}
+            self.req.get.side_effect = [missing, good]
+            self.assertIsNone(fn("https://example.invalid/first"))
+            self.assertEqual(fn("https://example.invalid/second"), {"events": []})
+            self.assertEqual(self.req.get.call_count, 2)
+        self.curl.requests.get.assert_not_called()
+
+    def test_keyless_refusal_does_not_stop_other_independent_host(self):
+        path, fn, ns, cache = list(self._legacy_direct_entrypoints())[-1]
+        bad = Mock(status_code=403)
+        good = Mock(status_code=200)
+        good.json.return_value = {"events": []}
+        self.req.get.side_effect = [bad, good]
+        self.assertIsNone(fn("https://example.invalid/list"))
+        self.assertIsNone(fn("https://example.invalid/details"))
+        self.assertEqual(fn("https://independent.invalid/list"), {"events": []})
+        self.assertEqual(self.req.get.call_count, 2)
+        self.curl.requests.get.assert_not_called()
+
 if __name__ == "__main__": unittest.main()
