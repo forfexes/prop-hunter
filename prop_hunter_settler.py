@@ -96,6 +96,9 @@ MARKET_STAT_MAP = {
 
 
 def detect_stat(market: Any) -> Optional[str]:
+    from prop_hunter_mlb_pa import explicit_batter_strikeouts
+    if explicit_batter_strikeouts(market):
+        return "strikeouts_batter"
     m = norm_market(market)
     if len(re.findall(r"\b(?:over|under)\s+\d", m)) > 1:
         return None
