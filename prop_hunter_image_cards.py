@@ -114,6 +114,7 @@ def player_photo(name: str, league: Optional[Tuple[str, str]]) -> Optional["Imag
     img = None
     endpoint = "https://site.web.api.espn.com/apis/common/v3/search"
     data = _get_json(endpoint, {"query": name, "limit": 12, "type": "player"})
+    search_unavailable = data is None
     # Never choose the first result if multiple distinct athletes have the
     # exact same name in the same league. ESPN identities must be unambiguous.
     def matching_ids(data):
@@ -130,6 +131,7 @@ def player_photo(name: str, league: Optional[Tuple[str, str]]) -> Optional["Imag
         if m:
             initial, surname = m.group(1).lower(), _norm(m.group(2))
             found = _get_json(endpoint, {"query": m.group(2), "limit": 20, "type": "player"})
+            search_unavailable = search_unavailable or found is None
             cands = set()
             for it in (found or {}).get("items") or []:
                 disp = str(it.get("displayName") or "")
@@ -145,13 +147,24 @@ def player_photo(name: str, league: Optional[Tuple[str, str]]) -> Optional["Imag
         # Keep exact normalized name + league matching after the fallback.
         ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
         if ascii_name != name and ascii_name.strip():
-            matches = matching_ids(_get_json(endpoint,
-                {"query": ascii_name, "limit": 12, "type": "player"}))
+            found = _get_json(endpoint, {"query": ascii_name, "limit": 12, "type": "player"})
+            search_unavailable = search_unavailable or found is None
+            matches = matching_ids(found)
     if len(matches) == 1:
         athlete_id = next(iter(matches))
         img = _get_image(f"https://a.espncdn.com/i/headshots/{league[1]}/players/full/{athlete_id}.png")
     if img is not None:
         _CACHE[key] = img
+    elif league[1] == "nba":
+        from prop_hunter_asset_identity import log_nba_photo_failure
+        # No assertion about image rights or any missing provider data;
+        # expose only the existing resolver's observed path, without another request.
+        reason = ("image_unavailable" if len(matches) == 1 else
+                  "ambiguous_player_identity" if len(matches) > 1 else
+                  "search_unavailable" if search_unavailable else
+                  "no_unique_player_identity")
+        log_nba_photo_failure("NBA_PHOTO_LOOKUP_DEFERRED", name, reason=reason,
+                              espn_id=next(iter(matches)) if len(matches) == 1 else None)
     return img
 
 

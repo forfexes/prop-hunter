@@ -102,3 +102,34 @@ def normalized_team(team, league_code):
     if canonical:
         return canonical, "verified_alias"
     return name, "exact_source_name"
+
+def log_nba_photo_failure(event, name, *, reason, slot=None, candidate_id=None,
+                          espn_id=None, fixture_id=None):
+    """Bounded public sports identity only; diagnostic failures never alter gates."""
+    try:
+        import json
+        def safe_name(value):
+            if not isinstance(value, str):
+                return None
+            value = " ".join(value.split())
+            if not value or len(value) > 100:
+                return None
+            if not all(c.isalnum() or c in " .,'’()-–" for c in value):
+                return None
+            return value
+
+        def safe_id(value):
+            if type(value) is int:
+                value = str(value)
+            if (isinstance(value, str) and 0 < len(value) <= 20
+                    and value.isascii() and value.isdecimal() and int(value) > 0):
+                return value
+            return None
+
+        data = dict(player=safe_name(name), reason=reason,
+                    leg_slot=slot, candidate_player_id=safe_id(candidate_id),
+                    espn_athlete_id=safe_id(espn_id), fixture_id=safe_id(fixture_id))
+        print(event + " " + json.dumps({k:v for k,v in data.items() if v is not None},
+                                      ensure_ascii=True, separators=(",", ":")), flush=True)
+    except Exception:
+        pass
