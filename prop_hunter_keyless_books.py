@@ -9,6 +9,7 @@ from __future__ import annotations
 import math, os, re, time
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import urlsplit
 import requests
 from prop_hunter_quote_guard import sanitize_row
 
@@ -33,14 +34,20 @@ def _dec(v):
     if 1.001<x<50:return round(x,4)
     if x>=100:return round(1+x/100,4)
     if x<=-100:return round(1+100/abs(x),4)
+_DENIED_HOSTS: set = set()
+_DENIAL_STATUSES = frozenset({401, 402, 403, 406, 429})
 def _get(url,params=None):
+    host = urlsplit(url).netloc.lower()
+    if host in _DENIED_HOSTS:return None
     key=f"{url}|{sorted((params or {}).items())}"; old=CACHE.get(key)
     if old and time.time()-old[0]<TTL:return old[1]
     data=None
     try:
         r=requests.get(url,params=params or {},headers=HEADERS,timeout=TIMEOUT)
-        if r.status_code==200:data=r.json()
-    except Exception:pass
+        if r.status_code in _DENIAL_STATUSES:_DENIED_HOSTS.add(host)
+        elif r.status_code==200:data=r.json()
+    except Exception as exc:
+        if getattr(getattr(exc, "response", None), "status_code", 0) in _DENIAL_STATUSES:_DENIED_HOSTS.add(host)
     # No response, denied response, or invalid payload: do not retry with a different fingerprint.
     CACHE[key]=(time.time(),data); return data
 def _get_observed(url, params=None):
