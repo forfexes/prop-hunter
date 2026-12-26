@@ -252,10 +252,12 @@ def line_of_pick(pick: Dict[str, Any]) -> Optional[float]:
 def result_for_value(value: Any, line: Optional[float], side: str) -> str:
     if value is None:
         return "no_result"
+    if line is not None and not math.isfinite(line):
+        return "no_result"
     if isinstance(value, bool):
         return "win" if value == (side != "under") else "loss"
     v = to_float(value)
-    if v is None or line is None:
+    if v is None or not math.isfinite(v) or line is None:
         return "no_result"
     if v == line:
         return "push"
