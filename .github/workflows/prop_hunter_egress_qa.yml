@@ -63,7 +63,9 @@ on:
       - 'test_prop_hunter_direct_snapshot_receipts.py'
       - 'test_prop_hunter_nhl_backfill_365.py'
       - 'prop_hunter_results_nhl.py'
+      - 'prop_hunter_quote_guard.py'
       - 'prop_hunter_nhl_stat_preview.py'
+      - 'test_prop_hunter_nhl_special_form.py'
       - 'prop_hunter_backfill_shl.py'
       - 'prop_hunter_backfill_shl_test.py'
       - 'prop_hunter_backfill_euroleague.py'
@@ -132,7 +134,7 @@ jobs:
       - name: NHL historical backfill and shared insert-only offline
         run: |
           python -m py_compile prop_hunter_shared_utils.py prop_hunter_backfill_365.py test_prop_hunter_nhl_backfill_365.py
-          python -m unittest -v test_prop_hunter_nhl_backfill_365 test_prop_hunter_results_nhl_blocks test_prop_hunter_nhl_stat_preview
+          python -m unittest -v test_prop_hunter_nhl_backfill_365 test_prop_hunter_results_nhl_blocks test_prop_hunter_nhl_stat_preview test_prop_hunter_nhl_special_form
       - name: SHL and EuroLeague discovery contradiction offline
         run: |
           python -m pip install pdfplumber
