@@ -128,3 +128,27 @@ assert audit["batch_limit_reached"] is True,audit
 assert text_card["card_design_version"]==0
 assert all(c["card_design_version"]==3 for c in old_photo_cards)
 print("HISTORICAL PHOTO BACKLOG ATTEMPT CAP / NO TEXT TO PHOTO / FAIL CLOSED PASS")
+
+# An exact caption transport is still not a repaint. A migration must not
+# advance the image layout version or report this card as a refreshed photo.
+caption_card=card(8301,3)
+caption_history=[{"date":today,"picks":[],"kombis":[],"cards":[caption_card]}]
+def caption_only(mid,text,chat_id=None,image_pick=None):
+    migrate._EDIT_STATE["unchanged"]=False
+    migrate._EDIT_STATE["reason"]=""
+    migrate._EDIT_STATE["typed_receipt"]={"method":"caption"}
+    return True
+with patch.object(migrate,"TARGET_DATE",today), \
+     patch.object(migrate,"VERSION",11), \
+     patch.object(migrate,"_load_history",return_value=caption_history), \
+     patch.object(migrate,"_save_history") as save, \
+     patch.object(migrate,"_card_visual_text",return_value="Original caption"), \
+     patch.object(migrate,"_card_pick",side_effect=lambda c,p,co:c["image_pick"]), \
+     patch.object(migrate,"_edit_message",side_effect=caption_only):
+    audit=migrate.migrate()
+assert audit["photo_updated"]==0 and audit["failed"]==1,audit
+assert audit["updated_message_ids"]==[],audit
+assert audit["failed_cards"][0]["reason"]=="caption_only_no_photo",audit
+assert caption_card["card_design_version"]==3
+save.assert_not_called()
+print("MIGRATION CAPTION TRANSPORT NEVER MARKS IMAGE PASS")
