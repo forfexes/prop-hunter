@@ -22,15 +22,19 @@ def synthetic_usage(base):
 
 
 def prop(line, odds):
+    # Synthetic model probabilities remain plausible against each distinct price.
+    # This also survives the real runtime probability_sane wrapper installed
+    # when other regression files import prophunter first.
+    probability = {9.5: .57, 14.5: .53, 19.5: .49}[line]
     features = synthetic_usage({
         "gamelog_n": 15, "gamelog_l15_n": 15, "gamelog_l15_hits": 15,
         "gamelog_l15_line": line, "gamelog_l15_direction": "over",
-        "model_prob": .8, "odds_observed": True,
+        "model_prob": probability, "odds_observed": True,
         "bookmaker": "synthetic", "price_type": "bookmaker",
         "quote_observed_at": "2026-12-01T00:00:00Z", "source": "synthetic",
     })
     return SimpleNamespace(player="Fixture Player", market="Points", point=line,
-                           direction="over", odds=odds, probability=.8,
+                           direction="over", odds=odds, probability=probability,
                            sport="NBA", game="Fixture A @ Fixture B",
                            features=features, event_id="synthetic-event")
 
