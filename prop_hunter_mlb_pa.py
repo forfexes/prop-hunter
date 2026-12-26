@@ -41,6 +41,16 @@ def batter_k_scope(pick):
         # blocks; ordinary descriptive text cannot change the source.
         if re.search(r"\bpitcher\b", label):
             return "blocked"
+        if len(re.findall(r"\b(?:over|under)\s+\d", label)) > 1:
+            return "blocked"
+        # Exact competing full-game labels, optionally with a display line.
+        # Do not search arbitrary player/team prose for words like "runs".
+        if re.fullmatch(
+                r"(?:hits?|home runs?|hr|walks?|total bases|runs?|rbis?|"
+                r"singles?|doubles?|triples?|stolen bases?|hits plus runs plus rbis|"
+                r"hits runs rbis)(?:\s+(?:over|under)\s+[0-9]+(?:\.[0-9]+)?)?",
+                label):
+            return "blocked"
         if re.search(r"\b(?:innings?|periods?|season|first|last|1st|2nd|3rd|[4-9]th)\b", label):
             return "blocked"
         other_stat = re.search(r"\b(?:hits|walks|runs|rbi|rbis|bases)\b", label)
