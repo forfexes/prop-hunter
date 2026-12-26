@@ -144,6 +144,13 @@ class BinaryPrefetchRegression(unittest.TestCase):
             row["league"] = "WNBA"
         self.db.full[0].update(points=6, rebounds=2, assists=0, steals=None,
                                blocks=None, triple_double=False)
+        # Actual ESPN retained WNBA shape includes measured MIN and original
+        # category cells. Keep the intended missing-category regression isolated.
+        for row in self.db.full:
+            row["raw"]["stat_map"] = {
+                "MIN": row["minutes"], "PTS": row["points"], "REB": row["rebounds"],
+                "AST": row["assists"], "STL": row["steals"], "BLK": row["blocks"],
+            }
         td = fixture("Triple Double")
         td.sport = "WNBA"
         self.run_binary(td)
