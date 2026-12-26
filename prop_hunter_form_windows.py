@@ -93,6 +93,9 @@ def form_context(rows,league,reference=None):
     ref=reference_date(reference)
     floor=season_floor(league,ref)
     current=select_form_rows(rows,league,ref)
+    if str(league).upper() == 'WNBA':
+        from prop_hunter_basketball_boxscore import wnba_measured_participation
+        current = [row for row in current if wnba_measured_participation(row)]
     return dict(form_window_policy='current_season',form_reference_date=ref.isoformat(),
                 form_season_start=floor.isoformat() if floor else None,
                 form_games_available=len(current),

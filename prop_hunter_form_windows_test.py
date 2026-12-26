@@ -7,7 +7,7 @@ from prop_hunter_form_windows import select_form_rows,form_context,season_floor
 
 current=[dict(normalized_name='fixture',player_name='Fixture',league='NBA',sport='BASKETBALL',season='2026-27',game_id=f'n{i}',game_date=f'2026-10-{27-i:02}',rebounds=x) for i,x in enumerate([3,10,9,6,5,4,8])]
 old=[dict(current[0],game_id=f'o{i}',game_date=f'2026-04-{20-i:02}',rebounds=19) for i in range(8)]
-other=[dict(r,league='WNBA',rebounds=25) for r in current]
+other=[dict(r,league='WNBA',rebounds=25,minutes=27) for r in current]
 future=[dict(current[0],game_date='2026-11-01',rebounds=99)]
 rows=current+old+other+future
 assert select_form_rows(rows,'NBA','2026-10-30')==current

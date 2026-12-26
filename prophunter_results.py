@@ -305,6 +305,23 @@ def _mlb_pa_result_still_proven(row: dict) -> bool:
     return proved != "no_result" and _status_icon(proved) == _status_icon(status)
 
 
+def _wnba_result_participation_proven(row: dict) -> bool:
+    """Do not re-adopt a WNBA outcome from a retained unplayed/unknown box."""
+    from prop_hunter_basketball_boxscore import wnba_measured_participation
+    pick = _result_pick(row) or {}
+    gl = row.get("result_raw") if isinstance(row.get("result_raw"), dict) else {}
+    if not any(str(value or "").upper() == "WNBA" for value in
+               (pick.get("league"), pick.get("sport"), row.get("league"), row.get("sport"),
+                gl.get("league"), gl.get("sport"))):
+        return True
+    status = _result_status(row)
+    if status == "withdrawn" or (status == "void" and _explicit_dnp(row)):
+        return True
+    if str(gl.get("league") or gl.get("sport") or "WNBA").upper() != "WNBA":
+        return False
+    return wnba_measured_participation(gl)
+
+
 def _index_results(rows: Iterable[dict], *, preserve_explicit_dnp=False):
     by_dedup: Dict[Tuple[str, str, str], dict] = {}
     by_signature: Dict[Tuple[Tuple[str, str, Optional[float], str], str, str], dict] = {}
@@ -314,7 +331,8 @@ def _index_results(rows: Iterable[dict], *, preserve_explicit_dnp=False):
             row = dict(row, result="withdrawn", actual_value=None, profit=None)
         if _result_status(row) not in CLOSED | {"withdrawn"}:
             continue
-        if not _td_result_still_proven(row) or not _mlb_pa_result_still_proven(row):
+        if (not _td_result_still_proven(row) or not _mlb_pa_result_still_proven(row)
+                or not _wnba_result_participation_proven(row)):
             continue
         raw = _result_pick(row)
         if not _settlement_ready_time(raw or row):
