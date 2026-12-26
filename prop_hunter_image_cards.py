@@ -152,6 +152,15 @@ def player_photo(name: str, league: Optional[Tuple[str, str]]) -> Optional["Imag
         img = _get_image(f"https://a.espncdn.com/i/headshots/{league[1]}/players/full/{athlete_id}.png")
     if img is not None:
         _CACHE[key] = img
+    elif league[1] == "nba":
+        from prop_hunter_asset_identity import log_nba_photo_failure
+        # No assertion about image rights or any missing provider data;
+        # expose only the existing resolver's observed path, without another request.
+        reason = ("image_unavailable" if len(matches) == 1 else
+                  "ambiguous_player_identity" if len(matches) > 1 else
+                  "no_unique_player_identity")
+        log_nba_photo_failure("NBA_PHOTO_LOOKUP_DEFERRED", name, reason=reason,
+                              espn_id=next(iter(matches)) if len(matches) == 1 else None)
     return img
 
 
