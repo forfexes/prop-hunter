@@ -768,7 +768,30 @@ def _fixture_guard_reason(leg, row):
         evidence = row.get("result_raw")
         gid = str(row.get("game_id") or "")
         if not gid or not row.get("result_id"):
-            return "no_game_id_or_result_id gid=%s rid=%s" % (bool(gid), bool(row.get("result_id")))
+            raw_evidence = evidence if isinstance(evidence, dict) else {}
+            raw = raw_evidence.get("raw") if isinstance(raw_evidence.get("raw"), dict) else {}
+            source = raw_evidence.get("source")
+            # Fixed retained-result producer labels, not arbitrary source text.
+            # The NBA injury-report label also occurs in natural Results #744.
+            known_sources = {
+                "nba_api", "nba_official_injury_report", "official_nba_final_book",
+                "espn_summary", "espn_cdn_boxscore", "espn_summary_backfill",
+                "espn_final_team_score", "espn_nfl_summary",
+                "nhl_official_api", "nhl_official_boxscore_backfill",
+                "nflreadpy", "nflreadpy_backfill",
+                "mlb_statsapi", "mlb_statsapi_boxscore_backfill",
+                "euroleague_v2_game_stats", "nba_stats_gleague", "espn_gleague_summary",
+                "ahl_hockeytech_profile", "shl_statnet_playerreport",
+                "sihf_game_player_csv", "sihf_game_goalie_csv",
+            }
+            source_category = (source if isinstance(source, str) and source in known_sources
+                               else "unknown")
+            return ("no_game_id_or_result_id gid=%s rid=%s raw_game_id=%s "
+                    "raw_source_game_id=%s inner_game_id=%s inner_source_game_id=%s "
+                    "source_game_id=%s source=%s") % (
+                        bool(gid), bool(row.get("result_id")), bool(raw_evidence.get("game_id")),
+                        bool(raw_evidence.get("source_game_id")), bool(raw.get("game_id")),
+                        bool(raw.get("source_game_id")), bool(row.get("source_game_id")), source_category)
         if not isinstance(evidence, dict):
             return "no_result_raw"
         official_id = str(evidence.get("game_id") or evidence.get("source_game_id") or "")
@@ -1809,7 +1832,35 @@ def _edit_card_settlement(card, text, linked, verified_keys, caption_targets=Non
         # Deduct before the call, including negative or ambiguous acknowledgments.
         # Duplicate historical entries cannot exceed the selected scope.
         caption_targets.remove(target)
-    return _edit_message(card.get("message_id"), text, card.get("chat_id"), **kwargs)
+    edited = _edit_message(card.get("message_id"), text, card.get("chat_id"), **kwargs)
+    if edited is False and _EDIT_STATE.get("reason") == "image_render_failed":
+        _log_image_render_failure(card, linked)
+    return edited
+
+
+def _log_image_render_failure(card, linked):
+    """Bounded diagnostic only: original message pointer and opaque ticket reference."""
+    from hashlib import sha256
+
+    raw_message = card.get("message_id")
+    message = str(raw_message) if type(raw_message) is int and 0 < raw_message <= 2147483647 else (
+        raw_message if type(raw_message) is str else "")
+    message = (message if re.fullmatch(r"[1-9][0-9]{0,9}", message)
+               and int(message) <= 2147483647 else "unknown")
+    data = linked if isinstance(linked, dict) else {}
+    identifier = data.get("combo_id") or data.get("dedup_key")
+    ticket_ref = "unknown"
+    if isinstance(identifier, str) and 1 <= len(identifier) <= 512:
+        # Match existing OPEN_COMBO's prefix only for actual hex identifiers.
+        # Other identifiers (including dedup keys) must never be printed.
+        ticket_ref = (identifier[:10].lower() if re.fullmatch(r"[a-fA-F0-9]{10,64}", identifier)
+                      else sha256(identifier.encode("utf-8", errors="surrogatepass")).hexdigest()[:10])
+    result = data.get("result")
+    result = result.lower() if isinstance(result, str) else ""
+    if result not in {"pending", "open", "win", "won", "loss", "lost", "push", "void", "withdrawn", "conflict"}:
+        result = "unknown"
+    print("SETTLEMENT_IMAGE_RENDER_FAILED message_id=%s ticket_ref=%s result=%s" %
+          (message, ticket_ref, result), flush=True)
 
 
 def _record_settlement_transport(card, text, receipt, *, rung_version=None,
