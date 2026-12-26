@@ -209,7 +209,7 @@ def nflreadpy_weekly(seasons=None, players=None) -> List[Dict[str, Any]]:
             **kicking_stats(r),
             # nflverse's documented aggregate only. The modern weekly feed can
             # expose three distinct component counts instead; do not reconstruct.
-            "tackles": td_count(r.get("def_tackles")),
+            "tackles": defensive_tackles(r),
             "raw": {**dict(r), "player_id": pid, "game_id": gid,
                     "game_date": game_date, "normalized_name": norm_name(name),
                     "team": team, "opponent_team": opponent,
@@ -228,6 +228,18 @@ def nflreadpy_weekly(seasons=None, players=None) -> List[Dict[str, Any]]:
     eligible = [row for key,row in unique.items() if key not in conflicts]
     return sorted(eligible, key=lambda row: (row["game_date"], row["game_id"], row["normalized_name"]),
                   reverse=True)[:cap]
+
+def defensive_tackles(row):
+    """Only a documented total; an explicit component cannot exceed that total."""
+    total = td_count(row.get("def_tackles"))
+    if total is None:
+        return None
+    components = (td_count(row.get(key)) for key in (
+        "def_tackles_solo", "def_tackles_with_assist", "def_tackle_assists"))
+    if any(component is not None and component > total for component in components):
+        return None
+    return total
+
 
 def kicking_stats(row):
     """Only a verified kicker row can resolve generic NFL player points."""
