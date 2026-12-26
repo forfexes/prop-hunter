@@ -207,6 +207,9 @@ def nflreadpy_weekly(seasons=None, players=None) -> List[Dict[str, Any]]:
             **td,
             "targets": to_float(r.get("targets")),
             **kicking_stats(r),
+            # nflverse's documented aggregate only. The modern weekly feed can
+            # expose three distinct component counts instead; do not reconstruct.
+            "tackles": td_count(r.get("def_tackles")),
             "raw": {**dict(r), "player_id": pid, "game_id": gid,
                     "game_date": game_date, "normalized_name": norm_name(name),
                     "team": team, "opponent_team": opponent,
