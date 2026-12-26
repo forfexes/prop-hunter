@@ -1,31 +1,33 @@
 {
-  "generated_at": "2026-12-25T22:36:08.847770+00:00",
-  "unresolved": 36,
+  "generated_at": "2026-12-26T12:47:29.356109+00:00",
+  "unresolved": 33,
   "counts": {
-    "awaiting_game_completion": 5,
-    "no_unique_official_game": 28,
+    "no_unique_official_game": 30,
     "awaiting_combo_legs": 3
   },
   "picks": [
     {
-      "pick_id": "6b27d8f9a36e7c98b8c69eea28264a70",
+      "pick_id": "425a318368f75bad11c4d35537f2acc1",
       "source": "prop_hunter_picks",
-      "date": "2026-12-25",
-      "league": "NBA",
-      "player": "Alex Caruso + Anfernee Simons",
-      "market": "2-Leg SAFE ACCA",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "4bd9979165c856186c53060e60656929",
-      "source": "prop_hunter_picks",
-      "date": "2026-12-25",
-      "league": "NBA",
-      "player": "LaMelo Ball",
-      "market": "points Under 23.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "date": "2026-12-26",
+      "league": "NFL",
+      "player": "Matthew Stafford",
+      "market": "passing_yards Over 197.5",
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": "721370597",
+        "quoted_kickoff": "2026-12-26T01:15:00+00:00",
+        "quoted_game": "Los Angeles Rams @ Seattle Seahawks",
+        "loaded_player_rows": 6,
+        "loaded_game_dates": [
+          "2026-11-15",
+          "2026-11-25",
+          "2026-12-03",
+          "2026-12-13",
+          "2026-12-20",
+          "2026-12-25"
+        ]
+      }
     },
     {
       "pick_id": "eacef8febb044137f2d8fe1524c833ec",
@@ -34,8 +36,21 @@
       "league": "NFL",
       "player": "Bo Nix",
       "market": "passing_yards Under 233.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
+      "reason": "no_unique_official_game",
+      "evidence": {
+        "quoted_game_id": "721370596",
+        "quoted_kickoff": "2026-12-25T21:30:00+00:00",
+        "quoted_game": "Buffalo Bills @ Denver Broncos",
+        "loaded_player_rows": 7,
+        "loaded_game_dates": [
+          "2026-11-22",
+          "2026-11-27",
+          "2026-12-06",
+          "2026-12-13",
+          "2026-12-20",
+          "2026-12-25"
+        ]
+      }
     },
     {
       "pick_id": "878f4deaa165f6ea81e4d66ffa2ddc3d",
@@ -787,33 +802,13 @@
           "2026-12-21"
         ]
       }
-    },
-    {
-      "pick_id": "1e4183d0b1748f1696e7604bc3af2d81",
-      "source": "history_leg",
-      "date": "2026-12-25",
-      "league": "NBA",
-      "player": "Alex Caruso",
-      "market": "Points Over 8.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
-    },
-    {
-      "pick_id": "ff37e655043d9d71206b6487810ceb6a",
-      "source": "history_leg",
-      "date": "2026-12-25",
-      "league": "NBA",
-      "player": "Anfernee Simons",
-      "market": "Points Over 6.5",
-      "reason": "awaiting_game_completion",
-      "evidence": null
     }
   ],
   "history_pending_counts": {
-    "kombis": 10,
+    "kombis": 9,
     "picks": 8
   },
-  "history_pending_total": 18,
+  "history_pending_total": 17,
   "history_pending": [
     {
       "group": "kombis",
@@ -929,16 +924,9 @@
     },
     {
       "group": "picks",
-      "date": "2026-12-25",
-      "player": "LaMelo Ball",
-      "market": "points Under 23.5",
-      "id": null
-    },
-    {
-      "group": "kombis",
-      "date": "2026-12-25",
-      "player": "Alex Caruso + Anfernee Simons",
-      "market": "2-Leg SAFE ACCA",
+      "date": "2026-12-26",
+      "player": "Matthew Stafford",
+      "market": "passing_yards Over 197.5",
       "id": null
     }
   ]

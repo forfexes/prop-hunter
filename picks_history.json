@@ -612965,8 +612965,8 @@
           "bookmaker": "22bet",
           "source": "22bet_linefeed"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.85,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-25T21:42:04.919409+00:00",
@@ -613005,7 +613005,10 @@
           },
           "gamelog_n": 15,
           "venue": "Target Center|Minneapolis"
-        }
+        },
+        "actual_value": 21,
+        "settled_at": "2026-12-26T12:46:28.799125+00:00",
+        "settlement_source": "prop_hunter_results"
       }
     ],
     "kombis": [
@@ -614222,7 +614225,11 @@
             "commence_time": "2026-12-25 19:30:00+00:00",
             "market_family": "points",
             "date": "2026-12-25",
-            "created_at": "2026-12-25T15:07:03.657836+00:00"
+            "created_at": "2026-12-25T15:07:03.657836+00:00",
+            "result": "loss",
+            "actual_value": 4,
+            "settlement_official_game_id": "401909098",
+            "settlement_result_id": "9888673cfd38a359b7160a3b9c9a133f"
           }
         ],
         "odds": 3.33,
@@ -614398,7 +614405,11 @@
             "commence_time": "2026-12-25 19:30:00+00:00",
             "market_family": "points",
             "date": "2026-12-25",
-            "created_at": "2026-12-25T15:07:03.657836+00:00"
+            "created_at": "2026-12-25T15:07:03.657836+00:00",
+            "result": "loss",
+            "actual_value": 4,
+            "settlement_official_game_id": "401909098",
+            "settlement_result_id": "9888673cfd38a359b7160a3b9c9a133f"
           }
         ]
       },
@@ -614468,7 +614479,11 @@
             },
             "event_id": "782106055",
             "commence_time": "2026-12-26 01:00:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2026-12-25",
+            "created_at": "2026-12-25T21:42:05.836647+00:00",
+            "result": "loss",
+            "actual_value": 7
           },
           {
             "player": "Anfernee Simons",
@@ -614525,7 +614540,11 @@
             },
             "event_id": "782101802",
             "commence_time": "2026-12-25 22:00:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2026-12-25",
+            "created_at": "2026-12-25T21:42:05.836647+00:00",
+            "result": "win",
+            "actual_value": 9
           }
         ],
         "odds": 3.61,
@@ -614553,7 +614572,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.34361,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-25T21:42:05.836647+00:00",
         "dedup_key": "8cd0e5f3fcaf722c1b0bcb0ba8b0cfe02d676025",
         "combo_id": "ee31fc6a4a59bf1f",
@@ -614567,7 +614586,145 @@
         "acca_odds_estimated_from_legs": true,
         "combo_scope": "cross_game",
         "same_player_multistat": false,
-        "date": "2026-12-25"
+        "date": "2026-12-25",
+        "profit": -0.0,
+        "settlement_decisive_leg": {
+          "player": "Alex Caruso",
+          "market": "Points Over 8.5",
+          "actual_value": 7,
+          "result_id": "6d54d21e7852c2b6eccb77f58be72a88",
+          "official_game_id": "401909100",
+          "fixture": [
+            "2026-12-25",
+            "782106055"
+          ],
+          "side": "over",
+          "line": 8.5
+        },
+        "settlement_legs": [
+          {
+            "player": "Alex Caruso",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 8.5",
+            "direction": "over",
+            "point": 8.5,
+            "odds": 1.9,
+            "probability": 0.6005,
+            "bookmaker": "22bet",
+            "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-26",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 8.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 8.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 12.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 10.8
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 9.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Target Center|Minneapolis",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782106055-minnesota-timberwolves-oklahoma-city-thunder",
+              "quote_observed_at": "2026-12-25T21:35:58.390113+00:00"
+            },
+            "event_id": "782106055",
+            "commence_time": "2026-12-26 01:00:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-25",
+            "created_at": "2026-12-25T21:42:05.836647+00:00",
+            "result": "loss",
+            "actual_value": 7
+          },
+          {
+            "player": "Anfernee Simons",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 6.5",
+            "direction": "over",
+            "point": 6.5,
+            "odds": 1.9,
+            "probability": 0.5899,
+            "bookmaker": "22bet",
+            "game": "Philadelphia 76ers @ Los Angeles Lakers",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-25",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 6.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 6.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 5.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 5,
+                  "avg": 9.2
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 10.2
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "crypto.com Arena|Los Angeles",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782101802-los-angeles-lakers-philadelphia-76ers",
+              "quote_observed_at": "2026-12-25T21:35:56.794876+00:00"
+            },
+            "event_id": "782101802",
+            "commence_time": "2026-12-25 22:00:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-25",
+            "created_at": "2026-12-25T21:42:05.836647+00:00",
+            "result": "win",
+            "actual_value": 9
+          }
+        ]
       }
     ],
     "cards": [
@@ -614691,8 +614848,14 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 25.12.2026\n\n🏈 Bo Nix\n🏟 Buffalo Bills @ Denver Broncos\n\n• passing_yards Under 233.5 @1.83 → 1.0u\n📈 Prob 59% · Edge +4.1% · Confidence 68/100\n💡 src:22bet | Form L5 3/5 · L15(+1 Vorsaison) avg 204.5, 66% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-25T22:33:41.134787+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 25.12.2026\n\n🏈 Bo Nix\n🏟 Buffalo Bills @ Denver Broncos\n\n• passing_yards Under 233.5 @1.83 → 1.0u\n📈 Prob 59% · Edge +4.1% · Confidence 68/100\n💡 src:22bet | Form L5 3/5 · L15(+1 Vorsaison) avg 204.5, 66% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-26T12:46:51.046593+00:00",
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3422",
+          "upload_sha256": "78e6ce115914a7cc02bb2ecabdec3571a9c714dcb831adc8629abeecee385d52"
+        }
       },
       {
         "created_at": "2026-12-25T15:07:03.962806+00:00",
@@ -616074,9 +616237,9 @@
             "venue": "Target Center|Minneapolis"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 21,
+          "profit": 0.85,
           "stake": 1.0,
           "commence_time": "2026-12-26T01:00:00+00:00",
           "game_date": null,
@@ -616095,8 +616258,14 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 25.12.2026\n\n🏀 LaMelo Ball\n🏟 Oklahoma City Thunder @ Minnesota Timberwolves\n\n• points Under 23.5 @1.85 → 1.0u\n📈 Prob 68% · Edge +14.1% · Confidence 83/100\n💡 src:22bet | Form L5 4/5 · L15 avg 18.1, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-25T22:33:53.920015+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 25.12.2026\n\n🏀 LaMelo Ball\n🏟 Oklahoma City Thunder @ Minnesota Timberwolves\n\n   ✅ • points Under 23.5 @1.85 → 1.0u · Ergebnis 21 · +0.85u\n📈 Prob 68% · Edge +14.1% · Confidence 83/100\n💡 src:22bet | Form L5 4/5 · L15 avg 18.1, 86% unter Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.85u\n@prophunter",
+        "settlement_updated_at": "2026-12-26T12:46:59.613654+00:00",
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3429",
+          "upload_sha256": "688d51e1703e0b07ed140ef1dd99ecc03c08f50c89c3f9a3f53997ee74a1a780"
+        }
       },
       {
         "created_at": "2026-12-25T21:42:06.423655+00:00",
@@ -616194,7 +616363,11 @@
               },
               "event_id": "782106055",
               "commence_time": "2026-12-26 01:00:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2026-12-25",
+              "created_at": "2026-12-25T21:42:05.836647+00:00",
+              "result": "loss",
+              "actual_value": 7
             },
             {
               "player": "Anfernee Simons",
@@ -616251,12 +616424,16 @@
               },
               "event_id": "782101802",
               "commence_time": "2026-12-25 22:00:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2026-12-25",
+              "created_at": "2026-12-25T21:42:05.836647+00:00",
+              "result": "win",
+              "actual_value": 9
             }
           ],
-          "result": "pending",
+          "result": "loss",
           "actual_value": null,
-          "profit": null,
+          "profit": -0.0,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
@@ -616268,9 +616445,31 @@
           "confidence_score": null,
           "model_confidence": null,
           "picks": [],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "settlement_decisive_leg": {
+            "player": "Alex Caruso",
+            "market": "Points Over 8.5",
+            "actual_value": 7,
+            "result_id": "6d54d21e7852c2b6eccb77f58be72a88",
+            "official_game_id": "401909100",
+            "fixture": [
+              "2026-12-25",
+              "782106055"
+            ],
+            "side": "over",
+            "line": 8.5
+          }
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3430",
+          "upload_sha256": "c846a5e9fb6a569819360b45853d0b78cd30d04f56910066f7c4e6251ed8a680"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🌐 PROP HUNTER PRO TIP — CROSS MIX — 25.12.2026\n\n🏟 MULTI-GAME\n❌ 2-Leg SAFE ACCA · Berechnete Gesamtquote @3.61 · +0.00u\n  ├ Alex Caruso Points Over 8.5 @1.90\n  └ Anfernee Simons Points Over 6.5 @1.90\n🌐 Cross-Game\nEinzelquoten multipliziert · keine Buchmacherquote\n\n🏁 Auswertung: 0✅ 1❌ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-26T12:47:04.927648+00:00"
       }
     ]
   },
@@ -616493,7 +616692,7 @@
         "commence_time": "2026-12-26 03:30:00+00:00",
         "event_id": null,
         "probability": 0.4172,
-        "result": "pending",
+        "result": "withdrawn",
         "created_at": "2026-12-26T01:07:38.038379+00:00",
         "dedup_key": "9496ae0a06e2db882ddd0f2601556bb235b4dd7f",
         "combo_id": "3512e911db0f5768",
@@ -616506,7 +616705,15 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "quote_original_result": "pending",
+        "quote_original_profit": null,
+        "quote_invalidated": true,
+        "settlement_invalidated": true,
+        "quote_invalidation_reason": "Same-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote",
+        "status": "withdrawn",
+        "profit": null,
+        "actual_value": null
       }
     ],
     "cards": [
@@ -616615,13 +616822,13 @@
             "venue": "Lumen Field|Seattle"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-26 01:15:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-26",
           "team": "",
           "combo_scope": null,
           "probability": 0.5772,
@@ -616632,7 +616839,16 @@
           "_nba_usage_single_v1": false,
           "_verified_nfl_nhl_master_photo_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3431",
+          "upload_sha256": "7ec6bea6b220e02bebff54331feb81cdbf61060fe5d10efd0d4f67eac01edca7"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 26.12.2026\n\n🏈 Matthew Stafford\n🏟 Los Angeles Rams @ Seattle Seahawks\n\n• passing_yards Over 197.5 @1.83 → 1.0u\n📈 Prob 58% · Edge +3.1% · Confidence 67/100\n💡 src:betandyou | Form L5 2/5 · L15(+3 Vorsaison) avg 255.0, 66% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-26T12:46:44.329573+00:00"
       },
       {
         "created_at": "2026-12-26T01:07:38.807592+00:00",
@@ -616785,7 +617001,7 @@
               "commence_time": "2026-12-26 03:30:00+00:00"
             }
           ],
-          "result": null,
+          "result": "withdrawn",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,

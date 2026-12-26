@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T22:36:46.535462+00:00",
+  "updated_at": "2026-12-26T12:47:39.896736+00:00",
   "window_hours": 36,
   "sports": {
     "MLB": {
@@ -16,12 +16,12 @@
       ]
     },
     "NBA": {
-      "rows": 84,
+      "rows": 100,
       "sources": [
         "22bet_linefeed"
       ],
       "market_count": 1,
-      "latest": "2026-12-25T21:35:58.396073+00:00",
+      "latest": "2026-12-26T01:03:30.299822+00:00",
       "missing_core": [
         "rebounds",
         "assists",
@@ -41,12 +41,14 @@
       ]
     },
     "NFL": {
-      "rows": 21,
+      "rows": 47,
       "sources": [
-        "22bet_linefeed"
+        "22bet_linefeed",
+        "betandyou_linefeed",
+        "megapari_linefeed"
       ],
       "market_count": 1,
-      "latest": "2026-12-25T21:37:47.403985+00:00",
+      "latest": "2026-12-26T01:05:09.723056+00:00",
       "missing_core": [
         "touchdown",
         "receiving",
@@ -118,14 +120,6 @@
         "rebounds",
         "assists",
         "threes"
-      ]
-    },
-    {
-      "sport": "NFL",
-      "severity": "medium",
-      "issue": "single_source",
-      "sources": [
-        "22bet_linefeed"
       ]
     },
     {
