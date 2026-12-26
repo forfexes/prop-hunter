@@ -85,8 +85,14 @@ def summary_rows(summary,event,wanted):
                 stats=athlete.get('stats') or []
                 if nk not in wanted or not aid or athlete.get('didNotPlay') is True or not stats or len(labels)!=len(stats):continue
                 names.setdefault(nk,set()).add(aid)
-                if category=='defensive' and (not (team.get('team') or {}).get('abbreviation')
-                        or td_count(stats[labels.index('TOT')]) is None):continue
+                if category=='defensive':
+                    total=td_count(stats[labels.index('TOT')])
+                    if not (team.get('team') or {}).get('abbreviation') or total is None:continue
+                    # A valid observed component cannot exceed its total. Do not
+                    # infer a total, nor assume every source's components sum to it.
+                    parts=(td_count(value) for label,value in zip(labels,stats) if label in ('SOLO','AST'))
+                    if any(part is not None and part>total for part in parts):
+                        conflicts.add(aid);continue
                 row=athletes.setdefault(aid,dict(player_name=name,normalized_name=nk,team=(team.get('team') or {}).get('abbreviation'),raw={'athlete_id':aid,'start_time_utc':event.get('date'),'categories':{}}))
                 if (category=='defensive' or 'tackles' in row) and (row['team']!=(team.get('team') or {}).get('abbreviation') or row['normalized_name']!=nk):
                     conflicts.add(aid);continue
