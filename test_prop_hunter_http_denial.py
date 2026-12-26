@@ -1,5 +1,8 @@
 """Offline exact-entrypoint tests: hard HTTP denials never change transport."""
 import ast
+import atexit
+import io
+import json
 import os
 from pathlib import Path
 import sys
@@ -32,7 +35,10 @@ class GuardTests(unittest.TestCase):
         self.modpatch = patch.dict(sys.modules, {"requests":self.req, "curl_cffi":self.curl, "cloudscraper":self.cloud, "prop_hunter_http":self.ph, "playwright.async_api":None})
         self.modpatch.start()
         self.addCleanup(self.modpatch.stop)
-        exec(compile(Path("prop_hunter_http.py").read_text(encoding="utf-8"),"prop_hunter_http.py","exec"), self.ph.__dict__)
+        # Each test loads an isolated copy; do not leave fake exit handlers.
+        with patch.object(atexit, "register") as register:
+            exec(compile(Path("prop_hunter_http.py").read_text(encoding="utf-8"),"prop_hunter_http.py","exec"), self.ph.__dict__)
+            register.assert_called_once_with(self.ph._emit_transport_summary)
 
     def test_all_denials_return_original(self):
         for code in DENIALS:
@@ -61,6 +67,78 @@ class GuardTests(unittest.TestCase):
         exc.response = Mock(status_code=403)
         self.req.get.side_effect = exc
         self.assertIs(self.ph.get("https://example.invalid"), exc.response)
+        self.curl.requests.get.assert_not_called()
+
+    def test_transport_summary_counts_outcomes_without_parse_claim(self):
+        for code in (200, 204, 403, 429, 404, 500, None):
+            self.req.get.return_value = Mock(status_code=code)
+            self.ph.get("https://example.invalid")
+        counts=self.ph._transport_summary()
+        self.assertEqual(counts["scope"], "shared_http_helper_only")
+        self.assertEqual(counts["parsed_rows"], "unknown")
+        self.assertEqual(counts["transports"]["requests"], {
+            "attempts":7, "http_2xx":2, "http_refused":2, "http_other":2,
+            "unknown_status":1, "exceptions":0, "exceptions_without_response":0})
+        self.assertEqual(counts["transports"]["curl_cffi"]["attempts"],0)
+        self.curl.requests.get.assert_not_called()
+
+    def test_transport_summary_fallback_and_exception_with_refusal(self):
+        error=Conn("private query omitted")
+        self.req.get.side_effect=error
+        self.curl.requests.get.return_value=Mock(status_code=200)
+        self.ph.get("https://example.invalid")
+        self.curl.requests.get.assert_called_once()
+        denial=Conn()
+        denial.response=Mock(status_code=403)
+        self.req.get.side_effect=denial
+        self.assertIs(self.ph.get("https://example.invalid"),denial.response)
+        counts=self.ph._transport_summary()["transports"]
+        self.assertEqual(counts["requests"], {
+            "attempts":2, "http_2xx":0, "http_refused":1, "http_other":0,
+            "unknown_status":0, "exceptions":2, "exceptions_without_response":1})
+        self.assertEqual(counts["curl_cffi"], {
+            "attempts":1, "http_2xx":1, "http_refused":0, "http_other":0,
+            "unknown_status":0, "exceptions":0, "exceptions_without_response":0})
+        self.curl.requests.get.assert_called_once()
+
+    def test_transport_failed_or_unavailable_curl_does_not_invent_attempts(self):
+        original=Timed("original")
+        self.req.get.side_effect=original
+        self.curl.requests.get.side_effect=Conn("curl timeout")
+        with self.assertRaises(Timed) as raised:
+            self.ph.get("https://example.invalid")
+        self.assertIs(raised.exception,original)
+        with patch.dict(sys.modules, {"curl_cffi": None}):
+            with self.assertRaises(Timed) as raised:
+                self.ph.get("https://example.invalid")
+            self.assertIs(raised.exception,original)
+        counts=self.ph._transport_summary()["transports"]
+        self.assertEqual(counts["requests"]["attempts"],2)
+        self.assertEqual(counts["requests"]["exceptions_without_response"],2)
+        self.assertEqual(counts["curl_cffi"]["attempts"],1)
+        self.assertEqual(counts["curl_cffi"]["exceptions_without_response"],1)
+        self.curl.requests.get.assert_called_once()
+
+    def test_transport_exit_summary_contains_no_request_or_response_data(self):
+        with patch("sys.stdout",new_callable=io.StringIO) as output:
+            self.ph._emit_transport_summary()
+        self.assertEqual(output.getvalue(),"")
+        resp=Mock(status_code=200)
+        resp.json.return_value={"private_response":"do-not-log-me"}
+        self.req.get.return_value=resp
+        self.assertEqual(self.ph.get_json("https://private.invalid/path?token=private-token",
+            headers={"Authorization":"private-header"},params={"q":"private-query"}),
+            {"private_response":"do-not-log-me"})
+        with patch("sys.stdout",new_callable=io.StringIO) as output:
+            self.ph._emit_transport_summary()
+        line=output.getvalue()
+        self.assertTrue(line.startswith("PH_HTTP_TRANSPORT_SUMMARY "))
+        payload=json.loads(line.split(" ",1)[1])
+        self.assertEqual(payload,self.ph._transport_summary())
+        for private in ("private.invalid","private-token","private-header","private-query","do-not-log-me"):
+            self.assertNotIn(private,line)
+        self.assertEqual(len(line.splitlines()),1)
+        self.req.get.assert_called_once()
         self.curl.requests.get.assert_not_called()
 
     def test_prizepicks_denial_short_circuits_both_layers(self):
