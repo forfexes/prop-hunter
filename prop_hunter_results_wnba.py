@@ -86,7 +86,10 @@ def _event_team_names(ev):
     return out
 
 def _event_final(ev):
-    typ = (ev.get("status") or {}).get("type") or {}
+    status = ev.get("status") if isinstance(ev, dict) else None
+    typ = status.get("type") if isinstance(status, dict) else None
+    if not isinstance(typ, dict):
+        return False
     if typ.get("completed") is not True or str(typ.get("state") or "post").lower() != "post":
         return False
     name = str(typ.get("name") or "").lower()
@@ -179,7 +182,8 @@ def espn_summary_players(game_id, wanted):
     competition = comps[0]
     native = _native_id(game_id)
     ids = [obj["id"] for obj in (header, competition) if obj.get("id") is not None]
-    if not native or not ids or any(_native_id(value) != native for value in ids) or not _event_final(competition):
+    if (not native or not ids or any(_native_id(value) != native for value in ids)
+            or not _event_final(competition) or ("status" in header and not _event_final(header))):
         return []
     fixture_identity = _ordered_teams(competition)
     if not fixture_identity:
@@ -199,7 +203,7 @@ def espn_summary_players(game_id, wanted):
         return []
     # Count EVERY original identity before filtering DNP or invalid stat lines.
     # A duplicate name cannot become unique merely because one row is ignored.
-    name_ids, id_names = {}, {}
+    name_ids, id_names, dnp_ids = {}, {}, set()
     for tb in teams:
         if not isinstance(tb, dict):
             continue
@@ -212,6 +216,8 @@ def espn_summary_players(game_id, wanted):
                     name_ids.setdefault(name, set()).add(aid)
                     if aid:
                         id_names.setdefault(aid, set()).add(name)
+                        if ath.get("didNotPlay") is True:
+                            dnp_ids.add(aid)
     rows, conflicts = {}, set()
     for tb in teams:
         if not isinstance(tb, dict):
@@ -225,7 +231,9 @@ def espn_summary_players(game_id, wanted):
         if (not team or len(roles) != 1 or norm_name(team) not in fixture_identity[roles[0]]["names"]
                 or (team_info.get("id") is not None and not box_id)
                 or (box_id and fixture_identity[roles[0]]["id"]
-                    and box_id != fixture_identity[roles[0]]["id"])):
+                    and box_id != fixture_identity[roles[0]]["id"])
+                or (box_id and any(role != roles[0] and identity["id"] == box_id
+                                   for role, identity in fixture_identity.items()))):
             continue
         for group in tb.get("statistics") or []:
             labels = group.get("labels") or group.get("keys") or []
@@ -237,7 +245,7 @@ def espn_summary_players(game_id, wanted):
                     continue
                 aid = _native_id(info.get("id"))
                 values = ath.get("stats")
-                if (not aid or name_ids.get(normalized) != {aid} or id_names.get(aid) != {normalized}
+                if (not aid or aid in dnp_ids or name_ids.get(normalized) != {aid} or id_names.get(aid) != {normalized}
                         or not isinstance(labels, list) or not labels or not isinstance(values, list)
                         or len(labels) != len(values)):
                     continue
