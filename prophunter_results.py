@@ -274,11 +274,13 @@ def _td_result_still_proven(row: dict) -> bool:
 
 def _mlb_pa_result_still_proven(row: dict) -> bool:
     """Do not adopt an old MLB outcome without its required PA or pitcher-outs proof."""
-    from prop_hunter_mlb_pa import PA_STATS, count, evidence
+    from prop_hunter_mlb_pa import PA_STATS, count, evidence, batter_k_scope
     from prop_hunter_settler import detect_stat, line_of_pick, result_for_value, side_of_pick, stat_value
     pick = _result_pick(row) or {}
     raw_log = row.get("result_raw") if isinstance(row.get("result_raw"), dict) else {}
     league = str(pick.get("league") or pick.get("sport") or row.get("league") or row.get("sport") or raw_log.get("league") or "").upper()
+    if batter_k_scope(pick) == "blocked":
+        return False
     stat = detect_stat(pick.get("source_market") or pick.get("market") or pick.get("prop_type") or pick.get("selection"))
     if league not in {"MLB", "BASEBALL"} or (stat not in PA_STATS and stat != "pitcher_outs"):
         return True
@@ -398,6 +400,9 @@ def _fixture_compatible(pick: dict, result_row: dict) -> bool:
 
 
 def _match_result(pick: dict, by_dedup: dict, by_signature: dict) -> Optional[dict]:
+    from prop_hunter_mlb_pa import batter_k_scope
+    if batter_k_scope(pick) == "blocked":
+        return None
     d, event = _result_context(pick)
     if not d:
         return None
@@ -432,6 +437,9 @@ def _match_actual_stat(pick: dict, by_signature: dict) -> Optional[dict]:
     the same player/stat/day still provides the official actual_value needed to
     grade every independently observed ladder threshold.
     """
+    from prop_hunter_mlb_pa import batter_k_scope
+    if batter_k_scope(pick) == "blocked":
+        return None
     d, _event = _result_context(pick)
     sig = _signature(pick)
     if not d or not sig[0] or not sig[1]:
