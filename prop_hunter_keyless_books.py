@@ -40,14 +40,8 @@ def _get(url,params=None):
     try:
         r=requests.get(url,params=params or {},headers=HEADERS,timeout=TIMEOUT)
         if r.status_code==200:data=r.json()
-        elif r.status_code not in {403,406,429}:CACHE[key]=(time.time(),None);return None
     except Exception:pass
-    if data is None:
-        try:
-            from curl_cffi import requests as creq
-            r=creq.get(url,params=params or {},headers=HEADERS,impersonate="chrome120",timeout=TIMEOUT)
-            if r.status_code==200:data=r.json()
-        except Exception:pass
+    # No response, denied response, or invalid payload: do not retry with a different fingerprint.
     CACHE[key]=(time.time(),data); return data
 def _get_observed(url, params=None):
     """Bind parsing to the original HTTP response clock, even on an in-process cache hit."""
