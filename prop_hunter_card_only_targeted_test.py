@@ -21,6 +21,8 @@ history = [
 edits = []
 def edit(message_id, text, chat_id=None, image_pick=None):
     edits.append(message_id)
+    migrate._EDIT_STATE["unchanged"]=False
+    migrate._EDIT_STATE["typed_receipt"]={"method":"image"}
     return True
 
 with patch.object(migrate, "TARGET_DATE", today), \
@@ -48,6 +50,7 @@ unchanged_history=[{"date":today,"picks":[],"kombis":[],
                     "cards":[card(7100,9)]}]
 def unchanged_edit(message_id,text,chat_id=None,image_pick=None):
     migrate._EDIT_STATE["unchanged"]=True
+    migrate._EDIT_STATE.pop("typed_receipt",None)
     return True
 with patch.object(migrate,"TARGET_DATE",today), \
      patch.object(migrate,"VERSION",10), \
@@ -61,7 +64,7 @@ with patch.object(migrate,"TARGET_DATE",today), \
 assert report["photo_updated"]==0, report
 assert report["photo_unchanged"]==1, report
 assert report["updated_message_ids"]==[], report
-assert unchanged_history[0]["cards"][0]["card_design_version"]==10
+assert unchanged_history[0]["cards"][0]["card_design_version"]==9
 migrate._EDIT_STATE["unchanged"]=False
 print("MIGRATION ACK-NOOP IS RECORDED AS ALREADY-IDENTICAL, NOT AS EDITED")
 
@@ -75,6 +78,7 @@ calls=[]
 def edited(mid,text,chat_id=None,image_pick=None):
     calls.append((mid,dict(image_pick or {})))
     migrate._EDIT_STATE["unchanged"]=False
+    migrate._EDIT_STATE["typed_receipt"]={"method":"image"}
     return True
 def recover(card,picks,combos):
     return {"type":card["image_pick"]["type"],"probability":.65,
