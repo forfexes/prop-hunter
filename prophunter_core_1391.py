@@ -1687,6 +1687,11 @@ def gather_propcruncher_fallback(sport_filter=None) -> list:
     Fallback wenn Odds API exhausted + kein OddsPapi Key:
     Nutzt ProCruncher Grade S/A als Props-Quelle.
     """
+    if not PLAYWRIGHT:
+        reason = "playwright_unavailable" if str(os.getenv("PH_BROWSER_ENABLED", "0")).lower() in {"1","true","yes","on"} else "browser_disabled"
+        log.info("ProCruncher browser fallback skipped: %s", reason)
+        return []
+    log.info("ProCruncher Fallback aktiviert")
     all_props = []
     sports_map = {
         "baseball_mlb": "MLB", "basketball_nba": "NBA",
@@ -4471,7 +4476,6 @@ def gather(sport_filter=None):
                 log.info("ACTIVE (BALLDONTLIE): props: %d",len(all_props))
                 return all_props
         # ProCruncher Fallback wenn alle echten Preisquellen leer sind
-        log.info("ProCruncher Fallback aktiviert")
         all_props = gather_propcruncher_fallback(sport_filter)
         if all_props:
             if str(os.getenv("PH_STATZ_ENABLED","0")).lower() in {"1","true","yes","on"}:
