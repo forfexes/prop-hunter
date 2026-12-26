@@ -138,6 +138,39 @@ class RetainedWNBA(unittest.TestCase):
         self.assertEqual(p.features["gamelog_l15_n"],15)
         self.assertEqual(p.features["gamelog_l15_hits"],15)
 
+    def test_legacy_direct_ml_wnba_never_calls_nba_sources_or_tracking_db(self):
+        from unittest.mock import Mock
+        source=Path(__file__).with_name("prophunter_core_1391.py").read_text()
+        names={"player_ml_probability","compute_player_features"}
+        nodes=[n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name in names]
+        self.assertEqual({n.name for n in nodes},names)
+        games=[{"pts": 10 if i%2 else 20} for i in range(15)]
+        primary, fallback = Mock(return_value=games), Mock(return_value=games)
+        tracking=Mock(return_value=None)
+        ns=dict(fetch_nba_api_gamelogs=primary,fetch_nba_player_gamelogs=fallback,
+                _get_sb=tracking,log=logging.getLogger("direct-ml"))
+        exec(compile(ast.Module(body=nodes,type_ignores=[]),"actual-direct-ml","exec"),ns)
+        predict=ns["player_ml_probability"]
+        for league in ("WNBA","wnba"," WNBA "):
+            self.assertIsNone(predict("Same Name",league,"Points",12.5))
+        primary.assert_not_called()
+        fallback.assert_not_called()
+        tracking.assert_not_called()
+        # NBA behavior remains reachable: exact existing source then fallback,
+        # with the same model function and mocked tracking client.
+        actual=predict("Same Name","NBA","Points",12.5)
+        self.assertIsNotNone(actual)
+        primary.assert_called_once_with("Same Name")
+        fallback.assert_not_called()
+        tracking.assert_called_once_with()
+        primary.reset_mock()
+        primary.return_value=[]
+        tracking.reset_mock()
+        self.assertEqual(predict("Same Name","NBA","Points",12.5), actual)
+        primary.assert_called_once_with("Same Name")
+        fallback.assert_called_once_with("Same Name")
+        tracking.assert_called_once_with()
+
     def test_feature_values_and_volume_ignore_unknown_slots_without_data_writes(self):
         rows=[game(i) for i in range(16)]
         rows[0]=game(0,minutes=0,raw_minutes=0)
