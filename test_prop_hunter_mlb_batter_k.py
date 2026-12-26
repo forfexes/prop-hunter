@@ -6,6 +6,15 @@ from unittest.mock import patch
 import prop_hunter_mlb_pa as PA
 import prop_hunter_results_mlb as R
 import prop_hunter_settler as S
+import prophunter_results as PR
+
+_HTTP_GUARD = patch('requests.adapters.HTTPAdapter.send', side_effect=AssertionError('offline MLB K test -- HTTP forbidden'))
+
+def setUpModule():
+    _HTTP_GUARD.start()
+
+def tearDownModule():
+    _HTTP_GUARD.stop()
 
 NAME="Test Batter"
 GID="849803"
@@ -40,6 +49,49 @@ class BatterStrikeouts(unittest.TestCase):
             with self.subTest(market=market):
                 self.assertFalse(PA.explicit_batter_strikeouts(market))
                 self.assertNotEqual(S.detect_stat(market),"strikeouts_batter")
+
+    def test_authoritative_source_market_resolves_ordinary_display(self):
+        for display in ("Strikeouts","Total Strikeouts","Batter Strikeouts Over 1.5","TB Batter Strikeouts Over 1.5"):
+            p = dict(pick(display),source_market="batter_strikeouts")
+            with self.subTest(display=display), patch.object(R,"select_pick_rows",return_value=[p]):
+                self.assertEqual(PA.batter_k_scope(p),"batter")
+                self.assertEqual(R.pending_player_groups(),[(NAME,{"hitting"})])
+            row=R.parse_hitting(NAME,split(k=2),"2024")
+            with patch.object(S,"load_picks",return_value=[p]), \
+                 patch.object(S,"_load_relevant_gamelogs",return_value=[row]), \
+                 patch.object(S,"learn_aliases",return_value={}),patch.object(S,"safe_json_write"), \
+                 patch.object(S,"persist_settlements") as write:
+                S.main()
+            self.assertEqual(write.call_args.args[0][0]["stat_key"],"strikeouts_batter")
+
+    def test_explicit_conflicting_or_unsupported_markets_never_fetch_or_grade(self):
+        cases = [
+            ("pitcher_strikeouts","Batter Strikeouts"),
+            ("batter_strikeouts","Pitcher Strikeouts"),
+            ("Strikeouts","Batter Strikeouts"),
+            ("batter_strikeouts","Batter Strikeouts First Inning"),
+            ("batter_strikeouts","Batter Strikeouts + Hits"),
+            ("batter_strikeouts","Batter Hits"),
+            (None,"Batter Strikeouts Over 1.5"),
+            (None,"Batter and Pitcher Strikeouts"),
+        ]
+        for source,display in cases:
+            p=dict(pick(display),source_market=source)
+            with self.subTest(source=source,display=display), \
+                 patch.object(R,"select_pick_rows",return_value=[p]):
+                self.assertEqual(PA.batter_k_scope(p),"blocked")
+                self.assertEqual(R.pending_player_groups(),[])
+            row=R.parse_hitting(NAME,split(k=2),"2024")
+            with patch.object(S,"load_picks",return_value=[p]), \
+                 patch.object(S,"_load_relevant_gamelogs",return_value=[row]), \
+                 patch.object(S,"learn_aliases",return_value={}),patch.object(S,"safe_json_write"), \
+                 patch.object(S,"persist_settlements") as write:
+                S.main()
+            self.assertEqual(write.call_args.args[0],[])
+            rr=dict(pick_raw=p,league="MLB",result_raw=row,game_id=GID,result="win",actual_value=2)
+            self.assertFalse(PR._mlb_pa_result_still_proven(rr))
+            self.assertIsNone(PR._match_result(p,{},{}))
+            self.assertIsNone(PR._match_actual_stat(p,{}))
 
     def test_actual_collector_directs_existing_fetch_to_hitting_only(self):
         with patch.dict(os.environ,{"PH_MLB_RESULTS_LOOKBACK_DAYS":"0","MLB_SEASON":"2024"}), \
