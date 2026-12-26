@@ -53,6 +53,7 @@ MAP={
  'passing':{'YDS':'passing_yards','TD':'passing_touchdowns','INT':'interceptions'},
  'rushing':{'YDS':'rushing_yards','CAR':'rushing_attempts','TD':'rushing_touchdowns'},
  'receiving':{'YDS':'receiving_yards','REC':'receptions','TGTS':'targets','TD':'receiving_touchdowns'},
+ 'defensive':{'TOT':'tackles'},
 }
 
 def summary_rows(summary,event,wanted):
@@ -69,17 +70,36 @@ def summary_rows(summary,event,wanted):
             category=group.get('name');mapping=MAP.get(category)
             if not mapping:continue
             labels=group.get('labels') or []
+            if category=='defensive':
+                # Accept only an explicitly unique total-tackles observation.
+                # If ESPN supplies its native statistic names, require agreement.
+                if not isinstance(labels,list) or labels.count('TOT')!=1:continue
+                native_names=group.get('names')
+                if native_names is not None and (
+                        not isinstance(native_names,list) or len(native_names)!=len(labels)
+                        or native_names[labels.index('TOT')]!='totalTackles'):
+                    continue
             for athlete in group.get('athletes') or []:
                 info=athlete.get('athlete') or {}; aid=str(info.get('id') or '')
                 name=info.get('displayName') or ''; nk=norm_name(name)
                 stats=athlete.get('stats') or []
                 if nk not in wanted or not aid or athlete.get('didNotPlay') is True or not stats or len(labels)!=len(stats):continue
                 names.setdefault(nk,set()).add(aid)
+                if category=='defensive':
+                    total=td_count(stats[labels.index('TOT')])
+                    if not (team.get('team') or {}).get('abbreviation') or total is None:continue
+                    # A valid observed component cannot exceed its total. Do not
+                    # infer a total, nor assume every source's components sum to it.
+                    parts=(td_count(value) for label,value in zip(labels,stats) if label in ('SOLO','AST'))
+                    if any(part is not None and part>total for part in parts):
+                        conflicts.add(aid);continue
                 row=athletes.setdefault(aid,dict(player_name=name,normalized_name=nk,team=(team.get('team') or {}).get('abbreviation'),raw={'athlete_id':aid,'start_time_utc':event.get('date'),'categories':{}}))
+                if (category=='defensive' or 'tackles' in row) and (row['team']!=(team.get('team') or {}).get('abbreviation') or row['normalized_name']!=nk):
+                    conflicts.add(aid);continue
                 sm=dict(zip(labels,stats));row['raw']['categories'][category]=sm
                 for key,column in mapping.items():
-                    # TD cells use the strict shared parser: "1,0" is not 10, "--" is unknown.
-                    value=td_count(sm.get(key)) if key=='TD' else number(sm.get(key))
+                    # TD and tackle counts use the strict shared parser: "1,0" is not 10, "--" is unknown.
+                    value=td_count(sm.get(key)) if key in ('TD','TOT') else number(sm.get(key))
                     if value is None:continue
                     if column in row and row[column]!=value:conflicts.add(aid)
                     row[column]=value
