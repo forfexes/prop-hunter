@@ -34,6 +34,7 @@ jobs:
           python prop_hunter_stake_policy_test.py
           python prop_hunter_card_history_integrity_test.py
           python test_prop_hunter_premium_delivery.py
+          python -m unittest -v test_prop_hunter_bet_links
           python prop_hunter_card_quality_test.py
           python prop_hunter_settlement_backlog_test.py
           python -m unittest -v prop_hunter_history_sqlite_test prop_hunter_nba_points_replay_test

@@ -42,7 +42,8 @@ class HistoricalSportsCaption(unittest.TestCase):
                 post.assert_called_once()
                 self.assertTrue(post.call_args.args[0].endswith("/editMessageCaption"))
                 self.assertEqual(post.call_args.kwargs["json"], {
-                    "chat_id":"-1", "message_id":41, "caption":self.caption
+                    "chat_id":"-1", "message_id":41, "caption":self.caption,
+                    "reply_markup":{"inline_keyboard":[]}  # clear old buttons, same original caption
                 })
                 self.assertNotIn("files",post.call_args.kwargs)
 
