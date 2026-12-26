@@ -101,4 +101,85 @@ class GuardTests(unittest.TestCase):
                 self.assertEqual(self.req.get.call_count, 0 if first else 1)
                 self.curl.requests.get.assert_not_called()
 
+    def _legacy_direct_entrypoints(self):
+        from typing import Any
+        import time
+        for path, name, cache_key in (
+            ("prop_hunter_kambi.py", "_get", "_CACHE"),
+            ("prop_hunter_1xbet.py", "_get_json", None),
+            ("prop_hunter_keyless_books.py", "_get", "CACHE"),
+        ):
+            ns = {"requests": self.req, "Any": Any, "time": time, "TTL": 900,
+                  "TIMEOUT": 4, "HEADERS": {"Accept": "application/json"}}
+            if cache_key:
+                ns[cache_key] = {}
+            fn = load_func(path, name, ns)
+            yield path, fn, ns, cache_key
+
+    def test_legacy_direct_denial_has_one_plain_request_no_fingerprint(self):
+        for path, fn, ns, cache in self._legacy_direct_entrypoints():
+            for code in DENIALS + (404, 500):
+                with self.subTest(path=path, code=code):
+                    if cache:
+                        ns[cache].clear()
+                    self.req.get.reset_mock()
+                    self.req.get.side_effect = None
+                    resp = Mock(status_code=code)
+                    self.req.get.return_value = resp
+                    self.assertIsNone(fn("https://example.invalid"))
+                    self.req.get.assert_called_once()
+                    resp.json.assert_not_called()
+                    if cache:
+                        self.assertIsNone(fn("https://example.invalid"))
+                        self.req.get.assert_called_once()
+        self.curl.requests.get.assert_not_called()
+
+    def test_legacy_direct_errors_and_null_json_have_no_second_transport(self):
+        for path, fn, ns, cache in self._legacy_direct_entrypoints():
+            denial = Conn()
+            denial.response = Mock(status_code=403)
+            for error in (Conn(), Timed(), SSL(), Proxy(), denial, ValueError()):
+                with self.subTest(path=path, error=type(error).__name__):
+                    if cache:
+                        ns[cache].clear()
+                    self.req.get.reset_mock()
+                    self.req.get.side_effect = error
+                    self.assertIsNone(fn("https://example.invalid"))
+                    self.req.get.assert_called_once()
+            for json_error in (None, ValueError("invalid JSON")):
+                if cache:
+                    ns[cache].clear()
+                self.req.get.reset_mock()
+                self.req.get.side_effect = None
+                self.req.get.return_value = Mock(status_code=200)
+                self.req.get.return_value.json.side_effect = json_error
+                self.req.get.return_value.json.return_value = None
+                self.assertIsNone(fn("https://example.invalid"))
+                self.req.get.assert_called_once()
+        self.curl.requests.get.assert_not_called()
+
+    def test_legacy_direct_plain_success_keeps_payload_and_observation(self):
+        for path, fn, ns, cache in self._legacy_direct_entrypoints():
+            with self.subTest(path=path):
+                payload = {"events": [{"id": "fixture"}]}
+                self.req.get.reset_mock()
+                self.req.get.side_effect = None
+                self.req.get.return_value = Mock(status_code=200)
+                self.req.get.return_value.json.return_value = payload
+                url = "https://example.invalid"
+                self.assertIs(fn(url), payload)
+                self.req.get.assert_called_once()
+                if cache:
+                    self.assertIs(fn(url), payload)
+                    self.req.get.assert_called_once()
+                if path == "prop_hunter_keyless_books.py":
+                    from datetime import datetime, timezone
+                    ns.update(datetime=datetime, timezone=timezone)
+                    observed = load_func(path, "_get_observed", ns)
+                    cached_payload, stamp = observed(url)
+                    self.assertIs(cached_payload, payload)
+                    self.assertAlmostEqual(stamp.timestamp(), ns[cache][f"{url}|[]"][0], delta=0.000001)
+                    self.req.get.assert_called_once()
+        self.curl.requests.get.assert_not_called()
+
 if __name__ == "__main__": unittest.main()
