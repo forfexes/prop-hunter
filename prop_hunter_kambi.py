@@ -40,15 +40,21 @@ def _line(o,label,crit):
         x=_f(o.get(k))
         if x is not None:return x/1000.0 if abs(x)>=100 else x
     m=re.search(r'(\d+(?:\.\d+)?)',f'{label} {crit}');return float(m.group(1)) if m else None
+_SOURCE_DENIED = False
+_DENIAL_STATUSES = frozenset({401, 402, 403, 406, 429})
 def _get(url,params=None):
+    global _SOURCE_DENIED
+    if _SOURCE_DENIED:return None
     key=f"{url}|{sorted((params or {}).items())}";cached=_CACHE.get(key)
     if cached and time.time()-cached[0]<TTL:return cached[1]
     h={'Accept':'application/json,text/plain,*/*','User-Agent':'Mozilla/5.0 PROP-HUNTER'}
     data=None
     try:
         r=requests.get(url,params=params or {},headers=h,timeout=TIMEOUT)
-        if r.status_code==200:data=r.json()
-    except Exception:pass
+        if r.status_code in _DENIAL_STATUSES:_SOURCE_DENIED=True
+        elif r.status_code==200:data=r.json()
+    except Exception as exc:
+        if getattr(getattr(exc, "response", None), "status_code", 0) in _DENIAL_STATUSES:_SOURCE_DENIED=True
     # No response, denied response, or invalid payload: do not retry with a different fingerprint.
     _CACHE[key]=(time.time(),data);return data
 def _norm_market(v):
