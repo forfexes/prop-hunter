@@ -616612,6 +616612,74 @@
           "gamelog_n": 15,
           "venue": "State Farm Arena|Atlanta"
         }
+      },
+      {
+        "date": "2026-12-26",
+        "player": "Kingston Flemings",
+        "team": "",
+        "market": "points Under 11.5",
+        "sport": "NBA",
+        "odds": 1.87,
+        "stake": 1.0,
+        "direction": "under",
+        "probability": 0.7065,
+        "dedup_key": "kingston flemings|points under 11.5|11.5|under",
+        "point": 11.5,
+        "line": 11.5,
+        "game": "Charlotte Hornets @ Atlanta Hawks",
+        "game_id": "782537127",
+        "event_id": "782537127",
+        "commence_time": "2026-12-26T20:30:00+00:00",
+        "bookmaker": "22bet",
+        "source": "22bet_linefeed",
+        "raw": {
+          "game": "Charlotte Hornets @ Atlanta Hawks",
+          "commence_time": "2026-12-26T20:30:00+00:00",
+          "source_event_id": "782537127",
+          "bookmaker": "22bet",
+          "source": "22bet_linefeed"
+        },
+        "result": "pending",
+        "profit": null,
+        "closing_odds": null,
+        "clv_pct": null,
+        "created_at": "2026-12-26T20:27:55.647515+00:00",
+        "features": {
+          "form_window_policy": "current_season",
+          "form_reference_date": "2026-12-26",
+          "form_season_start": "2026-10-20",
+          "form_last_game_date": "2026-12-17",
+          "gamelog_l15_hits": 14,
+          "gamelog_l15_n": 15,
+          "gamelog_l15_line": 11.5,
+          "gamelog_l15_direction": "under",
+          "recent_form": {
+            "version": 1,
+            "line": 11.5,
+            "direction": "under",
+            "l5": {
+              "n": 5,
+              "hits": 4,
+              "avg": 8.2
+            },
+            "l10": {
+              "n": 10,
+              "hits": 9,
+              "avg": 5.9
+            },
+            "l15": {
+              "n": 15,
+              "hits": 14,
+              "avg": 5.9333
+            },
+            "previous": {
+              "n": 10,
+              "hits": 10
+            }
+          },
+          "gamelog_n": 15,
+          "venue": "State Farm Arena|Atlanta"
+        }
       }
     ],
     "kombis": [
@@ -617288,6 +617356,172 @@
         "combo_scope": "cross_game",
         "same_player_multistat": false,
         "date": "2026-12-26"
+      },
+      {
+        "type": "betbuilder",
+        "category": "builder_value",
+        "player": "Michael Porter Jr. + Julius Randle",
+        "market": "2-Leg VALUE SGP",
+        "sport": "NBA",
+        "legs": [
+          "Michael Porter Jr. Points Over 19.5 @1.95",
+          "Julius Randle Points Over 22.5 @1.91"
+        ],
+        "leg_details": [
+          {
+            "player": "Michael Porter Jr.",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 19.5",
+            "direction": "over",
+            "point": 19.5,
+            "odds": 1.95,
+            "probability": 0.5592,
+            "bookmaker": "22bet",
+            "game": "New Orleans Pelicans @ Brooklyn Nets",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-26",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 8,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 19.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 19.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 24.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 5,
+                  "avg": 18.5
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 8,
+                  "avg": 19.4667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 3
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Barclays Center|Brooklyn",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782538625-brooklyn-nets-new-orleans-pelicans",
+              "quote_observed_at": "2026-12-26T20:22:49.163716+00:00"
+            },
+            "event_id": "782538625",
+            "commence_time": "2026-12-26 23:00:00+00:00",
+            "market_family": "points"
+          },
+          {
+            "player": "Julius Randle",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 22.5",
+            "direction": "over",
+            "point": 22.5,
+            "odds": 1.91,
+            "probability": 0.5604,
+            "bookmaker": "22bet",
+            "game": "New Orleans Pelicans @ Brooklyn Nets",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-26",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-16",
+              "gamelog_l15_hits": 8,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 22.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 22.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 24.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 25.5
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 8,
+                  "avg": 23.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Barclays Center|Brooklyn",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782538625-brooklyn-nets-new-orleans-pelicans",
+              "quote_observed_at": "2026-12-26T20:22:49.163716+00:00"
+            },
+            "event_id": "782538625",
+            "commence_time": "2026-12-26 23:00:00+00:00",
+            "market_family": "points"
+          }
+        ],
+        "odds": 3.7245,
+        "stake": 0.0,
+        "features": {
+          "odds_observed": false,
+          "price_type": "calculated_from_leg_odds",
+          "bookmaker": "22bet",
+          "builder_profile": "value",
+          "combo_scope": "same_game",
+          "leg_count": 2,
+          "same_player_multistat": false,
+          "builder_odds_estimated_from_legs": true,
+          "formula_indicative_leg_product": 3.7245,
+          "formula_joint_probability": null,
+          "formula_fair_odds": null,
+          "formula_method": "insufficient_probability_or_dependence_data",
+          "formula_scope": "shared_game_correlated",
+          "formula_ev_real_ticket_only": null,
+          "formula_individual_odds_verified": true,
+          "combined_odds_observed": false,
+          "calculated_combined_odds": 3.7245
+        },
+        "game": "New Orleans Pelicans @ Brooklyn Nets",
+        "commence_time": "2026-12-26 23:00:00+00:00",
+        "event_id": null,
+        "probability": 0.3025,
+        "result": "pending",
+        "created_at": "2026-12-26T20:27:56.800674+00:00",
+        "dedup_key": "d448533a4cad4c7f3df0beb2aeabf37e3472d2b6",
+        "combo_id": "7fe852710440dfd2",
+        "edge_pct": 12.7,
+        "ev": 0.1267,
+        "analysis": "VALUE SGP · 2 echte +EV Legs · gemeinsame Prob 30.3% · Korrelation 0.97 · 22bet · Pair-History 48+ · Kombiquote aus beobachteten Leg-Quoten; finale SGP-Quote beim Book prüfen",
+        "bookmaker": "22bet",
+        "source": null,
+        "builder_profile": "value",
+        "builder_odds_estimated_from_legs": true,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": "same_game",
+        "same_player_multistat": false
       }
     ],
     "cards": [
@@ -618234,6 +618468,306 @@
           "combo_scope": null,
           "probability": 0.35663,
           "edge_pct": 26.0,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-26T20:27:57.862713+00:00",
+        "message_id": 3437,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — SINGLE — 26.12.2026\n\n🏀 Kingston Flemings\n🏟 Charlotte Hornets @ Atlanta Hawks\n\n• points Under 11.5 @1.87 → 1.0u\n📈 Prob 71% · Edge +17.2% · Confidence 87/100\n💡 src:22bet | Form L5 4/5 · L15(+3 Vorsaison) avg 5.9, 93% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "pick_keys": [
+          "kingston flemings|points under 11.5|11.5|under"
+        ],
+        "combo_ids": [],
+        "card_kind": "single",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "single",
+          "player": "Kingston Flemings",
+          "market": "points Under 11.5",
+          "direction": "under",
+          "point": 11.5,
+          "odds": 1.87,
+          "game": "Charlotte Hornets @ Atlanta Hawks",
+          "source_sport": "NBA",
+          "sport": "NBA",
+          "features": {
+            "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782537127-atlanta-hawks-charlotte-hornets",
+            "odds_observed": true,
+            "price_type": "bookmaker",
+            "bookmaker": "22bet",
+            "source": "22bet_linefeed",
+            "sport": "NBA",
+            "league": "NBA",
+            "source_event_id": "782537127",
+            "commence_time": "2026-12-26T20:30:00+00:00",
+            "home_team": "Atlanta Hawks",
+            "away_team": "Charlotte Hornets",
+            "event_market": false,
+            "confirmed_builder_quotes": [],
+            "consensus_sources": 1,
+            "consensus_books": 1,
+            "paired_book_count": 1,
+            "consensus_fair_method": "paired_books",
+            "opening_line": 11.5,
+            "current_line": 11.5,
+            "opening_odds": 1.87,
+            "current_odds": 1.87,
+            "line_move": 0.0,
+            "price_move_prob": 0.0,
+            "snapshots": 1,
+            "window_minutes": 0.0,
+            "steam": false,
+            "movement_strength": 0.0,
+            "quote_observed_at": "2026-12-26T14:26:25.396011+00:00",
+            "fair_prob": 0.7065,
+            "fair_prob_source": "market_no_vig_consensus",
+            "form_window_policy": "current_season",
+            "form_reference_date": "2026-12-26",
+            "form_season_start": "2026-10-20",
+            "form_games_available": 12,
+            "form_first_game_date": "2026-10-21",
+            "form_last_game_date": "2026-12-17",
+            "form_current_games": 12,
+            "form_prev_season_games": 3,
+            "gamelog_l15_hits": 14,
+            "gamelog_l15_n": 15,
+            "gamelog_l15_empirical_rate": 0.933333,
+            "gamelog_l15_line": 11.5,
+            "gamelog_l15_direction": "under",
+            "recent_form": {
+              "version": 1,
+              "line": 11.5,
+              "direction": "under",
+              "l5": {
+                "n": 5,
+                "hits": 4,
+                "avg": 8.2
+              },
+              "l10": {
+                "n": 10,
+                "hits": 9,
+                "avg": 5.9
+              },
+              "l15": {
+                "n": 15,
+                "hits": 14,
+                "avg": 5.9333
+              },
+              "previous": {
+                "n": 10,
+                "hits": 10
+              }
+            },
+            "monte_carlo_prob": 0.875,
+            "monte_carlo_n": 15,
+            "gamelog_model_rate": 0.912917,
+            "gamelog_l15_rate": 0.933,
+            "gamelog_l10_n": 10,
+            "gamelog_l10_hits": 9,
+            "gamelog_l10_rate": 0.9,
+            "gamelog_n": 15,
+            "gamelog_prev_season_n": 3,
+            "nba_usage_l5": 18.64,
+            "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+            "nba_usage_l10": 17.1,
+            "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+            "venue": "State Farm Arena|Atlanta"
+          },
+          "leg_details": null,
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 1.0,
+          "commence_time": "2026-12-26T20:30:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.7065,
+          "edge_pct": 17.17,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_nba_usage_single_v1": false,
+          "_owner_layered_original_v1": true,
+          "_owner_single_master_20261122": true,
+          "_owner_single_centered_20261125": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-26T20:27:57.862733+00:00",
+        "message_id": 3438,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — BUILDER — 26.12.2026\n\n🏟 New Orleans Pelicans @ Brooklyn Nets\n• 2-Leg VALUE SGP · Berechnete Gesamtquote @3.72\n  ├ Michael Porter Jr. Points Over 19.5 @1.95\n  └ Julius Randle Points Over 22.5 @1.91\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "7fe852710440dfd2"
+        ],
+        "card_kind": "betbuilder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "betbuilder",
+          "player": "Michael Porter Jr. + Julius Randle",
+          "market": "2-Leg VALUE SGP",
+          "direction": "over",
+          "point": null,
+          "odds": 3.7245,
+          "game": "New Orleans Pelicans @ Brooklyn Nets",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": false,
+            "price_type": "calculated_from_leg_odds",
+            "bookmaker": "22bet",
+            "builder_profile": "value",
+            "combo_scope": "same_game",
+            "leg_count": 2,
+            "same_player_multistat": false,
+            "builder_odds_estimated_from_legs": true,
+            "formula_indicative_leg_product": 3.7245,
+            "formula_joint_probability": null,
+            "formula_fair_odds": null,
+            "formula_method": "insufficient_probability_or_dependence_data",
+            "formula_scope": "shared_game_correlated",
+            "formula_ev_real_ticket_only": null,
+            "formula_individual_odds_verified": true,
+            "combined_odds_observed": false,
+            "calculated_combined_odds": 3.7245
+          },
+          "leg_details": [
+            {
+              "player": "Michael Porter Jr.",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 19.5",
+              "direction": "over",
+              "point": 19.5,
+              "odds": 1.95,
+              "probability": 0.5592,
+              "bookmaker": "22bet",
+              "game": "New Orleans Pelicans @ Brooklyn Nets",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-26",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-10",
+                "gamelog_l15_hits": 8,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 19.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 19.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 5,
+                    "avg": 24.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 5,
+                    "avg": 18.5
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 8,
+                    "avg": 19.4667
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 3
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Barclays Center|Brooklyn",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782538625-brooklyn-nets-new-orleans-pelicans",
+                "quote_observed_at": "2026-12-26T20:22:49.163716+00:00"
+              },
+              "event_id": "782538625",
+              "commence_time": "2026-12-26 23:00:00+00:00",
+              "market_family": "points"
+            },
+            {
+              "player": "Julius Randle",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 22.5",
+              "direction": "over",
+              "point": 22.5,
+              "odds": 1.91,
+              "probability": 0.5604,
+              "bookmaker": "22bet",
+              "game": "New Orleans Pelicans @ Brooklyn Nets",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-26",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-16",
+                "gamelog_l15_hits": 8,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 22.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 22.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 24.4
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 25.5
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 8,
+                    "avg": 23.6
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 5
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Barclays Center|Brooklyn",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782538625-brooklyn-nets-new-orleans-pelicans",
+                "quote_observed_at": "2026-12-26T20:22:49.163716+00:00"
+              },
+              "event_id": "782538625",
+              "commence_time": "2026-12-26 23:00:00+00:00",
+              "market_family": "points"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 0.0,
+          "commence_time": "2026-12-26 23:00:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.3025,
+          "edge_pct": 12.7,
           "confidence_score": null,
           "model_confidence": null,
           "picks": [],
