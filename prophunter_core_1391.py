@@ -1899,27 +1899,28 @@ def enrich_matchup(props: list) -> list:
         return None
 
     def _opponent(p):
-        # Der Gegner ist das Team, zu dem der Spieler NICHT gehoert. Ohne
-        # zuverlaessige Spieler-Team-Zuordnung nehmen wir beide Teams in Betracht
-        # und bevorzugen das, fuer das ein Rating existiert (das andere ist das
-        # eigene Team und hat fuer die OFFENSE des Spielers keine Aussage).
+        # Der Gegner ist das Team, zu dem der Spieler NICHT gehoert.
+        # Kein verifizierter Spielerverein -> keine Gegneranpassung.
+        # Return the existing opponent decision and a diagnostic-only reason.
         f = p.features or {}
         pt = f.get("player_team") or f.get("team")
         home, away = (p.home or ""), (p.away or "")
         if pt:
             ptn = _norm_team(pt)
             if _norm_team(home) and ptn == _norm_team(home):
-                return away
+                return away, None if away else "missing_fixture_side"
             if _norm_team(away) and ptn == _norm_team(away):
-                return home
-        return None  # ohne Team-Zuordnung kein sicheres Matchup
+                return home, None if home else "missing_fixture_side"
+            return None, "team_mismatch" if home and away else "missing_fixture_side"
+        return None, "missing_player_team"
 
     enriched = 0
+    gaps = defaultdict(int)
     for p in props:
         try:
             direction = (getattr(p, "direction", None)
                          or ("under" if "under" in (p.market or "").lower() else "over"))
-            opp = _opponent(p)
+            opp, identity_gap = _opponent(p)
             # Never pick whichever of home/away looks most favourable: that
             # silently treats the player's own team as the opponent.
             # Missing verified roster-team identity => no opponent adjustment.
@@ -1939,6 +1940,7 @@ def enrich_matchup(props: list) -> list:
             else:
                 stat = _stat_for(p.market, p.sport)
                 if not stat:
+                    gaps[identity_gap or "unknown_stat"] += 1
                     continue
                 for team in cand:
                     if not team:
@@ -1947,6 +1949,7 @@ def enrich_matchup(props: list) -> list:
                     if r and (best is None or r["favourability"] > best["favourability"]):
                         best = r
             if not best:
+                gaps[identity_gap or "no_rating"] += 1
                 continue
             p.features["matchup_favourability"] = best["favourability"]
             p.features["matchup_label"] = best["label"]
@@ -1968,6 +1971,7 @@ def enrich_matchup(props: list) -> list:
                 p.features["matchup_components"] = best["components"]
             enriched += 1
         except Exception as _mx:
+            gaps["exception"] += 1
             if os.getenv("PH_MATCHUP_DEBUG"):
                 log.warning("matchup error on %s: %s", getattr(p, "player", "?"), str(_mx)[:80])
             continue
@@ -1979,6 +1983,11 @@ def enrich_matchup(props: list) -> list:
         teams_nba = -1
     log.info("matchup enrichment: %d/%d picks rated (NBA defense teams=%d)",
              enriched, len(props), teams_nba)
+    # One exclusive terminal reason per unrated prop; no names, IDs or values.
+    log.info("MATCHUP_ENRICHMENT_GAPS %s", json.dumps({
+        "total": len(props), "rated": enriched,
+        "rejected": dict(sorted(gaps.items())),
+    }, sort_keys=True, separators=(",", ":")))
     return props
 
 
