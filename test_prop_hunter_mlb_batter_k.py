@@ -72,6 +72,11 @@ class BatterStrikeouts(unittest.TestCase):
             ("batter_strikeouts","Batter Strikeouts First Inning"),
             ("batter_strikeouts","Batter Strikeouts + Hits"),
             ("batter_strikeouts","Batter Hits"),
+            ("batter_strikeouts","Hits"),
+            ("batter_strikeouts","Home Runs"),
+            ("batter_strikeouts","Walks"),
+            ("batter_strikeouts","Hits Over 1.5"),
+            ("batter_strikeouts","Batter Strikeouts Over 1.5 Under 4.5"),
             (None,"Batter Strikeouts Over 1.5"),
             (None,"Batter and Pitcher Strikeouts"),
         ]
