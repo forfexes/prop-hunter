@@ -129,3 +129,44 @@ def unobserved_log(row):
     raw = row.get('raw') if isinstance(row.get('raw'), dict) else {}
     return (str(row.get('source') or '').startswith('espn')
             and 'stat_map' in raw and not raw['stat_map'])
+
+
+def wnba_measured_participation(row):
+    """A WNBA gamelog contributes evidence only after measured positive minutes.
+
+    Unknown/zero is not proof of DNP. If an original ESPN stat_map is retained,
+    require the normalized minute cell to agree with its actual observation.
+    This does not establish source licensing or substitute for fixture identity.
+    """
+    import math
+    import re
+    from numbers import Real
+
+    def minute(value):
+        if isinstance(value, bool):
+            return None
+        if isinstance(value, str):
+            if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", value.strip()):
+                return None
+        elif not isinstance(value, Real):
+            return None
+        try:
+            n = float(value)
+        except (TypeError, ValueError, OverflowError):
+            return None
+        return n if math.isfinite(n) and n > 0 else None
+
+    raw = row.get("raw") if isinstance(row.get("raw"), dict) else {}
+    for record in (row, raw):
+        if (record.get("didNotPlay") is True or record.get("did_not_play") is True
+                or record.get("played") is False or record.get("participated") is False):
+            return False
+    normalized = minute(row.get("minutes"))
+    if normalized is None:
+        return False
+    # ESPN's two WNBA collectors preserve the original canonical MIN cell.
+    if str(row.get("source") or "").startswith("espn"):
+        sm = raw.get("stat_map")
+        if not isinstance(sm, dict) or minute(sm.get("MIN")) != normalized:
+            return False
+    return True
