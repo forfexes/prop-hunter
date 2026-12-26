@@ -6,6 +6,14 @@ import re
 PA_STATS = frozenset(("hits", "home_runs", "total_bases", "rbi", "doubles", "triples",
                       "singles", "strikeouts_batter", "walks_batter", "hits_runs_rbis"))
 
+def explicit_batter_strikeouts(market):
+    """Only existing full-game batter-K names; never infer an unqualified K."""
+    if not isinstance(market, str):
+        return False
+    name = re.sub(r"[\s_-]+", " ", market.lower().strip()).strip()
+    return name in {"batter strikeouts", "strikeouts batter"}
+
+
 def count(value):
     if isinstance(value, bool) or not isinstance(value, (int, float, str)):
         return None
@@ -85,7 +93,8 @@ def batting_value(row, stat):
         value = values[0] - sum(values[1:])
     else:
         value = sum(values)
-    if value < 0 or (row.get(stat) is not None and count(row.get(stat)) != value):
+    if (value < 0 or (stat == "strikeouts_batter" and value > ev[2])
+            or (row.get(stat) is not None and count(row.get(stat)) != value)):
         return None
     return value
 
