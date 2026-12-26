@@ -146,7 +146,7 @@ def _pitcher_outs_value(row):
         return None
     raw = row.get("raw")
     gid = native_id(row.get("game_id"))
-    day = str(row.get("game_date") or "")[:10]
+    day = str(row.get("game_date") or "")
     if not isinstance(raw, dict) or not gid or gid != native_id(row.get("source_game_id")):
         return None
     try:
@@ -162,11 +162,21 @@ def _pitcher_outs_value(row):
     if no_appearance(row) or no_appearance(raw):
         return None
     source = row.get("source")
+
+    def ids(record, keys):
+        values = [record[k] for k in keys if record.get(k) is not None]
+        normalized = {native_id(v) for v in values}
+        return normalized if None not in normalized and len(normalized) <= 1 else None
+
+    row_players = ids(row, ("player_id", "native_player_id", "official_player_id", "source_player_id"))
+    if row_players is None:
+        return None
     if source == "mlb_statsapi":
         # Current results wrap split/group; older history kept the raw split.
         # A two-way player can also have the pitching wrapper nested by merge_rows.
         wrappers = [raw, raw.get("pitching")]
         candidates = []
+        player_ids = set(row_players)
         for wrapped in wrappers:
             if not isinstance(wrapped, dict):
                 continue
@@ -180,18 +190,20 @@ def _pitcher_outs_value(row):
                 return None
             game, cells = split.get("game"), split.get("stat")
             if (not isinstance(game, dict) or not isinstance(cells, dict)
-                    or native_id(game.get("gamePk") or game.get("id")) != gid
-                    or str(split.get("date") or "")[:10] != day or no_appearance(cells)):
+                    or ids(game, ("gamePk", "id")) != {gid}
+                    or str(split.get("date") or "") != day or no_appearance(cells)):
                 return None
             player = split.get("player") or {}
             if not isinstance(player, dict):
                 return None
-            official, native = wrapped.get("official_player_id"), player.get("id")
-            if ((official is not None and native_id(official) is None)
-                    or (native is not None and native_id(native) is None)
-                    or (official is not None and native is not None
-                        and native_id(official) != native_id(native))):
+            wrapper_ids = ids(wrapped, ("official_player_id", "player_id", "native_player_id", "source_player_id"))
+            native_ids = ids(player, ("id",))
+            if wrapper_ids is None or native_ids is None:
                 return None
+            candidate_ids = wrapper_ids | native_ids
+            if len(candidate_ids) != 1:
+                return None  # older raw split without an athlete ID stays unknown
+            player_ids.update(candidate_ids)
             outs = _baseball_innings_outs(cells.get("inningsPitched"))
             if outs is None or (cells.get("outs") is not None and count(cells["outs"]) != outs):
                 return None
@@ -199,7 +211,7 @@ def _pitcher_outs_value(row):
                                      for key in ("battersFaced", "numberOfPitches")):
                 return None  # zero outs without positive participation is not evidence
             candidates.append(outs)
-        if not candidates or len(set(candidates)) != 1:
+        if not candidates or len(set(candidates)) != 1 or len(player_ids) != 1:
             return None
         outs = candidates[0]
         normalized = row.get("pitcher_innings")
@@ -217,9 +229,10 @@ def _pitcher_outs_value(row):
         # Existing backfill stores the provider's native notation directly,
         # but its lifetime schema omitted raw pitching cells. Never infer a
         # played zero from that incomplete evidence.
-        if (native_id(raw.get("person_id")) is None
+        raw_person = native_id(raw.get("person_id"))
+        if (raw_person is None or len(row_players | {raw_person}) != 1
                 or (raw.get("game_id") is not None and native_id(raw["game_id"]) != gid)
-                or (raw.get("game_date") is not None and str(raw["game_date"])[:10] != day)):
+                or (raw.get("game_date") is not None and str(raw["game_date"]) != day)):
             return None
         outs = _baseball_innings_outs(row.get("pitcher_innings"))
         if outs is None or outs == 0:
