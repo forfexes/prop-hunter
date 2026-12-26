@@ -62,6 +62,58 @@ class NHLTest(unittest.TestCase):
                 data["game_logs"][0][1]["gameLog"][0]["toi"] = value
                 self.assertEqual(preview(data, authorised=True), [])
 
+    def receipt(self, metric, value):
+        return {"source":"https://api-web.nhle.com/v1/gamecenter/2026020515/boxscore",
+                "game_id":"2026020515", "game_date":"2026-12-12",
+                "player_id":"8471234","team":"MTL","opponent":"CBJ","toi":"12:50",metric:value}
+
+    def test_retained_raw_scalar_conflicts_are_field_local(self):
+        for key, field, matching, surviving in (
+                ("blockedShots","blocked_shots",0,{"power_play_points":2}),
+                ("blocked_shots","blocked_shots",0,{"power_play_points":2}),
+                ("blocks","blocked_shots",0,{"power_play_points":2}),
+                ("powerPlayPoints","power_play_points",2,{"blocked_shots":0}),
+                ("power_play_points","power_play_points",2,{"blocked_shots":0}),
+                ("ppp","power_play_points",2,{"blocked_shots":0})):
+            for bad in (matching+1, True, -1, str(matching), float(matching), {}, []):
+                with self.subTest(key=key,bad=bad):
+                    data=copy.deepcopy(self.data); data["rows"][0]["raw"][key]=bad
+                    self.assertEqual(preview(data,authorised=True),[{"id":77,**surviving}])
+            for good in (matching,None):
+                data=copy.deepcopy(self.data); data["rows"][0]["raw"][key]=good
+                self.assertEqual(preview(data,authorised=True),[{"id":77,"blocked_shots":0,"power_play_points":2}])
+
+    def test_retained_nested_receipt_conflicts_are_field_local(self):
+        for key, field, observed, surviving in (
+                ("nhl_boxscore_blocks","blocked_shots",0,{"power_play_points":2}),
+                ("nhl_boxscore_ppp","power_play_points",2,{"blocked_shots":0})):
+            for bad in (None, {}, True, self.receipt(field,observed+1),
+                        self.receipt(field,-1), self.receipt(field,True),
+                        self.receipt(field,str(observed)),
+                        dict(self.receipt(field,observed),player_id="8471235"),
+                        dict(self.receipt(field,observed),game_id="2026020516"),
+                        dict(self.receipt(field,observed),game_date="2026-12-13"),
+                        dict(self.receipt(field,observed),team="CBJ"),
+                        dict(self.receipt(field,observed),opponent="TOR"),
+                        dict(self.receipt(field,observed),toi="00:00"),
+                        dict(self.receipt(field,observed),source="unknown")):
+                with self.subTest(key=key,bad=bad):
+                    data=copy.deepcopy(self.data); data["rows"][0]["raw"][key]=bad
+                    self.assertEqual(preview(data,authorised=True),[{"id":77,**surviving}])
+            self.data["rows"][0]["raw"][key]=self.receipt(field,observed)
+            self.assertEqual(preview(self.data,authorised=True),[{"id":77,"blocked_shots":0,"power_play_points":2}])
+
+    def test_all_retained_equivalent_observations_must_agree(self):
+        raw=self.data["rows"][0]["raw"]
+        raw["blockedShots"]=0
+        raw["blocked_shots"]=1
+        raw["nhl_boxscore_blocks"]=self.receipt("blocked_shots",0)
+        self.assertEqual(preview(self.data,authorised=True),[{"id":77,"power_play_points":2}])
+        raw["blocked_shots"]=0
+        raw["powerPlayPoints"]=1
+        raw["nhl_boxscore_ppp"]=self.receipt("power_play_points",2)
+        self.assertEqual(preview(self.data,authorised=True),[{"id":77,"blocked_shots":0}])
+
     def test_requires_rights(self):
         with self.assertRaises(PermissionError): preview(self.data)
 
