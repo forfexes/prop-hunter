@@ -63,6 +63,8 @@ on:
       - 'prop_hunter_nhl_stat_preview.py'
       - 'prop_hunter_backfill_ahl.py'
       - 'prop_hunter_backfill_ahl_test.py'
+      - 'asset_coverage_audit.py'
+      - 'test_asset_coverage_rotation.py'
 permissions:
   contents: read
 concurrency:
@@ -127,6 +129,10 @@ jobs:
         run: |
           python -m py_compile prop_hunter_backfill_ahl.py prop_hunter_backfill_ahl_test.py
           python prop_hunter_backfill_ahl_test.py
+      - name: Asset audit denied-access transport offline
+        run: |
+          python -m pip install Pillow==11.3.0
+          python -m unittest -v test_asset_coverage_rotation
       - name: Hard HTTP access denials offline
         run: |
           python -m py_compile prop_hunter_http.py prop_hunter_odds_pp_ud.py prophunter_core_1391.py test_prop_hunter_http_denial.py
