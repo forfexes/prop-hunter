@@ -112,3 +112,111 @@ with patch.object(collector,"upsert_rows") as upsert:
 assert upsert.call_count == 2
 assert not any("goals" in group[0] for _,group,_ in [call.args for call in upsert.call_args_list] if group[0] is row)
 print("AHL NATIVE OBSERVATION TESTS PASSED")
+
+
+# Exact count plus PK order detects malformed, truncated and drifting pages.
+from types import SimpleNamespace
+from contextlib import ExitStack
+from collections import Counter
+
+class InventoryClient:
+    def __init__(self, pages):
+        self.pages = iter(pages)
+        self.ranges = []
+    def table(self, name):
+        assert name == "prop_hunter_player_gamelogs"
+        return self
+    def select(self, columns, count):
+        assert columns == "id,raw" and count == "exact"
+        return self
+    def eq(self, column, value):
+        assert (column,value) == ("league","AHL")
+        return self
+    def order(self, column):
+        assert column == "id"
+        return self
+    def range(self, start, end):
+        self.ranges.append((start,end))
+        return self
+    def execute(self):
+        response = next(self.pages)
+        if isinstance(response,Exception):
+            raise response
+        return response
+
+def page(rows,count):
+    return SimpleNamespace(data=rows,count=count)
+
+def valid_inventory(pages):
+    client = InventoryClient(pages)
+    with patch.object(collector,"table_supabase_client",return_value=client), \
+         patch.object(collector,"_check_quota"), patch.object(collector,"_reserve_read"), \
+         patch.object(collector,"_measure_read"):
+        result = collector.existing_player_ids()
+    return result, client.ranges
+
+sample = [{"id":i,"raw":{"player_id":str(i%17+1)}} for i in range(1,2002)]
+result, ranges = valid_inventory([page(sample[:1000],2001), page(sample[1000:2000],2001),page(sample[2000:],2001)])
+assert result == Counter(row["raw"]["player_id"] for row in sample)
+assert ranges == [(0,999),(1000,1999),(2000,2999)]
+assert valid_inventory([page([],0)]) == (Counter(),[(0,999)])
+assert valid_inventory([page(sample[:1000],1000)])[1] == [(0,999)]
+result, _ = valid_inventory([page([{"id":1,"raw":{"player_id":1234}},{"id":2,"raw":{}},{"id":3,"raw":None}],3)])
+assert result == {"1234":1}
+
+# HTTP failures are propagated with no retry, no provider calls/writes.
+class HTTPFailure(RuntimeError):
+    def __init__(self,status):
+        super().__init__("HTTP "+str(status))
+        self.status_code=status
+
+bad_pages = [
+    [page([],1)], [page(None,0)], [page([],None)], [page([],False)], [page([], -1)],
+    [page([sample[0]],0)], [page([sample[0]],2)],
+    [page([sample[0],sample[0]],2)], [page([sample[1],sample[0]],2)],
+    [page([{"id":False,"raw":{}}],1)], [page([{"id":"1","raw":{}}],1)],
+    [page([{"id":1}],1)], [page([{"id":0,"raw":{}}],1)],
+    [page(sample[:1000],2001),page(sample[1000:2000],2000)],
+    [page(sample[:1000],2001),page(sample[999:1999],2001)],
+    [page(sample[:1000],2001),page([],2001)],
+    [page(sample[:1000],2001),HTTPFailure(402)], [HTTPFailure(429)],
+]
+for pages in bad_pages:
+    client = InventoryClient(pages)
+    with ExitStack() as stack:
+        stack.enter_context(patch.object(collector,"table_supabase_client",return_value=client))
+        stack.enter_context(patch.object(collector,"_check_quota"))
+        stack.enter_context(patch.object(collector,"_reserve_read"))
+        stack.enter_context(patch.object(collector,"_measure_read"))
+        quota = stack.enter_context(patch.object(collector,"_raise_on_quota"))
+        blocked = [stack.enter_context(patch.object(collector,name)) for name in ("resolve_regular_seasons","current_players","fetch_profile","upsert_rows")]
+        try:
+            collector.main()
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError("invalid inventory accepted")
+        assert not any(mock.called for mock in blocked)
+        assert len(client.ranges) == len(pages)
+        if isinstance(pages[-1],HTTPFailure):
+            quota.assert_called_once_with(pages[-1])
+print("AHL EXACT COUNT, PAGINATION AND FAIL-CLOSED INVENTORY TESTS PASSED")
+
+# Exercise the real quota detector's sticky state with the actual entrypoint.
+import prop_hunter_shared_utils as shared
+for status in (402,429):
+    client = InventoryClient([HTTPFailure(status)])
+    with patch.object(shared,"_SUPABASE_QUOTA_BLOCKED",False), \
+         patch.object(collector,"table_supabase_client",return_value=client), \
+         patch.object(collector,"_reserve_read"), patch.object(collector,"_measure_read"), \
+         patch.object(collector,"resolve_regular_seasons") as resolve:
+        try:
+            collector.main()
+        except shared.SupabaseQuotaError:
+            assert status == 402 and shared._SUPABASE_QUOTA_BLOCKED
+        except HTTPFailure as exc:
+            assert status == 429 and exc.status_code == 429 and not shared._SUPABASE_QUOTA_BLOCKED
+        else:
+            raise AssertionError("HTTP failure accepted")
+        assert len(client.ranges) == 1 and not resolve.called
+print("AHL REAL QUOTA GUARD TESTS PASSED")
