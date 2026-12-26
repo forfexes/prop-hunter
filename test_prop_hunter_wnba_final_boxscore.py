@@ -95,7 +95,7 @@ class WNBAFinalBoxscore(unittest.TestCase):
         self.assertEqual(rows(fixture(rows=[athlete(values=[])])), [])
 
     def test_impossible_optional_counts_are_unknown_not_zero(self):
-        for threes in ("7-3", "2.5-6", "2-1", -1, 1.5, True, "nan"):
+        for threes in ("7-3", "2.5-6", "2-1", "2", 2, -1, 1.5, True, "nan"):
             v = list(VALUES)
             v[4], v[7] = threes, -4
             r = rows(fixture(rows=[athlete(values=v)]))[0]
@@ -118,6 +118,11 @@ class WNBAFinalBoxscore(unittest.TestCase):
                          labels=LABELS + ["3PM", "TOV"]))[0]
         self.assertIsNone(r["threes_made"])
         self.assertIsNone(r["turnovers"])
+        labels = LABELS[:]
+        labels[4] = "3PM"
+        v = list(VALUES)
+        v[4] = 2
+        self.assertEqual(rows(fixture(rows=[athlete(values=v)], labels=labels))[0]["threes_made"], 2)
 
     def test_native_athlete_and_team_conflict_survives_filtering(self):
         for aid in (None, "0", "fake", True):
@@ -140,6 +145,24 @@ class WNBAFinalBoxscore(unittest.TestCase):
         p = fixture()
         p["boxscore"]["players"][0]["team"]["displayName"] = "Wrong Team"
         self.assertEqual(rows(p), [])
+        p = fixture()
+        p["header"]["competitions"][0]["competitors"][0]["team"].pop("id")
+        self.assertEqual(rows(p), [])
+        p = fixture()
+        p["boxscore"]["players"][0]["team"].pop("id")
+        self.assertEqual(rows(p), [])
+        p = fixture()
+        p["header"]["competitions"][0]["competitors"][1]["team"]["id"] = "20"
+        self.assertEqual(rows(p), [])
+        # Same native athlete across opposing teams remains contradictory,
+        # even when the second line has no measurements or is marked DNP.
+        for extra in (athlete(values=[]), athlete(values=[], didNotPlay=True)):
+            p = fixture()
+            home = p["header"]["competitions"][0]["competitors"][1]["team"]
+            p["boxscore"]["players"].append(
+                {"team": home, "statistics": [{"labels": LABELS, "athletes": [extra]}]}
+            )
+            self.assertEqual(rows(p), [])
         self.assertEqual(rows(fixture(rows=[athlete(values=VALUES[:-1])])), [])
         self.assertEqual(rows(fixture(rows=[athlete(values=VALUES + ["22"])], labels=LABELS + ["MINUTES"])), [])
 
