@@ -1610,13 +1610,9 @@ def _caption_target_pair(card):
 
 
 def _bet_markup_data(image_pick, card=None):
-    """Edit ohne reply_markup wuerde den Wetten-Button entfernen: gleichen Button erneut senden."""
-    try:
-        from prop_hunter_bet_links import reply_markup
-        markup = reply_markup(image_pick) or reply_markup(card)
-        return {"reply_markup": markup} if markup else {}
-    except Exception:
-        return {}
+    """Clear a previous bookmaker keyboard in the existing scheduled photo edit."""
+    return {"reply_markup": '{"inline_keyboard":[]}'}
+
 
 
 def _edit_card_settlement(card, text, linked, verified_keys, caption_targets=None):
@@ -1691,7 +1687,7 @@ def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=No
                 r=requests.post(
                     f"https://api.telegram.org/bot{TG_TOKEN}/editMessageCaption",
                     json={"chat_id":target,"message_id":int(message_id),
-                          "caption":str(text)},
+                          "caption":str(text),"reply_markup":{"inline_keyboard":[]}},
                     timeout=TIMEOUT)
             elif image_pick:
                 import json
@@ -1737,7 +1733,8 @@ def _edit_message(message_id: Any, text: str, chat_id: Any = None, image_pick=No
             else:
                 r = requests.post(
                     f"https://api.telegram.org/bot{TG_TOKEN}/editMessageText",
-                    json={"chat_id": target, "message_id": int(message_id), "text": text, "disable_web_page_preview": True},
+                    json={"chat_id": target, "message_id": int(message_id), "text": text, "disable_web_page_preview": True,
+                          "reply_markup": {"inline_keyboard": []}},
                     timeout=TIMEOUT,
                 )
             if r.status_code == 200:
@@ -1861,7 +1858,7 @@ def _replace_recent_text_with_photo(card: dict, visual: dict, text: str) -> bool
         return False
     try:
         sent=requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendPhoto",
-            data=dict({"chat_id":chat,"caption":"@prophunter"},**_bet_markup_data(visual)),files={"photo":("card-v3.png",png,"image/png")},
+            data={"chat_id":chat,"caption":"@prophunter"},files={"photo":("card-v3.png",png,"image/png")},
             timeout=max(TIMEOUT,30))
         if sent.status_code!=200:
             print(f"Photo upgrade send rejected HTTP {sent.status_code}")

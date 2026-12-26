@@ -1,25 +1,11 @@
-"""Inline "Wetten"-Button unter den Telegram-Karten (Link zum Buchmacher der Quote).
+"""Internal bookmaker/event identity helpers.
 
-Der Button haengt als reply_markup an der Nachricht. Bild, Caption ("@prophunter") und
-Auswertung im Bild bleiben unveraendert. Standard-Links sind die Startseiten der Buecher;
-eigene (Partner-)Links per Umgebungsvariable PH_BET_LINKS='{"22bet":"https://..."}'.
-Abschalten: PH_BET_LINKS_ENABLED=0.
+Public card and Telegram keyboard bookmaker links are disabled. Existing
+source receipts and event identifiers remain available for internal processing.
 """
 from __future__ import annotations
 
-import json
-import os
 from typing import Any, Optional
-
-DEFAULT_LINKS = {
-    "22bet": "https://22bet.com",
-    "1xbet": "https://1xbet.com",
-    "megapari": "https://megapari.com",
-    "betandyou": "https://betandyou.com",
-}
-SHOWN_BOOKS = ("22bet", "megapari", "betandyou")
-LABELS = {"22bet": "22bet", "1xbet": "1xBet", "megapari": "Megapari", "betandyou": "BetAndYou"}
-
 
 SPORT_SLUGS = {"NBA": "basketball", "WNBA": "basketball", "NCAAB": "basketball", "EUROLEAGUE": "basketball",
                "NFL": "american-football", "NCAAF": "american-football", "NHL": "ice-hockey", "MLB": "baseball"}
@@ -92,35 +78,6 @@ def bookmaker_of(obj: Any) -> str:
     return ""
 
 
-def _links() -> dict:
-    links = dict(DEFAULT_LINKS)
-    raw = os.getenv("PH_BET_LINKS", "").strip()
-    if raw:
-        try:
-            custom = json.loads(raw)
-            if isinstance(custom, dict):
-                links.update({str(k).lower(): str(v) for k, v in custom.items() if str(v).startswith("https://")})
-        except ValueError:
-            pass
-    return links
-
-
 def reply_markup(obj: Any) -> Optional[str]:
-    """JSON fuer Telegram `reply_markup` oder None (kein Button)."""
-    if os.getenv("PH_BET_LINKS_ENABLED", "1").strip().lower() in ("0", "false", "no", "off"):
-        return None
-    book = bookmaker_of(obj)
-    links = _links()
-    if book not in links:
-        return None
-    direct = bet_url_of(obj)
-    buttons = []
-    # Buch der Quote zuerst (mit Direktlink zum Spiel), danach die Schwester-Buecher.
-    for name in [book] + [b for b in SHOWN_BOOKS if b != book]:
-        url = links.get(name)
-        if not url:
-            continue
-        if name == book and direct and direct.split("/")[2].removeprefix("www.").startswith(book):
-            url = direct
-        buttons.append({"text": f"🔗 {LABELS.get(name, name)}", "url": url})
-    return json.dumps({"inline_keyboard": [buttons]})
+    """Owner display rule: never attach public bookmaker buttons, even if stale env enables them."""
+    return None
