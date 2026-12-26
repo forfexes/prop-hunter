@@ -6,8 +6,9 @@ linked to unresolved WNBA picks and writes player-level gamelogs.
 """
 from __future__ import annotations
 
+import math
 import os
-from prop_hunter_basketball_boxscore import official_gameday, observed_stats
+from prop_hunter_basketball_boxscore import official_gameday, observed_stats, measured_count
 import re
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List
@@ -85,12 +86,11 @@ def _event_team_names(ev):
     return out
 
 def _event_final(ev):
-    status = ev.get("status") or {}
-    typ = status.get("type") or {}
-    if typ.get("completed") is True:
-        return True
-    state = str(typ.get("state") or typ.get("name") or "").lower()
-    return state in {"post", "final", "completed"}
+    typ = (ev.get("status") or {}).get("type") or {}
+    if typ.get("completed") is not True or str(typ.get("state") or "post").lower() != "post":
+        return False
+    name = str(typ.get("name") or "").lower()
+    return not any(token in name for token in ("cancel", "postpon", "suspend", "abandon", "forfeit", "delay"))
 
 
 def _event_matches(ev, pick):
@@ -124,48 +124,168 @@ def _event_matches(ev, pick):
         return matched >= 1
     return matched >= 2
 
-def _made(v):
-    if v in (None, "", "--"):
+def _native_id(value):
+    return str(value) if re.fullmatch(r"[1-9][0-9]*", str(value or "")) else None
+
+
+def _ordered_teams(competition):
+    """Require unique official home and away teams, without guessing aliases."""
+    roles = {}
+    for competitor in competition.get("competitors") or []:
+        if not isinstance(competitor, dict):
+            return None
+        role, team = competitor.get("homeAway"), competitor.get("team")
+        if not isinstance(team, dict) or role not in ("home", "away") or role in roles:
+            return None
+        names = sorted({norm_name(team.get(k)) for k in
+                        ("displayName", "shortDisplayName", "name", "abbreviation") if team.get(k)})
+        native = _native_id(team.get("id"))
+        if not names or (team.get("id") is not None and native is None):
+            return None
+        roles[role] = {"id": native, "names": names}
+    if set(roles) != {"home", "away"}:
         return None
-    s = str(v).strip()
-    if re.fullmatch(r"\d+(?:\.\d+)?[-/]\d+(?:\.\d+)?", s):
-        s = re.split(r"[-/]", s, 1)[0]
-    return to_float(s)
+    a, h = roles["away"], roles["home"]
+    if (a["id"] and a["id"] == h["id"]) or set(a["names"]) & set(h["names"]):
+        return None
+    return roles
+
+
+def _made(value):
+    if isinstance(value, str) and re.fullmatch(r"[0-9]+[-/][0-9]+", value.strip()):
+        made, attempted = map(int, re.split(r"[-/]", value.strip(), maxsplit=1))
+        return made if made <= attempted else None
+    return measured_count(value)
+
+
+def _optional_value(stat_map, names, parser):
+    """Preserve measured zero; explicit conflicting/malformed aliases stay unknown."""
+    values = [parser(stat_map[k]) for k in names if k in stat_map and stat_map[k] not in (None, "", "--")]
+    return values[0] if values and None not in values and len(set(values)) == 1 else None
+
 
 def espn_summary_players(game_id, wanted):
     url = "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/summary"
     data = http_json(url, params={"event": game_id}, retries=1) or {}
+    if not isinstance(data, dict):
+        return []
     wanted_n = {norm_name(x) for x in wanted if x}
-    rows = []
-    start_time = ((data.get("header") or {}).get("competitions") or [{}])[0].get("date")
+    header = data.get("header")
+    if not isinstance(header, dict):
+        return []
+    comps = header.get("competitions")
+    if not isinstance(comps, list) or len(comps) != 1 or not isinstance(comps[0], dict):
+        return []
+    competition = comps[0]
+    native = _native_id(game_id)
+    ids = [obj["id"] for obj in (header, competition) if obj.get("id") is not None]
+    if not native or not ids or any(_native_id(value) != native for value in ids) or not _event_final(competition):
+        return []
+    fixture_identity = _ordered_teams(competition)
+    if not fixture_identity:
+        return []
+    start_time = competition.get("date")
+    try:
+        start = datetime.fromisoformat(str(start_time).replace("Z", "+00:00"))
+        if start.tzinfo is None:
+            return []
+    except (TypeError, ValueError):
+        return []
     game_date = official_gameday(start_time)
-    for tb in ((data.get("boxscore") or {}).get("players") or []):
-        team = ((tb.get("team") or {}).get("displayName") or (tb.get("team") or {}).get("abbreviation"))
+    if not game_date:
+        return []
+    teams = ((data.get("boxscore") or {}).get("players") or [])
+    if not isinstance(teams, list):
+        return []
+    # Count EVERY original identity before filtering DNP or invalid stat lines.
+    # A duplicate name cannot become unique merely because one row is ignored.
+    name_ids, id_names = {}, {}
+    for tb in teams:
+        if not isinstance(tb, dict):
+            continue
+        for group in tb.get("statistics") or []:
+            for ath in group.get("athletes") or []:
+                info = ath.get("athlete") or {}
+                name = norm_name(info.get("displayName") or info.get("shortName"))
+                aid = _native_id(info.get("id"))
+                if name:
+                    name_ids.setdefault(name, set()).add(aid)
+                    if aid:
+                        id_names.setdefault(aid, set()).add(name)
+    rows, conflicts = {}, set()
+    for tb in teams:
+        if not isinstance(tb, dict):
+            continue
+        team_info = tb.get("team") or {}
+        team = team_info.get("displayName") or team_info.get("abbreviation")
+        aliases = {norm_name(team_info[k]) for k in
+                   ("displayName", "shortDisplayName", "name", "abbreviation") if team_info.get(k)}
+        roles = [role for role, identity in fixture_identity.items() if aliases & set(identity["names"])]
+        box_id = _native_id(team_info.get("id"))
+        if (not team or len(roles) != 1 or norm_name(team) not in fixture_identity[roles[0]]["names"]
+                or (team_info.get("id") is not None and not box_id)
+                or (box_id and fixture_identity[roles[0]]["id"]
+                    and box_id != fixture_identity[roles[0]]["id"])):
+            continue
         for group in tb.get("statistics") or []:
             labels = group.get("labels") or group.get("keys") or []
             for ath in group.get("athletes") or []:
                 info = ath.get("athlete") or {}
                 name = info.get("displayName") or info.get("shortName")
-                if not name or (wanted_n and norm_name(name) not in wanted_n):
+                normalized = norm_name(name)
+                if not normalized or (wanted_n and normalized not in wanted_n):
+                    continue
+                aid = _native_id(info.get("id"))
+                values = ath.get("stats")
+                if (not aid or name_ids.get(normalized) != {aid} or id_names.get(aid) != {normalized}
+                        or not isinstance(labels, list) or not labels or not isinstance(values, list)
+                        or len(labels) != len(values)):
                     continue
                 observed = observed_stats(group, ath)
-                if not observed or not game_date:
+                if not observed:
                     continue
                 sm = observed["stat_map"]
+                minutes = observed["minutes"]
+                if (len(sm) != len(labels) or isinstance(sm.get("MIN"), bool)
+                        or minutes is None or not math.isfinite(minutes) or minutes <= 0):
+                    continue
                 pts, reb, ast = (observed[k] for k in ("points", "rebounds", "assists"))
-                rows.append({
+                row = {
                     "sport": "BASKETBALL", "league": "WNBA", "season": _wnba_season(game_date), "source": "espn_summary",
-                    "source_game_id": str(game_id), "game_id": str(game_id), "game_date": game_date,
-                    "player_name": name, "normalized_name": norm_name(name), "team": team,
-                    "minutes": to_float(sm.get("MIN")), "points": pts, "rebounds": reb, "assists": ast,
-                    "pra": observed["pra"], "ra": observed["ra"], "threes_made": _made(sm.get("3PM") or sm.get("3PT")),
+                    "source_game_id": native, "game_id": native, "game_date": game_date,
+                    "player_name": name, "normalized_name": normalized, "team": team,
+                    "minutes": minutes, "points": pts, "rebounds": reb, "assists": ast,
+                    "pra": observed["pra"], "ra": observed["ra"],
+                    "threes_made": _optional_value(sm, ("3PM", "3PT"), _made),
                     "steals": observed["steals"], "blocks": observed["blocks"],
-                    "turnovers": to_float(sm.get("TO") or sm.get("TOV")),
-                    "double_double": observed["double_double"],
-                    "triple_double": observed["triple_double"],
-                    "raw": {"stat_map": sm, "athlete": info, "start_time_utc": start_time},
-                })
-    return rows
+                    "turnovers": _optional_value(sm, ("TO", "TOV"), measured_count),
+                    "double_double": observed["double_double"], "triple_double": observed["triple_double"],
+                    "raw": {"stat_map": sm, "athlete": info, "start_time_utc": start_time,
+                            "fixture_event_id": native, "fixture_final": True,
+                            "fixture_ordered_identity": fixture_identity, "boxscore_team_id": box_id,
+                            "boxscore_team_role": roles[0], "fixture_athlete_name_unique": True},
+                }
+                if normalized in rows and rows[normalized] != row:
+                    conflicts.add(normalized)
+                rows.setdefault(normalized, row)
+    return [row for key, row in rows.items() if key not in conflicts]
+
+
+def dedupe_player_date(rows):
+    """Collapse exact duplicates, never choose an arbitrary name/date collision."""
+    best, conflicts, name_ids = {}, set(), {}
+    for row in rows:
+        name, day = row.get("normalized_name"), row.get("game_date")
+        aid = _native_id(((row.get("raw") or {}).get("athlete") or {}).get("id"))
+        if not name or not day or not aid:
+            continue
+        name_ids.setdefault(name, set()).add(aid)
+        key = (name, day)
+        if key in best and best[key] != row:
+            conflicts.add(key)
+        best.setdefault(key, row)
+    return [row for key, row in best.items() if key not in conflicts and len(name_ids[key[0]]) == 1]
+
 
 def main():
     picks = pending_picks(limit=int(os.getenv("WNBA_PICK_SCAN_LIMIT", "5000")))
@@ -207,11 +327,7 @@ def main():
             rows.extend(espn_summary_players(eid, names))
         except Exception as e:
             warn(f"WNBA summary failed {eid}: {e}")
-    dedup = {}
-    for r in rows:
-        if r.get("normalized_name") and r.get("game_date"):
-            dedup[(r["normalized_name"], r["game_date"])] = r
-    rows = list(dedup.values())
+    rows = dedupe_player_date(rows)
     safe_json_write(OUT, rows)
     if rows:
         upsert_rows("prop_hunter_player_gamelogs", rows, "sport,league,season,game_id,normalized_name")
