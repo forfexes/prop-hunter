@@ -58,16 +58,10 @@ def _get_json(url: str) -> Any:
         r=requests.get(url, headers={"Accept":"application/json,text/plain,*/*","User-Agent":"Mozilla/5.0 PROP-HUNTER"}, timeout=TIMEOUT)
         if r.status_code == 200:
             return r.json()
-        if r.status_code not in (403,406,429):
-            return None
     except Exception:
         pass
-    try:
-        from curl_cffi import requests as creq
-        r=creq.get(url, headers={"Accept":"application/json,text/plain,*/*","User-Agent":"Mozilla/5.0"}, impersonate="chrome", timeout=TIMEOUT)
-        return r.json() if r.status_code == 200 else None
-    except Exception:
-        return None
+    # No response, denied response, or invalid payload: do not retry with a different fingerprint.
+    return None
 
 def _list_events(host: str, sport_id: int) -> List[Dict[str, Any]]:
     variants = (
