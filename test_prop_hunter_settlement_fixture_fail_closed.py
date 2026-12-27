@@ -27,6 +27,51 @@ class FixtureTests(unittest.TestCase):
         bad["game_id"] = bad["source_game_id"] = "401910002"
         self.assertIsNone(settler.find_gamelog(PICK,[LOG,bad]))
 
+    def test_nba_exact_compound_team_alias_requires_ordered_official_labels(self):
+        pick = deepcopy(PICK)
+        pick["raw"]["game"] = "AC Comets @ BB Bears"
+        row = deepcopy(LOG)
+        row["team"] = "Alpha City Comets"
+        row["raw"]["fixture_home_away"] = {
+            "away": ["Alpha City Comets", "Comets", "AC"],
+            "home": ["Beta Bay Bears", "Bears", "Bears", "BB"],
+        }
+        row["raw"]["fixture_teams"] = list(row["raw"]["fixture_home_away"].values())
+        self.assertEqual(settler.find_gamelog(pick, [row]), row)
+        self.assertEqual(settler.result_for_value(row["points"], 1.5, "under"), "win")
+        full = deepcopy(pick)
+        full["raw"]["game"] = "Alpha City Comets @ Beta Bay Bears"
+        self.assertEqual(settler.find_gamelog(full, [row]), row)
+        for quoted in ("BB Bears @ AC Comets", "ZZ Comets @ BB Bears",
+                       "AC Comet @ BB Bears", "AC Bears @ BB Comets"):
+            with self.subTest(quoted=quoted):
+                wrong = deepcopy(pick)
+                wrong["raw"]["game"] = quoted
+                self.assertIsNone(settler.find_gamelog(wrong, [row]))
+        for labels in (["Alpha City Comets", "Other", "AC"],
+                       ["Alpha City Comets", "Comets", "ac"],
+                       ["Alpha City Comets", "Comets", "AC", "BB"],
+                       ["Comets", "AC"], ["Alpha City Comets", "AC", "Comets"]):
+            with self.subTest(labels=labels):
+                wrong = deepcopy(row)
+                wrong["raw"]["fixture_home_away"]["away"] = labels
+                self.assertIsNone(settler.find_gamelog(pick, [wrong]))
+        ambiguous = deepcopy(row)
+        ambiguous["raw"]["fixture_home_away"]["home"][0] = "AC Comets"
+        self.assertIsNone(settler.find_gamelog(pick, [ambiguous]))
+        different = deepcopy(row)
+        different["raw"]["athlete"]["id"] = "456"
+        self.assertIsNone(settler.find_gamelog(pick, [row, different]))
+        for field, value in (("fixture_final", False),
+                             ("fixture_athlete_name_unique", False),
+                             ("start_time_utc", "2026-12-22T02:00:00Z")):
+            wrong = deepcopy(row)
+            wrong["raw"][field] = value
+            self.assertIsNone(settler.find_gamelog(pick, [wrong]))
+        non_nba = dict(pick, league="NFL", sport="NFL")
+        self.assertIsNone(settler.find_gamelog(non_nba, [dict(row, league="NFL")]))
+        self.assertIsNone(settler._ordered_fixture_match(pick, row["raw"]))
+
     def test_wrong_or_missing_proof_never_grades(self):
         for key,val in [("fixture_final",False),("fixture_home_away",{}),
                        ("fixture_home_away",{"away":["Home Club"],"home":["Away Club"]}),
