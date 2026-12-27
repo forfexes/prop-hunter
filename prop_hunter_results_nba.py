@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import os
 import math
-from prop_hunter_basketball_boxscore import official_gameday, observed_stats, measured_count
+from prop_hunter_basketball_boxscore import official_gameday, observed_stats, measured_count, espn_verified_opponent
 import re
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List
@@ -333,6 +333,8 @@ def espn_summary_players(game_id, wanted):
                 or (box_team_id and fixture_identity[roles[0]]["id"]
                     and box_team_id != fixture_identity[roles[0]]["id"])):
             continue
+        opponent = espn_verified_opponent(
+            competition, ((data.get("boxscore") or {}).get("players") or []), tb, roles[0], norm_name)
         for group in tb.get("statistics") or []:
             labels = group.get("labels") or group.get("keys") or []
             for ath in group.get("athletes") or []:
@@ -357,6 +359,7 @@ def espn_summary_players(game_id, wanted):
                     "sport": "BASKETBALL", "league": "NBA", "season": current_nba_season(), "source": result_source,
                     "source_game_id": str(game_id), "game_id": str(game_id), "game_date": game_date,
                     "player_name": name, "normalized_name": norm_name(name), "team": team,
+                    **({"opponent": opponent} if opponent else {}),
                     "minutes": minutes, "points": pts, "rebounds": reb, "assists": ast,
                     "pra": observed["pra"], "ra": observed["ra"], "threes_made": _made(sm["3PM"] if "3PM" in sm else sm.get("3PT")),
                     "steals": observed["steals"], "blocks": observed["blocks"],
