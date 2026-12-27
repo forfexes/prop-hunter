@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 import os
-from prop_hunter_basketball_boxscore import official_gameday, observed_stats, measured_count
+from prop_hunter_basketball_boxscore import official_gameday, observed_stats, measured_count, espn_verified_opponent
 import re
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List
@@ -245,6 +245,7 @@ def espn_summary_players(game_id, wanted):
             continue
         team = team_info.get("displayName") or team_info.get("abbreviation")
         box_id = _native_id(team_info.get("id"))
+        opponent = espn_verified_opponent(competition, teams, tb, role, norm_name)
         for group in tb.get("statistics") or []:
             labels = group.get("labels") or group.get("keys") or []
             for ath in group.get("athletes") or []:
@@ -273,6 +274,7 @@ def espn_summary_players(game_id, wanted):
                     "sport": "BASKETBALL", "league": "WNBA", "season": _wnba_season(game_date), "source": "espn_summary",
                     "source_game_id": native, "game_id": native, "game_date": game_date,
                     "player_name": name, "normalized_name": normalized, "team": team,
+                    **({"opponent": opponent} if opponent else {}),
                     "minutes": minutes, "points": pts, "rebounds": reb, "assists": ast,
                     "pra": observed["pra"], "ra": observed["ra"],
                     "threes_made": _optional_value(sm, (("3PM", measured_count), ("3PT", _made))),
