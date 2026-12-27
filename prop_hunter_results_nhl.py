@@ -88,6 +88,8 @@ def goalie_saves_conflict(game):
         return False
     direct, shots, goals = (observed_count(game, key)
                            for key in ('saves', 'shotsAgainst', 'goalsAgainst'))
+    if direct is not None and shots is not None and direct > shots:
+        return True  # A goalie cannot save more shots than faced, even if goals are unknown.
     return shots is not None and goals is not None and (
         shots < goals or (direct is not None and direct != shots - goals))
 

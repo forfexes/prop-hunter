@@ -84,6 +84,23 @@ for raw, expected in [({'shotsAgainst':26,'goalsAgainst':1},25),
                       ({'saves':27,'shotsAgainst':-2,'goalsAgainst':1},27),
                       ({'saves':27,'shotsAgainst':'malformed','goalsAgainst':1},27),
                       ({'saves':False,'shotsAgainst':26,'goalsAgainst':1},25),
+                      ({'saves':31,'shotsAgainst':30},None),
+                      ({'saves':31,'shotsAgainst':30,'goalsAgainst':None},None),
+                      ({'saves':31,'shotsAgainst':30,'goalsAgainst':'bad'},None),
+                      ({'saves':31,'shotsAgainst':30,'goalsAgainst':float('nan')},None),
+                      ({'saves':31,'shotsAgainst':30,'goalsAgainst':-1},None),
+                      ({'saves':31,'shotsAgainst':30,'goalsAgainst':False},None),
+                      ({'saves':'31','shotsAgainst':'30'},None),
+                      ({'saves':1,'shotsAgainst':0},None),
+                      ({'saves':30,'shotsAgainst':30},30),
+                      ({'saves':29,'shotsAgainst':30},29),
+                      ({'saves':0,'shotsAgainst':0},0),
+                      ({'saves':0,'shotsAgainst':30},0),
+                      ({'saves':31,'shotsAgainst':None},31),
+                      ({'saves':31,'shotsAgainst':'bad'},31),
+                      ({'saves':31,'shotsAgainst':float('inf')},31),
+                      ({'saves':31},31),
+                      ({'nested':{'saves':31,'shotsAgainst':30}},None),
                       ({'nested':{'saves':0,'shotsAgainst':26,'goalsAgainst':1}},None),
                       (None,None),([],None)]:
     assert goalie_saves(raw) == expected
@@ -120,6 +137,24 @@ for mutation in ({'gameId':2026020197},{'source_player_id':'8476462','playerId':
     # A different/unverified raw record is not proof against the stored count.
     mutated = dict(row,goalie_saves=28,raw=dict(row['raw'],**mutation))
     assert stat_value(mutated,'goalie_saves') == 28, mutation
+# A direct save total cannot exceed shots faced, even without goalsAgainst.
+partial_raw = dict(raw,saves=31)
+partial_raw.pop('goalsAgainst')
+partial = _native_log_row('Adin Hill','8476461',partial_raw,date(2026,10,28))
+assert partial is not None and partial['goalie_saves'] is None
+assert find_gamelog({'player':'Adin Hill','game_id':partial['game_id'],
+                     'date':partial['game_date'],'league':'NHL'},[partial]) == partial
+assert stat_value(partial,'goalie_saves') is None
+for direction in ('over','under'):
+    assert result_for_value(stat_value(partial,'goalie_saves'),30.5,direction) == 'no_result'
+# Stored normalized values and other sources are outside this raw-only guard.
+assert stat_value(dict(partial,goalie_saves=31),'goalie_saves') == 31
+assert stat_value(dict(partial,saves=31),'goalie_saves') == 31
+assert stat_value(dict(partial,source='other'),'goalie_saves') is None
+for valid_saves in (0,29,30):
+    valid = _native_log_row('Adin Hill','8476461',dict(partial_raw,saves=valid_saves),date(2026,10,28))
+    assert valid['goalie_saves'] == valid_saves
+    assert stat_value(valid,'goalie_saves') == valid_saves
 print('OFFICIAL NHL GOALIE SAVES TEST PASSED')
 
 from prop_hunter_results_nfl import kicking_stats
