@@ -170,3 +170,67 @@ def wnba_measured_participation(row):
         if not isinstance(sm, dict) or minute(sm.get("MIN")) != normalized:
             return False
     return True
+
+def espn_verified_opponent(competition, boxes, own_box, own_role, normalize):
+    """Optional team field only: bind both official team records and box roles.
+
+    Do not weaken the collectors' participation or fixture checks. Missing,
+    contradictory or ambiguous metadata leaves the optional opponent unset.
+    """
+    import re
+
+    def native(value):
+        return str(value) if type(value) in (str, int) and re.fullmatch(r"[1-9][0-9]*", str(value)) else None
+
+    def aliases(team):
+        keys = ("displayName", "shortDisplayName", "name", "abbreviation")
+        if any(team.get(k) is not None and not isinstance(team[k], str) for k in keys):
+            return None
+        names = {normalize(team[k]) for k in keys if isinstance(team.get(k), str) and team[k].strip()}
+        return names if names and not names.intersection({"", "none", "null", "unknown", "na", "home", "away"}) else None
+
+    if not isinstance(competition, dict) or own_role not in ("home", "away"):
+        return None
+    competitors = competition.get("competitors")
+    if not isinstance(competitors, list) or len(competitors) != 2 or not isinstance(boxes, list) or len(boxes) != 2:
+        return None
+    identity = {}
+    for competitor in competitors:
+        if not isinstance(competitor, dict):
+            return None
+        team, role = competitor.get("team"), competitor.get("homeAway")
+        if not isinstance(team, dict) or role not in ("home", "away") or role in identity:
+            return None
+        name, team_id = team.get("displayName"), native(team.get("id"))
+        names = aliases(team)
+        if (not team_id or not isinstance(name, str) or not name.strip()
+                or not normalize(name) or not names
+                or (competitor.get("id") is not None and native(competitor["id"]) != team_id)
+                or (team.get("homeAway") is not None and team["homeAway"] != role)):
+            return None
+        identity[role] = (team_id, name.strip(), names)
+    if set(identity) != {"home", "away"}:
+        return None
+    if identity["home"][0] == identity["away"][0] or identity["home"][2] & identity["away"][2]:
+        return None
+    roles = {}
+    for box in boxes:
+        if not isinstance(box, dict) or not isinstance(box.get("team"), dict):
+            return None
+        team = box["team"]
+        team_id = native(team.get("id"))
+        matches = [role for role, ent in identity.items() if team_id and ent[0] == team_id]
+        if len(matches) != 1 or matches[0] in roles:
+            return None
+        role = matches[0]
+        names = aliases(team)
+        display = team.get("displayName") or team.get("abbreviation")
+        if (not isinstance(display, str) or not display.strip() or normalize(display) not in identity[role][2]
+                or not names or not names <= identity[role][2]
+                or any(obj.get("homeAway") is not None and obj["homeAway"] != role for obj in (box, team))):
+            return None
+        roles[role] = box
+    if set(roles) != {"home", "away"} or roles.get(own_role) is not own_box:
+        return None
+    opposite = "away" if own_role == "home" else "home"
+    return identity[opposite][1]
