@@ -37,9 +37,11 @@ def read_recent(cutoff, upper):
     Fixed time bounds and a unique tie breaker prevent offset shifts. A later
     concurrent update or deletion is not guaranteed to appear in this scan.
     Never report an incomplete/malformed/failed page as successful coverage.
-    As before, page length assumes the configured PostgREST row cap is at
-    least 1000. A silently reduced remote cap cannot be distinguished from
-    an exhausted short page without another request or count.
+    A short page ends the scan only after one limit(1) probe behind the cursor
+    comes back empty; a positive probe means the server capped the page below the
+    requested size and aborts. The probe is a request inside the 15-request /
+    15000-row budget and its row is never read into the result. A short page that
+    is already the 15th request cannot be probed and is reported as capped.
     """
     if (cutoff.tzinfo is None or cutoff.utcoffset() is None or
             upper.tzinfo is None or upper.utcoffset() is None or cutoff > upper):
@@ -50,19 +52,26 @@ def read_recent(cutoff, upper):
         raise RuntimeError("Supabase missing for coverage watchdog")
     rows, seen = [], set()
     cursor = None
-    while len(rows) < SCAN_LIMIT:
-        size = min(PAGE_SIZE, SCAN_LIMIT - len(rows))
+    requests_made = 0
+    max_requests = SCAN_LIMIT // PAGE_SIZE
+
+    def build(limit, after):
         q = (client.table(TABLE).select(COLUMNS)
              .gte("created_at", cutoff.isoformat()).lte("created_at", upper.isoformat())
              .order("created_at", desc=True).order("snapshot_id", desc=False))
-        if cursor:
-            stamp, sid, cursor_text = cursor
+        if after:
+            _stamp, sid, cursor_text = after
             # The exact validated timestamp literal preserves microseconds;
             # comparing timestamps in UTC above keeps offset variants exact.
             # The redundant cursor ceiling helps the optimizer use the date index.
             q = q.lte("created_at", cursor_text).or_(
                 f"created_at.lt.{cursor_text},and(created_at.eq.{cursor_text},snapshot_id.gt.{sid})")
-        batch = execute_budgeted_read(q.limit(size), TABLE, COLUMNS, size)
+        return q.limit(limit)
+
+    while len(rows) < SCAN_LIMIT:
+        size = min(PAGE_SIZE, SCAN_LIMIT - len(rows))
+        batch = execute_budgeted_read(build(size, cursor), TABLE, COLUMNS, size)
+        requests_made += 1
         for row in batch:
             if not isinstance(row, dict):
                 raise ValueError("invalid coverage row")
@@ -88,7 +97,13 @@ def read_recent(cutoff, upper):
             seen.add(sid)
             cursor = (stamp, sid, stamp_raw)
         rows.extend(batch)
+        if not batch:
+            return rows, False
         if len(batch) < size:
+            if requests_made >= max_requests:
+                return rows, True  # no request budget left to prove the end
+            if execute_budgeted_read(build(1, cursor), TABLE, COLUMNS, 1):
+                raise ValueError("server page cap is below the requested page size")
             return rows, False
     # Without a sixteenth request, exactly-at-cap cannot establish completeness.
     return rows, True
@@ -128,7 +143,7 @@ def main():
     safe_json_write("prop_hunter_coverage_report.json",{"updated_at":now_iso(),"window_hours":36,
                     "scan_until":upper.isoformat(),"scan_capped":capped,
                     "scan_scope":"best_effort_keyset","rows_scanned":len(rows),
-                    "page_size":PAGE_SIZE,"page_cap_assumption":"server_max_rows_at_least_1000",
+                    "page_size":PAGE_SIZE,"page_cap_check":"limit1_probe_after_short_page",
                     "sports":summary,"issues":issues})
     log(f"coverage watchdog: recent_rows={sum(x['rows'] for x in bysport.values())} capped={capped} issues={len(issues)}")
 
