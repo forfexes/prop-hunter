@@ -37,6 +37,9 @@ def read_recent(cutoff, upper):
     Fixed time bounds and a unique tie breaker prevent offset shifts. A later
     concurrent update or deletion is not guaranteed to appear in this scan.
     Never report an incomplete/malformed/failed page as successful coverage.
+    As before, page length assumes the configured PostgREST row cap is at
+    least 1000. A silently reduced remote cap cannot be distinguished from
+    an exhausted short page without another request or count.
     """
     if (cutoff.tzinfo is None or cutoff.utcoffset() is None or
             upper.tzinfo is None or upper.utcoffset() is None or cutoff > upper):
@@ -53,10 +56,12 @@ def read_recent(cutoff, upper):
              .gte("created_at", cutoff.isoformat()).lte("created_at", upper.isoformat())
              .order("created_at", desc=True).order("snapshot_id", desc=False))
         if cursor:
-            stamp, sid = cursor
-            # Both values are validated before constructing PostgREST syntax:
-            # UTC ISO timestamp and 32 lowercase hex primary-key characters.
-            q = q.or_(f"created_at.lt.{stamp.isoformat()},and(created_at.eq.{stamp.isoformat()},snapshot_id.gt.{sid})")
+            stamp, sid, cursor_text = cursor
+            # The exact validated timestamp literal preserves microseconds;
+            # comparing timestamps in UTC above keeps offset variants exact.
+            # The redundant cursor ceiling helps the optimizer use the date index.
+            q = q.lte("created_at", cursor_text).or_(
+                f"created_at.lt.{cursor_text},and(created_at.eq.{cursor_text},snapshot_id.gt.{sid})")
         batch = execute_budgeted_read(q.limit(size), TABLE, COLUMNS, size)
         for row in batch:
             if not isinstance(row, dict):
@@ -65,7 +70,9 @@ def read_recent(cutoff, upper):
             stamp_raw = row.get("created_at")
             if not isinstance(sid, str) or not re.fullmatch(r"[a-f0-9]{32}", sid):
                 raise ValueError("invalid coverage snapshot ID")
-            if not isinstance(stamp_raw,str):
+            if not isinstance(stamp_raw,str) or not re.fullmatch(
+                    r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|[+-][0-9]{2}:[0-9]{2})",
+                    stamp_raw):
                 raise ValueError("invalid coverage timestamp")
             try:
                 stamp = datetime.fromisoformat(stamp_raw.replace("Z","+00:00"))
@@ -79,7 +86,7 @@ def read_recent(cutoff, upper):
                     or (stamp == cursor[0] and sid <= cursor[1])))):
                 raise ValueError("coverage keyset did not advance")
             seen.add(sid)
-            cursor = (stamp, sid)
+            cursor = (stamp, sid, stamp_raw)
         rows.extend(batch)
         if len(batch) < size:
             return rows, False
@@ -121,6 +128,7 @@ def main():
     safe_json_write("prop_hunter_coverage_report.json",{"updated_at":now_iso(),"window_hours":36,
                     "scan_until":upper.isoformat(),"scan_capped":capped,
                     "scan_scope":"best_effort_keyset","rows_scanned":len(rows),
+                    "page_size":PAGE_SIZE,"page_cap_assumption":"server_max_rows_at_least_1000",
                     "sports":summary,"issues":issues})
     log(f"coverage watchdog: recent_rows={sum(x['rows'] for x in bysport.values())} capped={capped} issues={len(issues)}")
 
