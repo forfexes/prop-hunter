@@ -9,6 +9,8 @@ from prop_hunter_image_publication_gate import pre_match_quote_provenance, singl
 from prop_hunter_stake_policy import apply_ladder_stakes
 from prop_hunter_player_fixture_guard import definite_team_fixture_conflict
 
+SINGLE_IDENTITY_FIELDS = ("player", "game", "market", "direction")
+
 KINDS = {"single", "ladder", "betbuilder", "kombi2", "kombi3", "big", "super", "lottery"}
 
 
@@ -28,7 +30,7 @@ def _inspect(pick, kind):
         return "unsupported_ticket_type"
     legs = list(getattr(pick, "leg_details", None) or [])
     if kind == "single":
-        if not all(_text(pick, field) for field in ("player", "game", "market", "direction")):
+        if not all(_text(pick, field) for field in SINGLE_IDENTITY_FIELDS):
             return "missing_single_identity"
         if _nba_team_conflict(pick):
             return "player_team_fixture_mismatch"
@@ -74,6 +76,10 @@ def audit_publishable_tips(picks):
             kept.append(pick)
         else:
             reasons[reason] += 1
-        rows.append({"position": position, "kind": kind if kind in KINDS else "unknown",
-                     "eligible": reason is None, "reason": reason or "accepted"})
+        row = {"position": position, "kind": kind if kind in KINDS else "unknown",
+               "eligible": reason is None, "reason": reason or "accepted"}
+        if reason == "missing_single_identity":
+            row["missing_fields"] = [field for field in SINGLE_IDENTITY_FIELDS
+                                     if not _text(pick, field)]
+        rows.append(row)
     return kept, dict(reasons), rows

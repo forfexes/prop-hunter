@@ -6143,6 +6143,11 @@ def run(dry_run=False,sport_filter=None):
     picks, rejected_publication, publication_audit = audit_publishable_tips(picks)
     log.info("Final Telegram evidence audit: eligible=%d rejected=%s",
              len(picks), rejected_publication)
+    missing_single_fields = Counter(field for entry in publication_audit
+        if entry["reason"] == "missing_single_identity"
+        for field in entry.get("missing_fields", ()))
+    if missing_single_fields:
+        log.info("SINGLE_IDENTITY_MISSING_FIELDS: %s", dict(missing_single_fields))
     for entry in publication_audit:
         log.debug("Telegram tip evidence: %s", entry)
     if not picks:

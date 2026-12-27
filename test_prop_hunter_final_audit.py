@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace as N
 import ast
 from pathlib import Path
+from unittest.mock import patch
 import unittest
 from prop_hunter_final_audit import audit_publishable_tips
 
@@ -68,6 +69,32 @@ class GateTests(unittest.TestCase):
                                    "unsupported_ticket_type": 1})
         self.assertNotIn("Philadelphia", repr(rows))
         self.assertNotIn("private", repr(rows))
+
+    def test_missing_single_identity_field_diagnostics(self):
+        first, second, third = single(), single(), single()
+        first.game = None
+        second.market, second.direction = " ", 0
+        third.player = ""
+        with patch("prop_hunter_final_audit.calculated_combo_quote",
+                   side_effect=AssertionError("invalid identity reached price gate")):
+            kept, reasons, rows = audit_publishable_tips([first, second, third])
+        self.assertEqual(kept, [])
+        self.assertEqual(reasons, {"missing_single_identity": 3})
+        self.assertEqual([r["missing_fields"] for r in rows],
+                         [["game"], ["market", "direction"], ["player"]])
+        self.assertNotIn("QA Athlete", repr(rows))
+        self.assertNotIn("Boston Celtics", repr(rows))
+
+    def test_identity_diagnostics_preserve_complete_and_other_reasons(self):
+        complete = single()
+        kept, reasons, rows = audit_publishable_tips([complete, N(type="unsupported")])
+        self.assertIs(kept[0], complete)
+        self.assertEqual(reasons, {"unsupported_ticket_type": 1})
+        self.assertEqual(rows, [
+            {"position": 1, "kind": "single", "eligible": True, "reason": "accepted"},
+            {"position": 2, "kind": "unknown", "eligible": False,
+             "reason": "unsupported_ticket_type"},
+        ])
 
     def test_formula_cross_does_not_need_a_bookmaker_total(self):
         a = leg("QA-A", "Boston Celtics @ New York Knicks", "east")
