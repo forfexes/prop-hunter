@@ -603497,8 +603497,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-21T15:04:43.978531+00:00",
@@ -603537,7 +603537,11 @@
           },
           "gamelog_n": 15,
           "venue": "Fiserv Forum|Milwaukee"
-        }
+        },
+        "reviewed_nba_inactive": "0022600417",
+        "actual_value": null,
+        "settled_at": "2026-12-27T12:58:06.623548+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-21",
@@ -603633,8 +603637,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "void",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-21T15:04:44.604801+00:00",
@@ -603673,7 +603677,11 @@
           },
           "gamelog_n": 15,
           "venue": "Intuit Dome|Inglewood"
-        }
+        },
+        "reviewed_nba_inactive": "0022600419",
+        "actual_value": null,
+        "settled_at": "2026-12-27T12:58:06.623259+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-21",
@@ -603912,8 +603920,8 @@
           "bookmaker": "betrivers",
           "source": "betrivers_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-21T15:04:45.767498+00:00",
@@ -603952,7 +603960,10 @@
           },
           "gamelog_n": 15,
           "venue": "Kaseya Center|Miami"
-        }
+        },
+        "actual_value": 17,
+        "settled_at": "2026-12-27T12:58:06.622906+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-21",
@@ -608233,9 +608244,9 @@
             "venue": "Fiserv Forum|Milwaukee"
           },
           "leg_details": null,
-          "result": "pending",
+          "result": "void",
           "actual_value": null,
-          "profit": null,
+          "profit": 0.0,
           "stake": 1.0,
           "commence_time": "2026-12-22T01:00:00+00:00",
           "game_date": null,
@@ -608250,12 +608261,19 @@
           "_nba_usage_single_v1": false,
           "_owner_layered_original_v1": true,
           "_owner_single_master_20261122": true,
-          "_owner_single_centered_20261125": true
+          "_owner_single_centered_20261125": true,
+          "void_reason": "dnp"
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 21.12.2026\n\n🏀 Tyler Herro\n🏟 Milwaukee Bucks @ San Antonio Spurs\n\n• points Over 17.5 @1.77 → 1.0u\n📈 Prob 81% · Edge +24.6% · Confidence 96/100\n💡 src:bovada | Form L5 5/5 · L15 avg 22.5, 80% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-21T16:32:07.509896+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 21.12.2026\n\n🏀 Tyler Herro\n🏟 Milwaukee Bucks @ San Antonio Spurs\n\n• points Over 17.5 @1.77 → 1.0u\n📈 Prob 81% · Edge +24.6% · Confidence 96/100\n💡 src:bovada | Form L5 5/5 · L15 avg 22.5, 80% über Linie\n\n@prophunter\n🏁 Auswertung: Nicht eingesetzt · Void · 0.00u",
+        "settlement_updated_at": "2026-12-27T12:58:48.505665+00:00",
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3397",
+          "upload_sha256": "3c4fbe3333d368a7a5844af6bc55a1ae3c82b428d104aae8fd21baac0502b514"
+        }
       },
       {
         "created_at": "2026-12-21T15:04:48.943987+00:00",
@@ -608485,9 +608503,9 @@
             "venue": "Intuit Dome|Inglewood"
           },
           "leg_details": null,
-          "result": "pending",
+          "result": "void",
           "actual_value": null,
-          "profit": null,
+          "profit": 0.0,
           "stake": 1.0,
           "commence_time": "2026-12-22T03:30:00+00:00",
           "game_date": null,
@@ -608502,12 +608520,19 @@
           "_nba_usage_single_v1": false,
           "_owner_layered_original_v1": true,
           "_owner_single_master_20261122": true,
-          "_owner_single_centered_20261125": true
+          "_owner_single_centered_20261125": true,
+          "void_reason": "dnp"
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 21.12.2026\n\n🏀 Darius Garland\n🏟 Denver Nuggets @ Los Angeles Clippers\n\n• assists Over 6.5 @1.77 → 1.0u\n📈 Prob 80% · Edge +23.6% · Confidence 95/100\n💡 src:bovada | Form L5 5/5 · L15 avg 6.9, 80% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-21T16:32:18.624078+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 21.12.2026\n\n🏀 Darius Garland\n🏟 Denver Nuggets @ Los Angeles Clippers\n\n• assists Over 6.5 @1.77 → 1.0u\n📈 Prob 80% · Edge +23.6% · Confidence 95/100\n💡 src:bovada | Form L5 5/5 · L15 avg 6.9, 80% über Linie\n\n@prophunter\n🏁 Auswertung: Nicht eingesetzt · Void · 0.00u",
+        "settlement_updated_at": "2026-12-27T12:58:53.630909+00:00",
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3399",
+          "upload_sha256": "60a47408036b167fd1036702941aa72a2ae479a2c4f73b008b79cdeea0c82ef2"
+        }
       },
       {
         "created_at": "2026-12-21T15:04:48.944001+00:00",
@@ -608999,9 +609024,9 @@
             "venue": "Kaseya Center|Miami"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 17,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-22T00:00:00+00:00",
           "game_date": null,
@@ -609020,8 +609045,14 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 21.12.2026\n\n🏀 Darius Acuff Jr.\n🏟 SAC Kings @ ORL Magic\n\n• points Over 21.5 @1.83 → 1.0u\n📈 Prob 72% · Edge +17.6% · Confidence 89/100\n💡 src:betrivers | Form L5 5/5 · L15 avg 24.6, 73% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-21T16:32:43.739699+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 21.12.2026\n\n🏀 Darius Acuff Jr.\n🏟 SAC Kings @ ORL Magic\n\n   ❌ • points Over 21.5 @1.83 → 1.0u · Ergebnis 17 · -1.00u\n📈 Prob 72% · Edge +17.6% · Confidence 89/100\n💡 src:betrivers | Form L5 5/5 · L15 avg 24.6, 73% über Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T12:58:58.773849+00:00",
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3403",
+          "upload_sha256": "2ef1f2ee25d866755c49ad7c7712a7baf178db6e5e4e877906716ed5e260920b"
+        }
       },
       {
         "created_at": "2026-12-21T15:04:48.944024+00:00",
@@ -616571,8 +616602,8 @@
           "bookmaker": "22bet",
           "source": "22bet_linefeed"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.76,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-26T14:30:36.355008+00:00",
@@ -616611,7 +616642,10 @@
           },
           "gamelog_n": 15,
           "venue": "State Farm Arena|Atlanta"
-        }
+        },
+        "actual_value": 3,
+        "settled_at": "2026-12-27T12:58:06.622242+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-26",
@@ -616639,8 +616673,8 @@
           "bookmaker": "22bet",
           "source": "22bet_linefeed"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-26T20:27:55.647515+00:00",
@@ -616679,7 +616713,10 @@
           },
           "gamelog_n": 15,
           "venue": "State Farm Arena|Atlanta"
-        }
+        },
+        "actual_value": 12,
+        "settled_at": "2026-12-27T12:58:06.621915+00:00",
+        "settlement_source": "prop_hunter_results"
       }
     ],
     "kombis": [
@@ -617256,7 +617293,11 @@
             },
             "event_id": "782537127",
             "commence_time": "2026-12-26 20:30:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2026-12-26",
+            "created_at": "2026-12-26T14:30:39.726334+00:00",
+            "result": "win",
+            "actual_value": 22
           },
           {
             "player": "Donovan Clingan",
@@ -617313,7 +617354,11 @@
             },
             "event_id": "782536316",
             "commence_time": "2026-12-26 18:00:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2026-12-26",
+            "created_at": "2026-12-26T14:30:39.726334+00:00",
+            "result": "win",
+            "actual_value": 22
           }
         ],
         "odds": 3.5319,
@@ -617341,7 +617386,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.35663,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-26T14:30:39.726334+00:00",
         "dedup_key": "94118b658d896189a48e2028626011ef70ea1ac6",
         "combo_id": "03f534c04117c6f5",
@@ -617355,7 +617400,132 @@
         "acca_odds_estimated_from_legs": true,
         "combo_scope": "cross_game",
         "same_player_multistat": false,
-        "date": "2026-12-26"
+        "date": "2026-12-26",
+        "profit": 0.0,
+        "settlement_legs": [
+          {
+            "player": "Dyson Daniels",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 9.5",
+            "direction": "over",
+            "point": 9.5,
+            "odds": 1.83,
+            "probability": 0.6173,
+            "bookmaker": "22bet",
+            "game": "Charlotte Hornets @ Atlanta Hawks",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-26",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-17",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 9.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 9.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 11.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 10.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 10.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "State Farm Arena|Atlanta",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782537127-atlanta-hawks-charlotte-hornets",
+              "quote_observed_at": "2026-12-26T14:26:25.396011+00:00"
+            },
+            "event_id": "782537127",
+            "commence_time": "2026-12-26 20:30:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-26",
+            "created_at": "2026-12-26T14:30:39.726334+00:00",
+            "result": "win",
+            "actual_value": 22
+          },
+          {
+            "player": "Donovan Clingan",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 10.5",
+            "direction": "over",
+            "point": 10.5,
+            "odds": 1.93,
+            "probability": 0.5956,
+            "bookmaker": "22bet",
+            "game": "Portland Trail Blazers @ Washington Wizards",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-26",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-19",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 10.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 10.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 9.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 10.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 11.3333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Capital One Arena|Washington",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782536316-washington-wizards-portland-trail-blazers",
+              "quote_observed_at": "2026-12-26T14:26:24.078305+00:00"
+            },
+            "event_id": "782536316",
+            "commence_time": "2026-12-26 18:00:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-26",
+            "created_at": "2026-12-26T14:30:39.726334+00:00",
+            "result": "win",
+            "actual_value": 22
+          }
+        ]
       },
       {
         "type": "betbuilder",
@@ -617941,9 +618111,9 @@
             "venue": "State Farm Arena|Atlanta"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 3,
+          "profit": 0.76,
           "stake": 1.0,
           "commence_time": "2026-12-26T20:30:00+00:00",
           "game_date": null,
@@ -617965,11 +618135,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3433",
-          "upload_sha256": "ca105cd9970cd6b15c0dc1553feda0e3e3b6763cb40b8c34822711173d2bc200"
+          "upload_sha256": "7dcfa54e9d632c504bd144f5a04dbbe0de91033a45406d824fa31e10857fb982"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 26.12.2026\n\n🏀 Ryan Kalkbrenner\n🏟 Charlotte Hornets @ Atlanta Hawks\n\n• points Under 8.5 @1.76 → 1.0u\n📈 Prob 75% · Edge +17.8% · Confidence 90/100\n💡 src:22bet | Form L5 5/5 · L15 avg 4.3, 100% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-26T21:26:31.268575+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 26.12.2026\n\n🏀 Ryan Kalkbrenner\n🏟 Charlotte Hornets @ Atlanta Hawks\n\n   ✅ • points Under 8.5 @1.76 → 1.0u · Ergebnis 3 · +0.76u\n📈 Prob 75% · Edge +17.8% · Confidence 90/100\n💡 src:22bet | Form L5 5/5 · L15 avg 4.3, 100% unter Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.76u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T12:58:30.127263+00:00"
       },
       {
         "created_at": "2026-12-26T14:30:40.728002+00:00",
@@ -618405,7 +618575,11 @@
               },
               "event_id": "782537127",
               "commence_time": "2026-12-26 20:30:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2026-12-26",
+              "created_at": "2026-12-26T14:30:39.726334+00:00",
+              "result": "win",
+              "actual_value": 22
             },
             {
               "player": "Donovan Clingan",
@@ -618462,12 +618636,16 @@
               },
               "event_id": "782536316",
               "commence_time": "2026-12-26 18:00:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2026-12-26",
+              "created_at": "2026-12-26T14:30:39.726334+00:00",
+              "result": "win",
+              "actual_value": 22
             }
           ],
-          "result": "pending",
+          "result": "win",
           "actual_value": null,
-          "profit": null,
+          "profit": 0.0,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
@@ -618481,7 +618659,16 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3436",
+          "upload_sha256": "98407adad15f0826ba565956bd1023d1b75eadf760235c38703e57acdfa6962c"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🌐 PROP HUNTER PRO TIP — CROSS MIX — 26.12.2026\n\n🏟 MULTI-GAME\n✅ 2-Leg SAFE ACCA · Berechnete Gesamtquote @3.53 · +0.00u\n  ├ Dyson Daniels Points Over 9.5 @1.83\n  └ Donovan Clingan Points Over 10.5 @1.93\n🌐 Cross-Game\nEinzelquoten multipliziert · keine Buchmacherquote\n\n🏁 Auswertung: 1✅ 0❌ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T12:58:35.747160+00:00"
       },
       {
         "created_at": "2026-12-26T20:27:57.862713+00:00",
@@ -618588,9 +618775,9 @@
             "venue": "State Farm Arena|Atlanta"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 12,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-26T20:30:00+00:00",
           "game_date": null,
@@ -618612,11 +618799,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3437",
-          "upload_sha256": "6e8d3fbfadd490638d0eacf9f67058d147a36ce6df596d1f46ef67d9099f6835"
+          "upload_sha256": "ad12527e91ab1ac58cd2a3a24e9ea3247087d0191660adbfa31e1f2d55bf159e"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 26.12.2026\n\n🏀 Kingston Flemings\n🏟 Charlotte Hornets @ Atlanta Hawks\n\n• points Under 11.5 @1.87 → 1.0u\n📈 Prob 71% · Edge +17.2% · Confidence 87/100\n💡 src:22bet | Form L5 4/5 · L15(+3 Vorsaison) avg 5.9, 93% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-26T21:26:37.314552+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 26.12.2026\n\n🏀 Kingston Flemings\n🏟 Charlotte Hornets @ Atlanta Hawks\n\n   ❌ • points Under 11.5 @1.87 → 1.0u · Ergebnis 12 · -1.00u\n📈 Prob 71% · Edge +17.2% · Confidence 87/100\n💡 src:22bet | Form L5 4/5 · L15(+3 Vorsaison) avg 5.9, 93% unter Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T12:58:40.535166+00:00"
       },
       {
         "created_at": "2026-12-26T20:27:57.862733+00:00",
@@ -618965,7 +619152,7 @@
         "commence_time": "2026-12-27 01:00:00+00:00",
         "event_id": null,
         "probability": 0.3813,
-        "result": "pending",
+        "result": "withdrawn",
         "created_at": "2026-12-27T00:35:06.584052+00:00",
         "dedup_key": "eac19027857241935a196097519fc876c3fe8183",
         "combo_id": "e5be535118b8eb08",
@@ -618978,7 +619165,15 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "quote_original_result": "pending",
+        "quote_original_profit": null,
+        "quote_invalidated": true,
+        "settlement_invalidated": true,
+        "quote_invalidation_reason": "Same-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote",
+        "status": "withdrawn",
+        "profit": null,
+        "actual_value": null
       },
       {
         "type": "kombi2",
@@ -619051,7 +619246,11 @@
               "quote_observed_at": "2026-12-27T00:29:54.847871+00:00"
             },
             "event_id": "782553546",
-            "commence_time": "2026-12-27 01:00:00+00:00"
+            "commence_time": "2026-12-27 01:00:00+00:00",
+            "date": "2026-12-27",
+            "created_at": "2026-12-27T00:35:07.403620+00:00",
+            "result": "win",
+            "actual_value": 15
           },
           {
             "player": "Collin Gillespie",
@@ -619113,7 +619312,11 @@
               "quote_observed_at": "2026-12-27T00:29:55.659007+00:00"
             },
             "event_id": "782539397",
-            "commence_time": "2026-12-27 01:00:00+00:00"
+            "commence_time": "2026-12-27 01:00:00+00:00",
+            "date": "2026-12-27",
+            "created_at": "2026-12-27T00:35:07.403620+00:00",
+            "result": "win",
+            "actual_value": 14
           }
         ],
         "odds": 3.5721,
@@ -619138,7 +619341,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.4296,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-27T00:35:07.403620+00:00",
         "dedup_key": "29d64dbeec44a6b7164db213dc6c3f7ef4982e85",
         "combo_id": "66520afda711c71e",
@@ -619151,7 +619354,143 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "cross_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-27",
+        "profit": 0.0,
+        "settlement_legs": [
+          {
+            "player": "Matas Buzelis",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 14.5",
+            "direction": "over",
+            "point": 14.5,
+            "odds": 1.89,
+            "probability": 0.6743,
+            "bookmaker": "22bet",
+            "game": "Detroit Pistons @ Chicago Bulls",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-27",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-16",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 14.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 14.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 15.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 17.0
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 17.3333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "United Center|Chicago",
+              "nba_usage_l5": 22.58,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 22.08,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 22.3667,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782553546-chicago-bulls-detroit-pistons",
+              "quote_observed_at": "2026-12-27T00:29:54.847871+00:00"
+            },
+            "event_id": "782553546",
+            "commence_time": "2026-12-27 01:00:00+00:00",
+            "date": "2026-12-27",
+            "created_at": "2026-12-27T00:35:07.403620+00:00",
+            "result": "win",
+            "actual_value": 15
+          },
+          {
+            "player": "Collin Gillespie",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 8.5",
+            "direction": "over",
+            "point": 8.5,
+            "odds": 1.89,
+            "probability": 0.6626,
+            "bookmaker": "22bet",
+            "game": "Phoenix Suns @ Dallas Mavericks",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-27",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 8.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 8.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 9.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 10.9
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 11.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "American Airlines Center|Dallas",
+              "nba_usage_l5": 15.66,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 16.62,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 18.02,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782539397-dallas-mavericks-phoenix-suns",
+              "quote_observed_at": "2026-12-27T00:29:55.659007+00:00"
+            },
+            "event_id": "782539397",
+            "commence_time": "2026-12-27 01:00:00+00:00",
+            "date": "2026-12-27",
+            "created_at": "2026-12-27T00:35:07.403620+00:00",
+            "result": "win",
+            "actual_value": 14
+          }
+        ]
       }
     ],
     "cards": [
@@ -619318,7 +619657,7 @@
               "commence_time": "2026-12-27 01:00:00+00:00"
             }
           ],
-          "result": null,
+          "result": "withdrawn",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
@@ -619434,7 +619773,11 @@
                 "quote_observed_at": "2026-12-27T00:29:54.847871+00:00"
               },
               "event_id": "782553546",
-              "commence_time": "2026-12-27 01:00:00+00:00"
+              "commence_time": "2026-12-27 01:00:00+00:00",
+              "date": "2026-12-27",
+              "created_at": "2026-12-27T00:35:07.403620+00:00",
+              "result": "win",
+              "actual_value": 15
             },
             {
               "player": "Collin Gillespie",
@@ -619496,16 +619839,20 @@
                 "quote_observed_at": "2026-12-27T00:29:55.659007+00:00"
               },
               "event_id": "782539397",
-              "commence_time": "2026-12-27 01:00:00+00:00"
+              "commence_time": "2026-12-27 01:00:00+00:00",
+              "date": "2026-12-27",
+              "created_at": "2026-12-27T00:35:07.403620+00:00",
+              "result": "win",
+              "actual_value": 14
             }
           ],
-          "result": null,
+          "result": "win",
           "actual_value": null,
-          "profit": null,
+          "profit": 0.0,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
-          "date": null,
+          "date": "2026-12-27",
           "team": "",
           "combo_scope": null,
           "probability": 0.4296,
@@ -619515,7 +619862,16 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3440",
+          "upload_sha256": "1f64ea04f038cba356557a1e267bdd5636bf67838bd3b611829beb78450726b6"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🌐 PROP HUNTER PRO TIP — CROSS MIX — 27.12.2026\n\n🏟 SAFE\n✅ 2-Leg SAFE · Berechnete Gesamtquote @3.57 · +0.00u\n  ├ Matas Buzelis Points Over 14.5 @1.89\n  └ Collin Gillespie Points Over 8.5 @1.89\n🌐 Cross-Game\nEinzelquoten multipliziert · keine Buchmacherquote\n\n🏁 Auswertung: 1✅ 0❌ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T12:58:22.801525+00:00"
       }
     ]
   }
