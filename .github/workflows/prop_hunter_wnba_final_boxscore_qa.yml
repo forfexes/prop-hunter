@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'prop_hunter_results_wnba.py'
+      - 'prop_hunter_results_nba.py'
+      - 'test_prop_hunter_basketball_opponent.py'
       - 'prop_hunter_basketball_boxscore.py'
       - 'test_prop_hunter_wnba_final_boxscore.py'
       - '.github/workflows/prop_hunter_wnba_final_boxscore_qa.yml'
@@ -24,5 +26,5 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install 'requests>=2.31'
-      - run: python -m py_compile prop_hunter_results_wnba.py test_prop_hunter_wnba_final_boxscore.py
-      - run: python -m unittest -v test_prop_hunter_wnba_final_boxscore
+      - run: python -m py_compile prop_hunter_basketball_boxscore.py prop_hunter_results_nba.py prop_hunter_results_wnba.py test_prop_hunter_wnba_final_boxscore.py test_prop_hunter_basketball_opponent.py
+      - run: python -m unittest -v test_prop_hunter_wnba_final_boxscore test_prop_hunter_basketball_opponent
