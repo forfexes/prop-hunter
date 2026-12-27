@@ -148,6 +148,58 @@ def _game_date(game: Dict[str, Any]) -> str:
     return days[0] if days and all(day == days[0] for day in days) else ""
 
 
+def _confirmed_played_scores(season, game):
+    """The retained v2 schedule marks finished and scheduled fixtures as Confirmed.
+
+    Require explicit participation and native, coherent complete scores instead of
+    treating Confirmed alone as a terminal status.
+    """
+    if (game.get("played") is not True or not game.get("identifier")
+            or not game.get("date") or not game.get("localDate")
+            or game.get("confirmedDate") is not True or game.get("confirmedHour") is not True):
+        return False
+    season_info=game.get("season")
+    if not isinstance(season_info, dict) or season_info.get("code") != season or season_info.get("competitionCode") != "E":
+        return False
+    game_day=_game_date(game)
+    if not game_day or game_day>datetime.now(timezone.utc).date().isoformat():
+        return False
+    all_scores=[]
+    clubs=[]
+    extra_keys=[]
+    phase_totals=[]
+    for name in ("local","road"):
+        side=game.get(name)
+        if not isinstance(side,dict):
+            return False
+        club=side.get("club")
+        if not isinstance(club,dict) or club.get("isVirtual") is not False or not isinstance(club.get("code"),str) or not re.fullmatch(r"[A-Z0-9]{1,12}",club["code"]):
+            return False
+        clubs.append(club["code"])
+        score=side.get("score")
+        if type(score) is not int or score<=0:
+            return False
+        partials=side.get("partials")
+        if not isinstance(partials,dict):
+            return False
+        regular=[partials.get(f"partials{i}") for i in range(1,5)]
+        extra=partials.get("extraPeriods")
+        if not isinstance(extra,dict) or set(extra)!={str(i+1) for i in range(len(extra))}:
+            return False
+        ot=[extra[str(i+1)] for i in range(len(extra))]
+        # Confirmed is not itself a terminal status; a zero period cannot
+        # distinguish unfinished scoring from a complete period in this schema.
+        if any(type(n) is not int or n<=0 for n in regular+ot):
+            return False
+        if sum(regular+ot)!=score:
+            return False
+        all_scores.append(score)
+        extra_keys.append(len(ot))
+        phase_totals.append([sum(regular)]+[sum(regular)+sum(ot[:i+1]) for i in range(len(ot))])
+    return (clubs[0]!=clubs[1] and all_scores[0]!=all_scores[1]
+            and extra_keys[0]==extra_keys[1]
+            and phase_totals[0][:-1]==phase_totals[1][:-1])
+
 def _completed_fixture(season, game):
     code = game.get("gameCode")
     if type(code) not in (int,str) or not re.fullmatch(r"[1-9][0-9]*",str(code)):
@@ -159,6 +211,8 @@ def _completed_fixture(season, game):
     played = game.get("played")
     status = str(game.get("gameStatus") or "").strip().lower()
     final = {"final","finished","completed","played","closed","ended"}
+    if status == "confirmed":
+        return _confirmed_played_scores(season,game)
     if played is False or (status and status not in final):
         return False
     return played is True or status in final

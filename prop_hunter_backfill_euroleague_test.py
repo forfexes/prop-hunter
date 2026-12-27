@@ -154,3 +154,88 @@ with patch.object(c.requests.adapters.HTTPAdapter,"send",side_effect=AssertionEr
     else: raise AssertionError("rate limit hidden")
     get.assert_called_once()
 print("EUROLEAGUE DISCOVERY CONTRADICTION AND ACCESS STOP TEST PASSED")
+
+# The retained v2 schedule uses the same Confirmed label before and after play.
+# Use a synthetic schema-matching fixture and prove the complete entry point.
+confirmed = {
+    "gameCode":123, "identifier":gid, "season":{"code":season,"competitionCode":"E"},
+    "date":day+"T20:00:00", "localDate":day+"T20:00:00",
+    "confirmedDate":True, "confirmedHour":True, "played":True, "gameStatus":"Confirmed",
+    "local":{"club":{"code":"AAA","isVirtual":False},"score":83,
+             "partials":{"partials1":24,"partials2":21,"partials3":22,"partials4":16,"extraPeriods":{}}},
+    "road":{"club":{"code":"BBB","isVirtual":False},"score":76,
+            "partials":{"partials1":26,"partials2":18,"partials3":17,"partials4":15,"extraPeriods":{}}},
+}
+assert c._completed_fixture(season,confirmed)
+synthetic = deepcopy(payload)
+synthetic["local"]["players"][0]["player"]["season"]["code"]=season
+with patch.dict(c.os.environ,{"PH_EUROLEAGUE_FULL_BACKFILL":"0"}), \
+     patch.object(c,"existing_rows",return_value=[known]), \
+     patch.object(c,"_get",return_value={"data":[confirmed,dict(confirmed,played=False)]}) as fetch, \
+     patch.object(c,"game_stats",return_value=synthetic) as box, \
+     patch.object(c,"upsert_rows") as write:
+    assert c.main() == 1
+    fetch.assert_called_once_with(f"{c.BASE}/{season}/games",{"Limit":1000,"Offset":0})
+    box.assert_called_once_with(season,123)
+    assert write.call_args.args[1][0]["game_id"]==gid
+    assert write.call_args.args[1][0]["game_date"]==day
+    assert write.call_args.kwargs["strict"] is True
+
+overtime=deepcopy(confirmed)
+overtime["local"].update(score=93)
+overtime["road"].update(score=91)
+overtime["local"]["partials"]["extraPeriods"]={"1":10}
+overtime["road"]["partials"].update(partials4=22,extraPeriods={"1":8})
+assert c._completed_fixture(season,overtime)
+
+# Even if "played" has become true, a live game may have an unplayed or
+# only partially entered quarter. Reject zero buckets on either side,
+# with recomputed score sums so rejection is not just a mismatch check.
+for period in ("partials4","partials2"):
+    for sides in (("local",),("road",),("local","road")):
+        trial=deepcopy(confirmed)
+        for side in sides:
+            points=trial[side]["partials"][period]
+            trial[side]["partials"][period]=0
+            trial[side]["score"]-=points
+        assert not c._completed_fixture(season,trial), trial
+        assert c.parse_stats(synthetic,season,trial)==[]
+for side in ("local","road"):
+    trial=deepcopy(overtime)
+    points=trial[side]["partials"]["extraPeriods"]["1"]
+    trial[side]["partials"]["extraPeriods"]["1"]=0
+    trial[side]["score"]-=points
+    assert not c._completed_fixture(season,trial), trial
+
+mutations = [
+    lambda r:r.update(played=False), lambda r:r.update(played=1), lambda r:r.pop("played"),
+    lambda r:r.update(date="2099-01-01",localDate="2099-01-01"),
+    lambda r:r.update(localDate="2020-01-01"), lambda r:r.update(gameStatus="Cancelled"),
+    lambda r:r.update(gameStatus="InProgress"), lambda r:r.pop("identifier"),
+    lambda r:r.update(identifier="E2000_123"), lambda r:r["season"].update(code="E2000"),
+    lambda r:r["season"].update(competitionCode="U"), lambda r:r.pop("season"),
+    lambda r:r.pop("localDate"), lambda r:r.update(confirmedDate=False),
+    lambda r:r.update(confirmedHour=False),
+    lambda r:r["road"]["club"].update(code=r["local"]["club"]["code"]),
+    lambda r:r["road"]["club"].update(isVirtual=True),
+    lambda r:r["road"]["partials"].update(partials1=-5),
+    lambda r:r["road"].update(score=r["road"]["score"]+1),
+    lambda r:r["road"].update(score=0), lambda r:r["local"].pop("partials"),
+    lambda r:r["road"].update(score=True),
+    lambda r:r["road"]["partials"]["extraPeriods"].update({"1":5}),
+    lambda r:r["road"]["partials"].pop("extraPeriods"),
+]
+for mutate in mutations:
+    trial=deepcopy(confirmed); mutate(trial)
+    assert not c._completed_fixture(season,trial), trial
+    assert c.parse_stats(synthetic,season,trial)==[]
+# A Confirmed but unplayed fixture must not hide existing contradictory discovery.
+with patch.dict(c.os.environ,{"PH_EUROLEAGUE_FULL_BACKFILL":"0"}), \
+     patch.object(c,"existing_rows",return_value=[known]), \
+     patch.object(c,"_get",return_value={"data":[dict(confirmed,played=False)]}), \
+     patch.object(c,"game_stats") as box,patch.object(c,"upsert_rows") as write:
+    try: c.main()
+    except RuntimeError as exc: assert "EUROLEAGUE_DISCOVERY_CONTRADICTION" in str(exc)
+    else: raise AssertionError("unplayed fixture hidden")
+    box.assert_not_called();write.assert_not_called()
+print("EUROLEAGUE CONFIRMED EXACT FINAL SCHEDULE TEST PASSED")
