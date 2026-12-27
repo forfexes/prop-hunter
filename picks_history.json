@@ -618802,5 +618802,721 @@
         "settlement_updated_at": "2026-12-26T21:26:42.938796+00:00"
       }
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "picks": [],
+    "kombis": [
+      {
+        "type": "betbuilder",
+        "category": "value",
+        "player": "Matas Buzelis + Kevin Huerter",
+        "market": "2-Leg VALUE",
+        "sport": "NBA",
+        "legs": [
+          "Matas Buzelis Points Over 14.5 @1.89",
+          "Kevin Huerter Points Over 9.5 @1.89"
+        ],
+        "leg_details": [
+          {
+            "player": "Matas Buzelis",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 14.5",
+            "direction": "over",
+            "point": 14.5,
+            "odds": 1.89,
+            "probability": 0.6743,
+            "bookmaker": "22bet",
+            "game": "Detroit Pistons @ Chicago Bulls",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-27",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-16",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 14.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 14.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 15.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 17.0
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 17.3333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "United Center|Chicago",
+              "nba_usage_l5": 22.58,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 22.08,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 22.3667,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782553546-chicago-bulls-detroit-pistons",
+              "quote_observed_at": "2026-12-27T00:29:54.847871+00:00"
+            },
+            "event_id": "782553546",
+            "commence_time": "2026-12-27 01:00:00+00:00"
+          },
+          {
+            "player": "Kevin Huerter",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 9.5",
+            "direction": "over",
+            "point": 9.5,
+            "odds": 1.89,
+            "probability": 0.5882,
+            "bookmaker": "22bet",
+            "game": "Detroit Pistons @ Chicago Bulls",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-27",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-18",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 9.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 9.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 10.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 5,
+                  "avg": 10.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 11.1333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "United Center|Chicago",
+              "nba_usage_l5": 17.28,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 17.41,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 17.86,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782553546-chicago-bulls-detroit-pistons",
+              "quote_observed_at": "2026-12-27T00:29:54.847871+00:00"
+            },
+            "event_id": "782553546",
+            "commence_time": "2026-12-27 01:00:00+00:00"
+          }
+        ],
+        "odds": 3.5721,
+        "stake": 0.0,
+        "features": {
+          "odds_observed": true,
+          "price_type": "calculated_from_leg_odds",
+          "bookmaker": "22bet",
+          "builder_odds_estimated_from_legs": true,
+          "combo_scope": "same_game",
+          "formula_indicative_leg_product": 3.5721,
+          "formula_joint_probability": null,
+          "formula_fair_odds": null,
+          "formula_method": "insufficient_probability_or_dependence_data",
+          "formula_scope": "shared_game_correlated",
+          "formula_ev_real_ticket_only": null,
+          "formula_individual_odds_verified": true,
+          "combined_odds_observed": false,
+          "calculated_combined_odds": 3.5721
+        },
+        "game": "Detroit Pistons @ Chicago Bulls",
+        "commence_time": "2026-12-27 01:00:00+00:00",
+        "event_id": null,
+        "probability": 0.3813,
+        "result": "pending",
+        "created_at": "2026-12-27T00:35:06.584052+00:00",
+        "dedup_key": "eac19027857241935a196097519fc876c3fe8183",
+        "combo_id": "e5be535118b8eb08",
+        "edge_pct": 36.2,
+        "ev": 0.3622,
+        "analysis": "VALUE · gemeinsame Prob 38.1% · Korrelation 0.92 · 22bet (48+ Settlements)",
+        "bookmaker": "22bet",
+        "source": null,
+        "builder_profile": null,
+        "builder_odds_estimated_from_legs": true,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": "same_game",
+        "same_player_multistat": false
+      },
+      {
+        "type": "kombi2",
+        "category": "safe",
+        "player": "Matas Buzelis + Collin Gillespie",
+        "market": "2-Leg SAFE",
+        "sport": "NBA",
+        "legs": [
+          "Matas Buzelis Points Over 14.5 @1.89",
+          "Collin Gillespie Points Over 8.5 @1.89"
+        ],
+        "leg_details": [
+          {
+            "player": "Matas Buzelis",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 14.5",
+            "direction": "over",
+            "point": 14.5,
+            "odds": 1.89,
+            "probability": 0.6743,
+            "bookmaker": "22bet",
+            "game": "Detroit Pistons @ Chicago Bulls",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-27",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-16",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 14.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 14.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 15.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 17.0
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 17.3333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "United Center|Chicago",
+              "nba_usage_l5": 22.58,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 22.08,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 22.3667,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782553546-chicago-bulls-detroit-pistons",
+              "quote_observed_at": "2026-12-27T00:29:54.847871+00:00"
+            },
+            "event_id": "782553546",
+            "commence_time": "2026-12-27 01:00:00+00:00"
+          },
+          {
+            "player": "Collin Gillespie",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 8.5",
+            "direction": "over",
+            "point": 8.5,
+            "odds": 1.89,
+            "probability": 0.6626,
+            "bookmaker": "22bet",
+            "game": "Phoenix Suns @ Dallas Mavericks",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-27",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 8.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 8.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 9.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 10.9
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 11.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "American Airlines Center|Dallas",
+              "nba_usage_l5": 15.66,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 16.62,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 18.02,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782539397-dallas-mavericks-phoenix-suns",
+              "quote_observed_at": "2026-12-27T00:29:55.659007+00:00"
+            },
+            "event_id": "782539397",
+            "commence_time": "2026-12-27 01:00:00+00:00"
+          }
+        ],
+        "odds": 3.5721,
+        "stake": 0.0,
+        "features": {
+          "odds_observed": true,
+          "price_type": "calculated_from_leg_odds",
+          "bookmaker": "22bet",
+          "combo_scope": "cross_game",
+          "formula_indicative_leg_product": 3.5721,
+          "formula_joint_probability": 0.44679118,
+          "formula_fair_odds": 2.238182051848024,
+          "formula_method": "independence_assumption",
+          "formula_scope": "separate_games_independence_assumed",
+          "formula_ev_real_ticket_only": null,
+          "formula_individual_odds_verified": true,
+          "builder_odds_estimated_from_legs": true,
+          "combined_odds_observed": false,
+          "calculated_combined_odds": 3.5721
+        },
+        "game": "SAFE",
+        "commence_time": null,
+        "event_id": null,
+        "probability": 0.4296,
+        "result": "pending",
+        "created_at": "2026-12-27T00:35:07.403620+00:00",
+        "dedup_key": "29d64dbeec44a6b7164db213dc6c3f7ef4982e85",
+        "combo_id": "66520afda711c71e",
+        "edge_pct": 53.4,
+        "ev": 0.5345,
+        "analysis": "SAFE · gemeinsame Prob 43.0% · Korrelation 0.92 · 22bet (48+ Settlements)",
+        "bookmaker": "22bet",
+        "source": null,
+        "builder_profile": null,
+        "builder_odds_estimated_from_legs": true,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": "cross_game",
+        "same_player_multistat": false
+      }
+    ],
+    "cards": [
+      {
+        "created_at": "2026-12-27T00:35:08.121726+00:00",
+        "message_id": 3439,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — BUILDER — 27.12.2026\n\n🏟 Detroit Pistons @ Chicago Bulls\n• 2-Leg VALUE · Berechnete Gesamtquote @3.57\n  ├ Matas Buzelis Points Over 14.5 @1.89\n  └ Kevin Huerter Points Over 9.5 @1.89\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "e5be535118b8eb08"
+        ],
+        "card_kind": "betbuilder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "betbuilder",
+          "player": "Matas Buzelis + Kevin Huerter",
+          "market": "2-Leg VALUE",
+          "direction": "over",
+          "point": null,
+          "odds": 3.5721,
+          "game": "Detroit Pistons @ Chicago Bulls",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": true,
+            "price_type": "calculated_from_leg_odds",
+            "bookmaker": "22bet",
+            "builder_odds_estimated_from_legs": true,
+            "combo_scope": "same_game",
+            "formula_indicative_leg_product": 3.5721,
+            "formula_joint_probability": null,
+            "formula_fair_odds": null,
+            "formula_method": "insufficient_probability_or_dependence_data",
+            "formula_scope": "shared_game_correlated",
+            "formula_ev_real_ticket_only": null,
+            "formula_individual_odds_verified": true,
+            "combined_odds_observed": false,
+            "calculated_combined_odds": 3.5721
+          },
+          "leg_details": [
+            {
+              "player": "Matas Buzelis",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 14.5",
+              "direction": "over",
+              "point": 14.5,
+              "odds": 1.89,
+              "probability": 0.6743,
+              "bookmaker": "22bet",
+              "game": "Detroit Pistons @ Chicago Bulls",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-27",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-16",
+                "gamelog_l15_hits": 10,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 14.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 14.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 15.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 17.0
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 10,
+                    "avg": 17.3333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 7
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "United Center|Chicago",
+                "nba_usage_l5": 22.58,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 22.08,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 22.3667,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782553546-chicago-bulls-detroit-pistons",
+                "quote_observed_at": "2026-12-27T00:29:54.847871+00:00"
+              },
+              "event_id": "782553546",
+              "commence_time": "2026-12-27 01:00:00+00:00"
+            },
+            {
+              "player": "Kevin Huerter",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 9.5",
+              "direction": "over",
+              "point": 9.5,
+              "odds": 1.89,
+              "probability": 0.5882,
+              "bookmaker": "22bet",
+              "game": "Detroit Pistons @ Chicago Bulls",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-27",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-18",
+                "gamelog_l15_hits": 9,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 9.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 9.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 2,
+                    "avg": 10.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 5,
+                    "avg": 10.4
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 9,
+                    "avg": 11.1333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 7
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "United Center|Chicago",
+                "nba_usage_l5": 17.28,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 17.41,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 17.86,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782553546-chicago-bulls-detroit-pistons",
+                "quote_observed_at": "2026-12-27T00:29:54.847871+00:00"
+              },
+              "event_id": "782553546",
+              "commence_time": "2026-12-27 01:00:00+00:00"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 0.0,
+          "commence_time": "2026-12-27 01:00:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.3813,
+          "edge_pct": 36.2,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-27T00:35:08.121754+00:00",
+        "message_id": 3440,
+        "chat_id": "-1003861013124",
+        "text": "🌐 PROP HUNTER PRO TIP — CROSS MIX — 27.12.2026\n\n🏟 SAFE\n• 2-Leg SAFE · Berechnete Gesamtquote @3.57\n  ├ Matas Buzelis Points Over 14.5 @1.89\n  └ Collin Gillespie Points Over 8.5 @1.89\n🌐 Cross-Game\nEinzelquoten multipliziert · keine Buchmacherquote\n\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "66520afda711c71e"
+        ],
+        "card_kind": "kombi2",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "kombi2",
+          "player": "Matas Buzelis + Collin Gillespie",
+          "market": "2-Leg SAFE",
+          "direction": "over",
+          "point": null,
+          "odds": 3.5721,
+          "game": "SAFE",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": true,
+            "price_type": "calculated_from_leg_odds",
+            "bookmaker": "22bet",
+            "combo_scope": "cross_game",
+            "formula_indicative_leg_product": 3.5721,
+            "formula_joint_probability": 0.44679118,
+            "formula_fair_odds": 2.238182051848024,
+            "formula_method": "independence_assumption",
+            "formula_scope": "separate_games_independence_assumed",
+            "formula_ev_real_ticket_only": null,
+            "formula_individual_odds_verified": true,
+            "builder_odds_estimated_from_legs": true,
+            "combined_odds_observed": false,
+            "calculated_combined_odds": 3.5721
+          },
+          "leg_details": [
+            {
+              "player": "Matas Buzelis",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 14.5",
+              "direction": "over",
+              "point": 14.5,
+              "odds": 1.89,
+              "probability": 0.6743,
+              "bookmaker": "22bet",
+              "game": "Detroit Pistons @ Chicago Bulls",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-27",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-16",
+                "gamelog_l15_hits": 10,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 14.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 14.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 15.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 17.0
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 10,
+                    "avg": 17.3333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 7
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "United Center|Chicago",
+                "nba_usage_l5": 22.58,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 22.08,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 22.3667,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782553546-chicago-bulls-detroit-pistons",
+                "quote_observed_at": "2026-12-27T00:29:54.847871+00:00"
+              },
+              "event_id": "782553546",
+              "commence_time": "2026-12-27 01:00:00+00:00"
+            },
+            {
+              "player": "Collin Gillespie",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 8.5",
+              "direction": "over",
+              "point": 8.5,
+              "odds": 1.89,
+              "probability": 0.6626,
+              "bookmaker": "22bet",
+              "game": "Phoenix Suns @ Dallas Mavericks",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-27",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-10",
+                "gamelog_l15_hits": 10,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 8.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 8.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 9.4
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 10.9
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 10,
+                    "avg": 11.4
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 7
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "American Airlines Center|Dallas",
+                "nba_usage_l5": 15.66,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 16.62,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 18.02,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/782539397-dallas-mavericks-phoenix-suns",
+                "quote_observed_at": "2026-12-27T00:29:55.659007+00:00"
+              },
+              "event_id": "782539397",
+              "commence_time": "2026-12-27 01:00:00+00:00"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 0.0,
+          "commence_time": null,
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.4296,
+          "edge_pct": 53.4,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
+      }
+    ]
   }
 ]
