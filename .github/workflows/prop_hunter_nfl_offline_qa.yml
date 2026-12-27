@@ -17,6 +17,8 @@ on:
       - prop_hunter_settler.py
       - prop_hunter_results_nfl.py
       - prop_hunter_nfl_proof_repair.py
+      - prop_hunter_nfl_proof_plan_preview.py
+      - test_prop_hunter_nfl_proof_plan_preview.py
       - prop_hunter_nfl_team_lookup.json
       - test_prop_hunter_nfl_fixture_proof.py
       - test_prop_hunter_nfl_schedule_kickoff.py
@@ -43,6 +45,8 @@ on:
       - test_prop_hunter_nfl_td_archive_proof.py
       - test_prop_hunter_nfl_tackles.py
       - prop_hunter_nfl_proof_repair.py
+      - prop_hunter_nfl_proof_plan_preview.py
+      - test_prop_hunter_nfl_proof_plan_preview.py
       - prop_hunter_nfl_team_lookup.json
       - test_prop_hunter_nfl_fixture_proof.py
       - test_prop_hunter_nfl_schedule_kickoff.py
@@ -75,7 +79,7 @@ jobs:
       - name: NFL measured tackle-total mapping (offline producers)
         run: python -m unittest -v test_prop_hunter_nfl_tackles.py && python prop_hunter_nfl_espn_test.py
       - name: NFL native fixture proof, kickoff and repair planner (offline)
-        run: python -m pytest -q test_prop_hunter_nfl_fixture_proof.py test_prop_hunter_nfl_schedule_kickoff.py
+        run: python -m pytest -q test_prop_hunter_nfl_fixture_proof.py test_prop_hunter_nfl_schedule_kickoff.py test_prop_hunter_nfl_proof_plan_preview.py
       - name: Verify 17 canvas renders and PNG encodings in Chrome
         run: |
           google-chrome --headless --no-sandbox --disable-gpu             --user-data-dir="$RUNNER_TEMP/prop-hunter-nfl-chrome"             --virtual-time-budget=10000 --dump-dom             "file://$PWD/card_templates/nfl/PROP_HUNTER_NFL_Vorlagen.html?test" > "$RUNNER_TEMP/nfl-dom.html"
