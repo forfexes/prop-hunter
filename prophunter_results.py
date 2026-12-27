@@ -1101,6 +1101,9 @@ def _settle_combo(combo: dict, by_dedup: dict, by_signature: dict, context_picks
                  "win" if any(s in {"win", "won"} for s in states) else "push")
         profit = None
     elif combo.get("type") == "ladder":
+        # Rung profits are 2-decimal amounts; grade the rounded total so binary
+        # float noise cannot misclassify an exactly break-even ladder.
+        profit = round(profit, 2) + 0.0
         final = "win" if profit > 0 else "loss" if profit < 0 else "push"
     elif any(s in {"loss", "lost"} for s in states):
         final = "loss"
