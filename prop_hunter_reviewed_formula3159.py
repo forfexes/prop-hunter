@@ -47,16 +47,18 @@ def prepare(combo, card, db_projection, logs):
     from prop_hunter_shared_utils import hash_key, pick_id
     from prop_hunter_combo_prices import archived_formula_settlement, confirmed_ticket
 
-    if TARGET not in reporter._approved_formula_image_targets():
+    if reporter._approved_formula_image_targets() != {TARGET}:
         return None
     try:
         if (_digest(combo) != _PARENT_SHA or _digest(card) != _CARD_SHA
                 or _digest(db_projection) != _DB_SHA or len(logs) != 2
-                or confirmed_ticket(combo)):
+                or confirmed_ticket(combo)
+                or combo.get("features", {}).get("combined_odds_observed") is True
+                or combo.get("features", {}).get("combined_quote_id")):
             return None
         if (combo["combo_id"] != "09e515d26ffd4a47"
                 or combo["dedup_key"] != "f09f6ad13bd0dc004fb0dc10fb1e10c7e5a4a04f"
-                or combo["result"] != "pending" or combo["settlement_invalidated"] is not True
+                or combo["profit"] is not None or combo["result"] != "pending" or combo["settlement_invalidated"] is not True
                 or combo.get("quote_invalidated") or combo.get("quality_invalidated")
                 or isinstance(combo["stake"], bool) or combo["stake"] != 0 or combo["odds"] != 3.8016
                 or db_projection["id"] != 2200 or db_projection["profit"] is not None
@@ -137,23 +139,57 @@ def prepare(combo, card, db_projection, logs):
         # The generic decorator uses +0.00u on nonfinancial tickets. Keep the
         # temporary render input honest; actual formula renderer supplies RICHTWERT.
         text = text.replace(" · +0.00u", "")
-        return {"target": TARGET, "visual": visual, "text": text, "receipts": deepcopy(rows)}
-    except (KeyError, TypeError, ValueError, OverflowError):
+        plan = {"target": TARGET, "visual": visual, "text": text, "receipts": deepcopy(rows)}
+        plan["plan_sha256"] = _digest(plan)
+        return plan
+    except (KeyError, TypeError, ValueError, OverflowError, AttributeError, RecursionError):
         return None
 
 
 def render_preview(plan, renderer, verify_pixels):
     """No dispatch; caller must provide existing renderer and pixel proof."""
     import prophunter_results as reporter
+    from prop_hunter_combo_prices import archived_formula_settlement, confirmed_ticket
     if (not isinstance(plan, dict) or plan.get("target") != TARGET
-            or TARGET not in reporter._approved_formula_image_targets()):
+            or reporter._approved_formula_image_targets() != {TARGET}):
         return None
     try:
+        if set(plan) != {"target", "visual", "text", "receipts", "plan_sha256"}:
+            return None
+        if plan["plan_sha256"] != _digest({k: v for k, v in plan.items() if k != "plan_sha256"}):
+            return None
         visual = deepcopy(plan["visual"])
+        archive, reason = archived_formula_settlement(visual)
+        if (reason or confirmed_ticket(visual)
+                or visual.get("features", {}).get("combined_odds_observed") is True
+                or visual.get("features", {}).get("combined_quote_id")
+                or archive != {"quote": 3.8016, "scope": "cross_game",
+                               "leg_results": ["loss", "loss"], "ticket": "loss"}
+                or visual["result"] != "loss" or visual["profit"] is not None
+                or isinstance(visual["stake"], bool) or visual["stake"] != 0
+                or visual["odds"] != 3.8016 or not isinstance(plan["text"], str)
+                or not plan["text"] or len(plan["receipts"]) != 2
+                or len(visual["leg_details"]) != 2):
+            return None
+        for leg, receipt in zip(visual["leg_details"], plan["receipts"]):
+            name, game, _, _, gid, _, _, _, _, _, actual, line, sha = _PROOFS[leg["event_id"]]
+            pick = receipt["pick_raw"]
+            if (leg["result"] != "loss" or leg["actual_value"] != actual
+                    or leg["player"] != name or leg["game"] != game or leg["point"] != line
+                    or leg["direction"] != "over" or receipt["result"] != "loss"
+                    or receipt["actual_value"] != actual or receipt["game_id"] != gid
+                    or receipt["player_name"] != name or receipt["line"] != line
+                    or pick.get("_reporter_only") is not True or pick["event_id"] != leg["event_id"]
+                    or leg["settlement_result_id"] != receipt["result_id"]
+                    or leg["settlement_official_game_id"] != gid
+                    or _digest(receipt["result_raw"]) != sha):
+                return None
+        if [leg["actual_value"] for leg in visual["leg_details"]] != [5, 18]:
+            return None
         data = renderer(visual, plan["text"])
         if not isinstance(data, bytes) or not data.startswith(b"\x89PNG\r\n\x1a\n"):
             return None
         passed, _reason = verify_pixels(visual, data)
         return data if passed is True else None
-    except (KeyError, TypeError, ValueError, RuntimeError, OSError):
+    except (KeyError, TypeError, ValueError, RuntimeError, OSError, AttributeError, RecursionError, OverflowError):
         return None
