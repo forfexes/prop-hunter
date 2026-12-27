@@ -1,6 +1,5 @@
 from copy import deepcopy
 from datetime import date
-import pandas as pd
 import prop_hunter_results_nfl as nfl
 import prop_hunter_settler as settler
 from prop_hunter_nfl_proof_repair import plan_proof_repairs
@@ -19,7 +18,7 @@ def meta(**kw):
 def row(team="AAA", pid="00-0000001", **kw):
     m = meta()
     raw = {"player_id": pid, "game_id": m["game_id"], "team": team, "fixture_completed_schedule": m,
-           **nfl.fixture_proof(m, team, NAMES)}
+           **nfl.fixture_proof(m, team, NAMES, 2026)}
     base = {"sport": "AMERICAN_FOOTBALL", "league": "NFL", "source": "nflreadpy", "game_id": m["game_id"],
             "source_game_id": m["game_id"], "game_date": "2026-12-25", "player_name": "Example Player",
             "normalized_name": "example player", "team": team, "opponent": "HHH" if team == "AAA" else "AAA",
@@ -70,25 +69,25 @@ def test_rams_native_game_id_with_la_binds_and_lar_does_not():
     sched = dict(SCHED, game_id="2026_16_LA_SEA", away_team="LA", home_team="SEA")
     m = nfl._completed_schedule(sched, date(2026, 12, 30))
     raw = {"player_id": "00-0000001", "game_id": m["game_id"], "team": "LA", "fixture_completed_schedule": m,
-           **nfl.fixture_proof(m, "LA", names)}
+           **nfl.fixture_proof(m, "LA", names, 2026)}
     r = {"league": "NFL", "source": "nflreadpy", "game_id": m["game_id"], "source_game_id": m["game_id"],
          "game_date": "2026-12-25", "player_name": "Example Player", "normalized_name": "example player",
          "team": "LA", "opponent": "SEA", "passing_yards": -3.0, "raw": raw}
     pick = dict(PICK, game="Los Angeles Rams @ Seattle Seahawks")
     assert bind(pick, [r]) is r  # negative yards are measured action
-    assert nfl.fixture_proof(m, "LAR", names) == {}
+    assert nfl.fixture_proof(m, "LAR", names, 2026) == {}
     assert nfl._completed_schedule(dict(sched, game_id="2026_16_LAR_SEA", away_team="LAR"), date(2026, 12, 30)) is not None
     lar = nfl._completed_schedule(dict(sched, game_id="2026_16_LAR_SEA", away_team="LAR"), date(2026, 12, 30))
-    assert nfl.fixture_proof(lar, "LAR", names) == {}
+    assert nfl.fixture_proof(lar, "LAR", names, 2026) == {}
 
 def test_proof_requires_all_observations():
     m = meta()
-    assert nfl.fixture_proof(m, "AAA", NAMES)["fixture_home_away"]["home"] == ["Beta Bay Bears", "HHH"]
-    assert nfl.fixture_proof(m, "AAA", {}) == {}
-    assert nfl.fixture_proof(m, "AAA", {"AAA": NAMES["AAA"]}) == {}
-    assert nfl.fixture_proof(m, "CCC", NAMES) == {}
-    assert nfl.fixture_proof(meta(gametime=None), "AAA", NAMES) == {}
-    assert nfl.fixture_proof(dict(m, home_score=True), "AAA", NAMES) == {}
+    assert nfl.fixture_proof(m, "AAA", NAMES, 2026)["fixture_home_away"]["home"] == ["Beta Bay Bears", "HHH"]
+    assert nfl.fixture_proof(m, "AAA", {}, 2026) == {}
+    assert nfl.fixture_proof(m, "AAA", {"AAA": NAMES["AAA"]}, 2026) == {}
+    assert nfl.fixture_proof(m, "CCC", NAMES, 2026) == {}
+    assert nfl.fixture_proof(meta(gametime=None), "AAA", NAMES, 2026) == {}
+    assert nfl.fixture_proof(dict(m, home_score=True), "AAA", NAMES, 2026) == {}
 
 def test_bookmaker_id_pick_binds_only_with_complete_proof():
     r = row()
@@ -128,6 +127,47 @@ def test_flags_scores_and_ids_must_agree():
 def test_two_native_athletes_for_same_name_stay_open():
     assert bind(PICK, [row(), row(pid="00-0000002")]) is None
 
+def test_lookup_season_is_enforced():
+    old = nfl._completed_schedule(dict(SCHED, game_id="2025_16_AAA_HHH", season=2025, gameday="2025-12-25"),
+                                  date(2026, 12, 30))
+    assert old is not None and nfl.fixture_proof(old, "AAA", NAMES, 2026) == {}
+    assert nfl.fixture_proof(old, "AAA", NAMES, 2025) != {}  # only the lookup's own season matches
+    assert nfl.fixture_proof(meta(), "AAA", NAMES, None) == {}
+    assert nfl.fixture_proof(meta(), "AAA", NAMES, "2026") == {}
+    season, names = nfl.reviewed_team_lookup()
+    assert season == 2026 and len(names) == 32 and nfl.reviewed_team_lookup("/nonexistent.json") == (None, {})
+
+class _Frame:
+    def __init__(self, rows): self.rows = rows
+    def iterrows(self): return iter(enumerate(self.rows))
+
+def _collect(player_rows, monkeypatch, lookup=(2026, NAMES)):
+    import sys, types
+    mod = types.SimpleNamespace(load_schedules=lambda seasons=None: _Frame([SCHED]),
+                                load_player_stats=lambda seasons=None: _Frame(player_rows))
+    monkeypatch.setitem(sys.modules, "nflreadpy", mod)
+    monkeypatch.setattr(nfl, "reviewed_team_lookup", lambda path=None: lookup)
+    return nfl.nflreadpy_weekly([2026], ["Example Player"])
+
+def _stat_row(pid, **kw):
+    return {"player_id": pid, "player_display_name": "Example Player", "season": 2026, "week": 16,
+            "season_type": "REG", "team": "AAA", "opponent_team": "HHH", "game_id": "2026_16_AAA_HHH",
+            "passing_yards": 191.0, **kw}
+
+def test_collector_sets_unique_flag_only_for_one_native_athlete(monkeypatch):
+    rows = _collect([_stat_row("00-0000001")], monkeypatch)
+    assert len(rows) == 1
+    raw = rows[0]["raw"]
+    assert raw["fixture_athlete_name_unique"] is True and raw["player_id"] == "00-0000001"
+    assert raw["fixture_proof_version"] == "nfl_v1" and raw["start_time_utc"] == "2026-12-25T21:30:00+00:00"
+    # two native ids for the same game/name: neither row is emitted, so no flag exists anywhere
+    assert _collect([_stat_row("00-0000001"), _stat_row("00-0000002")], monkeypatch) == []
+    # an invalid native id is never a proof subject
+    assert _collect([_stat_row("bad")], monkeypatch) == []
+    # no reviewed lookup: rows stay, without any proof fields
+    plain = _collect([_stat_row("00-0000001")], monkeypatch, lookup=(None, {}))
+    assert len(plain) == 1 and "fixture_proof_version" not in plain[0]["raw"]
+
 def test_zero_or_bare_row_is_not_participation():
     assert bind(dict(PICK, market="passing_yards Under 10.5"), [row(passing_yards=0.0)]) is None
     assert bind(PICK, [row(passing_yards=None)]) is None
@@ -158,6 +198,19 @@ def test_repair_plan_is_additive():
     assert "start_time_utc" not in stored["raw"]
     assert plan_proof_repairs([fresh], [fresh]) == {"plans": [], "conflicts": [], "no_fresh_observation": 0,
                                                     "already_proven": 1}
+
+def test_already_proven_needs_same_native_athlete_and_identical_data():
+    stored, fresh = _pair()
+    proven = deepcopy(fresh)
+    assert plan_proof_repairs([proven], [fresh])["already_proven"] == 1
+    other_athlete = deepcopy(proven); other_athlete["raw"]["player_id"] = "00-0000002"
+    changed_value = deepcopy(proven); changed_value["passing_yards"] = 250.0
+    other_kickoff = deepcopy(proven); other_kickoff["raw"]["fixture_completed_schedule"]["start_time_utc"] = "2026-12-25T20:00:00+00:00"
+    extra_raw = deepcopy(proven); extra_raw["raw"]["extra"] = 1
+    other_team = deepcopy(proven); other_team["team"] = "HHH"
+    for bad in (other_athlete, changed_value, other_kickoff, extra_raw, other_team):
+        res = plan_proof_repairs([bad], [fresh])
+        assert res["already_proven"] == 0 and not res["plans"] and res["conflicts"], bad
 
 def test_repair_blocks_values_athlete_duplicates_in_both_orders():
     stored, fresh = _pair()

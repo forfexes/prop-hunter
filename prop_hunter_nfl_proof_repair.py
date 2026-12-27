@@ -33,7 +33,7 @@ def _native(row):
             and isinstance(row.get("game_date"), str) and row.get("team") and row.get("normalized_name"))
 
 
-def _differences(old, new):
+def _differences(old, new, exact=False):
     old_raw, new_raw = _raw(old), _raw(new)
     bad = [c for c in set(old) | set(new) if c not in _SKIP_COLUMNS
            and (c not in old or c not in new or old[c] != new[c])
@@ -46,6 +46,8 @@ def _differences(old, new):
     else:
         rest_old = {k: v for k, v in old_fcs.items() if k != "start_time_utc"}
         rest_new = {k: v for k, v in new_fcs.items() if k != "start_time_utc"}
+        if exact and old_fcs != new_fcs:
+            bad.append("raw.fixture_completed_schedule")
         if (rest_old != rest_new or not new_fcs.get("start_time_utc")
                 or old_fcs.get("start_time_utc") not in (None, new_fcs["start_time_utc"])):
             bad.append("raw.fixture_completed_schedule")
@@ -78,14 +80,15 @@ def plan_proof_repairs(stored_rows, fresh_rows):
         if _raw(new).get("fixture_proof_version") != PROOF_VERSION or any(k not in _raw(new) for k in PROOF_KEYS):
             conflicts.append({"key": pair, "fields": ["fresh_without_proof"]})
             continue
-        if present:  # never overwrite existing proof fields
-            if all(raw.get(k) == _raw(new).get(k) for k in PROOF_KEYS) and len(present) == len(PROOF_KEYS):
+        if raw.get("player_id") != _raw(new).get("player_id"):
+            conflicts.append({"key": pair, "fields": ["athlete"]})
+            continue
+        if present:  # never overwrite; "already proven" needs identical athlete, proof and data
+            if (len(present) == len(PROOF_KEYS) and all(raw[k] == _raw(new)[k] for k in PROOF_KEYS)
+                    and not _differences(old, new, exact=True)):
                 already += 1
             else:
                 conflicts.append({"key": pair, "fields": ["existing_proof"]})
-            continue
-        if raw.get("player_id") != _raw(new).get("player_id"):
-            conflicts.append({"key": pair, "fields": ["athlete"]})
             continue
         bad = _differences(old, new)
         if bad:

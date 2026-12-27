@@ -97,8 +97,8 @@ PROOF_KEYS = ("start_time_utc", "fixture_final", "fixture_teams", "fixture_home_
 TEAM_LOOKUP_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "prop_hunter_nfl_team_lookup.json")
 
 
-def reviewed_team_names(path=None):
-    """Versioned, reviewed abbr -> full name table, or {} (proof stays off).
+def reviewed_team_lookup(path=None):
+    """Versioned, reviewed (season, abbr -> full name) table, or (None, {}) (proof stays off).
 
     The file must name its source and reviewer and hold a complete table of
     distinct abbreviations and distinct full names. Nothing is fetched or guessed.
@@ -110,23 +110,33 @@ def reviewed_team_names(path=None):
         if (not isinstance(doc.get("source_url"), str) or not doc["source_url"].startswith("https://")
                 or not re.fullmatch(r"[0-9a-f]{40}", str(doc.get("blob_sha") or ""))
                 or not isinstance(doc.get("reviewed_by"), str) or not doc["reviewed_by"].strip()
-                or not isinstance(doc.get("season"), int) or not isinstance(teams, dict)
+                or not type(doc.get("season")) is int or not isinstance(teams, dict)
                 or len(teams) != 32):
-            return {}
+            return None, {}
         out = {}
         for abbr, name in teams.items():
             if (not isinstance(abbr, str) or not re.fullmatch(r"[A-Z]{2,3}", abbr)
                     or not isinstance(name, str) or not name.strip() or name != name.strip()):
-                return {}
+                return None, {}
             out[abbr] = name
-        return out if len(set(out.values())) == 32 else {}
+        return (doc["season"], out) if len(set(out.values())) == 32 else (None, {})
     except (OSError, ValueError, KeyError, TypeError):
-        return {}
+        return None, {}
 
 
-def fixture_proof(meta, team, team_names):
-    """Native, final, ordered fixture evidence for one row, or {} (never guessed)."""
+def reviewed_team_names(path=None):
+    return reviewed_team_lookup(path)[1]
+
+
+def fixture_proof(meta, team, team_names, season):
+    """Native, final, ordered fixture evidence for one row, or {} (never guessed).
+
+    The reviewed lookup is valid for one season only: any other season (historic
+    relocations or renamed franchises) gets no proof.
+    """
     if not isinstance(meta, dict) or not meta.get("start_time_utc") or not team_names:
+        return {}
+    if type(season) is not int or str(meta.get("game_id") or "")[:4] != str(season):
         return {}
     away, home = meta.get("away"), meta.get("home")
     if team not in (away, home) or away == home:
@@ -242,7 +252,7 @@ def nflreadpy_weekly(seasons=None, players=None) -> List[Dict[str, Any]]:
         warn(f"nflreadpy load_player_stats failed: {e}")
         return []
     schedules = _schedule_map(nfl, seasons)
-    team_names = reviewed_team_names()
+    lookup_season, team_names = reviewed_team_lookup()
     rows = []
     cap = max(1, int(os.getenv("NFL_RESULT_ROW_CAP", "5000")))
     # Limit matching output, not the league-wide input: late weeks and players
@@ -288,7 +298,7 @@ def nflreadpy_weekly(seasons=None, players=None) -> List[Dict[str, Any]]:
                     "game_date": game_date, "normalized_name": norm_name(name),
                     "team": team, "opponent_team": opponent,
                     "fixture_completed_schedule": {**schedules[gid]},
-                    **fixture_proof(schedules[gid], team, team_names)},
+                    **fixture_proof(schedules[gid], team, team_names, lookup_season)},
         })
     # A later conflicting occurrence must not be hidden by the output cap.
     # Exact duplicate payloads can collapse, contradictory duplicate cells cannot.
