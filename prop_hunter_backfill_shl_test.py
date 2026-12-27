@@ -94,3 +94,50 @@ with patch.object(shl.requests.adapters.HTTPAdapter,"send",side_effect=Assertion
     assert get.call_args.kwargs.get("verify",True) is True
     assert get.call_args.kwargs["allow_redirects"] is False
 print("SHL DISCOVERY CONTRADICTION AND ACCESS STOP TEST PASSED")
+
+# A redirect is still a hard stop, and the diagnostic carries only fixed categories:
+# never a raw Location, destination hostname, path, query, credentials or headers.
+redirect_cases = [
+    (None, "missing"), ("", "missing"), ("   ", "missing"),
+    ("/shl/moved?secret=token", "same_origin"),
+    ("Default.aspx?secret=token", "same_origin"),
+    ("//reports.statnet.se/path?secret=token", "same_origin"),
+    ("https://reports.statnet.se:443/path", "same_origin"),
+    ("https://other.invalid/path?secret=token", "other_origin"),
+    ("http://reports.statnet.se/path", "other_origin"),
+    ("https://reports.statnet.se:444/path", "other_origin"),
+    ("https://user:secret@reports.statnet.se/path", "malformed"),
+    ("https://reports.statnet.se:bad/path", "malformed"),
+    ("javascript:secret", "malformed"),
+    ("https://reports.statnet.se/\nsecret", "malformed"),
+    ("https://reports.statnet.se\\path/", "malformed"),
+    (5, "malformed"), ("a" * 4097, "malformed"),
+]
+for location, expected in redirect_cases:
+    response = Mock(status_code=302, headers={} if location is None else {"Location": location})
+    with patch.object(shl.requests.adapters.HTTPAdapter, "send", side_effect=AssertionError("no network")), \
+         patch.object(shl.requests, "get", return_value=response) as get, patch.object(shl.time, "sleep") as sleep:
+        try: shl.discover_recent_games(7)
+        except RuntimeError as exc:
+            assert str(exc) == f"SHL source redirect requires validation HTTP 302; location={expected}"
+        else: raise AssertionError("redirect followed or treated as success")
+        get.assert_called_once()
+        assert get.call_args.kwargs["allow_redirects"] is False and get.call_args.kwargs.get("verify", True) is True
+        response.raise_for_status.assert_not_called()
+        sleep.assert_not_called()
+for status in (301, 303, 304, 307, 308, 399):
+    with patch.object(shl.requests.adapters.HTTPAdapter, "send", side_effect=AssertionError("no network")), \
+         patch.object(shl.requests, "get", return_value=Mock(status_code=status, headers={})) as get:
+        try: shl.discover_recent_games(7)
+        except RuntimeError as exc: assert str(exc) == f"SHL source redirect requires validation HTTP {status}; location=missing"
+        else: raise AssertionError("3xx must still stop")
+        get.assert_called_once()
+for status in (401,403,429):
+    with patch.object(shl.requests.adapters.HTTPAdapter,"send",side_effect=AssertionError("no network")), \
+         patch.object(shl.requests,"get",return_value=Mock(status_code=status)) as get:
+        try: shl.discover_recent_games(7)
+        except RuntimeError as exc: assert str(exc)==f"SHL source access denied HTTP {status}"
+        else: raise AssertionError("access-denied guard weakened")
+        get.assert_called_once()
+        assert get.call_args.kwargs["allow_redirects"] is False and get.call_args.kwargs.get("verify",True) is True
+print("SHL REDIRECT DIAGNOSTIC TEST PASSED")
