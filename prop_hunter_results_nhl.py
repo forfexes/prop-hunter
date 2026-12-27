@@ -82,13 +82,25 @@ def observed_count(game, key):
         return None
 
 
+def goalie_saves_conflict(game):
+    """Only explicitly observed contradictory official counts are a conflict."""
+    if not isinstance(game, dict):
+        return False
+    direct, shots, goals = (observed_count(game, key)
+                           for key in ('saves', 'shotsAgainst', 'goalsAgainst'))
+    return shots is not None and goals is not None and (
+        shots < goals or (direct is not None and direct != shots - goals))
+
+
 def goalie_saves(game):
     """Official goalie logs may expose shotsAgainst/goalsAgainst instead of saves."""
+    if not isinstance(game, dict) or goalie_saves_conflict(game):
+        return None
     direct = observed_count(game, 'saves')
     if direct is not None:
         return direct
     shots, goals = observed_count(game, 'shotsAgainst'), observed_count(game, 'goalsAgainst')
-    return shots - goals if shots is not None and goals is not None and shots >= goals else None
+    return shots - goals if shots is not None and goals is not None else None
 
 
 def blocked_shots(game):
@@ -213,9 +225,6 @@ def _native_log_row(name, pid, g, today):
     goals, assists = observed_count(g, "goals"), observed_count(g, "assists")
     points = hockey_points(g, goals, assists)
     saves = goalie_saves(g)
-    direct, shots, against = (observed_count(g, k) for k in ("saves", "shotsAgainst", "goalsAgainst"))
-    if direct is not None and shots is not None and against is not None and direct != shots - against:
-        saves = None
     ppp = observed_count(g, "powerPlayPoints")
     if points is not None and ppp is not None and ppp > points:
         ppp = None
