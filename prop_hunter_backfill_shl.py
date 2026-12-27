@@ -35,6 +35,26 @@ COOLDOWN = max(0.02, min(0.5, float(os.getenv("PH_SHL_COOLDOWN", "0.06"))))
 BATCH = max(100, min(1000, int(os.getenv("PH_SHL_BATCH", "500"))))
 HEADERS = {"Accept": "text/html,application/pdf,*/*", "User-Agent": "PROP-HUNTER/shl-data"}
 
+def _redirect_location_class(location, request_url):
+    """Diagnostic category only; never expose or follow the supplied Location."""
+    if not isinstance(location, str):
+        return "missing" if location is None else "malformed"
+    if not location.strip():
+        return "missing"
+    if len(location) > 4096 or any(ord(c) < 33 or ord(c) > 126 for c in location) or "\\" in location:
+        return "malformed"
+    try:
+        target = urlparse(urljoin(request_url, location))
+        base = urlparse(BASE)
+        if target.scheme not in ("http", "https") or not target.hostname or target.username is not None or target.password is not None:
+            return "malformed"
+        target_port = target.port if target.port is not None else (443 if target.scheme == "https" else 80)
+        base_port = base.port if base.port is not None else (443 if base.scheme == "https" else 80)
+        return "same_origin" if (target.scheme, target.hostname, target_port) == (base.scheme, base.hostname, base_port) else "other_origin"
+    except (TypeError, ValueError, UnicodeError):
+        return "malformed"
+
+
 def _get(url: str) -> requests.Response | None:
     if not str(url).startswith(BASE):
         return None
@@ -46,7 +66,7 @@ def _get(url: str) -> requests.Response | None:
             log("SHL Statnet HTTP 404")
             return None
         if 300 <= r.status_code < 400:
-            raise RuntimeError("SHL source redirect requires validation")
+            raise RuntimeError(f"SHL source redirect requires validation HTTP {r.status_code}; location={_redirect_location_class(r.headers.get('Location'), url)}")
         r.raise_for_status()
         time.sleep(COOLDOWN)
         return r
