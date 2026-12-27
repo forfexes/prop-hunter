@@ -541,15 +541,26 @@ def _strict_fixture_date(pick, gl, quoted_start) -> bool:
                                     and actual == target - timedelta(days=1))
 
 
-def _ordered_fixture_match(pick, raw):
+def _ordered_fixture_match(pick, raw, *, allow_nba_compound=False):
     raw_pick = pick.get("raw") if isinstance(pick.get("raw"), dict) else {}
     sides = re.split(r"\s+@\s+", str(pick.get("game") or raw_pick.get("game") or ""))
     ordered = raw.get("fixture_home_away")
     if (len(sides) != 2 or not isinstance(ordered, dict)
             or not all(isinstance(ordered.get(k), list) for k in ("away", "home"))):
         return None
-    away, home = [{norm_name(v) for v in ordered[k] if isinstance(v, str) and v}
-                  for k in ("away", "home")]
+    def aliases(labels):
+        names = {norm_name(v) for v in labels if isinstance(v, str) and v}
+        # ESPN preserves displayName, shortDisplayName, name, abbreviation,
+        # omitting absent fields. Only derive a compound from an exact
+        # abbreviation-shaped token and nickname observed in the full name.
+        if (allow_nba_compound and len(labels) in (3, 4)
+                and all(isinstance(v, str) and v.strip() for v in labels)
+                and re.fullmatch(r"[A-Z]{2,4}", labels[-1])):
+            full, nickname = map(norm_name, (labels[0], labels[-2]))
+            if nickname and full.endswith(" " + nickname):
+                names.add(norm_name(f"{labels[-1]} {labels[-2]}"))
+        return names
+    away, home = [aliases(ordered[k]) for k in ("away", "home")]
     left, right = map(norm_name, sides)
     if not (left and right and left != right and left in away and right in home
             and left not in home and right not in away):
@@ -614,7 +625,7 @@ def _verified_ordered_crosswalk(pick, gl, quoted_start) -> bool:
             or not gl.get("game_id") or str(gl.get("source_game_id") or "") != str(gl.get("game_id"))
             or not (to_float(gl.get("minutes"), 0) > 0)):
         return False
-    matched = _ordered_fixture_match(pick, raw)
+    matched = _ordered_fixture_match(pick, raw, allow_nba_compound=True)
     if matched is None:
         return False
     away, home = matched
