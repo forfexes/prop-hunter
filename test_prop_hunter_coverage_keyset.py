@@ -1,4 +1,5 @@
 """Offline coverage keyset tests. No Supabase connection or network."""
+import os
 import re
 import unittest
 from datetime import datetime, timedelta, timezone
@@ -28,7 +29,7 @@ class Query:
         self.bounds["gte"]=(col,value)
         return self
     def lte(self,col,value):
-        self.bounds["lte"]=(col,value)
+        self.bounds["cursor_lte" if "lte" in self.bounds else "lte"]=(col,value)
         return self
     def order(self,col,desc=False):
         self.orders.append((col,desc))
@@ -83,11 +84,67 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(got),1401)
         self.assertEqual([r["snapshot_id"] for r in got],[r["snapshot_id"] for r in data[:1401]])
         self.assertEqual(len(c.calls),2)
-        for bounds,orders,_,size in c.calls:
-            self.assertEqual(bounds,{"gte":("created_at",LOW.isoformat()),"lte":("created_at",NOW.isoformat())})
+        for idx,(bounds,orders,_,size) in enumerate(c.calls):
+            expected={"gte":("created_at",LOW.isoformat()),"lte":("created_at",NOW.isoformat())}
+            if idx: expected["cursor_lte"]=("created_at",(NOW-timedelta(hours=1)).isoformat())
+            self.assertEqual(bounds,expected)
             self.assertEqual(orders,[("created_at",True),("snapshot_id",False)])
             self.assertEqual(size,1000)
         self.assertEqual(c.calls[1][2],(NOW-timedelta(hours=1),f"{999:032x}"))
+    def test_large_tie_group_cursor_ceiling_preserves_microseconds(self):
+        stamp=NOW-timedelta(hours=1,microseconds=123456)
+        data=[row(i,stamp) for i in range(2501)]
+        c=Client(reversed(data))
+        got,capped=self.read(c)
+        self.assertFalse(capped)
+        self.assertEqual(got,data)
+        self.assertEqual(len(c.calls),3)
+        for i in (1,2):
+            bounds,_,cursor,_=c.calls[i]
+            self.assertEqual(bounds["cursor_lte"],("created_at",stamp.isoformat()))
+            self.assertEqual(cursor,(stamp,f"{1000*i-1:032x}"))
+    def test_real_supabase_sdk_serializes_exact_keyset_url(self):
+        try:
+            import httpx
+            from supabase import create_client
+        except ImportError:
+            if os.getenv("CI"):
+                raise  # the CI workflow explicitly installs the dependency
+            self.skipTest("Supabase SDK unavailable locally; Egress QA installs it")
+        stamp=NOW-timedelta(hours=1,microseconds=123456)
+        data=[row(i,stamp) for i in range(2501)]
+        requests=[]
+        def send(_client,request,*args,**kwargs):
+            i=len(requests)
+            requests.append(request)
+            # Never open a socket. Construct authentic SDK HTTP responses.
+            self.assertEqual(request.url.host,"coverage-watchdog-test.invalid")
+            return httpx.Response(200,json=data[i*1000:(i+1)*1000],request=request)
+        with patch.object(httpx.Client,"send",autospec=True,side_effect=send), patch.object(httpx.AsyncClient,"send",side_effect=AssertionError("unexpected async transport")):
+            client=create_client("https://coverage-watchdog-test.invalid",
+                                 "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiYW5vbiJ9.c3ludGhldGlj")
+            with patch.object(w,"table_supabase_client",return_value=client), patch.object(shared,"_check_quota"), patch.object(shared,"_reserve_read"), patch.object(shared,"_measure_read"), patch.object(shared,"_raise_on_quota"):
+                got,capped=w.read_recent(LOW,NOW)
+        self.assertEqual(got,data)
+        self.assertFalse(capped)
+        self.assertEqual(len(requests),3)
+        for idx,request in enumerate(requests):
+            params=request.url.params
+            self.assertEqual(params.get("select"),w.COLUMNS)
+            self.assertEqual(params.get("order"),"created_at.desc,snapshot_id.asc")
+            self.assertEqual(params.get("limit"),"1000")
+            self.assertNotIn("offset",params)
+            self.assertNotIn("count",params)
+            self.assertNotIn("count=",request.headers.get("prefer",""))
+            self.assertIn("%2B",str(request.url).upper()) # encoded +00:00
+            expected=["gte."+LOW.isoformat(),"lte."+NOW.isoformat()]
+            if idx:
+                expected.append("lte."+stamp.isoformat())
+                sid=f"{1000*idx-1:032x}"
+                self.assertEqual(params.get("or"),f"(created_at.lt.{stamp.isoformat()},and(created_at.eq.{stamp.isoformat()},snapshot_id.gt.{sid}))")
+            else:
+                self.assertNotIn("or",params)
+            self.assertEqual(params.get_list("created_at"),expected)
     def test_exact_cap_no_sixteenth_request(self):
         c=Client([row(i,NOW) for i in range(15001)])
         got,capped=self.read(c)
@@ -105,7 +162,8 @@ class Tests(unittest.TestCase):
     def test_nonadvancing_malformed_or_outside_fails(self):
         base=[row(i,NOW) for i in range(1000)]
         badrows=[base[-1], dict(row(1000,NOW),snapshot_id="null"), row(1000,NOW+timedelta(seconds=1)),
-                 dict(row(1000,NOW),created_at="2026-12-27T03:00:00")]
+                 dict(row(1000,NOW),created_at="2026-12-27T03:00:00"),
+                 dict(row(1000,NOW),created_at="2026-12-27T03:00:00.1234567+00:00")]
         for bad in badrows:
             with self.subTest(bad=bad):
                 c=Client(pages=[base,[bad]])
