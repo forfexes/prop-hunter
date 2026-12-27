@@ -75,12 +75,51 @@ for raw, expected in [({'shotsAgainst':26,'goalsAgainst':1},25),
                       ({'shotsAgainst':26},None),
                       ({'shotsAgainst':2,'goalsAgainst':3},None),
                       ({'shotsAgainst':2.5,'goalsAgainst':1},None),
-                      ({'saves':0,'shotsAgainst':26,'goalsAgainst':1},0)]:
+                      ({'saves':0,'shotsAgainst':26,'goalsAgainst':1},None),
+                      ({'saves':0,'shotsAgainst':0,'goalsAgainst':0},0),
+                      ({'saves':25,'shotsAgainst':26,'goalsAgainst':1},25),
+                      ({'saves':28,'shotsAgainst':30,'goalsAgainst':1},None),
+                      ({'saves':1,'shotsAgainst':2,'goalsAgainst':3},None),
+                      ({'saves':27,'shotsAgainst':float('nan'),'goalsAgainst':1},27),
+                      ({'saves':27,'shotsAgainst':-2,'goalsAgainst':1},27),
+                      ({'saves':27,'shotsAgainst':'malformed','goalsAgainst':1},27),
+                      ({'saves':False,'shotsAgainst':26,'goalsAgainst':1},25),
+                      ({'nested':{'saves':0,'shotsAgainst':26,'goalsAgainst':1}},None),
+                      (None,None),([],None)]:
     assert goalie_saves(raw) == expected
     assert stat_value({'league':'NHL','source':'nhl_official_api','raw':raw}, 'goalie_saves') == expected
 assert stat_value({'league':'NBA','source':'nhl_official_api','raw':{'shotsAgainst':26,'goalsAgainst':1}},'goalie_saves') is None
 with patch('prop_hunter_results_nhl.player_id', return_value=8476461), patch('prop_hunter_results_nhl.http_json', return_value={'gameLog':[{'gameId':2026020196,'gameDate':'2026-10-27','teamAbbrev':'VGK','opponentAbbrev':'LAK','toi':'60:00','shotsAgainst':26,'goalsAgainst':1}]}):
     assert logs_for('Adin Hill')[0]['goalie_saves'] == 25
+# A quarantined raw observation cannot be resurrected by the settler fallback.
+from datetime import date
+from prop_hunter_results_nhl import _native_log_row
+from prop_hunter_settler import result_for_value
+raw = {'gameId':2026020196,'gameDate':'2026-10-27','teamAbbrev':'VGK',
+       'opponentAbbrev':'LAK','toi':'60:00','gameState':'FINAL',
+       'saves':28,'shotsAgainst':30,'goalsAgainst':1}
+row = _native_log_row('Adin Hill','8476461',raw,date(2026,10,28))
+assert row is not None and row['goalie_saves'] is None
+assert find_gamelog({'player':'Adin Hill','game_id':row['game_id'],
+                     'date':row['game_date'],'league':'NHL'},[row]) == row
+assert stat_value(row,'goalie_saves') is None
+assert result_for_value(stat_value(row,'goalie_saves'),28.5,'over') == 'no_result'
+assert result_for_value(stat_value(row,'goalie_saves'),28.5,'under') == 'no_result'
+# Existing populated columns are not part of this narrow raw-only fallback fix.
+assert stat_value(dict(row,goalie_saves=28),'goalie_saves') == 28
+assert stat_value(dict(row,saves=29),'goalie_saves') == 29
+good = _native_log_row('Adin Hill','8476461',dict(raw,saves=29),date(2026,10,28))
+assert good['goalie_saves'] == 29
+assert stat_value(good,'goalie_saves') == 29
+assert result_for_value(stat_value(good,'goalie_saves'),28.5,'over') == 'win'
+assert stat_value(dict(row,source='other',goalie_saves=28),'goalie_saves') == 28
+assert stat_value(dict(row,goalie_saves=28,raw={'nested':row['raw']}),'goalie_saves') == 28
+for mutation in ({'gameId':2026020197},{'source_player_id':'8476462','playerId':'8476461'},
+                 {'gameState':'LIVE'},{'toi':'00:00'},{'didNotPlay':True},
+                 {'teamAbbrev':'COL'},{'gameDate':'2026-10-28'}):
+    # A different/unverified raw record is not proof against the stored count.
+    mutated = dict(row,goalie_saves=28,raw=dict(row['raw'],**mutation))
+    assert stat_value(mutated,'goalie_saves') == 28, mutation
 print('OFFICIAL NHL GOALIE SAVES TEST PASSED')
 
 from prop_hunter_results_nfl import kicking_stats
