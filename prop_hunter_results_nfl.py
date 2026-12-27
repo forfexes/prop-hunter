@@ -6,6 +6,7 @@ player row has the real game_id and game_date required by safe settlement.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 from datetime import date
@@ -74,6 +75,74 @@ def _season_week_matches(row, match):
             and td_count(row.get("week")) == int(match.group(2)))
 
 
+def _kickoff_utc(day, gametime):
+    """Observed nflverse schedule kickoff (gameday + ET gametime) as UTC, else None.
+
+    Only a strict HH:MM value is accepted; nothing is inferred or defaulted.
+    """
+    import re
+    from zoneinfo import ZoneInfo
+    text = str(gametime).strip() if gametime is not None else ""
+    m = re.fullmatch(r"([01]\d|2[0-3]):([0-5]\d)(?::00)?", text)
+    if not m or day is None:
+        return None
+    local = datetime(day.year, day.month, day.day, int(m.group(1)), int(m.group(2)),
+                     tzinfo=ZoneInfo("America/New_York"))
+    return local.astimezone(timezone.utc).isoformat()
+
+
+PROOF_VERSION = "nfl_v1"
+PROOF_KEYS = ("start_time_utc", "fixture_final", "fixture_teams", "fixture_home_away",
+              "fixture_athlete_name_unique", "fixture_proof_version")
+TEAM_LOOKUP_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "prop_hunter_nfl_team_lookup.json")
+
+
+def reviewed_team_names(path=None):
+    """Versioned, reviewed abbr -> full name table, or {} (proof stays off).
+
+    The file must name its source and reviewer and hold a complete table of
+    distinct abbreviations and distinct full names. Nothing is fetched or guessed.
+    """
+    try:
+        with open(path or TEAM_LOOKUP_FILE, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        teams = doc["teams"]
+        if (not isinstance(doc.get("source_url"), str) or not doc["source_url"].startswith("https://")
+                or not re.fullmatch(r"[0-9a-f]{40}", str(doc.get("blob_sha") or ""))
+                or not isinstance(doc.get("reviewed_by"), str) or not doc["reviewed_by"].strip()
+                or not isinstance(doc.get("season"), int) or not isinstance(teams, dict)
+                or len(teams) != 32):
+            return {}
+        out = {}
+        for abbr, name in teams.items():
+            if (not isinstance(abbr, str) or not re.fullmatch(r"[A-Z]{2,3}", abbr)
+                    or not isinstance(name, str) or not name.strip() or name != name.strip()):
+                return {}
+            out[abbr] = name
+        return out if len(set(out.values())) == 32 else {}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+def fixture_proof(meta, team, team_names):
+    """Native, final, ordered fixture evidence for one row, or {} (never guessed)."""
+    if not isinstance(meta, dict) or not meta.get("start_time_utc") or not team_names:
+        return {}
+    away, home = meta.get("away"), meta.get("home")
+    if team not in (away, home) or away == home:
+        return {}
+    away_name, home_name = team_names.get(away), team_names.get(home)
+    if not away_name or not home_name or away_name == home_name:
+        return {}
+    if any(type(meta.get(k)) is not int for k in ("home_score", "away_score")):
+        return {}
+    away_labels, home_labels = [away_name, away], [home_name, home]
+    return {"start_time_utc": meta["start_time_utc"], "fixture_final": True,
+            "fixture_teams": [away_labels, home_labels],
+            "fixture_home_away": {"away": away_labels, "home": home_labels},
+            "fixture_athlete_name_unique": True, "fixture_proof_version": PROOF_VERSION}
+
+
 def _completed_schedule(g, today):
     """A scored, past native NFL schedule fixture, with no adverse status."""
     m = _native_game(g.get("game_id"))
@@ -91,10 +160,14 @@ def _completed_schedule(g, today):
         return None
     if any(td_count(g.get(k)) is None for k in ("home_score", "away_score")):
         return None
-    return {"game_id": m.group(0), "game_date": day.isoformat(), "away": away,
+    meta = {"game_id": m.group(0), "game_date": day.isoformat(), "away": away,
             "home": home, "game_type": kind,
             "home_score": td_count(g["home_score"]), "away_score": td_count(g["away_score"]),
             "status": g.get("status"), "completed": g.get("completed")}
+    kickoff = _kickoff_utc(day, g.get("gametime"))
+    if kickoff:
+        meta["start_time_utc"] = kickoff
+    return meta
 
 
 def _schedule_map(nfl, seasons):
@@ -169,6 +242,7 @@ def nflreadpy_weekly(seasons=None, players=None) -> List[Dict[str, Any]]:
         warn(f"nflreadpy load_player_stats failed: {e}")
         return []
     schedules = _schedule_map(nfl, seasons)
+    team_names = reviewed_team_names()
     rows = []
     cap = max(1, int(os.getenv("NFL_RESULT_ROW_CAP", "5000")))
     # Limit matching output, not the league-wide input: late weeks and players
@@ -213,7 +287,8 @@ def nflreadpy_weekly(seasons=None, players=None) -> List[Dict[str, Any]]:
             "raw": {**dict(r), "player_id": pid, "game_id": gid,
                     "game_date": game_date, "normalized_name": norm_name(name),
                     "team": team, "opponent_team": opponent,
-                    "fixture_completed_schedule": {**schedules[gid]}},
+                    "fixture_completed_schedule": {**schedules[gid]},
+                    **fixture_proof(schedules[gid], team, team_names)},
         })
     # A later conflicting occurrence must not be hidden by the output cap.
     # Exact duplicate payloads can collapse, contradictory duplicate cells cannot.

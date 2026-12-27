@@ -644,6 +644,72 @@ def _verified_ordered_crosswalk(pick, gl, quoted_start) -> bool:
     return quoted_athlete is None or str(quoted_athlete) == str(athlete["id"])
 
 
+_NFL_NATIVE_GAME = re.compile(r"([0-9]{4})_([0-9]{2})_([A-Z]+)_([A-Z]+)")
+_NFL_NATIVE_PLAYER = re.compile(r"[0-9]{2}-[0-9]{7}")
+_NFL_EVENT_COUNTS = ("targets", "receptions", "rushing_attempts", "passing_touchdowns",
+                     "interceptions", "tackles")
+_NFL_YARDS = ("receiving_yards", "rushing_yards", "passing_yards")
+
+
+def _finite_number(value) -> bool:
+    return type(value) in (int, float) and math.isfinite(value)
+
+
+def _nfl_measured_participation(gl) -> bool:
+    """Measured action on a native row: a positive event count, or non-zero yardage
+    of either sign (a loss of yards is an observed play). Bare zeros/None are not."""
+    return (any(_finite_number(gl.get(k)) and gl[k] > 0 for k in _NFL_EVENT_COUNTS)
+            or any(_finite_number(gl.get(k)) and gl[k] != 0 for k in _NFL_YARDS))
+
+
+def _verified_nfl_crosswalk(pick, gl, quoted_start, player_logs) -> bool:
+    """Bookmaker IDs are not nflverse IDs. Bind only a final, native, ordered fixture:
+    exact full-name away @ home, UTC kickoff within 15 minutes, the player's team one
+    of the two sides, one native GSIS id for that game/name and measured activity.
+    """
+    raw = gl.get("raw") if isinstance(gl.get("raw"), dict) else {}
+    raw_pick = pick.get("raw") if isinstance(pick.get("raw"), dict) else {}
+    gid = str(gl.get("game_id") or "")
+    m = _NFL_NATIVE_GAME.fullmatch(gid)
+    pid = str(raw.get("player_id") or "")
+    if (gl.get("source") != "nflreadpy" or not m or not _NFL_NATIVE_PLAYER.fullmatch(pid)
+            or str(gl.get("league") or "").upper() != "NFL"
+            or str(pick.get("league") or pick.get("sport") or "").upper() != "NFL"
+            or raw.get("fixture_proof_version") != "nfl_v1"
+            or str(gl.get("source_game_id") or "") != gid or str(raw.get("game_id") or "") != gid
+            or not quoted_start or not _settlement_starts_match(quoted_start, raw.get("start_time_utc"))
+            or not _strict_fixture_date(pick, gl, quoted_start)
+            or raw.get("fixture_final") is not True
+            or raw.get("fixture_athlete_name_unique") is not True
+            or not _nfl_measured_participation(gl)):
+        return False
+    schedule = raw.get("fixture_completed_schedule")
+    if (not isinstance(schedule, dict) or schedule.get("game_id") != gid
+            or schedule.get("start_time_utc") != raw.get("start_time_utc")
+            or (schedule.get("away"), schedule.get("home")) != m.groups()[2:]
+            or any(type(schedule.get(k)) is not int for k in ("home_score", "away_score"))):
+        return False
+    matched = _ordered_fixture_match(pick, raw)
+    if matched is None:
+        return False
+    ordered = raw["fixture_home_away"]
+    if (ordered["away"][-1] != m.group(3) or ordered["home"][-1] != m.group(4)
+            or gl.get("team") not in (m.group(3), m.group(4))):
+        return False
+    name = norm_name(pick.get("player_name") or pick.get("player") or "")
+    if not name or name != norm_name(gl.get("player_name") or ""):
+        return False
+    quoted_athlete = pick.get("official_player_id") or raw_pick.get("official_player_id")
+    if quoted_athlete is not None and str(quoted_athlete) != pid:
+        return False
+    for other in player_logs:
+        if (other is not gl
+                and str(other.get("game_id") or other.get("source_game_id") or "") == gid
+                and norm_name(other.get("player_name") or "") == name):
+            return False  # any second observation for this game/name is ambiguity
+    return True
+
+
 def find_gamelog(
     pick: Dict[str, Any],
     logs: List[Dict[str, Any]],
@@ -759,8 +825,9 @@ def find_gamelog(
             if strict_fixture:
                 if not verified_start or not _strict_fixture_matchup(pick, raw_log):
                     continue
-            elif not (_verified_ordered_crosswalk(pick, gl, quoted_start)
-                      and _unique_crosswalk_athlete(gl, identity_logs)):
+            elif not ((_verified_ordered_crosswalk(pick, gl, quoted_start)
+                       and _unique_crosswalk_athlete(gl, identity_logs))
+                      or _verified_nfl_crosswalk(pick, gl, quoted_start, identity_logs)):
                 continue
             dated.append((-1 if verified_start else abs(delta), 0 if delta == 0 else 1, gl))
     if not dated:
