@@ -954,6 +954,19 @@ def mark_source_pick_settled(pick: Dict[str, Any], status: str) -> None:
     dt = pick.get("sent_date") or pick.get("date")
     if not dk or not dt:
         return
+    if status == "void" and str(pick.get("id")) in {"2437", "2439"}:
+        # Exact source table + primary key; the two reviewed inactive singles
+        # have no matching legacy rows. Do not sweep a same-date/key collision.
+        try:
+            sb.table("prop_hunter_picks").update(
+                {"result": "void", "status": "void", "profit": 0.0, "profit_units": 0.0}
+            ).eq("id", pick["id"]).eq("date", str(dt)[:10]).eq("sent_date", str(dt)[:10]).eq(
+                "dedup_key", dk).eq("source_game_id", pick["source_game_id"]).eq(
+                "event_id", pick["event_id"]).eq("game_id", pick["game_id"]).eq(
+                "status", "pending").eq("result", "pending").execute()
+        except Exception as e:
+            warn(f"reviewed NBA settlement mirror failed for {dk}: {e}")
+        return
     for table in (pick.get("_source_tables") or [pick.get("_source_table")]):
         if table not in {"prop_hunter_picks", "prop_picks"}:
             continue
@@ -1008,8 +1021,59 @@ def _nba_accumulator_legs(picks):
 
 
 def _reviewed_george_dnd(pick: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """One historical single; the official NBA final book lists George DND."""
+    """Exact reviewed historical NBA singles, never infer DNP from an absent log."""
     raw = pick.get("raw") if isinstance(pick.get("raw"), dict) else {}
+    # Only these two exact historical single rows were reviewed against the
+    # official final NBA books. Provider event IDs are separately scoped;
+    # neither a name/date fuzzy match nor a missing stat is evidence.
+    reviewed = {
+        "2437": ("Tyler Herro", "points", 17.5, "34976406",
+                 "milwaukee bucks @ san antonio spurs", "2026-12-22T01:00:00+00:00",
+                 "0022600417", "MILSAS", "Inactive"),
+        "2439": ("Darius Garland", "assists", 6.5, "34975441",
+                 "denver nuggets @ los angeles clippers", "2026-12-22T03:30:00+00:00",
+                 "0022600419", "DENLAC", "Inactive (rest)"),
+    }.get(str(pick.get("id")))
+    if reviewed:
+        name, stat, line, provider_id, game, start, nba_id, book, participation = reviewed
+        market = f"{stat} over {line}"
+        features = pick.get("features") if isinstance(pick.get("features"), dict) else {}
+        if (pick.get("pick_type") != "single"
+                or pick.get("_source_table") != "prop_hunter_picks"
+                or pick.get("_source_tables") != ["prop_hunter_picks"]
+                or isinstance(pick.get("odds"), bool) or isinstance(pick.get("stake"), bool)
+                or to_float(pick.get("odds")) != 1.77 or to_float(pick.get("stake")) != 1.0
+                or pick.get("legs") or pick.get("leg_details") or pick.get("_reporter_only")
+                or any(layer.get(key) for layer in (pick, raw, features)
+                       for key in ("quote_invalidated", "settlement_invalidated", "quality_invalidated"))
+                or str(pick.get("sent_date") or pick.get("date") or "") != "2026-12-21"
+                or any(str(pick[field]) != "2026-12-21" for field in ("sent_date", "date") if pick.get(field))
+                or pick.get("dedup_key") != f"{name.lower()}|{market}|{line}|over"
+                or str(pick.get("league") or pick.get("sport") or "").upper() != "NBA"
+                or any(str(pick[field]).upper() != "NBA" for field in ("league", "sport") if pick.get(field))
+                or norm_name(pick.get("player_name") or pick.get("player") or "") != name.lower()
+                or any(norm_name(pick[field]) != name.lower() for field in ("player_name", "player") if pick.get(field))
+                or str(raw.get("source_event_id")) != provider_id
+                or any(str(pick.get(field)) != provider_id for field in ("source_game_id", "event_id", "game_id"))
+                or any(str(layer[field]) != provider_id for layer in (raw, features)
+                       for field in ("source_event_id", "event_id", "game_id", "source_game_id") if layer.get(field))
+                or str(raw.get("game") or "").strip().casefold() != game
+                or any(str(layer["game"]).strip().casefold() != game for layer in (pick, features) if layer.get("game"))
+                or _pick_commence_dt({"raw": raw}) != datetime.fromisoformat(start)
+                or _pick_commence_dt(pick) != datetime.fromisoformat(start)
+                or (features.get("commence_time") and _pick_commence_dt({"raw": features}) != datetime.fromisoformat(start))
+                or str(pick.get("market") or "").strip().casefold() != market
+                or any(str(pick[field]).strip().casefold() != market for field in ("prop_type", "selection", "market_key") if pick.get(field))
+                or any(isinstance(pick[field], bool) or to_float(pick[field]) != line
+                       for field in ("point", "line", "prop_line", "threshold") if pick.get(field) is not None)
+                or detect_stat(pick.get("market")) != stat
+                or any(str(pick[field]).strip().lower() != "over" for field in ("side", "direction", "over_under", "pick_side") if pick.get(field))
+                or side_of_pick(pick) != "over" or line_of_pick(pick) != line
+                or not _pick_ready_for_settlement(pick)):
+            return None
+        return {"league": "NBA", "player_name": name, "game_id": nba_id,
+                "source": "official_nba_final_book", "participation": participation,
+                "official_url": f"https://statsdmz.nba.com/pdfs/20261221/20261221_{book}_book.pdf"}
     if (str(pick.get("id")) != "2284"
             or pick.get("pick_type") != "single"
             or str(pick.get("sent_date") or pick.get("date") or "") != "2026-12-16"

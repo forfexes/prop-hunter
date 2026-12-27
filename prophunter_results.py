@@ -492,6 +492,91 @@ def _reopen_unobserved(pick: dict) -> bool:
     return changed
 
 
+def _reviewed_nba_inactive_target(pick):
+    """Only the two independently reviewed original singles from run #978."""
+    return {
+        "tyler herro|points over 17.5|17.5|over": (
+            "2437", "3397", "tyler herro", "points over 17.5", 17.5, "34976406",
+            "milwaukee bucks @ san antonio spurs", "2026-12-22T01:00:00+00:00", "0022600417"),
+        "darius garland|assists over 6.5|6.5|over": (
+            "2439", "3399", "darius garland", "assists over 6.5", 6.5, "34975441",
+            "denver nuggets @ los angeles clippers", "2026-12-22T03:30:00+00:00", "0022600419"),
+    }.get(str(pick.get("dedup_key") or ""))
+
+
+def _reviewed_nba_history_identity(pick, target, *, image=False):
+    """Verify the retained history or immutable original photo snapshot itself."""
+    if not isinstance(pick, dict) or not target:
+        return False
+    _id, _message, name, market, line, event, game, start, _nba = target
+    if (any(pick.get(k) for k in ("quote_invalidated", "settlement_invalidated", "quality_invalidated",
+                                 "legs", "leg_details", "ladder_legs", "picks"))
+            or (image and pick.get("type") != "single")
+            or any(str(pick[k]).lower() != "single" for k in ("type", "pick_type") if pick.get(k))
+            or str(pick.get("market") or "").strip().casefold() != market
+            or any(str(pick[k]).strip().casefold() != market for k in ("prop_type", "selection", "market_key") if pick.get(k))
+            or isinstance(pick.get("odds"), bool) or isinstance(pick.get("stake"), bool)
+            or _to_float(pick.get("odds")) != 1.77 or _to_float(pick.get("stake")) != 1.0):
+        return False
+    if (str(pick.get("date") or pick.get("sent_date") or "") != "2026-12-21"
+            or any(str(pick[k]) != "2026-12-21" for k in ("date", "sent_date") if pick.get(k))
+            or (not image and pick.get("id") is not None and str(pick["id"]) != _id)):
+        return False
+    if image and not all(pick.get(k) is True for k in ("_owner_layered_original_v1",
+                    "_owner_single_master_20261122", "_owner_single_centered_20261125")):
+        return False
+    raw = pick.get("raw") if isinstance(pick.get("raw"), dict) else {}
+    features = pick.get("features") if isinstance(pick.get("features"), dict) else {}
+    layers = (pick, raw, features)
+    if any(layer.get(k) for layer in layers for k in
+           ("quote_invalidated", "settlement_invalidated", "quality_invalidated")):
+        return False
+    names = {_norm(pick[k]) for k in ("player", "player_name") if pick.get(k)}
+    leagues = {str(pick[k]).upper() for k in ("league", "sport", "source_sport") if pick.get(k)}
+    fixture = {str(layer["game"]).strip().casefold() for layer in layers if layer.get("game")}
+    ids = {str(layer[k]) for layer in layers for k in ("event_id", "game_id", "source_event_id", "source_game_id")
+           if layer.get(k) is not None and layer.get(k) != ""}
+    sides = {str(pick[k]).strip().lower() for k in ("direction", "side", "over_under", "pick_side") if pick.get(k)}
+    points = {_to_float(pick[k]) if not isinstance(pick[k], bool) else None
+              for k in ("point", "line", "prop_line", "threshold") if pick.get(k) is not None}
+    starts = set()
+    for layer in layers:
+        value = layer.get("commence_time")
+        if value:
+            try:
+                dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+                if dt.tzinfo is None or dt.utcoffset() is None:
+                    return False
+                starts.add(dt.astimezone(timezone.utc))
+            except (TypeError, ValueError, OverflowError):
+                return False
+    return (names == {name} and leagues == {"NBA"} and fixture == {game} and ids == {event}
+            and sides == {"over"} and points == {line}
+            and starts == {datetime.fromisoformat(start)})
+
+
+def _reviewed_nba_inactive_card(card, pick):
+    """Exact original chat/message, single pick and immutable visual receipt."""
+    target = _reviewed_nba_inactive_target(pick)
+    if not target:
+        return False
+    _id, message, *_tail, nba = target
+    return bool(pick.get("reviewed_nba_inactive") == nba
+                and pick.get("result") == "void" and pick.get("actual_value") is None
+                and _to_float(pick.get("profit")) == 0.0
+                and str(card.get("chat_id")) == "-1003861013124"
+                and str(card.get("message_id")) == message
+                and card.get("media_type") == "photo" and card.get("card_kind") == "single"
+                and str(card.get("created_at")) == {
+                    "3397": "2026-12-21T15:04:48.943979+00:00",
+                    "3399": "2026-12-21T15:04:48.943994+00:00",
+                }[message]
+                and list(map(str, card.get("pick_keys") or [])) == [pick.get("dedup_key")]
+                and not card.get("combo_ids")
+                and _reviewed_nba_history_identity(pick, target)
+                and _reviewed_nba_history_identity(card.get("image_pick"), target, image=True))
+
+
 def _reviewed_george_card_proof(pick, result):
     from prop_hunter_settler import _reviewed_george_dnd
     result_pick = result.get("pick_raw") or {}
@@ -499,6 +584,14 @@ def _reviewed_george_card_proof(pick, result):
     if not isinstance(result_pick, dict) or not isinstance(source, dict):
         return False
     expected = _reviewed_george_dnd(result_pick)
+    if str(result_pick.get("id")) in {"2437", "2439"}:
+        target = _reviewed_nba_inactive_target(pick)
+        return bool(target and target[0] == str(result_pick.get("id"))
+                    and expected and source == expected and result.get("actual_value") is None
+                    and str(result.get("game_id")) == target[-1] == expected["game_id"]
+                    and pick.get("dedup_key") == result_pick.get("dedup_key")
+                    and _reviewed_nba_history_identity(pick, target)
+                    and _reviewed_nba_history_identity(result_pick, target))
     return bool(expected and source == expected and result.get("actual_value") is None
                 and str(result.get("game_id")) == expected["game_id"]
                 and str(pick.get("dedup_key")) == result_pick.get("dedup_key")
@@ -515,10 +608,24 @@ def _merge_single(pick: dict, result_row: dict) -> bool:
         return False
     actual = result_row.get("actual_value")
     reviewed = status == "void" and _reviewed_george_card_proof(pick, result_row)
-    proof_changed = bool(pick.get("reviewed_george_dnd")) != reviewed
+    # Numeric ids may collide across tables. Only the exact reviewed historical
+    # single keys need this additional proof path; leave unrelated voids alone.
+    new_subject = str(pick.get("dedup_key") or "") in {
+        "tyler herro|points over 17.5|17.5|over",
+        "darius garland|assists over 6.5|6.5|over",
+    } and str(pick.get("date") or pick.get("sent_date") or "") == "2026-12-21"
+    if status == "void" and new_subject and not reviewed:
+        return False
+    new_proof = str(result_row.get("game_id")) if reviewed and new_subject else None
+    george_proof = reviewed and not new_subject
+    proof_changed = (bool(pick.get("reviewed_george_dnd")) != george_proof
+                     or pick.get("reviewed_nba_inactive") != new_proof)
     pick.pop("reviewed_george_dnd", None)
-    if reviewed:
+    pick.pop("reviewed_nba_inactive", None)
+    if george_proof:
         pick["reviewed_george_dnd"] = True
+    if new_proof:
+        pick["reviewed_nba_inactive"] = new_proof
     profit = _profit_for(pick, status)
     changed = (
         str(pick.get("result") or "pending").lower() != status
@@ -1294,6 +1401,15 @@ def _decorate_card(card: dict, picks: list, combos: list) -> Optional[str]:
         text = warning + "\n\n" + "\n".join(clean) + "\n🏁 Auswertung: zurückgezogen · von der Tippstatistik ausgeschlossen"
         return text if len(text) <= 4096 else None
 
+    if any(p.get("reviewed_nba_inactive") for p in selected_picks):
+        if (len(selected_picks) != 1 or selected_combos
+                or sum(p.get("dedup_key") == selected_picks[0].get("dedup_key") for p in picks) != 1
+                or not _reviewed_nba_inactive_card(card, selected_picks[0])):
+            return None
+        clean = [line for line in lines if not line.strip().startswith("🏁 Auswertung:")]
+        text = "\n".join(clean) + "\n🏁 Auswertung: Nicht eingesetzt · Void · 0.00u"
+        return text if len(text) <= 1024 else None
+
     if (str(card.get("message_id")) == "3244" and len(selected_picks) == 1
             and str(card.get("chat_id")) == "-1003861013124"
             and not selected_combos and not card.get("combo_ids")
@@ -1583,6 +1699,13 @@ def _card_visual_with_history(image_pick: dict, linked: dict) -> dict:
     for key in ("commence_time", "game_date", "date"):
         if not visual.get(key) and linked.get(key):
             visual[key] = linked[key]
+    if linked.get("reviewed_nba_inactive") and linked.get("result") == "void" and linked.get("actual_value") is None:
+        target = _reviewed_nba_inactive_target(linked)
+        if (target and linked["reviewed_nba_inactive"] == target[-1]
+                and _reviewed_nba_history_identity(linked, target)
+                and _reviewed_nba_history_identity(image_pick, target, image=True)):
+            # An explicit inactive report is nonparticipation, not a measured zero.
+            visual["void_reason"] = "dnp"
     if visual.get("type") == "ladder":
         if str(linked.get("result") or "").lower() in CLOSED and not linked.get("leg_details"):
             verified = _legacy_ladder_settled_rungs(image_pick, linked)
@@ -1815,6 +1938,13 @@ def _bet_markup_data(image_pick, card=None):
 
 
 def _edit_card_settlement(card, text, linked, verified_keys, caption_targets=None):
+    reviewed_target = str(card.get("message_id")) in {"3397", "3399"} and (
+        str(card.get("chat_id")) == "-1003861013124" or "Nicht eingesetzt · Void" in text)
+    if (reviewed_target or (linked and linked.get("reviewed_nba_inactive"))) and (
+            not linked or not _reviewed_nba_inactive_card(card, linked)
+            or _original_photo_caption_only(card["image_pick"])
+            or not text.endswith("🏁 Auswertung: Nicht eingesetzt · Void · 0.00u")):
+        return None
     if linked and linked.get("reviewed_george_dnd") and (
             str(card.get("message_id")) != "3244" or card.get("media_type") != "photo"
             or str(card.get("chat_id")) != "-1003861013124"
@@ -2300,6 +2430,10 @@ def _sync_pick_table(pick: dict) -> None:
     if not SUPABASE_URL or not SUPABASE_KEY or not pick.get("dedup_key"):
         return
     status = str(pick.get("result") or "pending").lower()
+    # These two reviewed voids are mirrored by the settler's exact verified
+    # row identity after the auditable result write, never broad date/key here.
+    if status == "void" and pick.get("reviewed_nba_inactive"):
+        return
     profit = _to_float(pick.get("profit")) if status in CLOSED else None
     d = _date_of_pick(pick)
     if not d:
