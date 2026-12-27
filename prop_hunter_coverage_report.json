@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-27T17:07:36.889745+00:00",
+  "updated_at": "2026-12-27T22:00:48.211262+00:00",
   "window_hours": 36,
-  "scan_until": "2026-12-27T17:07:27.747836+00:00",
+  "scan_until": "2026-12-27T22:00:39.257841+00:00",
   "scan_capped": false,
   "scan_scope": "best_effort_keyset",
-  "rows_scanned": 8847,
+  "rows_scanned": 8968,
   "page_size": 1000,
   "page_cap_check": "limit1_probe_after_short_page",
   "sports": {
@@ -22,7 +22,7 @@
       ]
     },
     "NBA": {
-      "rows": 5085,
+      "rows": 5112,
       "sources": [
         "22bet_linefeed",
         "betrivers_direct",
@@ -31,7 +31,7 @@
         "kambi"
       ],
       "market_count": 12,
-      "latest": "2026-12-27T14:48:44.568465+00:00",
+      "latest": "2026-12-27T21:00:30.693696+00:00",
       "missing_core": []
     },
     "WNBA": {
@@ -47,7 +47,7 @@
       ]
     },
     "NFL": {
-      "rows": 2883,
+      "rows": 2917,
       "sources": [
         "22bet_linefeed",
         "betandyou_linefeed",
@@ -57,11 +57,11 @@
         "megapari_linefeed"
       ],
       "market_count": 40,
-      "latest": "2026-12-27T14:51:27.188614+00:00",
+      "latest": "2026-12-27T21:02:37.496007+00:00",
       "missing_core": []
     },
     "NHL": {
-      "rows": 714,
+      "rows": 774,
       "sources": [
         "22bet_linefeed",
         "betandyou_linefeed",
@@ -70,7 +70,7 @@
         "megapari_linefeed"
       ],
       "market_count": 5,
-      "latest": "2026-12-27T10:12:54.999920+00:00",
+      "latest": "2026-12-27T21:02:37.515855+00:00",
       "missing_core": [
         "saves"
       ]

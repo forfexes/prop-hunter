@@ -603569,8 +603569,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.95,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-21T15:04:44.298257+00:00",
@@ -603609,7 +603609,10 @@
           },
           "gamelog_n": 15,
           "venue": "Arrowhead Stadium|Kansas City"
-        }
+        },
+        "actual_value": 33,
+        "settled_at": "2026-12-27T21:57:03.853884+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-21",
@@ -604346,8 +604349,8 @@
           "bookmaker": "bovada",
           "source": "bovada_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.91,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-21T17:16:37.690128+00:00",
@@ -604386,7 +604389,10 @@
           },
           "gamelog_n": 15,
           "venue": "Arrowhead Stadium|Kansas City"
-        }
+        },
+        "actual_value": 7,
+        "settled_at": "2026-12-27T21:57:03.853442+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-21",
@@ -605014,7 +605020,11 @@
               "venue": "Arrowhead Stadium|Kansas City"
             },
             "commence_time": "2026-12-22 01:15:00+00:00",
-            "stake": 1.0
+            "stake": 1.0,
+            "date": "2026-12-21",
+            "created_at": "2026-12-21T15:04:47.414904+00:00",
+            "result": "win",
+            "actual_value": 7
           },
           {
             "player": "Rashee Rice",
@@ -605068,7 +605078,11 @@
               "venue": "Arrowhead Stadium|Kansas City"
             },
             "commence_time": "2026-12-22 01:15:00+00:00",
-            "stake": 1.0
+            "stake": 1.0,
+            "date": "2026-12-21",
+            "created_at": "2026-12-21T15:04:47.414904+00:00",
+            "result": "loss",
+            "actual_value": 7
           },
           {
             "player": "Rashee Rice",
@@ -605122,7 +605136,11 @@
               "venue": "Arrowhead Stadium|Kansas City"
             },
             "commence_time": "2026-12-22 01:15:00+00:00",
-            "stake": 1.0
+            "stake": 1.0,
+            "date": "2026-12-21",
+            "created_at": "2026-12-21T15:04:47.414904+00:00",
+            "result": "loss",
+            "actual_value": 7
           },
           {
             "player": "Rashee Rice",
@@ -605176,7 +605194,11 @@
               "venue": "Arrowhead Stadium|Kansas City"
             },
             "commence_time": "2026-12-22 01:15:00+00:00",
-            "stake": 1.0
+            "stake": 1.0,
+            "date": "2026-12-21",
+            "created_at": "2026-12-21T15:04:47.414904+00:00",
+            "result": "loss",
+            "actual_value": 7
           }
         ],
         "odds": 1.91,
@@ -605191,7 +605213,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.86,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-21T15:04:47.414904+00:00",
         "ladder_legs": [
           {
@@ -605249,7 +605271,242 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-21"
+        "date": "2026-12-21",
+        "profit": -2.09,
+        "settlement_legs": [
+          {
+            "player": "Rashee Rice",
+            "sport": "NFL",
+            "market": "7+ Receiving Yards",
+            "source_market": "receiving_yards",
+            "direction": "over",
+            "point": 6.5,
+            "odds": 1.9091,
+            "probability": 0.86,
+            "edge_pct": 64.2,
+            "gamelog_l15_hits": 15,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "New England Patriots @ Kansas City Chiefs",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-22",
+              "form_season_start": "2026-07-01",
+              "form_last_game_date": "2026-12-03",
+              "gamelog_l15_hits": 15,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 6.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 6.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 65.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 10,
+                  "avg": 54.0
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 15,
+                  "avg": 62.2667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 10
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Arrowhead Stadium|Kansas City"
+            },
+            "commence_time": "2026-12-22 01:15:00+00:00",
+            "stake": 1.0,
+            "date": "2026-12-21",
+            "created_at": "2026-12-21T15:04:47.414904+00:00",
+            "result": "win",
+            "actual_value": 7
+          },
+          {
+            "player": "Rashee Rice",
+            "sport": "NFL",
+            "market": "41+ Receiving Yards",
+            "source_market": "receiving_yards",
+            "direction": "over",
+            "point": 40.5,
+            "odds": 2.2,
+            "probability": 0.5012,
+            "edge_pct": 10.3,
+            "gamelog_l15_hits": 10,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "New England Patriots @ Kansas City Chiefs",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-22",
+              "form_season_start": "2026-07-01",
+              "form_last_game_date": "2026-12-03",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 40.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 40.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 65.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 54.0
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 62.2667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Arrowhead Stadium|Kansas City"
+            },
+            "commence_time": "2026-12-22 01:15:00+00:00",
+            "stake": 1.0,
+            "date": "2026-12-21",
+            "created_at": "2026-12-21T15:04:47.414904+00:00",
+            "result": "loss",
+            "actual_value": 7
+          },
+          {
+            "player": "Rashee Rice",
+            "sport": "NFL",
+            "market": "45+ Receiving Yards",
+            "source_market": "receiving_yards",
+            "direction": "over",
+            "point": 44.5,
+            "odds": 2.5,
+            "probability": 0.4359,
+            "edge_pct": 9.0,
+            "gamelog_l15_hits": 9,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "New England Patriots @ Kansas City Chiefs",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-22",
+              "form_season_start": "2026-07-01",
+              "form_last_game_date": "2026-12-03",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 44.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 44.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 65.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 54.0
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 62.2667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Arrowhead Stadium|Kansas City"
+            },
+            "commence_time": "2026-12-22 01:15:00+00:00",
+            "stake": 1.0,
+            "date": "2026-12-21",
+            "created_at": "2026-12-21T15:04:47.414904+00:00",
+            "result": "loss",
+            "actual_value": 7
+          },
+          {
+            "player": "Rashee Rice",
+            "sport": "NFL",
+            "market": "46+ Receiving Yards",
+            "source_market": "receiving_yards",
+            "direction": "over",
+            "point": 45.5,
+            "odds": 2.55,
+            "probability": 0.4359,
+            "edge_pct": 11.2,
+            "gamelog_l15_hits": 9,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "bovada",
+            "game": "New England Patriots @ Kansas City Chiefs",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-22",
+              "form_season_start": "2026-07-01",
+              "form_last_game_date": "2026-12-03",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 45.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 45.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 65.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 54.0
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 62.2667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Arrowhead Stadium|Kansas City"
+            },
+            "commence_time": "2026-12-22 01:15:00+00:00",
+            "stake": 1.0,
+            "date": "2026-12-21",
+            "created_at": "2026-12-21T15:04:47.414904+00:00",
+            "result": "loss",
+            "actual_value": 7
+          }
+        ]
       },
       {
         "type": "ladder",
@@ -606739,7 +606996,11 @@
               "venue": "Arrowhead Stadium|Kansas City"
             },
             "commence_time": "2026-12-22 01:15:00+00:00",
-            "stake": 1.0
+            "stake": 1.0,
+            "date": "2026-12-21",
+            "created_at": "2026-12-21T17:16:39.062110+00:00",
+            "result": "loss",
+            "actual_value": 2
           },
           {
             "player": "Rashee Rice",
@@ -606793,7 +607054,11 @@
               "venue": "Arrowhead Stadium|Kansas City"
             },
             "commence_time": "2026-12-22 01:15:00+00:00",
-            "stake": 1.0
+            "stake": 1.0,
+            "date": "2026-12-21",
+            "created_at": "2026-12-21T17:16:39.062110+00:00",
+            "result": "loss",
+            "actual_value": 2
           },
           {
             "player": "Rashee Rice",
@@ -606847,7 +607112,11 @@
               "venue": "Arrowhead Stadium|Kansas City"
             },
             "commence_time": "2026-12-22 01:15:00+00:00",
-            "stake": 1.0
+            "stake": 1.0,
+            "date": "2026-12-21",
+            "created_at": "2026-12-21T17:16:39.062110+00:00",
+            "result": "loss",
+            "actual_value": 2
           },
           {
             "player": "Rashee Rice",
@@ -606901,7 +607170,11 @@
               "venue": "Arrowhead Stadium|Kansas City"
             },
             "commence_time": "2026-12-22 01:15:00+00:00",
-            "stake": 1.0
+            "stake": 1.0,
+            "date": "2026-12-21",
+            "created_at": "2026-12-21T17:16:39.062110+00:00",
+            "result": "loss",
+            "actual_value": 2
           }
         ],
         "odds": 2.25,
@@ -606916,7 +607189,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.5695,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-21T17:16:39.062110+00:00",
         "ladder_legs": [
           {
@@ -606974,7 +607247,242 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
         "same_player_multistat": false,
-        "date": "2026-12-21"
+        "date": "2026-12-21",
+        "profit": -4.0,
+        "settlement_legs": [
+          {
+            "player": "Rashee Rice",
+            "sport": "NFL",
+            "market": "4+ Receptions",
+            "source_market": "receptions",
+            "direction": "over",
+            "point": 3.5,
+            "odds": 2.25,
+            "probability": 0.5695,
+            "edge_pct": 28.1,
+            "gamelog_l15_hits": 11,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "kambi_ub",
+            "game": "New England Patriots @ Kansas City Chiefs",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-22",
+              "form_season_start": "2026-07-01",
+              "form_last_game_date": "2026-12-13",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 3.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 3.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 4.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 4.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 4.6667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Arrowhead Stadium|Kansas City"
+            },
+            "commence_time": "2026-12-22 01:15:00+00:00",
+            "stake": 1.0,
+            "date": "2026-12-21",
+            "created_at": "2026-12-21T17:16:39.062110+00:00",
+            "result": "loss",
+            "actual_value": 2
+          },
+          {
+            "player": "Rashee Rice",
+            "sport": "NFL",
+            "market": "5+ Receptions",
+            "source_market": "receptions",
+            "direction": "over",
+            "point": 4.5,
+            "odds": 3.8,
+            "probability": 0.3132,
+            "edge_pct": 19.0,
+            "gamelog_l15_hits": 7,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "kambi_ub",
+            "game": "New England Patriots @ Kansas City Chiefs",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-22",
+              "form_season_start": "2026-07-01",
+              "form_last_game_date": "2026-12-13",
+              "gamelog_l15_hits": 7,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 4.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 4.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 4.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 5,
+                  "avg": 4.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 7,
+                  "avg": 4.6667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Arrowhead Stadium|Kansas City"
+            },
+            "commence_time": "2026-12-22 01:15:00+00:00",
+            "stake": 1.0,
+            "date": "2026-12-21",
+            "created_at": "2026-12-21T17:16:39.062110+00:00",
+            "result": "loss",
+            "actual_value": 2
+          },
+          {
+            "player": "Rashee Rice",
+            "sport": "NFL",
+            "market": "6+ Receptions",
+            "source_market": "receptions",
+            "direction": "over",
+            "point": 5.5,
+            "odds": 7.0,
+            "probability": 0.2008,
+            "edge_pct": 40.5,
+            "gamelog_l15_hits": 5,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "kambi_ub",
+            "game": "New England Patriots @ Kansas City Chiefs",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-22",
+              "form_season_start": "2026-07-01",
+              "form_last_game_date": "2026-12-13",
+              "gamelog_l15_hits": 5,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 5.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 5.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 1,
+                  "avg": 4.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 3,
+                  "avg": 4.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 5,
+                  "avg": 4.6667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 4
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Arrowhead Stadium|Kansas City"
+            },
+            "commence_time": "2026-12-22 01:15:00+00:00",
+            "stake": 1.0,
+            "date": "2026-12-21",
+            "created_at": "2026-12-21T17:16:39.062110+00:00",
+            "result": "loss",
+            "actual_value": 2
+          },
+          {
+            "player": "Rashee Rice",
+            "sport": "NFL",
+            "market": "7+ Receptions",
+            "source_market": "receptions",
+            "direction": "over",
+            "point": 6.5,
+            "odds": 14.0,
+            "probability": 0.1489,
+            "edge_pct": 108.4,
+            "gamelog_l15_hits": 4,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "kambi_ub",
+            "game": "New England Patriots @ Kansas City Chiefs",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-22",
+              "form_season_start": "2026-07-01",
+              "form_last_game_date": "2026-12-13",
+              "gamelog_l15_hits": 4,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 6.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 6.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 0,
+                  "avg": 4.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 2,
+                  "avg": 4.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 4,
+                  "avg": 4.6667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 4
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Arrowhead Stadium|Kansas City"
+            },
+            "commence_time": "2026-12-22 01:15:00+00:00",
+            "stake": 1.0,
+            "date": "2026-12-21",
+            "created_at": "2026-12-21T17:16:39.062110+00:00",
+            "result": "loss",
+            "actual_value": 2
+          }
+        ]
       },
       {
         "type": "ladder",
@@ -608377,9 +608885,9 @@
             "venue": "Arrowhead Stadium|Kansas City"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 33,
+          "profit": 0.95,
           "stake": 1.0,
           "commence_time": "2026-12-22 01:15:00+00:00",
           "game_date": null,
@@ -608396,8 +608904,14 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 21.12.2026\n\n🏈 Mack Hollins\n🏟 New England Patriots @ Kansas City Chiefs\n\n• receiving_yards Over 29.5 @1.95 → 1.0u\n📈 Prob 81% · Edge +29.4% · Confidence 95/100\n💡 src:kambi_ub | Form L5 4/5 · L15(+9 Vorsaison) avg 50.3, 80% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-21T16:32:12.423866+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 21.12.2026\n\n🏈 Mack Hollins\n🏟 New England Patriots @ Kansas City Chiefs\n\n   ✅ • receiving_yards Over 29.5 @1.95 → 1.0u · Ergebnis 33 · +0.95u\n📈 Prob 81% · Edge +29.4% · Confidence 95/100\n💡 src:kambi_ub | Form L5 4/5 · L15(+9 Vorsaison) avg 50.3, 80% über Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.95u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:59:47.394320+00:00",
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3398",
+          "upload_sha256": "6508a46888eb72f18db50189cd72b6ec6396f101fa04265a2b09d3d242b48e83"
+        }
       },
       {
         "created_at": "2026-12-21T15:04:48.943994+00:00",
@@ -609808,7 +610322,11 @@
                 "venue": "Arrowhead Stadium|Kansas City"
               },
               "commence_time": "2026-12-22 01:15:00+00:00",
-              "stake": 1.0
+              "stake": 1.0,
+              "date": "2026-12-21",
+              "created_at": "2026-12-21T15:04:47.414904+00:00",
+              "result": "win",
+              "actual_value": 7
             },
             {
               "player": "Rashee Rice",
@@ -609862,7 +610380,11 @@
                 "venue": "Arrowhead Stadium|Kansas City"
               },
               "commence_time": "2026-12-22 01:15:00+00:00",
-              "stake": 1.0
+              "stake": 1.0,
+              "date": "2026-12-21",
+              "created_at": "2026-12-21T15:04:47.414904+00:00",
+              "result": "loss",
+              "actual_value": 7
             },
             {
               "player": "Rashee Rice",
@@ -609916,7 +610438,11 @@
                 "venue": "Arrowhead Stadium|Kansas City"
               },
               "commence_time": "2026-12-22 01:15:00+00:00",
-              "stake": 1.0
+              "stake": 1.0,
+              "date": "2026-12-21",
+              "created_at": "2026-12-21T15:04:47.414904+00:00",
+              "result": "loss",
+              "actual_value": 7
             },
             {
               "player": "Rashee Rice",
@@ -609970,12 +610496,16 @@
                 "venue": "Arrowhead Stadium|Kansas City"
               },
               "commence_time": "2026-12-22 01:15:00+00:00",
-              "stake": 1.0
+              "stake": 1.0,
+              "date": "2026-12-21",
+              "created_at": "2026-12-21T15:04:47.414904+00:00",
+              "result": "loss",
+              "actual_value": 7
             }
           ],
-          "result": "pending",
+          "result": "loss",
           "actual_value": null,
-          "profit": null,
+          "profit": -2.09,
           "stake": 4.0,
           "commence_time": null,
           "game_date": null,
@@ -610074,8 +610604,15 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 21.12.2026\n\n🏈 Rashee Rice\n🏟 New England Patriots @ Kansas City Chiefs\n\n• 7+ Receiving Yards @1.91 → 1.0u\n  📈 Prob konservativ 86% · EV konservativ +64.2% · L15 15/15\n• 41+ Receiving Yards @2.20 → 1.0u\n  📈 Prob konservativ 50% · EV konservativ +10.3% · L15 10/15\n• 45+ Receiving Yards @2.50 → 1.0u\n  📈 Prob konservativ 44% · EV konservativ +9.0% · L15 9/15\n• 46+ Receiving Yards @2.55 → 1.0u\n  📈 Prob konservativ 44% · EV konservativ +11.2% · L15 9/15\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-21T16:33:13.177400+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 21.12.2026\n\n🏈 Rashee Rice\n🏟 New England Patriots @ Kansas City Chiefs\n\n✅ 7+ Receiving Yards @1.91 → 1.0u · Ergebnis 7 · +0.91u\n  📈 Prob konservativ 86% · EV konservativ +64.2% · L15 15/15\n❌ 41+ Receiving Yards @2.20 → 1.0u · Ergebnis 7 · -1.00u\n  📈 Prob konservativ 50% · EV konservativ +10.3% · L15 10/15\n❌ 45+ Receiving Yards @2.50 → 1.0u · Ergebnis 7 · -1.00u\n  📈 Prob konservativ 44% · EV konservativ +9.0% · L15 9/15\n❌ 46+ Receiving Yards @2.55 → 1.0u · Ergebnis 7 · -1.00u\n  📈 Prob konservativ 44% · EV konservativ +11.2% · L15 9/15\n\n\n🏁 Auswertung: 0✅ 1❌ · -2.09u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:59:51.836663+00:00",
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3408",
+          "upload_sha256": "bfd261631f09c16a1281b65255bd43f4a34078756cc34c20433e41e347c09648"
+        },
+        "ladder_rung_version": 3
       },
       {
         "created_at": "2026-12-21T15:04:48.944051+00:00",
@@ -611325,9 +611862,9 @@
             "venue": "Arrowhead Stadium|Kansas City"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 7,
+          "profit": 0.91,
           "stake": 1.0,
           "commence_time": "2026-12-22 01:15:00+00:00",
           "game_date": null,
@@ -611344,8 +611881,14 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 21.12.2026\n\n🏈 Rashee Rice\n🏟 New England Patriots @ Kansas City Chiefs\n\n• receiving_yards Over 6.5 @1.91 → 1.0u\n📈 Prob 73% · Edge +20.1% · Confidence 91/100\n💡 src:bovada | Form L5 5/5 · L15(+3 Vorsaison) avg 53.5, 100% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-21T20:01:10.904726+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 21.12.2026\n\n🏈 Rashee Rice\n🏟 New England Patriots @ Kansas City Chiefs\n\n   ✅ • receiving_yards Over 6.5 @1.91 → 1.0u · Ergebnis 7 · +0.91u\n📈 Prob 73% · Edge +20.1% · Confidence 91/100\n💡 src:bovada | Form L5 5/5 · L15(+3 Vorsaison) avg 53.5, 100% über Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.91u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:59:56.144632+00:00",
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3415",
+          "upload_sha256": "233490bf74210a9f2e6a13b26e219b034c9070e1b937465c98cd8368ecf65bec"
+        }
       },
       {
         "created_at": "2026-12-21T17:16:40.689843+00:00",
@@ -611682,7 +612225,11 @@
                 "venue": "Arrowhead Stadium|Kansas City"
               },
               "commence_time": "2026-12-22 01:15:00+00:00",
-              "stake": 1.0
+              "stake": 1.0,
+              "date": "2026-12-21",
+              "created_at": "2026-12-21T17:16:39.062110+00:00",
+              "result": "loss",
+              "actual_value": 2
             },
             {
               "player": "Rashee Rice",
@@ -611736,7 +612283,11 @@
                 "venue": "Arrowhead Stadium|Kansas City"
               },
               "commence_time": "2026-12-22 01:15:00+00:00",
-              "stake": 1.0
+              "stake": 1.0,
+              "date": "2026-12-21",
+              "created_at": "2026-12-21T17:16:39.062110+00:00",
+              "result": "loss",
+              "actual_value": 2
             },
             {
               "player": "Rashee Rice",
@@ -611790,7 +612341,11 @@
                 "venue": "Arrowhead Stadium|Kansas City"
               },
               "commence_time": "2026-12-22 01:15:00+00:00",
-              "stake": 1.0
+              "stake": 1.0,
+              "date": "2026-12-21",
+              "created_at": "2026-12-21T17:16:39.062110+00:00",
+              "result": "loss",
+              "actual_value": 2
             },
             {
               "player": "Rashee Rice",
@@ -611844,12 +612399,16 @@
                 "venue": "Arrowhead Stadium|Kansas City"
               },
               "commence_time": "2026-12-22 01:15:00+00:00",
-              "stake": 1.0
+              "stake": 1.0,
+              "date": "2026-12-21",
+              "created_at": "2026-12-21T17:16:39.062110+00:00",
+              "result": "loss",
+              "actual_value": 2
             }
           ],
-          "result": "pending",
+          "result": "loss",
           "actual_value": null,
-          "profit": null,
+          "profit": -4.0,
           "stake": 4.0,
           "commence_time": null,
           "game_date": null,
@@ -611948,8 +612507,15 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 21.12.2026\n\n🏈 Rashee Rice\n🏟 New England Patriots @ Kansas City Chiefs\n\n• 4+ Receptions @2.25 → 1.0u\n  📈 Prob konservativ 57% · EV konservativ +28.1% · L15 11/15\n• 5+ Receptions @3.80 → 1.0u\n  📈 Prob konservativ 31% · EV konservativ +19.0% · L15 7/15\n• 6+ Receptions @7.00 → 1.0u\n  📈 Prob konservativ 20% · EV konservativ +40.5% · L15 5/15\n• 7+ Receptions @14.00 → 1.0u\n  📈 Prob konservativ 15% · EV konservativ +108.4% · L15 4/15\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-21T20:01:26.692668+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 21.12.2026\n\n🏈 Rashee Rice\n🏟 New England Patriots @ Kansas City Chiefs\n\n❌ 4+ Receptions @2.25 → 1.0u · Ergebnis 2 · -1.00u\n  📈 Prob konservativ 57% · EV konservativ +28.1% · L15 11/15\n❌ 5+ Receptions @3.80 → 1.0u · Ergebnis 2 · -1.00u\n  📈 Prob konservativ 31% · EV konservativ +19.0% · L15 7/15\n❌ 6+ Receptions @7.00 → 1.0u · Ergebnis 2 · -1.00u\n  📈 Prob konservativ 20% · EV konservativ +40.5% · L15 5/15\n❌ 7+ Receptions @14.00 → 1.0u · Ergebnis 2 · -1.00u\n  📈 Prob konservativ 15% · EV konservativ +108.4% · L15 4/15\n\n\n🏁 Auswertung: 0✅ 1❌ · -4.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T22:00:00.496553+00:00",
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3418",
+          "upload_sha256": "73079a5c0bfe6a2a5a0474b1341e580d3cc06aaa4eebbf6156df84efdad18e52"
+        },
+        "ladder_rung_version": 3
       },
       {
         "created_at": "2026-12-21T17:16:40.689862+00:00",
@@ -612929,8 +613495,8 @@
           "bookmaker": "22bet",
           "source": "22bet_linefeed"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-25T15:07:01.222973+00:00",
@@ -612969,7 +613535,10 @@
           },
           "gamelog_n": 15,
           "venue": "Empower Field at Mile High|Denver"
-        }
+        },
+        "actual_value": 311,
+        "settled_at": "2026-12-27T21:57:03.853129+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-25",
@@ -614861,9 +615430,9 @@
             "venue": "Empower Field at Mile High|Denver"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 311,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-25 21:30:00+00:00",
           "game_date": null,
@@ -614880,13 +615449,13 @@
         },
         "card_design_version": 5,
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 25.12.2026\n\n🏈 Bo Nix\n🏟 Buffalo Bills @ Denver Broncos\n\n• passing_yards Under 233.5 @1.83 → 1.0u\n📈 Prob 59% · Edge +4.1% · Confidence 68/100\n💡 src:22bet | Form L5 3/5 · L15(+1 Vorsaison) avg 204.5, 66% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-26T12:46:51.046593+00:00",
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 25.12.2026\n\n🏈 Bo Nix\n🏟 Buffalo Bills @ Denver Broncos\n\n   ❌ • passing_yards Under 233.5 @1.83 → 1.0u · Ergebnis 311 · -1.00u\n📈 Prob 59% · Edge +4.1% · Confidence 68/100\n💡 src:22bet | Form L5 3/5 · L15(+1 Vorsaison) avg 204.5, 66% unter Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:59:39.835107+00:00",
         "settlement_transport_receipt_v1": {
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3422",
-          "upload_sha256": "78e6ce115914a7cc02bb2ecabdec3571a9c714dcb831adc8629abeecee385d52"
+          "upload_sha256": "1bdc70fb115b4505e846b26a6e20f33217faa43d02477720952cb90d81d8fd11"
         }
       },
       {
@@ -616534,8 +617103,8 @@
           "bookmaker": "betandyou",
           "source": "betandyou_linefeed"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-26T01:07:37.206263+00:00",
@@ -616574,7 +617143,10 @@
           },
           "gamelog_n": 15,
           "venue": "Lumen Field|Seattle"
-        }
+        },
+        "actual_value": 191,
+        "settled_at": "2026-12-27T21:57:03.852914+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-26",
@@ -617808,9 +618380,9 @@
             "venue": "Lumen Field|Seattle"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 191,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-26 01:15:00+00:00",
           "game_date": null,
@@ -617830,11 +618402,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3431",
-          "upload_sha256": "7e14a2f729de87f44fab7a80f0b434c994b1eedab49084d63dcfe9108f3a62c1"
+          "upload_sha256": "70f9be082309d77877e67ecc9c2537fb4f2469f39f314cc7eae9294923678576"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 26.12.2026\n\n🏈 Matthew Stafford\n🏟 Los Angeles Rams @ Seattle Seahawks\n\n• passing_yards Over 197.5 @1.83 → 1.0u\n📈 Prob 58% · Edge +3.1% · Confidence 67/100\n💡 src:betandyou | Form L5 2/5 · L15(+3 Vorsaison) avg 255.0, 66% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-26T16:30:04.741978+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 26.12.2026\n\n🏈 Matthew Stafford\n🏟 Los Angeles Rams @ Seattle Seahawks\n\n   ❌ • passing_yards Over 197.5 @1.83 → 1.0u · Ergebnis 191 · -1.00u\n📈 Prob 58% · Edge +3.1% · Confidence 67/100\n💡 src:betandyou | Form L5 2/5 · L15(+3 Vorsaison) avg 255.0, 66% über Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:59:33.643588+00:00"
       },
       {
         "created_at": "2026-12-26T01:07:38.807592+00:00",
@@ -621523,7 +622095,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-27"
       },
       {
         "type": "ladder",
@@ -621847,7 +622420,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-27"
       },
       {
         "type": "ladder",
@@ -622100,7 +622674,8 @@
         "builder_odds_estimated_from_legs": false,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": null,
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "date": "2026-12-27"
       }
     ],
     "cards": [
@@ -622605,11 +623180,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3441",
-          "upload_sha256": "a5b130d6ad04cfe64284cae29ba4c686f4b07b4b58a90f423826ae1e8d21d375"
+          "upload_sha256": "c778cbfc1b06e9112e3a95927c2e8cf6dc9691c9c8987e86e77fc3c76e865cce"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Mason Taylor\n🏟 NE Patriots @ NY Jets\n\n• receiving_yards Over 19.5 @1.76 → 1.0u\n📈 Prob 80% · Edge +23.1% · Confidence 95/100\n💡 src:betrivers | Form L5 4/5 · L15(+10 Vorsaison) avg 32.9, 80% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-27T17:05:52.626111+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Mason Taylor\n🏟 NE Patriots @ NY Jets\n\n• receiving_yards Over 19.5 @1.76 → 1.0u\n📈 Prob 80% · Edge +23.1% · Confidence 95/100\n💡 src:betrivers | Form L5 4/5 · L15(+10 Vorsaison) avg 32.9, 80% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:57:23.776812+00:00"
       },
       {
         "created_at": "2026-12-27T14:55:50.204226+00:00",
@@ -622733,11 +623308,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3442",
-          "upload_sha256": "96345a9538a90ad197260213e7f0c7e346cd76e265cff285a43e2bc9a4ba2870"
+          "upload_sha256": "f5d9556ed3667535f551808196b7f6bbcfcdb09e2d5a8159b1fe140fdc67f72d"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Mack Hollins\n🏟 NE Patriots @ NY Jets\n\n• receiving_yards Over 29.5 @1.83 → 1.0u\n📈 Prob 80% · Edge +25.2% · Confidence 95/100\n💡 src:betrivers | Form L5 4/5 · L15(+5 Vorsaison) avg 45.1, 80% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-27T17:05:57.549451+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Mack Hollins\n🏟 NE Patriots @ NY Jets\n\n• receiving_yards Over 29.5 @1.83 → 1.0u\n📈 Prob 80% · Edge +25.2% · Confidence 95/100\n💡 src:betrivers | Form L5 4/5 · L15(+5 Vorsaison) avg 45.1, 80% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:57:28.112919+00:00"
       },
       {
         "created_at": "2026-12-27T14:55:50.204234+00:00",
@@ -622866,11 +623441,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3443",
-          "upload_sha256": "25eaab97ff6955830ac4930e446b6573dcce8f24eca2cfde3ca71e51dfbfd0f0"
+          "upload_sha256": "e54640617a7df5f11efefd373aec48c9a7d3916c5a4a40e620d3c412a9f46b69"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Justin Herbert\n🏟 Los Angeles Chargers @ Miami Dolphins\n\n• passing_yards Over 48.5 @1.87 → 1.0u\n📈 Prob 73% · Edge +19.5% · Confidence 91/100\n💡 src:bovada | Form L5 5/5 · L15(+4 Vorsaison) avg 196.3, 100% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-27T17:06:02.294627+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Justin Herbert\n🏟 Los Angeles Chargers @ Miami Dolphins\n\n• passing_yards Over 48.5 @1.87 → 1.0u\n📈 Prob 73% · Edge +19.5% · Confidence 91/100\n💡 src:bovada | Form L5 5/5 · L15(+4 Vorsaison) avg 196.3, 100% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:57:33.608031+00:00"
       },
       {
         "created_at": "2026-12-27T14:55:50.204241+00:00",
@@ -622995,11 +623570,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3444",
-          "upload_sha256": "dab2752b3f533c638a843dc3a67b293896547b660424e3b885786bb86ccc6a31"
+          "upload_sha256": "977deb572102526316f138af994109bc2888d1df29ea072e0ead58ac6a51c7b8"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Tetairoa McMillan\n🏟 Carolina Panthers @ Pittsburgh Steelers\n\n• receiving_yards Over 13.5 @1.87 → 1.0u\n📈 Prob 73% · Edge +19.5% · Confidence 91/100\n💡 src:bovada | Form L5 5/5 · L15(+2 Vorsaison) avg 74.9, 100% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-27T17:06:07.250851+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Tetairoa McMillan\n🏟 Carolina Panthers @ Pittsburgh Steelers\n\n• receiving_yards Over 13.5 @1.87 → 1.0u\n📈 Prob 73% · Edge +19.5% · Confidence 91/100\n💡 src:bovada | Form L5 5/5 · L15(+2 Vorsaison) avg 74.9, 100% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:57:38.216403+00:00"
       },
       {
         "created_at": "2026-12-27T14:55:50.204249+00:00",
@@ -623124,11 +623699,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3445",
-          "upload_sha256": "d9d9f1becd704907bddeea12045e655be5287a58b05d7db172ea54db2c91cea9"
+          "upload_sha256": "4a3428c2d696d7dcea7c0798340d3d3bc282e0f557a7053558da57bf342fe069"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Jalen Coker\n🏟 Carolina Panthers @ Pittsburgh Steelers\n\n• receiving_yards Over 0.5 @1.91 → 1.0u\n📈 Prob 73% · Edge +20.1% · Confidence 91/100\n💡 src:bovada | Form L5 5/5 · L15(+8 Vorsaison) avg 64.1, 100% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-27T17:06:11.769586+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Jalen Coker\n🏟 Carolina Panthers @ Pittsburgh Steelers\n\n• receiving_yards Over 0.5 @1.91 → 1.0u\n📈 Prob 73% · Edge +20.1% · Confidence 91/100\n💡 src:bovada | Form L5 5/5 · L15(+8 Vorsaison) avg 64.1, 100% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:57:42.788674+00:00"
       },
       {
         "created_at": "2026-12-27T14:55:50.204255+00:00",
@@ -623259,11 +623834,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3446",
-          "upload_sha256": "9ebe9517424373c4193c6d5bb1969af259fc3042302fc27e114a7181b4dc278b"
+          "upload_sha256": "e91112baf76866130059fcda474829fe468cde167ae37e34877511a50b2d6c40"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏀 Aday Mara\n🏟 Oklahoma City Thunder @ Houston Rockets\n\n• points Under 17.5 @1.83 → 1.0u\n📈 Prob 72% · Edge +17.2% · Confidence 88/100\n💡 src:bovada | Form L5 4/5 · L15(+3 Vorsaison) avg 10.3, 93% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-27T17:06:17.983188+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏀 Aday Mara\n🏟 Oklahoma City Thunder @ Houston Rockets\n\n• points Under 17.5 @1.83 → 1.0u\n📈 Prob 72% · Edge +17.2% · Confidence 88/100\n💡 src:bovada | Form L5 4/5 · L15(+3 Vorsaison) avg 10.3, 93% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:57:48.609978+00:00"
       },
       {
         "created_at": "2026-12-27T14:55:50.204261+00:00",
@@ -623392,11 +623967,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3447",
-          "upload_sha256": "8d54bccee5384fa2228110297d6c09f8a4c7d6d124b79c56db3a1582fa4ad961"
+          "upload_sha256": "b0075cfa7ec93d0ce9f2cdb3884a56f259e7ad8041757d60ced1da668f5b954f"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Omarion Hampton\n🏟 Los Angeles Chargers @ Miami Dolphins\n\n• rushing_yards Over 17.5 @1.87 → 1.0u\n📈 Prob 72% · Edge +18.1% · Confidence 89/100\n💡 src:bovada | Form L5 5/5 · L15(+2 Vorsaison) avg 56.3, 93% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-27T17:06:22.391986+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Omarion Hampton\n🏟 Los Angeles Chargers @ Miami Dolphins\n\n• rushing_yards Over 17.5 @1.87 → 1.0u\n📈 Prob 72% · Edge +18.1% · Confidence 89/100\n💡 src:bovada | Form L5 5/5 · L15(+2 Vorsaison) avg 56.3, 93% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:57:53.143065+00:00"
       },
       {
         "created_at": "2026-12-27T14:55:50.204267+00:00",
@@ -623520,11 +624095,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3448",
-          "upload_sha256": "8c19a68e127eb502635bec2d555660fffab800de04be314bfcf4a4210edb21b6"
+          "upload_sha256": "a3a5248935888a447de071c5ee8a6c440ca12ad55ff748c7c86b26848fcd8290"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Germie Bernard\n🏟 Carolina Panthers @ Pittsburgh Steelers\n\n• receiving_yards Over 0.5 @1.95 → 1.0u\n📈 Prob 71% · Edge +19.8% · Confidence 90/100\n💡 src:bovada | Form L5 5/5 · L15 avg 36.9, 93% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-27T17:06:26.858199+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Germie Bernard\n🏟 Carolina Panthers @ Pittsburgh Steelers\n\n• receiving_yards Over 0.5 @1.95 → 1.0u\n📈 Prob 71% · Edge +19.8% · Confidence 90/100\n💡 src:bovada | Form L5 5/5 · L15 avg 36.9, 93% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:57:57.470045+00:00"
       },
       {
         "created_at": "2026-12-27T14:55:50.204272+00:00",
@@ -623653,11 +624228,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3449",
-          "upload_sha256": "18256786a31dea06d260e2d04820ba9d94126cdf415ef5e4792352b6ebecfa8f"
+          "upload_sha256": "b500b065d7a4b5f0642d9478c47b3d863df84bc7b0cd6a29e2b61dd5f9875428"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Ladd McConkey\n🏟 Los Angeles Chargers @ Miami Dolphins\n\n• receiving_yards Over 9.5 @1.91 → 1.0u\n📈 Prob 70% · Edge +18.0% · Confidence 88/100\n💡 src:bovada | Form L5 4/5 · L15(+8 Vorsaison) avg 43.1, 93% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-27T17:06:31.380833+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Ladd McConkey\n🏟 Los Angeles Chargers @ Miami Dolphins\n\n• receiving_yards Over 9.5 @1.91 → 1.0u\n📈 Prob 70% · Edge +18.0% · Confidence 88/100\n💡 src:bovada | Form L5 4/5 · L15(+8 Vorsaison) avg 43.1, 93% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:58:01.771672+00:00"
       },
       {
         "created_at": "2026-12-27T14:55:50.204277+00:00",
@@ -623789,11 +624364,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3450",
-          "upload_sha256": "516d89c1e7bdf70f1e70ff3728ba2ff10592d69aeb0a02f774ddb00b70e2d143"
+          "upload_sha256": "a1640d2b793588e0f257dab1611cebe5ce04a02d3ab0077b8c592054a3ae10a9"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏀 Kenrich Williams\n🏟 Oklahoma City Thunder @ Houston Rockets\n\n• assists Under 2.5 @1.95 → 1.0u\n📈 Prob 68% · Edge +16.7% · Confidence 86/100\n💡 src:bovada | Form L5 5/5 · L15 avg 1.7, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-27T17:06:37.272300+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏀 Kenrich Williams\n🏟 Oklahoma City Thunder @ Houston Rockets\n\n• assists Under 2.5 @1.95 → 1.0u\n📈 Prob 68% · Edge +16.7% · Confidence 86/100\n💡 src:bovada | Form L5 5/5 · L15 avg 1.7, 86% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:58:07.556893+00:00"
       },
       {
         "created_at": "2026-12-27T14:55:50.204283+00:00",
@@ -623918,11 +624493,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3451",
-          "upload_sha256": "8c27c6f0c0a2af3c2ca8b71e3187c357964cb6133de5330456b4d2f2776e47c7"
+          "upload_sha256": "a1bec13936409f91799c4453bb2c5cb23ac2cf6df16f3f3bdf507a8636b55db2"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Gunnar Helm\n🏟 Tennessee Titans @ Las Vegas Raiders\n\n• receiving_yards Under 31.5 @2.20 → 1.0u\n📈 Prob 66% · Edge +20.2% · Confidence 87/100\n💡 src:bovada | Form L5 5/5 · L15(+7 Vorsaison) avg 18.6, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-27T17:06:42.037516+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Gunnar Helm\n🏟 Tennessee Titans @ Las Vegas Raiders\n\n• receiving_yards Under 31.5 @2.20 → 1.0u\n📈 Prob 66% · Edge +20.2% · Confidence 87/100\n💡 src:bovada | Form L5 5/5 · L15(+7 Vorsaison) avg 18.6, 86% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:58:12.342563+00:00"
       },
       {
         "created_at": "2026-12-27T14:55:50.204288+00:00",
@@ -624051,11 +624626,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3452",
-          "upload_sha256": "3aa7f7403bae849981b75f97aaabc07378628c9868548beb620b41f4dedad4b0"
+          "upload_sha256": "26950cb8624e3bf1633fead006bc827ca0406bf2d978592e08dc606c23bfa691"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Simi Fehoko\n🏟 Arizona Cardinals @ New Orleans Saints\n\n• receptions Under 1.5 @2.20 → 1.0u\n📈 Prob 63% · Edge +17.8% · Confidence 84/100\n💡 src:bovada | Form L5 3/5 · L15(+2 Vorsaison) avg 0.7, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-27T17:06:46.706076+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Simi Fehoko\n🏟 Arizona Cardinals @ New Orleans Saints\n\n• receptions Under 1.5 @2.20 → 1.0u\n📈 Prob 63% · Edge +17.8% · Confidence 84/100\n💡 src:bovada | Form L5 3/5 · L15(+2 Vorsaison) avg 0.7, 86% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:58:16.891518+00:00"
       },
       {
         "created_at": "2026-12-27T14:55:50.204293+00:00",
@@ -624410,11 +624985,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3453",
-          "upload_sha256": "b2d02adfe0433f689eea86f8e640227b103d67a8e805a5a2138b874925df2fad"
+          "upload_sha256": "08cabbcdf52f33ed2bc69a79b6309976a75bbc4e2542cf15396a94ce432fbb02"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 27.12.2026\n\n🏈 Sean Tucker\n🏟 Tampa Bay Buccaneers @ Atlanta Falcons\n\n• Rushing Yards Under 95.5 @1.34 → 1.0u\n  📈 Prob konservativ 86% · EV konservativ +15.2% · L15 15/15\n• Rushing Yards Under 75.5 @1.87 → 1.0u\n  📈 Prob konservativ 80% · EV konservativ +49.8% · L15 14/15\n• Rushing Yards Under 65.5 @2.45 → 1.0u\n  📈 Prob konservativ 80% · EV konservativ +96.3% · L15 14/15\n• Rushing Yards Under 55.5 @3.50 → 1.0u\n  📈 Prob konservativ 80% · EV konservativ +180.5% · L15 14/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-27T17:06:51.544696+00:00"
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 27.12.2026\n\n🏈 Sean Tucker\n🏟 Tampa Bay Buccaneers @ Atlanta Falcons\n\n• Rushing Yards Under 95.5 @1.34 → 1.0u\n  📈 Prob konservativ 86% · EV konservativ +15.2% · L15 15/15\n• Rushing Yards Under 75.5 @1.87 → 1.0u\n  📈 Prob konservativ 80% · EV konservativ +49.8% · L15 14/15\n• Rushing Yards Under 65.5 @2.45 → 1.0u\n  📈 Prob konservativ 80% · EV konservativ +96.3% · L15 14/15\n• Rushing Yards Under 55.5 @3.50 → 1.0u\n  📈 Prob konservativ 80% · EV konservativ +180.5% · L15 14/15\n\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:58:21.403684+00:00"
       },
       {
         "created_at": "2026-12-27T21:06:48.093483+00:00",
@@ -624523,13 +625098,13 @@
             "venue": "State Farm Arena|Atlanta"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-28T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-27",
           "team": "",
           "combo_scope": null,
           "probability": 0.7171,
@@ -624542,7 +625117,16 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3454",
+          "upload_sha256": "a64503ee4d3a535ef728965196de603bc23a7e8fbd56bee7dc4f8d0e575c847e"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏀 Kingston Flemings\n🏟 Atlanta Hawks @ San Antonio Spurs\n\n• points Under 12.5 @1.80 → 1.0u\n📈 Prob 72% · Edge +16.1% · Confidence 87/100\n💡 src:bovada | Form L5 4/5 · L15(+2 Vorsaison) avg 6.2, 93% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:58:27.096957+00:00"
       },
       {
         "created_at": "2026-12-27T21:06:48.093501+00:00",
@@ -624650,13 +625234,13 @@
             "venue": "State Farm Arena|Atlanta"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-28T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-27",
           "team": "",
           "combo_scope": null,
           "probability": 0.6999,
@@ -624669,7 +625253,16 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3455",
+          "upload_sha256": "e7ba1d591bcaad03767b08b534faf978d88917d212d5648caeada1fb17ce2a75"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏀 Dyson Daniels\n🏟 Atlanta Hawks @ San Antonio Spurs\n\n• rebounds Over 7.5 @1.74 → 1.0u\n📈 Prob 70% · Edge +12.5% · Confidence 83/100\n💡 src:bovada | Form L5 4/5 · L15 avg 10.1, 86% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:58:32.857196+00:00"
       },
       {
         "created_at": "2026-12-27T21:06:48.093507+00:00",
@@ -624778,13 +625371,13 @@
             "venue": "State Farm Arena|Atlanta"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-27T23:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-27",
           "team": "",
           "combo_scope": null,
           "probability": 0.693,
@@ -624797,7 +625390,16 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3456",
+          "upload_sha256": "aeedf370dd8f2f282c234eaea0e2a490b1d7571553a95ce3557b2ac31a6958f8"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏀 Ryan Conwell\n🏟 Charlotte Hornets @ Miami Heat\n\n• points Over 5.5 @1.79 → 1.0u\n📈 Prob 69% · Edge +13.4% · Confidence 83/100\n💡 src:22bet | Form L5 4/5 · L15(+1 Vorsaison) avg 11.1, 86% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:58:38.698676+00:00"
       },
       {
         "created_at": "2026-12-27T21:06:48.093513+00:00",
@@ -624905,13 +625507,13 @@
             "venue": "Intuit Dome|Inglewood"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-28T02:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-27",
           "team": "",
           "combo_scope": null,
           "probability": 0.6916,
@@ -624924,7 +625526,16 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3457",
+          "upload_sha256": "1ba27918074ed3ccf2bd95d14769eb328c574d4c99946af0bdefbd42ba29a1e9"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏀 Collin Sexton\n🏟 Memphis Grizzlies @ Los Angeles Lakers\n\n• points Under 13.5 @1.80 → 1.0u\n📈 Prob 69% · Edge +13.6% · Confidence 83/100\n💡 src:bovada | Form L5 4/5 · L15 avg 9.8, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:58:44.480269+00:00"
       },
       {
         "created_at": "2026-12-27T21:06:48.093519+00:00",
@@ -625030,13 +625641,13 @@
             "venue": "State Farm Arena|Atlanta"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-28T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-27",
           "team": "",
           "combo_scope": null,
           "probability": 0.6891,
@@ -625049,7 +625660,16 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3458",
+          "upload_sha256": "42cde6cfc2b48c7a02b78edaa587d8f74c1a1db7aebc56ea9bc06dab00cf862d"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏀 Dylan Harper\n🏟 Atlanta Hawks @ San Antonio Spurs\n\n• rebounds Under 5.5 @1.83 → 1.0u\n📈 Prob 69% · Edge +14.4% · Confidence 84/100\n💡 src:bovada | Form L5 5/5 · L15 avg 4.2, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:58:50.236494+00:00"
       },
       {
         "created_at": "2026-12-27T21:06:48.093524+00:00",
@@ -625157,13 +625777,13 @@
             "venue": "Intuit Dome|Inglewood"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-28T02:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-27",
           "team": "",
           "combo_scope": null,
           "probability": 0.6807,
@@ -625176,7 +625796,16 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3459",
+          "upload_sha256": "35f9a590758e0f6b699a0d47f7c629084e82fc80d23df5327c85d83784188141"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏀 Cam Spencer\n🏟 Memphis Grizzlies @ Los Angeles Lakers\n\n• assists Under 7.5 @1.74 → 1.0u\n📈 Prob 68% · Edge +10.6% · Confidence 80/100\n💡 src:bovada | Form L5 5/5 · L15 avg 6.1, 80% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:58:56.280680+00:00"
       },
       {
         "created_at": "2026-12-27T21:06:48.093529+00:00",
@@ -625284,13 +625913,13 @@
             "venue": "Chase Center|San Francisco"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-28T01:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-27",
           "team": "",
           "combo_scope": null,
           "probability": 0.6754,
@@ -625303,7 +625932,16 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3460",
+          "upload_sha256": "f3d74c18d5b2d578c48d2ad94fa6b883e73abc6a40f172281af54fed482d1909"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏀 Ayo Dosunmu\n🏟 Minnesota Timberwolves @ Golden State Warriors\n\n• rebounds Under 4.5 @1.74 → 1.0u\n📈 Prob 68% · Edge +10.1% · Confidence 79/100\n💡 src:bovada | Form L5 4/5 · L15 avg 3.6, 80% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:59:01.953342+00:00"
       },
       {
         "created_at": "2026-12-27T21:06:48.093534+00:00",
@@ -625405,13 +626043,13 @@
             "venue": "Arrowhead Stadium|Kansas City"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-27 21:25:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-27",
           "team": "",
           "combo_scope": null,
           "probability": 0.64,
@@ -625422,7 +626060,16 @@
           "_nba_usage_single_v1": false,
           "_verified_nfl_nhl_master_photo_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3461",
+          "upload_sha256": "a2f3d6cd8105e6a2c4d1eda32c594f4372de68e9f1cc355444dfb9173c39fb5b"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Emmett Johnson\n🏟 San Francisco 49ers @ Kansas City Chiefs\n\n• receiving_yards Over 9.5 @1.91 → 1.0u\n📈 Prob 64% · Edge +11.6% · Confidence 79/100\n💡 src:bovada | Form L5 4/5 · L15 avg 31.0, 80% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:59:06.528701+00:00"
       },
       {
         "created_at": "2026-12-27T21:06:48.093539+00:00",
@@ -625525,13 +626172,13 @@
             "venue": "Arrowhead Stadium|Kansas City"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-27 21:25:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-27",
           "team": "",
           "combo_scope": null,
           "probability": 0.6006,
@@ -625542,7 +626189,16 @@
           "_nba_usage_single_v1": false,
           "_verified_nfl_nhl_master_photo_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3462",
+          "upload_sha256": "97f1ba8f2f032d88efedd9f7fb93446d6b4b8f8b1bd6629fffaeb57e701d26a2"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Brock Purdy\n🏟 San Francisco 49ers @ Kansas City Chiefs\n\n• rushing_yards Over 17.5 @1.91 → 1.0u\n📈 Prob 60% · Edge +7.7% · Confidence 73/100\n💡 src:bovada | Form L5 2/5 · L15(+6 Vorsaison) avg 25.1, 73% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:59:10.856042+00:00"
       },
       {
         "created_at": "2026-12-27T21:06:48.093544+00:00",
@@ -625756,13 +626412,13 @@
               "stake": 1.0
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 3.0,
           "commence_time": "2026-12-28T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-27",
           "team": "",
           "combo_scope": null,
           "probability": 0.8013,
@@ -625801,9 +626457,50 @@
               "bookmaker": "bovada"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "Rebounds Under 7.5",
+              "odds": 1.3846,
+              "stake": 1.0,
+              "point": 7.5,
+              "direction": "under",
+              "probability": 0.8013,
+              "edge_pct": 10.9,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Rebounds Under 6.5",
+              "odds": 1.6897,
+              "stake": 1.0,
+              "point": 6.5,
+              "direction": "under",
+              "probability": 0.7177,
+              "edge_pct": 21.3,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Rebounds Under 5.5",
+              "odds": 2.25,
+              "stake": 1.0,
+              "point": 5.5,
+              "direction": "under",
+              "probability": 0.7177,
+              "edge_pct": 61.5,
+              "bookmaker": "bovada"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3463",
+          "upload_sha256": "728c86722df71272b202b696ffe3d406ecd57595a8bc76d0e22dcc4531eabcd7"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 27.12.2026\n\n🏀 Luke Kornet\n🏟 Atlanta Hawks @ San Antonio Spurs\n\n• Rebounds Under 7.5 @1.38 → 1.0u\n  📈 Prob konservativ 80% · EV konservativ +10.9% · L15 14/15\n• Rebounds Under 6.5 @1.69 → 1.0u\n  📈 Prob konservativ 72% · EV konservativ +21.3% · L15 13/15\n• Rebounds Under 5.5 @2.25 → 1.0u\n  📈 Prob konservativ 72% · EV konservativ +61.5% · L15 13/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:59:16.722667+00:00"
       },
       {
         "created_at": "2026-12-27T21:06:48.093549+00:00",
@@ -626078,13 +626775,13 @@
               "stake": 1.0
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 4.0,
           "commence_time": "2026-12-27T23:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-27",
           "team": "",
           "combo_scope": null,
           "probability": 0.6413,
@@ -626133,9 +626830,60 @@
               "bookmaker": "bovada"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "Points Under 10.5",
+              "odds": 1.6667,
+              "stake": 1.0,
+              "point": 10.5,
+              "direction": "under",
+              "probability": 0.6413,
+              "edge_pct": 6.9,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Points Under 9.5",
+              "odds": 1.9091,
+              "stake": 1.0,
+              "point": 9.5,
+              "direction": "under",
+              "probability": 0.6413,
+              "edge_pct": 22.4,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Points Under 8.5",
+              "odds": 2.25,
+              "stake": 1.0,
+              "point": 8.5,
+              "direction": "under",
+              "probability": 0.6413,
+              "edge_pct": 44.3,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Points Under 7.5",
+              "odds": 2.75,
+              "stake": 1.0,
+              "point": 7.5,
+              "direction": "under",
+              "probability": 0.5695,
+              "edge_pct": 56.6,
+              "bookmaker": "bovada"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3464",
+          "upload_sha256": "de8e6aa045ab9aa0f0d56cdc67e3e1cd772b6ad83f28afb0a2fa1e4e690323fe"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 27.12.2026\n\n🏀 Sam Merrill\n🏟 Washington Wizards @ Cleveland Cavaliers\n\n• Points Under 10.5 @1.67 → 1.0u\n  📈 Prob konservativ 64% · EV konservativ +6.9% · L15 12/15\n• Points Under 9.5 @1.91 → 1.0u\n  📈 Prob konservativ 64% · EV konservativ +22.4% · L15 12/15\n• Points Under 8.5 @2.25 → 1.0u\n  📈 Prob konservativ 64% · EV konservativ +44.3% · L15 12/15\n• Points Under 7.5 @2.75 → 1.0u\n  📈 Prob konservativ 57% · EV konservativ +56.6% · L15 11/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:59:22.507728+00:00"
       },
       {
         "created_at": "2026-12-27T21:06:48.093553+00:00",
@@ -626349,13 +627097,13 @@
               "stake": 1.0
             }
           ],
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 3.0,
           "commence_time": "2026-12-28T00:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-27",
           "team": "",
           "combo_scope": null,
           "probability": 0.5012,
@@ -626394,9 +627142,50 @@
               "bookmaker": "bovada"
             }
           ],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "ladder_legs": [
+            {
+              "market": "Points Under 11.5",
+              "odds": 2.15,
+              "stake": 1.0,
+              "point": 11.5,
+              "direction": "under",
+              "probability": 0.5012,
+              "edge_pct": 7.8,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Points Under 10.5",
+              "odds": 2.55,
+              "stake": 1.0,
+              "point": 10.5,
+              "direction": "under",
+              "probability": 0.5012,
+              "edge_pct": 27.8,
+              "bookmaker": "bovada"
+            },
+            {
+              "market": "Points Under 9.5",
+              "odds": 3.15,
+              "stake": 1.0,
+              "point": 9.5,
+              "direction": "under",
+              "probability": 0.4359,
+              "edge_pct": 37.3,
+              "bookmaker": "bovada"
+            }
+          ]
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3465",
+          "upload_sha256": "743883dd4c2418ca382ad8593c6340acf199f8d53edb5255c8820d98c3d7a94c"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 27.12.2026\n\n🏀 Luguentz Dort\n🏟 Atlanta Hawks @ San Antonio Spurs\n\n• Points Under 11.5 @2.15 → 1.0u\n  📈 Prob konservativ 50% · EV konservativ +7.8% · L15 10/15\n• Points Under 10.5 @2.55 → 1.0u\n  📈 Prob konservativ 50% · EV konservativ +27.8% · L15 10/15\n• Points Under 9.5 @3.15 → 1.0u\n  📈 Prob konservativ 44% · EV konservativ +37.3% · L15 9/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-27T21:59:28.062822+00:00"
       }
     ]
   }

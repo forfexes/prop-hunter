@@ -955,10 +955,10 @@
     },
     "NFL:4+_receptions:over|NFL:5+_receptions:over": {
       "factor": 1.0,
-      "n": 1,
+      "n": 2,
       "both_wins": 1,
-      "observed_joint": 1.0,
-      "expected_joint": 0.0101,
+      "observed_joint": 0.5,
+      "expected_joint": 0.09423,
       "raw_ratio": 1.35
     },
     "NBA:3+_rebounds:over|NBA:4+_rebounds:over": {
@@ -1872,8 +1872,96 @@
       "observed_joint": 0.0,
       "expected_joint": 0.40873,
       "raw_ratio": 0.6
+    },
+    "NFL:41+_receiving_yards:over|NFL:7+_receiving_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.43103,
+      "raw_ratio": 0.6
+    },
+    "NFL:45+_receiving_yards:over|NFL:7+_receiving_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.37487,
+      "raw_ratio": 0.6
+    },
+    "NFL:46+_receiving_yards:over|NFL:7+_receiving_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.37487,
+      "raw_ratio": 0.6
+    },
+    "NFL:41+_receiving_yards:over|NFL:45+_receiving_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.21847,
+      "raw_ratio": 0.6
+    },
+    "NFL:41+_receiving_yards:over|NFL:46+_receiving_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.21847,
+      "raw_ratio": 0.6
+    },
+    "NFL:45+_receiving_yards:over|NFL:46+_receiving_yards:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.19001,
+      "raw_ratio": 0.6
+    },
+    "NFL:4+_receptions:over|NFL:6+_receptions:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.11436,
+      "raw_ratio": 0.6
+    },
+    "NFL:4+_receptions:over|NFL:7+_receptions:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.0848,
+      "raw_ratio": 0.6
+    },
+    "NFL:5+_receptions:over|NFL:6+_receptions:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.06289,
+      "raw_ratio": 0.6
+    },
+    "NFL:5+_receptions:over|NFL:7+_receptions:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.04664,
+      "raw_ratio": 0.6
+    },
+    "NFL:6+_receptions:over|NFL:7+_receptions:over": {
+      "factor": 1.0,
+      "n": 1,
+      "both_wins": 0,
+      "observed_joint": 0.0,
+      "expected_joint": 0.0299,
+      "raw_ratio": 0.6
     }
   },
   "profiles": {},
-  "updated_at": "2026-12-27T17:07:26.668699+00:00"
+  "updated_at": "2026-12-27T22:00:38.132919+00:00"
 }
