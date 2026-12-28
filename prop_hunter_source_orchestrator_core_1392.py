@@ -252,7 +252,17 @@ def _snapshot_rows_for_db(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         "game_title", "position", "source_payload_observed",
         "observed_at",  # provider receipt is persisted canonically as snapshot_ts
     }
-    return [{k: v for k, v in row.items() if k not in transient} for row in (rows or [])]
+    # The deployed snapshot table has no market_label column. Preserve the
+    # exact optional provider label in raw JSON rather than retrying a rejected
+    # database write for every chunk. Keep all local rows unchanged.
+    result = []
+    for row in rows or []:
+        payload = {k: v for k, v in row.items() if k not in transient and k != "market_label"}
+        if "market_label" in row and isinstance(payload.get("raw"), dict):
+            payload["raw"] = dict(payload["raw"])
+            payload["raw"].setdefault("market_label", row["market_label"])
+        result.append(payload)
+    return result
 
 
 def collect(sport_filter: Optional[str] = None, mode: str = "fast") -> List[Dict[str, Any]]:
@@ -351,3 +361,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
