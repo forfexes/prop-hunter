@@ -352,7 +352,9 @@ def _identity(row):
     return code
 
 
-def _write_candidates(rows, existing):
+def _write_candidates(rows, existing, diagnostics=None):
+    # Observational counters only; each unique parsed key receives one outcome.
+    diagnostics = Counter() if diagnostics is None else diagnostics
     old = {}
     seen = {}
     old_native = {}
@@ -368,32 +370,44 @@ def _write_candidates(rows, existing):
         if _identity(row):
             new_native.setdefault((key[0],key[1],_identity(row)),set()).add(key)
     for key, row in seen.items():
-        if row is None or not _identity(row):
+        if row is None:
+            diagnostics['duplicate_name_keys'] += 1
+            continue
+        if not _identity(row):
+            diagnostics['invalid_native_keys'] += 1
             continue
         native_key = (key[0],key[1],_identity(row))
         if new_native.get(native_key) != {key} or old_native.get(native_key,{key}) != {key}:
+            diagnostics['native_collision_keys'] += 1
             continue
         if key not in old:
+            diagnostics['insert_keys'] += 1
             yield row
             continue
         prior = old[key]
         if (prior is None or _identity(prior) != _identity(row)
                 or prior.get("game_date") != row.get("game_date")):
+            diagnostics['prior_mismatch_keys'] += 1
             continue
         measurable = ("minutes","points","rebounds","assists","pra","ra","pa","pr","threes_made",
                       "steals","blocks","turnovers","double_double","triple_double","team")
         # No partial provider response may erase already known values.
         if any(prior.get(k) is not None and row.get(k) is None for k in measurable):
+            diagnostics['partial_keys'] += 1
             continue
         observed_raw = ("field_goals_made_2","field_goals_made_3","free_throws_made",
                         "offensive_rebounds","defensive_rebounds")
         prior_raw, new_raw = prior.get("raw") or {}, row.get("raw") or {}
         if any(_observed(prior_raw.get(k)) is not None and _observed(new_raw.get(k)) is None
                for k in observed_raw):
+            diagnostics['partial_keys'] += 1
             continue
         if any(prior.get(k) != row.get(k) for k in measurable) or any(
                 _observed(prior_raw.get(k)) != _observed(new_raw.get(k)) for k in observed_raw):
+            diagnostics['update_keys'] += 1
             yield row
+        else:
+            diagnostics['unchanged_keys'] += 1
 
 
 def main() -> int:
@@ -437,14 +451,22 @@ def main() -> int:
     pending = []
     written = 0
     processed = 0
+    diagnostics = Counter()
+    existing_by_fixture = Counter((row.get('season'), row.get('game_id')) for row in existing)
     for season, game in games:
         payload = game_stats(season,game.get("gameCode"))
-        rows = list(_write_candidates(parse_stats(payload,season,game),existing))
+        parsed = parse_stats(payload,season,game)
+        diagnostics['empty_payload_events'] += int(not payload)
+        diagnostics['unparsed_events'] += int(not parsed)
+        diagnostics['parsed_rows'] += len(parsed)
+        diagnostics['existing_fixture_rows'] += existing_by_fixture[(season, str(game.get('identifier') or f"{season}_{game.get('gameCode')}"))]
+        rows = list(_write_candidates(parsed, existing, diagnostics))
         processed += 1
         for row in rows:
             key = row["season"],row["game_id"],row["normalized_name"]
             if full_mode and key not in existing_keys:
                 if counts[row["normalized_name"]] >= KEEP:
+                    diagnostics['keep_blocked_keys'] += 1
                     continue
                 counts[row["normalized_name"]] += 1
             pending.append(row)
@@ -455,6 +477,10 @@ def main() -> int:
     if pending:
         upsert_rows("prop_hunter_player_gamelogs",pending,"sport,league,season,game_id,normalized_name",strict=True)
         written += len(pending)
+    fields = ('empty_payload_events','unparsed_events','parsed_rows','existing_fixture_rows',
+              'duplicate_name_keys','invalid_native_keys','native_collision_keys','prior_mismatch_keys',
+              'partial_keys','unchanged_keys','insert_keys','update_keys','keep_blocked_keys')
+    log('EuroLeague observations ' + ' '.join(f'{key}={diagnostics[key]}' for key in fields))
     log(f"EuroLeague backfill done processed_events={processed} written_rows={written}")
     return written
 
