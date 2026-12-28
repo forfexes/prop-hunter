@@ -207,12 +207,29 @@ def _snapshot_consensus_partition(rows, now):
     return list(verified.values()), [r for k,r in context.items() if k not in verified]
 
 
+def _prioritize_publish_jobs(jobs, publish_books):
+    """Spend the existing budget on directly publishable books first.
+
+    Existing observed-price and main-line gates stay unchanged. This only
+    changes scheduling; non-publish books remain available as context when
+    time remains. Preserve the original priority when no allowlist is set.
+    """
+    jobs = list(jobs)
+    if not publish_books:
+        return jobs
+    allowed = {str(book).strip().lower() for book in publish_books if str(book).strip()}
+    def priority(job):
+        name = job[0].lower()
+        return 0 if any(name == book or name.startswith(book + "_") for book in allowed) else 1
+    return sorted(jobs, key=priority)
+
+
 def collect(sport_filter=None,mode='fast'):
     sports=[sport_filter.upper()] if sport_filter else list(SPORTS);sports=[s for s in sports if s in {'MLB','NBA','WNBA','NFL','NHL','NCAAB','NCAAF','EUROLEAGUE'}];max_cache_age=8 if mode=='fast' else 30;all_rows=[];audits=[]
     row_target=max(1,int(os.getenv('PH_DIRECT_ROWS_PER_SPORT_TARGET','50')));book_target=max(1,int(os.getenv('PH_DIRECT_BOOK_TARGET','5')));pair_target=max(1,int(os.getenv('PH_DIRECT_PAIR_TARGET','15')));source_budget=max(30,int(os.getenv('PH_SOURCE_BUDGET_SEC','165')));started=time.monotonic()
     _pub_books={x.strip().lower() for x in os.getenv('PH_PUBLISH_BOOKS','').split(',') if x.strip()}
     fallback_prefixes=(() if _pub_books else ('1xbet_',))+('sportsgameodds_','opticodds_','oddspapi_','parlayapi_','propline_','oddsapi_io_')
-    for source,fn in _direct_jobs(sports):
+    for source,fn in _prioritize_publish_jobs(_direct_jobs(sports), _pub_books):
         if time.monotonic()-started>source_budget:
             audits.append(_audit('source_budget','budget_exhausted',[],time.monotonic()-started,f'budget={source_budget}s'));print(f'source budget exhausted after {source_budget}s',flush=True);break
         source_sport=source.rsplit('_',1)[-1].upper() if '_' in source else ''
@@ -244,3 +261,4 @@ def collect(sport_filter=None,mode='fast'):
     audit_db=[{'source_name':a.get('item_key'),'sport':','.join((a.get('payload') or {}).get('sports',[])),'check_type':'source_health','status':a.get('status'),'message':a.get('message'),'latency_ms':int(float((a.get('payload') or {}).get('elapsed_s',0))*1000),'raw':a.get('payload') or {}} for a in audits];_upsert_chunks('prop_hunter_source_audit',audit_db,conflict=None,size=100);persist_registry();print(f'ALL SOURCES 13.10.1: {len(rows)} unique rows from {len(audits)} checks',flush=True);return rows
 
 if __name__=='__main__':main()
+

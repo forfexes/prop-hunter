@@ -32,6 +32,12 @@ LEAGUE_BY_SPORT = {
 }
 
 TEAM_ENTITIES = {"all", "home", "away", ""}
+_LAST_STATUS = "not_requested"
+
+
+def last_status() -> str:
+    """Sanitized diagnostic, never expose request headers or bodies."""
+    return _LAST_STATUS
 
 
 def configured() -> bool:
@@ -107,8 +113,11 @@ def _direction(odd: Dict[str, Any]) -> str:
 
 
 def _request_events(params: Dict[str, Any]) -> List[Dict[str, Any]]:
+    global _LAST_STATUS
     if not API_KEY:
+        _LAST_STATUS = "not_configured"
         return []
+    _LAST_STATUS = "request_error"
     try:
         r = requests.get(
             f"{API_BASE}/events",
@@ -116,11 +125,16 @@ def _request_events(params: Dict[str, Any]) -> List[Dict[str, Any]]:
             headers={"x-api-key": API_KEY, "Accept": "application/json", "User-Agent": "PROP-HUNTER/13.9.2"},
             timeout=TIMEOUT,
         )
-        if r.status_code in {401, 403, 429}:
+        if r.status_code >= 400:
+            _LAST_STATUS = f"http_{r.status_code}"
             return []
         r.raise_for_status()
         payload = r.json()
-        return list(payload.get("data") or []) if isinstance(payload, dict) else []
+        if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
+            _LAST_STATUS = "invalid_response"
+            return []
+        _LAST_STATUS = "ok"
+        return payload["data"]
     except Exception:
         return []
 
@@ -246,3 +260,4 @@ def fetch_sgo_props(sport_key: str, max_events: int = MAX_EVENTS) -> List[Dict[s
         "limit": max(1, min(int(max_events or MAX_EVENTS), MAX_EVENTS)),
     })
     return parse_events(events, league)
+
