@@ -26,6 +26,10 @@ jobs:
           python-version: '3.11'
       - name: Install offline test dependencies
         run: python -m pip install 'pydantic>=2,<3' 'Pillow>=10' 'requests>=2.31'
+      - name: Regression for measured L15 evidence and existing builder direction gate
+        run: |
+          python -m unittest -v test_prop_hunter_binary_offer_gate
+          python -c "from prop_hunter_expansion_test import test_builders_are_temporarily_over_only, test_every_builder_engine_is_over_only; test_builders_are_temporarily_over_only(); test_every_builder_engine_is_over_only()"
       - name: Syntax, final gate, actual model and ledger
         run: |
           python -m py_compile prophunter_core_1391.py prophunter_core_1392.py prop_hunter_builder_engine.py prop_hunter_stake_policy.py prop_hunter_final_audit.py prop_hunter_image_publication_gate.py prop_hunter_owner_clean_ladder.py test_prop_hunter_final_audit.py test_prop_hunter_ladder_integration.py

@@ -483,15 +483,28 @@ def test_bet365_builder_requires_direct_observed_selection():
     assert 'generic/API bet365' in builder
 
 def test_builders_are_temporarily_over_only():
-    builder = Path("prop_hunter_builder_engine.py").read_text(encoding="utf-8")
-    assert 'if any(_direction(x) != "over" for x in legs):' in builder
-    assert 'builders are OVER-only' in builder
+    from types import SimpleNamespace
+    from prop_hunter_builder_engine import _valid_combo
+
+    def leg(player, direction="over", market="Points", observed=True):
+        return SimpleNamespace(player=player, sport="NBA", game="Away @ Home",
+                               direction=direction, market=market, odds=2.0,
+                               probability=.6, features={"odds_observed":observed,
+                                                          "bookmaker":"fixture"})
+    other = leg("Player A")
+    assert _valid_combo([other, leg("Player B")])
+    # The documented NBA/WNBA DD Yes exception is the binary Over equivalent.
+    assert _valid_combo([other, leg("Player B", "yes", "Double Double")])
+    for direction, market in (("under","Points"), ("under","Double Double"),
+                              ("no","Double Double"), ("yes","Points")):
+        assert not _valid_combo([other, leg("Player B", direction, market)])
+    assert not _valid_combo([other, leg("Player B", "yes", "Double Double", False)])
 
 def test_every_builder_engine_is_over_only():
-    legacy = Path("prop_hunter_builder_engine.py").read_text(encoding="utf-8")
+    # Legacy builder has the narrow DD Yes exception tested above.
+    test_builders_are_temporarily_over_only()
     profiles = Path("prop_hunter_builder_profiles.py").read_text(encoding="utf-8")
     acca = Path("prop_hunter_acca_engine.py").read_text(encoding="utf-8")
-    assert 'if any(_direction(x) != "over" for x in legs):' in legacy
     assert 'base._direction(p) != "over"' in profiles
     assert 'c is None or base._direction(c) != "over"' in profiles
     assert 'if base._direction(obj) != "over":' in acca
