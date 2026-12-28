@@ -433,6 +433,37 @@ def _persist_rows(rows):
         upsert_rows("prop_hunter_player_gamelogs", group, "sport,league,season,game_id,normalized_name")
 
 
+def _profile_response_category(profile: Any, parsed_rows: List[Dict[str, Any]]) -> str:
+    """Classify response shape for aggregate diagnostics only; never gate writes."""
+    bad = "missing_malformed_competing"
+    if not isinstance(profile, dict):
+        return bad
+    keys = ("gameByGame", "game_by_game")
+    if "SiteKit" in profile:
+        root = profile["SiteKit"]
+        if not isinstance(root, dict) or any(key in profile for key in keys):
+            return bad
+    else:
+        root = profile
+    found = [key for key in keys if key in root]
+    if len(found) != 1 or not isinstance(root[found[0]], list):
+        return bad
+
+    nonempty = False
+    for block in root[found[0]]:
+        if not isinstance(block, dict) or not isinstance(block.get("sections"), list):
+            return bad
+        for section in block["sections"]:
+            if not isinstance(section, dict) or not isinstance(section.get("data"), list):
+                return bad
+            if any(not isinstance(item, dict) for item in section["data"]):
+                return bad
+            nonempty = nonempty or bool(section["data"])
+    if parsed_rows:
+        return "parsed_valid"
+    return "nonempty_none_valid" if nonempty else "empty_unproven"
+
+
 def main() -> None:
     # Raise on lookup errors before contacting the provider; keep existing paging.
     existing = existing_player_ids()
@@ -451,13 +482,21 @@ def main() -> None:
 
     rows: List[Dict[str, Any]] = []
     processed = 0
+    profile_diag: Counter = Counter()
+    exactly_one_parsed_season_players = 0
+    requested_seasons = tuple(dict.fromkeys((current, previous)))
     for player in pending:
         pid = str(player.get("_player_id"))
         per_player: List[Dict[str, Any]] = []
-        for season in dict.fromkeys((current, previous)):
+        parsed_seasons = 0
+        for season in requested_seasons:
             profile = fetch_profile(pid, season)
-            if profile:
-                per_player.extend(profile_to_rows(profile, player, season))
+            season_rows = profile_to_rows(profile, player, season) if profile else []
+            profile_diag[_profile_response_category(profile, season_rows)] += 1
+            parsed_seasons += bool(season_rows)
+            per_player.extend(season_rows)
+        if len(requested_seasons) == 2 and parsed_seasons == 1:
+            exactly_one_parsed_season_players += 1
         # Keep only latest 40 before writing; global retention is the final guard.
         per_player = _unique_profile_rows(per_player)
         per_player.sort(key=lambda r: str(r.get("game_date") or ""), reverse=True)
@@ -472,6 +511,13 @@ def main() -> None:
     if rows:
         _persist_rows(rows)
     log(f"AHL backfill done processed_players={processed}")
+    log("AHL_PROFILE_DIAG "
+        f"responses={sum(profile_diag.values())} "
+        f"parsed_valid={profile_diag['parsed_valid']} "
+        f"nonempty_none_valid={profile_diag['nonempty_none_valid']} "
+        f"empty_unproven={profile_diag['empty_unproven']} "
+        f"missing_malformed_competing={profile_diag['missing_malformed_competing']} "
+        f"exactly_one_parsed_season_players={exactly_one_parsed_season_players}")
 
 
 if __name__ == "__main__":
