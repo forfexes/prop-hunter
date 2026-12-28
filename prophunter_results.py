@@ -2643,8 +2643,6 @@ def main() -> int:
             elif (_time_upgrade_due or _design_due or _formula_target_due) and text == card.get("settlement_text"):
                 # Visual-only refresh (time or design) counts against migration limit.
                 image_migrations += 1
-            if card.get("image_pick") and legacy_source:
-                card["image_pick"] = _card_visual_with_history(card["image_pick"], legacy_source)
             # Text messages cannot be converted by editMessageMedia. For recent
             # bot-owned cards only, replace text atomically: send new image, then
             # delete original, with rollback if deletion fails.
@@ -2654,19 +2652,30 @@ def main() -> int:
                 cards_edited += 1
                 changed = True
                 continue
+            # Stage the candidate photo without overwriting the last acknowledged
+            # image snapshot. A rejected render or unrelated history save must
+            # not replace that evidence. Deep-copy nested quote/leg metadata too.
+            render_card = card
+            if card.get("image_pick") and legacy_source:
+                from copy import deepcopy
+                render_card = dict(card)
+                render_card["image_pick"] = deepcopy(_card_visual_with_history(card["image_pick"], legacy_source))
             _EDIT_STATE["gone"] = False
-            _edit_ok = _edit_card_settlement(card, text, legacy_source, verified_caption_keys, caption_targets)
+            _edit_ok = _edit_card_settlement(render_card, text, legacy_source, verified_caption_keys, caption_targets)
             if _edit_ok is None:
                 continue
             if not _edit_ok and _EDIT_STATE["gone"]:
                 # Nachricht existiert nicht mehr (geloescht): nie wieder versuchen.
                 card["tg_gone"] = True
                 changed = True
+            receipt = _EDIT_STATE.get("typed_receipt")
             if _edit_ok and _record_settlement_transport(
-                    card, text, _EDIT_STATE.get("typed_receipt"),
+                    card, text, receipt,
                     rung_version=LADDER_RUNG_CARD_VERSION if _is_graded_ladder else None,
                     time_version=CARD_TIME_VERSION if _time_upgrade_due else None,
                     design_version=CARD_DESIGN_VERSION if _design_due else None):
+                if receipt["method"] == "image" and render_card is not card:
+                    card["image_pick"] = render_card["image_pick"]
                 cards_edited += 1
                 changed = True
 
