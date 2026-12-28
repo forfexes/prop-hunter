@@ -239,3 +239,82 @@ with patch.dict(c.os.environ,{"PH_EUROLEAGUE_FULL_BACKFILL":"0"}), \
     else: raise AssertionError("unplayed fixture hidden")
     box.assert_not_called();write.assert_not_called()
 print("EUROLEAGUE CONFIRMED EXACT FINAL SCHEDULE TEST PASSED")
+
+# Aggregate observations distinguish zero-write coverage from missing/rejected inputs.
+# Exercise the real main() and parser; no new request, DB read or write.
+diag_games = []
+diag_payloads = {}
+diag_existing = []
+for code in range(201, 211):
+    fixture = dict(game, gameCode=code, identifier=f"E2026_{code}", date=today)
+    box = deepcopy(payload)
+    original = deepcopy(c.parse_stats(box, "E2026", fixture)[0])
+    diag_games.append(("E2026", fixture))
+    if code == 201:  # exact unchanged
+        diag_existing.append(original)
+    elif code == 202:  # empty existing fixture response
+        diag_existing.append(original)
+        box = {}
+    elif code == 203:  # nonempty response without any parseable rows
+        box = {"local": {"players": []}}
+    elif code == 204:  # native identity missing
+        box["local"]["players"][0]["player"]["person"].pop("code")
+    elif code == 205:  # duplicate normalized key
+        box["local"]["players"].append(deepcopy(box["local"]["players"][0]))
+    elif code == 206:  # same native player, conflicting name keys
+        other = deepcopy(box["local"]["players"][0])
+        other["player"]["person"]["name"] = "DIFFERENT NAME"
+        box["local"]["players"].append(other)
+    elif code == 207:  # previous native identity contradicts fresh row
+        original["raw"]["player"]["person"]["code"] = "000456"
+        diag_existing.append(original)
+    elif code == 208:  # no erasure of retained measurement
+        diag_existing.append(original)
+        box["local"]["players"][0]["stats"].pop("points")
+    elif code == 209:  # valid new row
+        pass
+    elif code == 210:  # valid changed row, explicit measured zero
+        diag_existing.append(original)
+        box["local"]["players"][0]["stats"]["points"] = 0
+    diag_payloads[code] = box
+expected = {
+    "empty_payload_events":1, "unparsed_events":2, "parsed_rows":10,
+    "existing_fixture_rows":5, "duplicate_name_keys":1, "invalid_native_keys":1,
+    "native_collision_keys":2, "prior_mismatch_keys":1, "partial_keys":1,
+    "unchanged_keys":1, "insert_keys":1, "update_keys":1, "keep_blocked_keys":0,
+}
+with patch.dict(c.os.environ,{"PH_EUROLEAGUE_FULL_BACKFILL":"0"}), \
+     patch.object(c,"existing_rows",return_value=diag_existing) as read, \
+     patch.object(c,"_season_codes",return_value=["E2026","E2025"]), \
+     patch.object(c,"_all_games",return_value=diag_games) as schedule, \
+     patch.object(c,"game_stats",side_effect=lambda _, code: diag_payloads[code]) as fetch, \
+     patch.object(c,"upsert_rows") as write, patch.object(c,"log") as logger:
+    assert c.main()==2
+    assert read.call_count==1 and schedule.call_count==1 and fetch.call_count==len(diag_games)
+    assert write.call_count==1 and write.call_args.kwargs["strict"] is True
+    assert [(row["game_id"],row["points"]) for row in write.call_args.args[1]] == [
+        ("E2026_209",22),("E2026_210",0)]
+    messages=[call.args[0] for call in logger.call_args_list]
+    observations=[line for line in messages if line.startswith("EuroLeague observations ")]
+    assert len(observations)==1, "missing aggregate observations"
+    observed=dict(token.split("=") for token in observations[0].split()[2:])
+    assert observed == {key:str(value) for key,value in expected.items()}, observed
+    assert "EuroLeague backfill done processed_events=10 written_rows=2" in messages
+
+# Existing full-backfill retention still blocks new rows at KEEP, and only reports why.
+with patch.dict(c.os.environ,{"PH_EUROLEAGUE_FULL_BACKFILL":"1"}), \
+     patch.object(c,"existing_rows",return_value=historical) as read, \
+     patch.object(c,"_season_codes",return_value=["E2026","E2025"]), \
+     patch.object(c,"_all_games",return_value=[("E2026",recent_game)]), \
+     patch.object(c,"game_stats",return_value=payload) as fetch, \
+     patch.object(c,"upsert_rows") as write, patch.object(c,"log") as logger:
+    assert c.main() == 0
+    read.assert_called_once_with(None)
+    fetch.assert_called_once()
+    write.assert_not_called()
+    observations=[call.args[0] for call in logger.call_args_list
+                  if call.args[0].startswith("EuroLeague observations ")]
+    assert len(observations)==1
+    observed=dict(token.split("=") for token in observations[0].split()[2:])
+    assert observed["insert_keys"]=="1" and observed["keep_blocked_keys"]=="1"
+print("EUROLEAGUE AGGREGATE OBSERVATIONS TEST PASSED")
