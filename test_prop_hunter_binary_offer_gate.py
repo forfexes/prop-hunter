@@ -65,10 +65,24 @@ class BinaryOffers(TestCase):
     def test_composes_with_existing_final_form_gate(self):
         form = {}
         exec(FORM, form)
-        for candidate in self.both(self.quote(point=None, gamelog_l15_line=.5, gamelog_l15_direction="over")):
+        # Three successes in fifteen measured binary games produce the same
+        # 0.20 rate and exact hit evidence as production enrichment.
+        profile = form["profile"]([1., 0., 0., 0., 0.] * 3, .5, "over")
+        evidence = dict(gamelog_l15_line=.5, gamelog_l15_direction="over",
+                        gamelog_l15_hits=profile["l15"]["hits"], recent_form=profile)
+        self.assertEqual(profile["l15"]["hits"] / profile["l15"]["n"], .20)
+        for candidate in self.both(self.quote(point=None, **evidence)):
             self.assertEqual(form["filter_tickets"](candidate), (candidate, {}))
-        for candidate in self.both(self.quote(point=None, gamelog_l15_line=1.5, gamelog_l15_direction="over")):
+        for candidate in self.both(self.quote(point=None, **dict(evidence, gamelog_l15_line=1.5))):
             self.assertEqual(form["filter_tickets"](candidate), ([], {"mismatched_form_line": 1}))
+        for invalid in (None, True, -1, 3.5, 16, float("nan")):
+            for candidate in self.both(self.quote(point=None, **dict(evidence, gamelog_l15_hits=invalid))):
+                self.assertEqual(form["filter_tickets"](candidate), ([], {"invalid_l15_hits": 1}))
+        for candidate in self.both(self.quote(point=None, **dict(evidence, gamelog_l15_hits=4))):
+            self.assertEqual(form["filter_tickets"](candidate), ([], {"mismatched_l15_profile": 1}))
+        for candidate in self.both(self.quote(point=None, **evidence)):
+            candidate[0].features.pop("gamelog_l15_hits", None)
+            self.assertEqual(form["filter_tickets"](candidate), ([], {"invalid_l15_hits": 1}))
 
     def test_numeric_over_still_blocked(self):
         self.assertEqual(self.both(self.quote("Points", price=2.4, point=10.5)), [[], []])
