@@ -628416,7 +628416,831 @@
         "settlement_source": "prop_hunter_results"
       }
     ],
-    "kombis": [],
+    "kombis": [
+      {
+        "type": "betbuilder",
+        "category": "value",
+        "player": "Derik Queen + Zion Williamson + Michael Porter Jr.",
+        "market": "3-Leg VALUE",
+        "sport": "NBA",
+        "legs": [
+          "Derik Queen Points Over 8.5 @1.92",
+          "Zion Williamson Points Over 21.5 @1.79",
+          "Michael Porter Jr. Points Over 18.5 @1.93"
+        ],
+        "leg_details": [
+          {
+            "player": "Derik Queen",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 8.5",
+            "direction": "over",
+            "point": 8.5,
+            "odds": 1.92,
+            "probability": 0.7655,
+            "bookmaker": "22bet",
+            "game": "New Orleans Pelicans @ Toronto Raptors",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-29",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-18",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 8.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 8.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 8.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 11.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 11.2667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 10
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Scotiabank Arena|Toronto",
+              "nba_usage_l5": 18.76,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 20.8,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 22.1667,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783034586-toronto-raptors-new-orleans-pelicans",
+              "quote_observed_at": "2026-12-28T18:05:02.732103+00:00"
+            },
+            "event_id": "783034586",
+            "commence_time": "2026-12-29 00:30:00+00:00"
+          },
+          {
+            "player": "Zion Williamson",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 21.5",
+            "direction": "over",
+            "point": 21.5,
+            "odds": 1.79,
+            "probability": 0.7132,
+            "bookmaker": "22bet",
+            "game": "New Orleans Pelicans @ Toronto Raptors",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-29",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-21",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 21.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 21.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 22.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 24.2
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 23.3333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Scotiabank Arena|Toronto",
+              "nba_usage_l5": 23.86,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 24.39,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 25.1867,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783034586-toronto-raptors-new-orleans-pelicans",
+              "quote_observed_at": "2026-12-28T18:05:02.732103+00:00"
+            },
+            "event_id": "783034586",
+            "commence_time": "2026-12-29 00:30:00+00:00"
+          },
+          {
+            "player": "Michael Porter Jr.",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 18.5",
+            "direction": "over",
+            "point": 18.5,
+            "odds": 1.93,
+            "probability": 0.6105,
+            "bookmaker": "22bet",
+            "game": "New Orleans Pelicans @ Toronto Raptors",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-29",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 18.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 18.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 24.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 5,
+                  "avg": 18.5
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 19.4667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 4
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Scotiabank Arena|Toronto",
+              "nba_usage_l5": 24.82,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 22.07,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 22.38,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783034586-toronto-raptors-new-orleans-pelicans",
+              "quote_observed_at": "2026-12-28T18:05:02.732103+00:00"
+            },
+            "event_id": "783034586",
+            "commence_time": "2026-12-29 00:30:00+00:00"
+          }
+        ],
+        "odds": 6.633,
+        "stake": 0.0,
+        "features": {
+          "odds_observed": true,
+          "price_type": "calculated_from_leg_odds",
+          "bookmaker": "22bet",
+          "builder_odds_estimated_from_legs": true,
+          "combo_scope": "same_game",
+          "formula_indicative_leg_product": 6.633,
+          "formula_joint_probability": null,
+          "formula_fair_odds": null,
+          "formula_method": "insufficient_probability_or_dependence_data",
+          "formula_scope": "shared_game_correlated",
+          "formula_ev_real_ticket_only": null,
+          "formula_individual_odds_verified": true,
+          "combined_odds_observed": false,
+          "calculated_combined_odds": 6.633
+        },
+        "game": "New Orleans Pelicans @ Toronto Raptors",
+        "commence_time": "2026-12-29 00:30:00+00:00",
+        "event_id": null,
+        "probability": 0.3239,
+        "result": "pending",
+        "created_at": "2026-12-28T18:11:29.976964+00:00",
+        "dedup_key": "5fdb2878497b3055d6187c32932551329684fd6b",
+        "combo_id": "8601741c7d9ec26d",
+        "edge_pct": 114.8,
+        "ev": 1.1484,
+        "analysis": "VALUE · gemeinsame Prob 32.4% · Korrelation 0.94 · 22bet (50+ Settlements)",
+        "bookmaker": "22bet",
+        "source": null,
+        "builder_profile": null,
+        "builder_odds_estimated_from_legs": true,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": "same_game",
+        "same_player_multistat": false
+      },
+      {
+        "type": "betbuilder",
+        "category": "value",
+        "player": "James Harden + Sam Hauser + Donovan Mitchell",
+        "market": "3-Leg VALUE",
+        "sport": "NBA",
+        "legs": [
+          "James Harden Points Over 17.5 @1.96",
+          "Sam Hauser Points Over 5.5 @1.78",
+          "Donovan Mitchell Points Over 22.5 @1.87"
+        ],
+        "leg_details": [
+          {
+            "player": "James Harden",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 17.5",
+            "direction": "over",
+            "point": 17.5,
+            "odds": 1.96,
+            "probability": 0.6582,
+            "bookmaker": "22bet",
+            "game": "Cleveland Cavaliers @ Boston Celtics",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-29",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-18",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 17.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 17.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 17.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 22.2
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 21.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Rocket Arena|Cleveland",
+              "nba_usage_l5": 23.06,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 22.64,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 24.2333,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783041941-boston-celtics-cleveland-cavaliers",
+              "quote_observed_at": "2026-12-28T18:05:03.580462+00:00"
+            },
+            "event_id": "783041941",
+            "commence_time": "2026-12-29 01:00:00+00:00"
+          },
+          {
+            "player": "Sam Hauser",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 5.5",
+            "direction": "over",
+            "point": 5.5,
+            "odds": 1.78,
+            "probability": 0.6985,
+            "bookmaker": "22bet",
+            "game": "Cleveland Cavaliers @ Boston Celtics",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-29",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-08",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 5.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 5.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 5.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 6.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 7.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Rocket Arena|Cleveland",
+              "nba_usage_l5": 11.9,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 12.87,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 12.78,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783041941-boston-celtics-cleveland-cavaliers",
+              "quote_observed_at": "2026-12-28T18:05:03.580462+00:00"
+            },
+            "event_id": "783041941",
+            "commence_time": "2026-12-29 01:00:00+00:00"
+          },
+          {
+            "player": "Donovan Mitchell",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 22.5",
+            "direction": "over",
+            "point": 22.5,
+            "odds": 1.87,
+            "probability": 0.6243,
+            "bookmaker": "22bet",
+            "game": "Cleveland Cavaliers @ Boston Celtics",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-29",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 22.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 22.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 25.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 27.8
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 25.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Rocket Arena|Cleveland",
+              "nba_usage_l5": 25.96,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 27.39,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 29.06,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783041941-boston-celtics-cleveland-cavaliers",
+              "quote_observed_at": "2026-12-28T18:05:03.580462+00:00"
+            },
+            "event_id": "783041941",
+            "commence_time": "2026-12-29 01:00:00+00:00"
+          }
+        ],
+        "odds": 6.5241,
+        "stake": 0.0,
+        "features": {
+          "odds_observed": true,
+          "price_type": "calculated_from_leg_odds",
+          "bookmaker": "22bet",
+          "builder_odds_estimated_from_legs": true,
+          "combo_scope": "same_game",
+          "formula_indicative_leg_product": 6.5241,
+          "formula_joint_probability": null,
+          "formula_fair_odds": null,
+          "formula_method": "insufficient_probability_or_dependence_data",
+          "formula_scope": "shared_game_correlated",
+          "formula_ev_real_ticket_only": null,
+          "formula_individual_odds_verified": true,
+          "combined_odds_observed": false,
+          "calculated_combined_odds": 6.5241
+        },
+        "game": "Cleveland Cavaliers @ Boston Celtics",
+        "commence_time": "2026-12-29 01:00:00+00:00",
+        "event_id": null,
+        "probability": 0.2789,
+        "result": "pending",
+        "created_at": "2026-12-28T18:11:30.804596+00:00",
+        "dedup_key": "8775bd5f21e99c4c9269f7d513f44e2a46e16998",
+        "combo_id": "a690157f46907ebc",
+        "edge_pct": 82.0,
+        "ev": 0.8197,
+        "analysis": "VALUE · gemeinsame Prob 27.9% · Korrelation 0.94 · 22bet (50+ Settlements)",
+        "bookmaker": "22bet",
+        "source": null,
+        "builder_profile": null,
+        "builder_odds_estimated_from_legs": true,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": "same_game",
+        "same_player_multistat": false
+      },
+      {
+        "type": "kombi2",
+        "category": "safe",
+        "player": "Derik Queen + James Harden",
+        "market": "2-Leg SAFE",
+        "sport": "NBA",
+        "legs": [
+          "Derik Queen Points Over 8.5 @1.92",
+          "James Harden Points Over 17.5 @1.96"
+        ],
+        "leg_details": [
+          {
+            "player": "Derik Queen",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 8.5",
+            "direction": "over",
+            "point": 8.5,
+            "odds": 1.92,
+            "probability": 0.7655,
+            "bookmaker": "22bet",
+            "game": "New Orleans Pelicans @ Toronto Raptors",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-29",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-18",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 8.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 8.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 8.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 11.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 11.2667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 10
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Scotiabank Arena|Toronto",
+              "nba_usage_l5": 18.76,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 20.8,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 22.1667,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783034586-toronto-raptors-new-orleans-pelicans",
+              "quote_observed_at": "2026-12-28T18:05:02.732103+00:00"
+            },
+            "event_id": "783034586",
+            "commence_time": "2026-12-29 00:30:00+00:00"
+          },
+          {
+            "player": "James Harden",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 17.5",
+            "direction": "over",
+            "point": 17.5,
+            "odds": 1.96,
+            "probability": 0.6582,
+            "bookmaker": "22bet",
+            "game": "Cleveland Cavaliers @ Boston Celtics",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-29",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-18",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 17.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 17.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 17.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 22.2
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 21.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Rocket Arena|Cleveland",
+              "nba_usage_l5": 23.06,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 22.64,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 24.2333,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783041941-boston-celtics-cleveland-cavaliers",
+              "quote_observed_at": "2026-12-28T18:05:03.580462+00:00"
+            },
+            "event_id": "783041941",
+            "commence_time": "2026-12-29 01:00:00+00:00"
+          }
+        ],
+        "odds": 3.7632,
+        "stake": 0.0,
+        "features": {
+          "odds_observed": true,
+          "price_type": "calculated_from_leg_odds",
+          "bookmaker": "22bet",
+          "combo_scope": "cross_game",
+          "formula_indicative_leg_product": 3.7632,
+          "formula_joint_probability": 0.5038521,
+          "formula_fair_odds": 1.9847094018264486,
+          "formula_method": "independence_assumption",
+          "formula_scope": "separate_games_independence_assumed",
+          "formula_ev_real_ticket_only": null,
+          "formula_individual_odds_verified": true,
+          "builder_odds_estimated_from_legs": true,
+          "combined_odds_observed": false,
+          "calculated_combined_odds": 3.7632
+        },
+        "game": "SAFE",
+        "commence_time": null,
+        "event_id": null,
+        "probability": 0.4896,
+        "result": "pending",
+        "created_at": "2026-12-28T18:11:31.493154+00:00",
+        "dedup_key": "722e673aab10adc85f134fe298cc0d1dd3cce2e7",
+        "combo_id": "9df89748c28ac5c4",
+        "edge_pct": 84.3,
+        "ev": 0.8425,
+        "analysis": "SAFE · gemeinsame Prob 49.0% · Korrelation 0.94 · 22bet (50+ Settlements)",
+        "bookmaker": "22bet",
+        "source": null,
+        "builder_profile": null,
+        "builder_odds_estimated_from_legs": true,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": "cross_game",
+        "same_player_multistat": false
+      },
+      {
+        "type": "betbuilder",
+        "category": "builder_value",
+        "player": "Derik Queen + Zion Williamson",
+        "market": "2-Leg VALUE SGP",
+        "sport": "NBA",
+        "legs": [
+          "Derik Queen Points Over 8.5 @1.92",
+          "Zion Williamson Points Over 21.5 @1.79"
+        ],
+        "leg_details": [
+          {
+            "player": "Derik Queen",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 8.5",
+            "direction": "over",
+            "point": 8.5,
+            "odds": 1.92,
+            "probability": 0.7655,
+            "bookmaker": "22bet",
+            "game": "New Orleans Pelicans @ Toronto Raptors",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-29",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-18",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 8.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 8.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 8.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 11.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 11.2667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 10
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Scotiabank Arena|Toronto",
+              "nba_usage_l5": 18.76,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 20.8,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 22.1667,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783034586-toronto-raptors-new-orleans-pelicans",
+              "quote_observed_at": "2026-12-28T18:05:02.732103+00:00"
+            },
+            "event_id": "783034586",
+            "commence_time": "2026-12-29 00:30:00+00:00",
+            "market_family": "points"
+          },
+          {
+            "player": "Zion Williamson",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 21.5",
+            "direction": "over",
+            "point": 21.5,
+            "odds": 1.79,
+            "probability": 0.7132,
+            "bookmaker": "22bet",
+            "game": "New Orleans Pelicans @ Toronto Raptors",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-29",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-21",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 21.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 21.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 22.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 24.2
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 23.3333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Scotiabank Arena|Toronto",
+              "nba_usage_l5": 23.86,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 24.39,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 25.1867,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783034586-toronto-raptors-new-orleans-pelicans",
+              "quote_observed_at": "2026-12-28T18:05:02.732103+00:00"
+            },
+            "event_id": "783034586",
+            "commence_time": "2026-12-29 00:30:00+00:00",
+            "market_family": "points"
+          }
+        ],
+        "odds": 3.4368,
+        "stake": 0.0,
+        "features": {
+          "odds_observed": false,
+          "price_type": "calculated_from_leg_odds",
+          "bookmaker": "22bet",
+          "builder_profile": "value",
+          "combo_scope": "same_game",
+          "leg_count": 2,
+          "same_player_multistat": false,
+          "builder_odds_estimated_from_legs": true,
+          "formula_indicative_leg_product": 3.4368,
+          "formula_joint_probability": null,
+          "formula_fair_odds": null,
+          "formula_method": "insufficient_probability_or_dependence_data",
+          "formula_scope": "shared_game_correlated",
+          "formula_ev_real_ticket_only": null,
+          "formula_individual_odds_verified": true,
+          "combined_odds_observed": false,
+          "calculated_combined_odds": 3.4368
+        },
+        "game": "New Orleans Pelicans @ Toronto Raptors",
+        "commence_time": "2026-12-29 00:30:00+00:00",
+        "event_id": null,
+        "probability": 0.5321,
+        "result": "pending",
+        "created_at": "2026-12-28T18:11:32.623226+00:00",
+        "dedup_key": "d3c21ce34ffd72c1da8fdb6dcb773a1f51179d0c",
+        "combo_id": "b41ccf78533df097",
+        "edge_pct": 82.9,
+        "ev": 0.8286,
+        "analysis": "VALUE SGP · 2 echte +EV Legs · gemeinsame Prob 53.2% · Korrelation 0.97 · 22bet · Pair-History 50+ · Kombiquote aus beobachteten Leg-Quoten; finale SGP-Quote beim Book prüfen",
+        "bookmaker": "22bet",
+        "source": null,
+        "builder_profile": "value",
+        "builder_odds_estimated_from_legs": true,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": "same_game",
+        "same_player_multistat": false
+      }
+    ],
     "cards": [
       {
         "created_at": "2026-12-28T00:53:33.879703+00:00",
@@ -628688,6 +629512,859 @@
         "image_settlement_version": 1,
         "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 28.12.2026\n\n🏀 Obi Toppin\n🏟 Indiana Pacers @ Denver Nuggets\n\n   ✅ • points Under 16.5 @1.73 → 1.0u · Ergebnis 13 · +0.73u\n📈 Prob 70% · Edge +12.6% · Confidence 83/100\n💡 src:22bet | Form L5 5/5 · L15 avg 10.1, 86% unter Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.73u\n@prophunter",
         "settlement_updated_at": "2026-12-28T16:02:42.402261+00:00"
+      },
+      {
+        "created_at": "2026-12-28T18:11:33.308348+00:00",
+        "message_id": 3468,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — BUILDER — 28.12.2026\n\n🏟 New Orleans Pelicans @ Toronto Raptors\n• 3-Leg VALUE · Berechnete Gesamtquote @6.63\n  ├ Derik Queen Points Over 8.5 @1.92\n  ├ Zion Williamson Points Over 21.5 @1.79\n  └ Michael Porter Jr. Points Over 18.5 @1.93\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "8601741c7d9ec26d"
+        ],
+        "card_kind": "betbuilder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "betbuilder",
+          "player": "Derik Queen + Zion Williamson + Michael Porter Jr.",
+          "market": "3-Leg VALUE",
+          "direction": "over",
+          "point": null,
+          "odds": 6.633,
+          "game": "New Orleans Pelicans @ Toronto Raptors",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": true,
+            "price_type": "calculated_from_leg_odds",
+            "bookmaker": "22bet",
+            "builder_odds_estimated_from_legs": true,
+            "combo_scope": "same_game",
+            "formula_indicative_leg_product": 6.633,
+            "formula_joint_probability": null,
+            "formula_fair_odds": null,
+            "formula_method": "insufficient_probability_or_dependence_data",
+            "formula_scope": "shared_game_correlated",
+            "formula_ev_real_ticket_only": null,
+            "formula_individual_odds_verified": true,
+            "combined_odds_observed": false,
+            "calculated_combined_odds": 6.633
+          },
+          "leg_details": [
+            {
+              "player": "Derik Queen",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 8.5",
+              "direction": "over",
+              "point": 8.5,
+              "odds": 1.92,
+              "probability": 0.7655,
+              "bookmaker": "22bet",
+              "game": "New Orleans Pelicans @ Toronto Raptors",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-29",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-18",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 8.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 8.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 2,
+                    "avg": 8.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 11.4
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 12,
+                    "avg": 11.2667
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 10
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Scotiabank Arena|Toronto",
+                "nba_usage_l5": 18.76,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 20.8,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 22.1667,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783034586-toronto-raptors-new-orleans-pelicans",
+                "quote_observed_at": "2026-12-28T18:05:02.732103+00:00"
+              },
+              "event_id": "783034586",
+              "commence_time": "2026-12-29 00:30:00+00:00"
+            },
+            {
+              "player": "Zion Williamson",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 21.5",
+              "direction": "over",
+              "point": 21.5,
+              "odds": 1.79,
+              "probability": 0.7132,
+              "bookmaker": "22bet",
+              "game": "New Orleans Pelicans @ Toronto Raptors",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-29",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-21",
+                "gamelog_l15_hits": 11,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 21.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 21.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 22.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 24.2
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 11,
+                    "avg": 23.3333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 8
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Scotiabank Arena|Toronto",
+                "nba_usage_l5": 23.86,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 24.39,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 25.1867,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783034586-toronto-raptors-new-orleans-pelicans",
+                "quote_observed_at": "2026-12-28T18:05:02.732103+00:00"
+              },
+              "event_id": "783034586",
+              "commence_time": "2026-12-29 00:30:00+00:00"
+            },
+            {
+              "player": "Michael Porter Jr.",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 18.5",
+              "direction": "over",
+              "point": 18.5,
+              "odds": 1.93,
+              "probability": 0.6105,
+              "bookmaker": "22bet",
+              "game": "New Orleans Pelicans @ Toronto Raptors",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-29",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-10",
+                "gamelog_l15_hits": 9,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 18.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 18.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 5,
+                    "avg": 24.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 5,
+                    "avg": 18.5
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 9,
+                    "avg": 19.4667
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 4
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Scotiabank Arena|Toronto",
+                "nba_usage_l5": 24.82,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 22.07,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 22.38,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783034586-toronto-raptors-new-orleans-pelicans",
+                "quote_observed_at": "2026-12-28T18:05:02.732103+00:00"
+              },
+              "event_id": "783034586",
+              "commence_time": "2026-12-29 00:30:00+00:00"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 0.0,
+          "commence_time": "2026-12-29 00:30:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.3239,
+          "edge_pct": 114.8,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-28T18:11:33.308368+00:00",
+        "message_id": 3469,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — BUILDER — 28.12.2026\n\n🏟 Cleveland Cavaliers @ Boston Celtics\n• 3-Leg VALUE · Berechnete Gesamtquote @6.52\n  ├ James Harden Points Over 17.5 @1.96\n  ├ Sam Hauser Points Over 5.5 @1.78\n  └ Donovan Mitchell Points Over 22.5 @1.87\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "a690157f46907ebc"
+        ],
+        "card_kind": "betbuilder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "betbuilder",
+          "player": "James Harden + Sam Hauser + Donovan Mitchell",
+          "market": "3-Leg VALUE",
+          "direction": "over",
+          "point": null,
+          "odds": 6.5241,
+          "game": "Cleveland Cavaliers @ Boston Celtics",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": true,
+            "price_type": "calculated_from_leg_odds",
+            "bookmaker": "22bet",
+            "builder_odds_estimated_from_legs": true,
+            "combo_scope": "same_game",
+            "formula_indicative_leg_product": 6.5241,
+            "formula_joint_probability": null,
+            "formula_fair_odds": null,
+            "formula_method": "insufficient_probability_or_dependence_data",
+            "formula_scope": "shared_game_correlated",
+            "formula_ev_real_ticket_only": null,
+            "formula_individual_odds_verified": true,
+            "combined_odds_observed": false,
+            "calculated_combined_odds": 6.5241
+          },
+          "leg_details": [
+            {
+              "player": "James Harden",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 17.5",
+              "direction": "over",
+              "point": 17.5,
+              "odds": 1.96,
+              "probability": 0.6582,
+              "bookmaker": "22bet",
+              "game": "Cleveland Cavaliers @ Boston Celtics",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-29",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-18",
+                "gamelog_l15_hits": 10,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 17.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 17.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 17.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 22.2
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 10,
+                    "avg": 21.4
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 7
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Rocket Arena|Cleveland",
+                "nba_usage_l5": 23.06,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 22.64,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 24.2333,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783041941-boston-celtics-cleveland-cavaliers",
+                "quote_observed_at": "2026-12-28T18:05:03.580462+00:00"
+              },
+              "event_id": "783041941",
+              "commence_time": "2026-12-29 01:00:00+00:00"
+            },
+            {
+              "player": "Sam Hauser",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 5.5",
+              "direction": "over",
+              "point": 5.5,
+              "odds": 1.78,
+              "probability": 0.6985,
+              "bookmaker": "22bet",
+              "game": "Cleveland Cavaliers @ Boston Celtics",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-29",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-08",
+                "gamelog_l15_hits": 11,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 5.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 5.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 5.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 6,
+                    "avg": 6.6
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 11,
+                    "avg": 7.4
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 8
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Rocket Arena|Cleveland",
+                "nba_usage_l5": 11.9,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 12.87,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 12.78,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783041941-boston-celtics-cleveland-cavaliers",
+                "quote_observed_at": "2026-12-28T18:05:03.580462+00:00"
+              },
+              "event_id": "783041941",
+              "commence_time": "2026-12-29 01:00:00+00:00"
+            },
+            {
+              "player": "Donovan Mitchell",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 22.5",
+              "direction": "over",
+              "point": 22.5,
+              "odds": 1.87,
+              "probability": 0.6243,
+              "bookmaker": "22bet",
+              "game": "Cleveland Cavaliers @ Boston Celtics",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-29",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-10",
+                "gamelog_l15_hits": 9,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 22.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 22.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 25.4
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 27.8
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 9,
+                    "avg": 25.4
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 6
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Rocket Arena|Cleveland",
+                "nba_usage_l5": 25.96,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 27.39,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 29.06,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783041941-boston-celtics-cleveland-cavaliers",
+                "quote_observed_at": "2026-12-28T18:05:03.580462+00:00"
+              },
+              "event_id": "783041941",
+              "commence_time": "2026-12-29 01:00:00+00:00"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 0.0,
+          "commence_time": "2026-12-29 01:00:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.2789,
+          "edge_pct": 82.0,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-28T18:11:33.308376+00:00",
+        "message_id": 3470,
+        "chat_id": "-1003861013124",
+        "text": "🌐 PROP HUNTER PRO TIP — CROSS MIX — 28.12.2026\n\n🏟 SAFE\n• 2-Leg SAFE · Berechnete Gesamtquote @3.76\n  ├ Derik Queen Points Over 8.5 @1.92\n  └ James Harden Points Over 17.5 @1.96\n🌐 Cross-Game\nEinzelquoten multipliziert · keine Buchmacherquote\n\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "9df89748c28ac5c4"
+        ],
+        "card_kind": "kombi2",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "kombi2",
+          "player": "Derik Queen + James Harden",
+          "market": "2-Leg SAFE",
+          "direction": "over",
+          "point": null,
+          "odds": 3.7632,
+          "game": "SAFE",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": true,
+            "price_type": "calculated_from_leg_odds",
+            "bookmaker": "22bet",
+            "combo_scope": "cross_game",
+            "formula_indicative_leg_product": 3.7632,
+            "formula_joint_probability": 0.5038521,
+            "formula_fair_odds": 1.9847094018264486,
+            "formula_method": "independence_assumption",
+            "formula_scope": "separate_games_independence_assumed",
+            "formula_ev_real_ticket_only": null,
+            "formula_individual_odds_verified": true,
+            "builder_odds_estimated_from_legs": true,
+            "combined_odds_observed": false,
+            "calculated_combined_odds": 3.7632
+          },
+          "leg_details": [
+            {
+              "player": "Derik Queen",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 8.5",
+              "direction": "over",
+              "point": 8.5,
+              "odds": 1.92,
+              "probability": 0.7655,
+              "bookmaker": "22bet",
+              "game": "New Orleans Pelicans @ Toronto Raptors",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-29",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-18",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 8.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 8.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 2,
+                    "avg": 8.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 11.4
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 12,
+                    "avg": 11.2667
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 10
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Scotiabank Arena|Toronto",
+                "nba_usage_l5": 18.76,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 20.8,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 22.1667,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783034586-toronto-raptors-new-orleans-pelicans",
+                "quote_observed_at": "2026-12-28T18:05:02.732103+00:00"
+              },
+              "event_id": "783034586",
+              "commence_time": "2026-12-29 00:30:00+00:00"
+            },
+            {
+              "player": "James Harden",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 17.5",
+              "direction": "over",
+              "point": 17.5,
+              "odds": 1.96,
+              "probability": 0.6582,
+              "bookmaker": "22bet",
+              "game": "Cleveland Cavaliers @ Boston Celtics",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-29",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-18",
+                "gamelog_l15_hits": 10,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 17.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 17.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 17.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 22.2
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 10,
+                    "avg": 21.4
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 7
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Rocket Arena|Cleveland",
+                "nba_usage_l5": 23.06,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 22.64,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 24.2333,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783041941-boston-celtics-cleveland-cavaliers",
+                "quote_observed_at": "2026-12-28T18:05:03.580462+00:00"
+              },
+              "event_id": "783041941",
+              "commence_time": "2026-12-29 01:00:00+00:00"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 0.0,
+          "commence_time": null,
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.4896,
+          "edge_pct": 84.3,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-28T18:11:33.308383+00:00",
+        "message_id": 3471,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — BUILDER — 28.12.2026\n\n🏟 New Orleans Pelicans @ Toronto Raptors\n• 2-Leg VALUE SGP · Berechnete Gesamtquote @3.44\n  ├ Derik Queen Points Over 8.5 @1.92\n  └ Zion Williamson Points Over 21.5 @1.79\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "b41ccf78533df097"
+        ],
+        "card_kind": "betbuilder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "betbuilder",
+          "player": "Derik Queen + Zion Williamson",
+          "market": "2-Leg VALUE SGP",
+          "direction": "over",
+          "point": null,
+          "odds": 3.4368,
+          "game": "New Orleans Pelicans @ Toronto Raptors",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": false,
+            "price_type": "calculated_from_leg_odds",
+            "bookmaker": "22bet",
+            "builder_profile": "value",
+            "combo_scope": "same_game",
+            "leg_count": 2,
+            "same_player_multistat": false,
+            "builder_odds_estimated_from_legs": true,
+            "formula_indicative_leg_product": 3.4368,
+            "formula_joint_probability": null,
+            "formula_fair_odds": null,
+            "formula_method": "insufficient_probability_or_dependence_data",
+            "formula_scope": "shared_game_correlated",
+            "formula_ev_real_ticket_only": null,
+            "formula_individual_odds_verified": true,
+            "combined_odds_observed": false,
+            "calculated_combined_odds": 3.4368
+          },
+          "leg_details": [
+            {
+              "player": "Derik Queen",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 8.5",
+              "direction": "over",
+              "point": 8.5,
+              "odds": 1.92,
+              "probability": 0.7655,
+              "bookmaker": "22bet",
+              "game": "New Orleans Pelicans @ Toronto Raptors",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-29",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-18",
+                "gamelog_l15_hits": 12,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 8.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 8.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 2,
+                    "avg": 8.8
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 11.4
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 12,
+                    "avg": 11.2667
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 10
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Scotiabank Arena|Toronto",
+                "nba_usage_l5": 18.76,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 20.8,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 22.1667,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783034586-toronto-raptors-new-orleans-pelicans",
+                "quote_observed_at": "2026-12-28T18:05:02.732103+00:00"
+              },
+              "event_id": "783034586",
+              "commence_time": "2026-12-29 00:30:00+00:00",
+              "market_family": "points"
+            },
+            {
+              "player": "Zion Williamson",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 21.5",
+              "direction": "over",
+              "point": 21.5,
+              "odds": 1.79,
+              "probability": 0.7132,
+              "bookmaker": "22bet",
+              "game": "New Orleans Pelicans @ Toronto Raptors",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-29",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-21",
+                "gamelog_l15_hits": 11,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 21.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 21.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 22.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 24.2
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 11,
+                    "avg": 23.3333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 8
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Scotiabank Arena|Toronto",
+                "nba_usage_l5": 23.86,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 24.39,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 25.1867,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783034586-toronto-raptors-new-orleans-pelicans",
+                "quote_observed_at": "2026-12-28T18:05:02.732103+00:00"
+              },
+              "event_id": "783034586",
+              "commence_time": "2026-12-29 00:30:00+00:00",
+              "market_family": "points"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 0.0,
+          "commence_time": "2026-12-29 00:30:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.5321,
+          "edge_pct": 82.9,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
       }
     ]
   }
