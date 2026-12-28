@@ -107,6 +107,62 @@ with patch.object(collector,"resolve_regular_seasons",return_value=[92,90]), \
     collector.main()
 assert upsert.call_count == 1 and len(upsert.call_args.args[1]) == 1
 
+# Pure diagnostics must be exclusive and accept no ambiguous shape as proof.
+empty_profiles = [
+    {"SiteKit": {"gameByGame": []}},
+    {"game_by_game": [{"sections": []}]},
+    {"SiteKit": {"gameByGame": [{"sections": [{"data": []}]}]}},
+]
+invalid_game = one(game="TST @ TST")
+competing = deepcopy(profile)
+competing["SiteKit"]["game_by_game"] = []
+for payload, expected in [
+    (profile, "parsed_valid"), (invalid_game, "nonempty_none_valid"),
+    (None, "missing_malformed_competing"), ({}, "missing_malformed_competing"),
+    ({"SiteKit": {"error": "unavailable"}}, "missing_malformed_competing"),
+    ({"SiteKit": {"gameByGame": "not-a-list"}}, "missing_malformed_competing"),
+    (competing, "missing_malformed_competing"),
+    ({"SiteKit": {}, "gameByGame": []}, "missing_malformed_competing"),
+    ({"SiteKit": {"gameByGame": [{"sections":[{"data": [1]}]}]}}, "missing_malformed_competing"),
+    *((p, "empty_unproven") for p in empty_profiles),
+]:
+    parsed = profile_to_rows(payload, player, 92) if payload else []
+    assert collector._profile_response_category(payload, parsed) == expected
+
+# Observe actual loop behavior, including the current partial persistence;
+# this change is diagnostic only (not a recovery, retry, or publication gate).
+other = dict(player, _player_id="5678", _player_name="Other Skater")
+third = dict(player, _player_id="9101", _player_name="Third Skater")
+fourth = dict(player, _player_id="9102", _player_name="Fourth Skater")
+with patch.object(collector,"resolve_regular_seasons",return_value=[92,90]), \
+     patch.object(collector,"current_players",return_value=[player,other,third,fourth]), \
+     patch.object(collector,"existing_player_ids",return_value={}), \
+     patch.object(collector,"fetch_profile",side_effect=[profile,None,profile,invalid_game,
+                                                          empty_profiles[0],competing,profile,profile]) as fetch, \
+     patch.object(collector,"upsert_rows") as upsert, \
+     patch.object(collector,"log") as log:
+    collector.main()
+assert [call.args for call in fetch.call_args_list] == [
+    (p["_player_id"], season) for p in (player,other,third,fourth) for season in (92,90)
+]
+assert upsert.call_count == 1
+assert [row["raw"]["player_id"] for row in upsert.call_args.args[1]] == ["1234","5678","9101","9102"]
+assert [row["game_id"] for row in upsert.call_args.args[1]] == ["1029999"] * 4
+logged = [c.args[0] for c in log.call_args_list]
+assert logged[-1] == ("AHL_PROFILE_DIAG responses=8 parsed_valid=4 nonempty_none_valid=1 "
+                      "empty_unproven=1 missing_malformed_competing=2 exactly_one_parsed_season_players=3")
+
+# A single configured season must not count as an incomplete pair.
+with patch.object(collector,"resolve_regular_seasons",return_value=[92]), \
+     patch.object(collector,"current_players",return_value=[player]), \
+     patch.object(collector,"existing_player_ids",return_value={}), \
+     patch.object(collector,"fetch_profile",return_value=profile) as fetch, \
+     patch.object(collector,"upsert_rows") as upsert, \
+     patch.object(collector,"log") as log:
+    collector.main()
+assert fetch.call_count == upsert.call_count == 1
+assert log.call_args.args[0].endswith("exactly_one_parsed_season_players=0")
+
 with patch.object(collector,"upsert_rows") as upsert:
     collector._persist_rows([r,row])
 assert upsert.call_count == 2
