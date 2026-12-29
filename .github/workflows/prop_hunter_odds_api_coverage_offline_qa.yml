@@ -5,6 +5,7 @@ name: PROP HUNTER Odds API Coverage Offline QA
     paths:
       - prophunter_core_1391.py
       - test_prop_hunter_odds_api_local_coverage.py
+      - test_prop_hunter_odds_api_malformed_failclosed.py
       - .github/workflows/prop_hunter_odds_api_coverage_offline_qa.yml
 permissions:
   contents: read
@@ -22,5 +23,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m py_compile prophunter_core_1391.py test_prop_hunter_odds_api_local_coverage.py
+      - run: python -m py_compile prophunter_core_1391.py test_prop_hunter_odds_api_local_coverage.py test_prop_hunter_odds_api_malformed_failclosed.py
       - run: python -m unittest -v test_prop_hunter_odds_api_local_coverage
+      - run: python -m unittest -v test_prop_hunter_odds_api_malformed_failclosed

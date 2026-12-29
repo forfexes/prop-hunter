@@ -2485,6 +2485,15 @@ def classify_odds_api_payload(data, mkeys):
         return "malformed_shape"
 
 
+def odds_api_event_entry_ok(ev):
+    """True only for an events-list entry gather() can use: dict, usable id, str/None commence_time."""
+    if not isinstance(ev, dict): return False
+    eid = ev.get("id")
+    if isinstance(eid, bool) or not isinstance(eid, (str, int)) or str(eid) == "": return False
+    ct = ev.get("commence_time")
+    return ct is None or isinstance(ct, str)
+
+
 def odds_api_coverage_line(sport_key, cov):
     """Aggregate-only line. Scope: The Odds API path inside gather(); says nothing about other sources."""
     keys = sorted(cov)
@@ -4413,6 +4422,7 @@ def gather(sport_filter=None):
                 except Exception: continue
         return found
     mlb_b={}; mlb_lu={}; nfl_inj={}
+    _odds_stopped=False   # a malformed Odds API response stopped >=1 sport (never set on genuine empties)
     sports=SPORTS
     if sport_filter:
         sports={k:v for k,v in SPORTS.items() if v.name.lower()==sport_filter.lower()}
@@ -4458,6 +4468,18 @@ def gather(sport_filter=None):
                             all_props.append(p)
                         except Exception: continue
             continue
+        # Malformed events response (not a list, or an unusable entry among the ones that would be
+        # scanned): fail closed for the Odds API portion of THIS sport. Not treated as empty, so none
+        # of the "0 events" fallbacks above run; no fetch_props call, no cache write, no prefetch.
+        _scan_events = list(events[:MAX_EVENTS]) if isinstance(events,(list,tuple)) else None
+        if _scan_events is None or not all(odds_api_event_entry_ok(_e) for _e in _scan_events):
+            log.warning("Odds API events response malformed for %s: Odds API portion of this sport skipped", sk)
+            _odds_stopped=True
+            try:
+                cov["sport_stopped"]="malformed_events"
+                log.info(odds_api_coverage_line(sk,cov))
+            except Exception: pass
+            continue
         active.append(f"{cfg.emoji}{cfg.name}({len(events)})")
         if sk=="baseball_mlb":
             if not mlb_b: mlb_b=fetch_mlb_batters()
@@ -4465,8 +4487,9 @@ def gather(sport_filter=None):
         if sk=="americanfootball_nfl" and not nfl_inj:
             nfl_inj=fetch_nfl_injuries()
         mkeys=[m.key for m in cfg.markets]
-        for ev in events[:MAX_EVENTS]:
+        for ev in _scan_events:
             home=ev.get("home_team",""); away=ev.get("away_team",""); ct=ev.get("commence_time")
+            _earliest_before=earliest
             if ct and (earliest is None or ct<earliest): earliest=ct
             ck=f"{sk}_{ev['id']}"
             from prop_hunter_combo_prices import verified_cached_oddsapi_payload
@@ -4484,12 +4507,27 @@ def gather(sport_filter=None):
                     cov["events_with_key_died_during_fetch"]=cov.get("events_with_key_died_during_fetch",0)+1
             except Exception: pass
             if not data: continue
+            # Shape gate: run the two pure parsers for ALL markets before any state changes. If the
+            # payload is malformed nothing from this event is appended, cached or counted; the Odds
+            # API portion of this sport stops here (no further fetch_props for it, no retry).
+            try:
+                if not isinstance(data, dict): raise TypeError("payload is not an object")
+                total=extract_total(data)
+                _rows_by_market=[extract_props_from_data(data,m.key,m.label,m.min_point,m.min_odds,
+                                                  cfg.name,cfg.emoji,home,away,ct) for m in cfg.markets]
+            except (AttributeError,TypeError,ValueError,KeyError) as _shape_err:
+                earliest=_earliest_before
+                _odds_stopped=True
+                log.warning("Odds API payload malformed for %s (%s): Odds API portion of this sport stopped; "
+                            "this event contributes nothing", sk, type(_shape_err).__name__)
+                try:
+                    cov["sport_stopped"]="malformed_payload"
+                    cov["events_dropped_malformed"]=cov.get("events_dropped_malformed",0)+1
+                except Exception: pass
+                break
             if cached is None and data.get("_ph_cache_fallback") is not True:
                 new_cache[ck]=data
-            total=extract_total(data)
-            for m in cfg.markets:
-                _extracted_rows=extract_props_from_data(data,m.key,m.label,m.min_point,m.min_odds,
-                                                  cfg.name,cfg.emoji,home,away,ct)
+            for m,_extracted_rows in zip(cfg.markets,_rows_by_market):
                 for p in _extracted_rows:
                     _extracted+=1
                     p.game_total=total; extras=[]
@@ -4597,7 +4635,12 @@ def gather(sport_filter=None):
     if new_cache:
         combined={**cache,**new_cache}; save_cache(combined,earliest)
     # QUELLEN-KETTE: Odds API → OddsPapi → ProCruncher → Supabase Snapshots
-    if not all_props and _all_keys_dead():
+    if not all_props and _all_keys_dead() and _odds_stopped:
+        # A malformed Odds API response aborted a run that used to crash before reaching this chain. Do not
+        # let that failure newly unlock the key-dead fallbacks (OddsPapi/BDL/ProCruncher/PrizePicks/Underdog/
+        # snapshots); the card fails closed as an empty card instead.
+        log.warning("Key-dead fallback chain suppressed: Odds API malformed response stopped a sport this run")
+    if not all_props and _all_keys_dead() and not _odds_stopped:
         _try_oddspapi()
         if all_props:
             all_props=enrich_propsmadness(all_props)

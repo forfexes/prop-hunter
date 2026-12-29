@@ -196,7 +196,7 @@ class QuoteAge(unittest.TestCase):
                          "enrich_datastreak","enrich_oddspedia","apply_data_plus_visible",
                          "enrich_gamelogs_fairprob","_late_enrich"):
                 ns[name]=lambda rows,*a:rows
-            module_functions("prophunter_core_1391.py",{"gather"},ns)
+            module_functions("prophunter_core_1391.py",{"gather","odds_api_event_entry_ok"},ns)
             original=copy.deepcopy(cached)
             ns["gather"]("NBA")
             self.assertEqual(cached,original)
