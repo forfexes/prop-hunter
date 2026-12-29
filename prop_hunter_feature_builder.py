@@ -260,8 +260,10 @@ def main():
         nk=norm_name(r.get("player_name"))
         if nk: g[(str(r.get("sport") or "").upper(),str(r.get("league") or "").upper(),nk)].append(r)
     rows=[]
+    nhl_duplicate_counts=defaultdict(int)
     for (sport,league,nk),items in g.items():
         items.sort(key=lambda x:str(x.get("game_date") or x.get("created_at") or ""), reverse=True)
+        nhl_rejected = False
         if league == 'AHL':
             from prop_hunter_form_windows import ahl_native_window
             historical = ahl_native_window(items, historical=True)
@@ -271,6 +273,16 @@ def main():
                 historical_name = g[(sport,league,nk)][0].get('player_name')
             else:
                 historical_name = historical[0].get('player_name')
+        elif league == 'NHL':
+            from prop_hunter_form_windows import nhl_unique_feature_rows
+            historical_name = items[0].get('player_name')
+            unique_history, nhl_counts = nhl_unique_feature_rows(items)
+            for k,v in nhl_counts.items():
+                nhl_duplicate_counts[k] += v
+            nhl_duplicate_counts["profiles"] += 1
+            nhl_rejected = unique_history is None
+            historical = (unique_history or [])[:15]
+            items = select_form_rows(unique_history or [], league)
         else:
             historical = items[:15]
             items = select_form_rows(items, league)
@@ -282,6 +294,9 @@ def main():
         feat={"games_total":len(current_observed),"retained_games_total":len(historical),
               "last_game_date":current_observed[0].get("game_date") if current_observed else None,
               **form_context(historical,league)}
+        if nhl_rejected:
+            feat["nhl_native_history_rejected"] = True
+            feat["nhl_native_history_rejection_reason"] = "exact_native_conflict"
         if league == "AHL":
             feat.update(form_games_available=len(items),
                         form_first_game_date=items[-1]["game_date"] if items else None,
@@ -302,6 +317,8 @@ def main():
                     h=hit(sub,st,line)
                     if h is not None: feat[f"last_{n}"][f"{st}_over_{str(line).replace('.','_')}_hit_rate"]=h
         rows.append({"feature_id":hash_key(sport,league,nk),"sport":sport,"league":league,"player_name":historical_name,"normalized_name":nk,"games_total":len(current_observed),"features":feat,"updated_at":now_iso()})
+    if nhl_duplicate_counts:
+        log("NHL feature native duplicate audit " + " ".join(f"{k}={v}" for k,v in sorted(nhl_duplicate_counts.items())))
     safe_json_write(OUT,rows)
     for start in range(0,len(rows),FEATURE_WRITE_BATCH):
         batch=rows[start:start+FEATURE_WRITE_BATCH]

@@ -1,0 +1,20 @@
+name: NHL Exact Native Feature Deduplication Offline QA
+on:
+  pull_request:
+    paths:
+      - 'prop_hunter_form_windows.py'
+      - 'prop_hunter_feature_builder.py'
+      - 'test_prop_hunter_nhl_feature_dedupe.py'
+      - '.github/workflows/prop_hunter_nhl_feature_dedupe_qa.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests
+      - run: python -m unittest -v test_prop_hunter_nhl_feature_dedupe
