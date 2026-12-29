@@ -58,6 +58,128 @@ def dedupe_ahl_hockeytech_rows(rows):
     return unique
 
 
+def _nhl_feature_native_key(row):
+    """Exact retained official game and athlete identity; independent of measurements."""
+    from prop_hunter_nhl_stat_preview import native, game, player_identity, team, _toi_seconds
+    raw = row.get("raw")
+    if row.get("league") != "NHL" or row.get("source") != "nhl_official_api" or not isinstance(raw, dict):
+        return None
+    pid = player_identity(row)
+    fixture = game(row.get("game_id"), row.get("game_date"))
+    if not pid or not fixture or native(row.get("source_game_id"), 10) != fixture[0]:
+        return None
+    gid, day = fixture
+    own, opp = team(row.get("team")), team(row.get("opponent"))
+    if not own or not opp or own == opp:
+        return None
+    if (native(raw.get("source_player_id"), 7) != pid or native(raw.get("gameId"), 10) != gid
+            or raw.get("gameDate") != day or raw.get("teamAbbrev") != own
+            or raw.get("opponentAbbrev") != opp or _toi_seconds(raw.get("toi")) is None):
+        return None
+    if (any(native(raw[k], 10) != gid for k in ("game_id","source_game_id") if k in raw)
+            or ("game_date" in raw and raw["game_date"] != day)
+            or ("gameState" in raw and raw["gameState"] not in ("OFF","FINAL"))
+            or row.get("didNotPlay") is True or raw.get("didNotPlay") is True):
+        return None
+    return pid, gid, day
+
+
+def _nhl_feature_measures_valid(row):
+    """No optional statistic is manufactured, and raw agreement is required when available."""
+    from prop_hunter_nhl_stat_preview import _toi_seconds, _normalized_count, retained_field_agrees
+    key = _nhl_feature_native_key(row)
+    if key is None:
+        return False
+    pid, gid, day = key
+    raw = row["raw"]
+    seconds = _toi_seconds(raw["toi"])
+    if (_toi_seconds(row.get("toi")) != seconds or type(row.get("minutes")) not in (int,float)
+            or row["minutes"] != seconds / 60
+            or ("minutes" in raw and (type(raw["minutes"]) not in (int,float) or raw["minutes"] != seconds / 60))):
+        return False
+    aliases = {"goals":"goals","assists_hockey":"assists","hockey_points":"points",
+               "shots_on_goal":"shots","goalie_saves":"saves","power_play_points":"powerPlayPoints"}
+    observed = {}
+    for field in tuple(aliases) + ("blocked_shots",):
+        value = row.get(field)
+        if value is None:
+            continue
+        number = _normalized_count(value)
+        if number is None:
+            return False
+        observed[field] = number
+        alias = aliases.get(field)
+        if alias in raw and raw[alias] is not None and _normalized_count(raw[alias]) != number:
+            return False
+        if field in ("blocked_shots","power_play_points") and not retained_field_agrees(
+                raw, field, number, (gid,day,row["team"],pid), {row["team"],row["opponent"]}):
+            return False
+    g,a,p,ppp = (observed.get(k) for k in ("goals","assists_hockey","hockey_points","power_play_points"))
+    return bool(observed) and not ((None not in (g,a,p) and g+a!=p) or (p is not None and ppp is not None and ppp>p))
+
+
+def nhl_unique_feature_rows(rows):
+    """Exact same-source native copies only; unknown/cross-source/name ambiguities unchanged.
+    
+    Return (rows, counters) or (None, counters) for an exact native conflict.
+    Existing game dates, names, and season labels are not inferred or rewritten.
+    """
+    import json
+    from prop_hunter_nhl_stat_preview import player_identity
+    groups = defaultdict(list)
+    ids, by_day, by_game = set(), defaultdict(set), defaultdict(list)
+    counters = dict(exact_duplicate_groups=0, collapsed_rows=0, exact_native_conflict_groups=0,
+                    unverified_duplicate_groups=0, multi_id_profiles=0, same_day_multi_game_profiles=0)
+    output = list(rows or ())
+    for i,row in enumerate(output):
+        pid = player_identity(row)
+        if pid:
+            ids.add(pid)
+        gid = str(row.get("game_id") or "").strip()
+        day = str(row.get("game_date") or "")[:10]
+        if gid:
+            by_game[gid].append(i)
+            if day:
+                by_day[day].add(gid)
+        key = _nhl_feature_native_key(row)
+        if key:
+            groups[key].append(i)
+    counters["multi_id_profiles"] = int(len(ids)>1)
+    counters["same_day_multi_game_profiles"] = int(any(len(v)>1 for v in by_day.values()))
+    duplicate_groups = [inds for inds in groups.values() if len(inds)>1]
+    proven_indices = {i for inds in duplicate_groups for i in inds}
+    counters["unverified_duplicate_groups"] = sum(
+        len(inds)>1 and any(i not in proven_indices for i in inds) for inds in by_game.values())
+    excluded = {"id","row_id","created_at","updated_at","season"}
+    def signature(row):
+        try:
+            return json.dumps({k:v for k,v in row.items() if k not in excluded},
+                              sort_keys=True, allow_nan=False)
+        except (TypeError,ValueError):
+            return None
+    drop = set()
+    for indices in duplicate_groups:
+        counters["exact_duplicate_groups"] += 1
+        copies = [output[i] for i in indices]
+        sig = [signature(row) for row in copies]
+        if None in sig:
+            counters["unverified_duplicate_groups"] += 1
+            continue
+        if len(set(sig)) != 1:
+            counters["exact_native_conflict_groups"] += 1
+            continue
+        if not all(_nhl_feature_measures_valid(row) for row in copies):
+            counters["unverified_duplicate_groups"] += 1
+            continue
+        keep = min(indices, key=lambda i: (type(output[i].get("id")) is not int,
+                                         output[i].get("id") if type(output[i].get("id")) is int else i))
+        drop.update(i for i in indices if i != keep)
+    if counters["exact_native_conflict_groups"]:
+        return None, counters
+    counters["collapsed_rows"] = len(drop)
+    return [row for i,row in enumerate(output) if i not in drop], counters
+
+
 def select_form_rows(rows,league,reference=None,limit=15):
     ref=reference_date(reference)
     floor=season_floor(league,ref)
