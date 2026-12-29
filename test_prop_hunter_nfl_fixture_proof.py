@@ -244,3 +244,39 @@ def test_repair_never_overwrites_or_ignores_missing_counter_evidence():
         unproven["raw"].pop(k)
     res = plan_proof_repairs([stored], [unproven])
     assert not res["plans"] and res["conflicts"][0]["fields"] == ["fresh_without_proof"]
+
+
+def test_betrivers_reviewed_jets_game_requires_native_fixture_and_measured_player(monkeypatch):
+    monkeypatch.setattr(settler, "_pick_ready_for_settlement", lambda _: True)
+    event = "1028825152"
+    kickoff = "2026-12-27T18:00:00+00:00"
+    raw = dict(game="NE Patriots @ NY Jets", bookmaker="betrivers", source="betrivers_direct",
+               commence_time=kickoff, source_event_id=event)
+    ticket = dict(id=2481, _source_tables=["prop_hunter_picks"], result="pending", status="pending",
+                  dedup_key="mason taylor|receiving_yards over 19.5|19.5|over", odds=1.76, stake=1,
+                  league="NFL", sport="NFL", player="Mason Taylor", player_name="Mason Taylor",
+                  pick_type="single", market="receiving_yards Over 19.5", side="over", direction="over",
+                  line=19.5, prop_line=19.5, source="betrivers_direct", bookmaker="betrivers",
+                  game_id=event, event_id=event, source_game_id=event, date="2026-12-27", sent_date="2026-12-27",
+                  raw=raw, features=dict(raw, home_team="NY Jets", away_team="NE Patriots", odds_observed=True))
+    schedule = dict(SCHED, game_id="2026_16_NE_NYJ", away_team="NE", home_team="NYJ",
+                    away_score=0, home_score=34, gameday="2026-12-27", gametime="13:00")
+    meta = nfl._completed_schedule(schedule, date(2026, 12, 30))
+    receipt = dict(player_id="00-0040736", team="NYJ", game_id=meta["game_id"],
+                   player_display_name="Mason Taylor", receiving_yards=15, fixture_completed_schedule=meta,
+                   **nfl.fixture_proof(meta, "NYJ", nfl.reviewed_team_names(), 2026))
+    game = dict(league="NFL", source="nflreadpy", game_id=meta["game_id"], source_game_id=meta["game_id"],
+                game_date="2026-12-27", team="NYJ", opponent="NE", player_name="Mason Taylor",
+                normalized_name="mason taylor", targets=3, receptions=2, receiving_yards=15, raw=receipt)
+    assert bind(ticket,[game]) is game
+    assert settler.result_for_value(settler.stat_value(game,"receiving_yards"),19.5,"over") == "loss"
+    for changes in (dict(source="other"),dict(game="NY Jets @ NE Patriots"),dict(event_id="other"),
+                    dict(raw=dict(raw,game="NE Patriots @ NY Giants")),dict(quote_invalidated=True),
+                    dict(features=dict(ticket["features"],away_team="NY Jets")),dict(line=20.5)):
+        assert bind(dict(ticket,**changes),[game]) is None
+    for changes in (dict(receiving_yards=None), dict(receiving_yards=16), dict(opponent="NYG"),
+                    dict(raw=dict(receipt,player_id="00-0000001")),dict(raw=dict(receipt,fixture_final=False)),
+                    dict(raw=dict(receipt,fixture_completed_schedule=dict(meta,home_score=0))),
+                    dict(raw=dict(receipt,start_time_utc="2026-12-27T19:00:00+00:00"))):
+        assert bind(ticket,[dict(game,**changes)]) is None
+    assert bind(ticket,[game,deepcopy(game)]) is None
