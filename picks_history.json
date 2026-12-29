@@ -630392,5 +630392,1048 @@
         "card_design_version": 5
       }
     ]
+  },
+  {
+    "date": "2026-12-29",
+    "picks": [
+      {
+        "date": "2026-12-29",
+        "player": "Miles Bridges",
+        "team": "",
+        "market": "points Under 16.5",
+        "sport": "NBA",
+        "odds": 1.72,
+        "stake": 1.0,
+        "direction": "under",
+        "probability": 0.6897,
+        "dedup_key": "miles bridges|points under 16.5|16.5|under",
+        "point": 16.5,
+        "line": 16.5,
+        "game": "Golden State Warriors @ Phoenix Suns",
+        "game_id": "783054007",
+        "event_id": "783054007",
+        "commence_time": "2026-12-29T02:00:00+00:00",
+        "bookmaker": "22bet",
+        "source": "22bet_linefeed",
+        "raw": {
+          "game": "Golden State Warriors @ Phoenix Suns",
+          "commence_time": "2026-12-29T02:00:00+00:00",
+          "source_event_id": "783054007",
+          "bookmaker": "22bet",
+          "source": "22bet_linefeed"
+        },
+        "result": "pending",
+        "profit": null,
+        "closing_odds": null,
+        "clv_pct": null,
+        "created_at": "2026-12-29T00:53:37.736906+00:00",
+        "features": {
+          "form_window_policy": "current_season",
+          "form_reference_date": "2026-12-29",
+          "form_season_start": "2026-10-20",
+          "form_last_game_date": "2026-12-10",
+          "gamelog_l15_hits": 13,
+          "gamelog_l15_n": 15,
+          "gamelog_l15_line": 16.5,
+          "gamelog_l15_direction": "under",
+          "recent_form": {
+            "version": 1,
+            "line": 16.5,
+            "direction": "under",
+            "l5": {
+              "n": 5,
+              "hits": 4,
+              "avg": 13.8
+            },
+            "l10": {
+              "n": 10,
+              "hits": 8,
+              "avg": 12.9
+            },
+            "l15": {
+              "n": 15,
+              "hits": 13,
+              "avg": 12.9333
+            },
+            "previous": {
+              "n": 10,
+              "hits": 9
+            }
+          },
+          "gamelog_n": 15,
+          "venue": "Mortgage Matchup Center|Phoenix",
+          "nba_usage_l5": 19.78,
+          "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+          "nba_usage_l10": 20.59,
+          "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+          "nba_usage_l15": 19.5867,
+          "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced"
+        }
+      }
+    ],
+    "kombis": [
+      {
+        "type": "betbuilder",
+        "category": "value",
+        "player": "Sam Hauser + James Harden + Donovan Mitchell",
+        "market": "3-Leg VALUE",
+        "sport": "NBA",
+        "legs": [
+          "Sam Hauser Points Over 5.5 @1.87",
+          "James Harden Points Over 16.5 @1.81",
+          "Donovan Mitchell Points Over 22.5 @1.91"
+        ],
+        "leg_details": [
+          {
+            "player": "Sam Hauser",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 5.5",
+            "direction": "over",
+            "point": 5.5,
+            "odds": 1.87,
+            "probability": 0.6985,
+            "bookmaker": "22bet",
+            "game": "Cleveland Cavaliers @ Boston Celtics",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-29",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-08",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 5.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 5.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 5.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 6.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 7.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "TD Garden|Boston",
+              "nba_usage_l5": 11.9,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 12.87,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 12.78,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783041941-boston-celtics-cleveland-cavaliers",
+              "quote_observed_at": "2026-12-29T00:49:08.776478+00:00"
+            },
+            "event_id": "783041941",
+            "commence_time": "2026-12-29 01:00:00+00:00"
+          },
+          {
+            "player": "James Harden",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 16.5",
+            "direction": "over",
+            "point": 16.5,
+            "odds": 1.81,
+            "probability": 0.7146,
+            "bookmaker": "22bet",
+            "game": "Cleveland Cavaliers @ Boston Celtics",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-29",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-18",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 16.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 16.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 17.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 22.2
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 21.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "TD Garden|Boston",
+              "nba_usage_l5": 23.1,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 23.14,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 24.9,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783041941-boston-celtics-cleveland-cavaliers",
+              "quote_observed_at": "2026-12-29T00:49:08.776478+00:00"
+            },
+            "event_id": "783041941",
+            "commence_time": "2026-12-29 01:00:00+00:00"
+          },
+          {
+            "player": "Donovan Mitchell",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 22.5",
+            "direction": "over",
+            "point": 22.5,
+            "odds": 1.91,
+            "probability": 0.6243,
+            "bookmaker": "22bet",
+            "game": "Cleveland Cavaliers @ Boston Celtics",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-29",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 22.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 22.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 25.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 27.8
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 25.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "TD Garden|Boston",
+              "nba_usage_l5": 27.82,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 27.9,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 29.2467,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783041941-boston-celtics-cleveland-cavaliers",
+              "quote_observed_at": "2026-12-29T00:49:08.776478+00:00"
+            },
+            "event_id": "783041941",
+            "commence_time": "2026-12-29 01:00:00+00:00"
+          }
+        ],
+        "odds": 6.4648,
+        "stake": 0.0,
+        "features": {
+          "odds_observed": true,
+          "price_type": "calculated_from_leg_odds",
+          "bookmaker": "22bet",
+          "builder_odds_estimated_from_legs": true,
+          "combo_scope": "same_game",
+          "formula_indicative_leg_product": 6.4648,
+          "formula_joint_probability": null,
+          "formula_fair_odds": null,
+          "formula_method": "insufficient_probability_or_dependence_data",
+          "formula_scope": "shared_game_correlated",
+          "formula_ev_real_ticket_only": null,
+          "formula_individual_odds_verified": true,
+          "combined_odds_observed": false,
+          "calculated_combined_odds": 6.4648
+        },
+        "game": "Cleveland Cavaliers @ Boston Celtics",
+        "commence_time": "2026-12-29 01:00:00+00:00",
+        "event_id": null,
+        "probability": 0.3028,
+        "result": "pending",
+        "created_at": "2026-12-29T00:53:38.221914+00:00",
+        "dedup_key": "c91848468b1050740a7b1b3c7372ec591a61b5c1",
+        "combo_id": "b0318dea734cd0b3",
+        "edge_pct": 95.8,
+        "ev": 0.9576,
+        "analysis": "VALUE · gemeinsame Prob 30.3% · Korrelation 0.94 · 22bet (50+ Settlements)",
+        "bookmaker": "22bet",
+        "source": null,
+        "builder_profile": null,
+        "builder_odds_estimated_from_legs": true,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": "same_game",
+        "same_player_multistat": false
+      },
+      {
+        "type": "betbuilder",
+        "category": "safe",
+        "player": "Sam Hauser + James Harden",
+        "market": "2-Leg SAFE",
+        "sport": "NBA",
+        "legs": [
+          "Sam Hauser Points Over 5.5 @1.87",
+          "James Harden Points Over 16.5 @1.81"
+        ],
+        "leg_details": [
+          {
+            "player": "Sam Hauser",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 5.5",
+            "direction": "over",
+            "point": 5.5,
+            "odds": 1.87,
+            "probability": 0.6985,
+            "bookmaker": "22bet",
+            "game": "Cleveland Cavaliers @ Boston Celtics",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-29",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-08",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 5.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 5.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 5.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 6.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 7.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "TD Garden|Boston",
+              "nba_usage_l5": 11.9,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 12.87,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 12.78,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783041941-boston-celtics-cleveland-cavaliers",
+              "quote_observed_at": "2026-12-29T00:49:08.776478+00:00"
+            },
+            "event_id": "783041941",
+            "commence_time": "2026-12-29 01:00:00+00:00"
+          },
+          {
+            "player": "James Harden",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 16.5",
+            "direction": "over",
+            "point": 16.5,
+            "odds": 1.81,
+            "probability": 0.7146,
+            "bookmaker": "22bet",
+            "game": "Cleveland Cavaliers @ Boston Celtics",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-29",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-18",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 16.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 16.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 17.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 22.2
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 21.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "TD Garden|Boston",
+              "nba_usage_l5": 23.1,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 23.14,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 24.9,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783041941-boston-celtics-cleveland-cavaliers",
+              "quote_observed_at": "2026-12-29T00:49:08.776478+00:00"
+            },
+            "event_id": "783041941",
+            "commence_time": "2026-12-29 01:00:00+00:00"
+          }
+        ],
+        "odds": 3.3847,
+        "stake": 0.0,
+        "features": {
+          "odds_observed": true,
+          "price_type": "calculated_from_leg_odds",
+          "bookmaker": "22bet",
+          "builder_odds_estimated_from_legs": true,
+          "combo_scope": "same_game",
+          "formula_indicative_leg_product": 3.3847,
+          "formula_joint_probability": null,
+          "formula_fair_odds": null,
+          "formula_method": "insufficient_probability_or_dependence_data",
+          "formula_scope": "shared_game_correlated",
+          "formula_ev_real_ticket_only": null,
+          "formula_individual_odds_verified": true,
+          "combined_odds_observed": false,
+          "calculated_combined_odds": 3.3847
+        },
+        "game": "Cleveland Cavaliers @ Boston Celtics",
+        "commence_time": "2026-12-29 01:00:00+00:00",
+        "event_id": null,
+        "probability": 0.485,
+        "result": "pending",
+        "created_at": "2026-12-29T00:53:38.576926+00:00",
+        "dedup_key": "ac82ef11d00eabd85dc19cc00164c78ddb775859",
+        "combo_id": "479c4e250cdfdb8e",
+        "edge_pct": 64.2,
+        "ev": 0.6417,
+        "analysis": "SAFE · gemeinsame Prob 48.5% · Korrelation 0.94 · 22bet (50+ Settlements)",
+        "bookmaker": "22bet",
+        "source": null,
+        "builder_profile": null,
+        "builder_odds_estimated_from_legs": true,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": "same_game",
+        "same_player_multistat": false
+      }
+    ],
+    "cards": [
+      {
+        "created_at": "2026-12-29T00:53:38.916875+00:00",
+        "message_id": 3472,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — SINGLE — 29.12.2026\n\n🏀 Miles Bridges\n🏟 Golden State Warriors @ Phoenix Suns\n\n• points Under 16.5 @1.72 → 1.0u\n📈 Prob 69% · Edge +10.7% · Confidence 80/100\n💡 src:22bet | Form L5 4/5 · L15 avg 12.9, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "pick_keys": [
+          "miles bridges|points under 16.5|16.5|under"
+        ],
+        "combo_ids": [],
+        "card_kind": "single",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "single",
+          "player": "Miles Bridges",
+          "market": "points Under 16.5",
+          "direction": "under",
+          "point": 16.5,
+          "odds": 1.72,
+          "game": "Golden State Warriors @ Phoenix Suns",
+          "source_sport": "NBA",
+          "sport": "NBA",
+          "features": {
+            "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783054007-phoenix-suns-golden-state-warriors",
+            "odds_observed": true,
+            "price_type": "bookmaker",
+            "bookmaker": "22bet",
+            "source": "22bet_linefeed",
+            "sport": "NBA",
+            "league": "NBA",
+            "source_event_id": "783054007",
+            "commence_time": "2026-12-29T02:00:00+00:00",
+            "home_team": "Phoenix Suns",
+            "away_team": "Golden State Warriors",
+            "event_market": false,
+            "confirmed_builder_quotes": [],
+            "consensus_sources": 1,
+            "consensus_books": 1,
+            "paired_book_count": 1,
+            "consensus_fair_method": "paired_books",
+            "opening_line": 16.5,
+            "current_line": 16.5,
+            "opening_odds": 1.716,
+            "current_odds": 1.716,
+            "line_move": 0.0,
+            "price_move_prob": 0.0,
+            "snapshots": 1,
+            "window_minutes": 0.0,
+            "steam": false,
+            "movement_strength": 0.0,
+            "quote_observed_at": "2026-12-29T00:49:09.876713+00:00",
+            "fair_prob": 0.6897,
+            "fair_prob_source": "market_no_vig_consensus",
+            "form_window_policy": "current_season",
+            "form_reference_date": "2026-12-29",
+            "form_season_start": "2026-10-20",
+            "form_games_available": 15,
+            "form_first_game_date": "2026-10-22",
+            "form_last_game_date": "2026-12-10",
+            "form_current_games": 15,
+            "form_prev_season_games": 0,
+            "gamelog_l15_hits": 13,
+            "gamelog_l15_n": 15,
+            "gamelog_l15_empirical_rate": 0.866667,
+            "gamelog_l15_line": 16.5,
+            "gamelog_l15_direction": "under",
+            "recent_form": {
+              "version": 1,
+              "line": 16.5,
+              "direction": "under",
+              "l5": {
+                "n": 5,
+                "hits": 4,
+                "avg": 13.8
+              },
+              "l10": {
+                "n": 10,
+                "hits": 8,
+                "avg": 12.9
+              },
+              "l15": {
+                "n": 15,
+                "hits": 13,
+                "avg": 12.9333
+              },
+              "previous": {
+                "n": 10,
+                "hits": 9
+              }
+            },
+            "monte_carlo_prob": 0.8401,
+            "monte_carlo_n": 15,
+            "gamelog_model_rate": 0.857368,
+            "gamelog_l15_rate": 0.867,
+            "gamelog_l10_n": 10,
+            "gamelog_l10_hits": 8,
+            "gamelog_l10_rate": 0.8,
+            "gamelog_n": 15,
+            "nba_usage_l5": 19.78,
+            "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+            "nba_usage_l10": 20.59,
+            "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+            "nba_usage_l15": 19.5867,
+            "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+            "venue": "Mortgage Matchup Center|Phoenix"
+          },
+          "leg_details": null,
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 1.0,
+          "commence_time": "2026-12-29T02:00:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.6897,
+          "edge_pct": 10.69,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_nba_usage_single_v1": false,
+          "_owner_layered_original_v1": true,
+          "_owner_single_master_20261122": true,
+          "_owner_single_centered_20261125": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-29T00:53:38.916893+00:00",
+        "message_id": 3473,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — BUILDER — 29.12.2026\n\n🏟 Cleveland Cavaliers @ Boston Celtics\n• 3-Leg VALUE · Berechnete Gesamtquote @6.46\n  ├ Sam Hauser Points Over 5.5 @1.87\n  ├ James Harden Points Over 16.5 @1.81\n  └ Donovan Mitchell Points Over 22.5 @1.91\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "b0318dea734cd0b3"
+        ],
+        "card_kind": "betbuilder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "betbuilder",
+          "player": "Sam Hauser + James Harden + Donovan Mitchell",
+          "market": "3-Leg VALUE",
+          "direction": "over",
+          "point": null,
+          "odds": 6.4648,
+          "game": "Cleveland Cavaliers @ Boston Celtics",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": true,
+            "price_type": "calculated_from_leg_odds",
+            "bookmaker": "22bet",
+            "builder_odds_estimated_from_legs": true,
+            "combo_scope": "same_game",
+            "formula_indicative_leg_product": 6.4648,
+            "formula_joint_probability": null,
+            "formula_fair_odds": null,
+            "formula_method": "insufficient_probability_or_dependence_data",
+            "formula_scope": "shared_game_correlated",
+            "formula_ev_real_ticket_only": null,
+            "formula_individual_odds_verified": true,
+            "combined_odds_observed": false,
+            "calculated_combined_odds": 6.4648
+          },
+          "leg_details": [
+            {
+              "player": "Sam Hauser",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 5.5",
+              "direction": "over",
+              "point": 5.5,
+              "odds": 1.87,
+              "probability": 0.6985,
+              "bookmaker": "22bet",
+              "game": "Cleveland Cavaliers @ Boston Celtics",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-29",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-08",
+                "gamelog_l15_hits": 11,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 5.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 5.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 5.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 6,
+                    "avg": 6.6
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 11,
+                    "avg": 7.4
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 8
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "TD Garden|Boston",
+                "nba_usage_l5": 11.9,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 12.87,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 12.78,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783041941-boston-celtics-cleveland-cavaliers",
+                "quote_observed_at": "2026-12-29T00:49:08.776478+00:00"
+              },
+              "event_id": "783041941",
+              "commence_time": "2026-12-29 01:00:00+00:00"
+            },
+            {
+              "player": "James Harden",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 16.5",
+              "direction": "over",
+              "point": 16.5,
+              "odds": 1.81,
+              "probability": 0.7146,
+              "bookmaker": "22bet",
+              "game": "Cleveland Cavaliers @ Boston Celtics",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-29",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-18",
+                "gamelog_l15_hits": 11,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 16.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 16.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 17.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 22.2
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 11,
+                    "avg": 21.4
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 8
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "TD Garden|Boston",
+                "nba_usage_l5": 23.1,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 23.14,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 24.9,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783041941-boston-celtics-cleveland-cavaliers",
+                "quote_observed_at": "2026-12-29T00:49:08.776478+00:00"
+              },
+              "event_id": "783041941",
+              "commence_time": "2026-12-29 01:00:00+00:00"
+            },
+            {
+              "player": "Donovan Mitchell",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 22.5",
+              "direction": "over",
+              "point": 22.5,
+              "odds": 1.91,
+              "probability": 0.6243,
+              "bookmaker": "22bet",
+              "game": "Cleveland Cavaliers @ Boston Celtics",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-29",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-10",
+                "gamelog_l15_hits": 9,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 22.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 22.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 25.4
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 27.8
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 9,
+                    "avg": 25.4
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 6
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "TD Garden|Boston",
+                "nba_usage_l5": 27.82,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 27.9,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 29.2467,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783041941-boston-celtics-cleveland-cavaliers",
+                "quote_observed_at": "2026-12-29T00:49:08.776478+00:00"
+              },
+              "event_id": "783041941",
+              "commence_time": "2026-12-29 01:00:00+00:00"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 0.0,
+          "commence_time": "2026-12-29 01:00:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.3028,
+          "edge_pct": 95.8,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2026-12-29T00:53:38.916898+00:00",
+        "message_id": 3474,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — BUILDER — 29.12.2026\n\n🏟 Cleveland Cavaliers @ Boston Celtics\n• 2-Leg SAFE · Berechnete Gesamtquote @3.38\n  ├ Sam Hauser Points Over 5.5 @1.87\n  └ James Harden Points Over 16.5 @1.81\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "479c4e250cdfdb8e"
+        ],
+        "card_kind": "betbuilder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "betbuilder",
+          "player": "Sam Hauser + James Harden",
+          "market": "2-Leg SAFE",
+          "direction": "over",
+          "point": null,
+          "odds": 3.3847,
+          "game": "Cleveland Cavaliers @ Boston Celtics",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": true,
+            "price_type": "calculated_from_leg_odds",
+            "bookmaker": "22bet",
+            "builder_odds_estimated_from_legs": true,
+            "combo_scope": "same_game",
+            "formula_indicative_leg_product": 3.3847,
+            "formula_joint_probability": null,
+            "formula_fair_odds": null,
+            "formula_method": "insufficient_probability_or_dependence_data",
+            "formula_scope": "shared_game_correlated",
+            "formula_ev_real_ticket_only": null,
+            "formula_individual_odds_verified": true,
+            "combined_odds_observed": false,
+            "calculated_combined_odds": 3.3847
+          },
+          "leg_details": [
+            {
+              "player": "Sam Hauser",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 5.5",
+              "direction": "over",
+              "point": 5.5,
+              "odds": 1.87,
+              "probability": 0.6985,
+              "bookmaker": "22bet",
+              "game": "Cleveland Cavaliers @ Boston Celtics",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-29",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-08",
+                "gamelog_l15_hits": 11,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 5.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 5.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 5.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 6,
+                    "avg": 6.6
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 11,
+                    "avg": 7.4
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 8
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "TD Garden|Boston",
+                "nba_usage_l5": 11.9,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 12.87,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 12.78,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783041941-boston-celtics-cleveland-cavaliers",
+                "quote_observed_at": "2026-12-29T00:49:08.776478+00:00"
+              },
+              "event_id": "783041941",
+              "commence_time": "2026-12-29 01:00:00+00:00"
+            },
+            {
+              "player": "James Harden",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 16.5",
+              "direction": "over",
+              "point": 16.5,
+              "odds": 1.81,
+              "probability": 0.7146,
+              "bookmaker": "22bet",
+              "game": "Cleveland Cavaliers @ Boston Celtics",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2026-12-29",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-18",
+                "gamelog_l15_hits": 11,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 16.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 16.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 17.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 22.2
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 11,
+                    "avg": 21.4
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 8
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "TD Garden|Boston",
+                "nba_usage_l5": 23.1,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 23.14,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 24.9,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783041941-boston-celtics-cleveland-cavaliers",
+                "quote_observed_at": "2026-12-29T00:49:08.776478+00:00"
+              },
+              "event_id": "783041941",
+              "commence_time": "2026-12-29 01:00:00+00:00"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 0.0,
+          "commence_time": "2026-12-29 01:00:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.485,
+          "edge_pct": 64.2,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
+      }
+    ]
   }
 ]
