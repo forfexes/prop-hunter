@@ -4,10 +4,13 @@ Scraper cache is read-only and never substitutes odds, event identity or model
 probabilities. Missing data => unchanged props, no Telegram disruption.
 """
 import json
+import re
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
 from prop_hunter_nba_context_engine import index_position_defense, matchup_position_evidence
+from prop_hunter_nba_context_sources import DVP_POSITION_BASIS, current_dvp_season
 from prop_hunter_nba_usage_features import (
     current_mirror_usage, enrich_nba_usage, load_nba_usage_form, player_key, unique_nba_player_ids,
 )
@@ -23,8 +26,10 @@ def attach_verified_nba_context(props, *, cache_path="output/nba_dvp_observed.js
         return props
     try:
         doc=json.loads(Path(cache_path).read_text(encoding="utf-8"))
-        if doc.get("season") and isinstance(doc.get("rows"),list):
-            dvp=index_position_defense(doc["rows"],as_of=now.isoformat())
+        if (isinstance(doc,dict) and doc.get("season")==current_dvp_season(now)
+                and doc.get("position_basis")==DVP_POSITION_BASIS and isinstance(doc.get("rows"),list)):
+            dvp=index_position_defense([row for row in doc["rows"] if isinstance(row,dict)
+                                        and row.get("position_basis")==DVP_POSITION_BASIS],as_of=now.isoformat())
     except (OSError,ValueError,TypeError,KeyError):
         pass
     if sb_client is not None:
@@ -46,6 +51,8 @@ def attach_verified_nba_context(props, *, cache_path="output/nba_dvp_observed.js
     for p in props or ():
         if str(getattr(p,"sport","")).upper()!="NBA":continue
         features=dict(getattr(p,"features",{}) or {})
+        # Refresh this auxiliary evidence from the verified current cache only.
+        features.pop("nba_dvp_position_evidence",None)
         official_id=features.get("official_nba_player_id") or features.get("nba_player_id")
         roster_id=roster.get(player_key(getattr(p,"player",None)))
         player_id=None
@@ -57,7 +64,7 @@ def attach_verified_nba_context(props, *, cache_path="output/nba_dvp_observed.js
             player_id=roster_id
         features=enrich_nba_usage(features,player_id,usage,mirror,today=now)
         # Position and team must be explicit; never guess an NBA position.
-        position=str(features.get("verified_position") or features.get("position") or "").upper().strip()
+        position=str(features.get("verified_position") or "").upper().strip()
         own_team=str(features.get("player_team") or features.get("roster_team") or "").strip()
         if dvp and position and own_team:
             try:
@@ -66,10 +73,11 @@ def attach_verified_nba_context(props, *, cache_path="output/nba_dvp_observed.js
                 home=team_abbr(getattr(p,"home",""))
                 away=team_abbr(getattr(p,"away",""))
                 opponent=away if own==home and home!=away else home if own==away and home!=away else None
-                market=str(getattr(p,"market","") or "").lower()
-                stat=("threes" if any(w in market for w in ("three","3pm","3pt","3-pt"))
-                      else "rebounds" if "rebound" in market else "assists" if "assist" in market
-                      else "points" if "point" in market else "")
+                market=unicodedata.normalize("NFKC",str(getattr(p,"market","") or "")).lower()
+                market=re.sub(r"[‐‑‒–—−]","-",market)
+                market=" ".join(market.split())
+                label=re.fullmatch(r"(?:player\s+)?(points?|rebounds?|assists?|(?:threes?|3\s*-?\s*(?:pm|pt|pointers?)|three[\s-]+pointers?)(?: made)?)(?:\s+(?:over|under)\s+\d+(?:\.\d+)?)?",market)
+                stat={"point":"points","points":"points","rebound":"rebounds","rebounds":"rebounds","assist":"assists","assists":"assists"}.get(label.group(1),"threes") if label else ""
                 if opponent and stat:
                     evidence=matchup_position_evidence(dvp,opponent=opponent,position=position,stat=stat)
                     if evidence:
@@ -79,3 +87,4 @@ def attach_verified_nba_context(props, *, cache_path="output/nba_dvp_observed.js
                 pass
         p.features=features
     return props
+

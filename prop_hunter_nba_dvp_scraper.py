@@ -16,7 +16,7 @@ from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
-from prop_hunter_nba_context_sources import observed_dvp
+from prop_hunter_nba_context_sources import DVP_POSITION_BASIS, observed_dvp
 
 URL = "https://www.fantasypros.com/daily-fantasy/nba/fanduel-defense-vs-position.php"
 POSITIONS = ("PG", "SG", "SF", "PF", "C")
@@ -48,11 +48,33 @@ def parse_page(html, *, position, day):
             headers=[th.get_text(" ",strip=True).upper() for th in header.find_all("th")] if header else []
         if not all(x in headers for x in ("TEAM","GP","PTS","REB","AST","3PM")):
             continue
+        if any(headers.count(x)!=1 for x in ("TEAM","GP","PTS","REB","AST","3PM")):
+            raise ValueError("ambiguous DvP columns")
+        pos_cols=[i for i,label in enumerate(headers) if label in ("POS","POSITION")]
+        if len(pos_cols)>1:
+            raise ValueError("ambiguous DvP position columns")
+        table_pos=table.get("data-position")
+        if table_pos is not None:
+            table_pos=str(table_pos).strip().upper()
+            if table_pos not in POSITIONS:
+                raise ValueError("ambiguous observed table position")
+        if not pos_cols and table_pos is None:
+            raise ValueError("no observed position in DvP table")
+        if table_pos is not None and table_pos!=position:
+            raise ValueError("observed table position mismatch")
         cells={name:headers.index(name) for name in ("TEAM","GP","PTS","REB","AST","3PM")}
         for tr in table.select("tbody tr"):
             tds=tr.find_all(["td","th"],recursive=False)
             if len(tds)<=max(cells.values()):
                 continue
+            if pos_cols:
+                if len(tds)<=pos_cols[0]:
+                    raise ValueError("missing observed row position")
+                row_pos=tds[pos_cols[0]].get_text(" ",strip=True).upper()
+                if row_pos not in POSITIONS or (table_pos and row_pos!=table_pos):
+                    raise ValueError("ambiguous observed row position")
+                if row_pos!=position:
+                    continue
             label=tds[cells["TEAM"]].get_text(" ",strip=True).upper()
             match=re.match(r"^([A-Z]{2,3})(?:\s|$)",label)
             if not match:
@@ -86,17 +108,23 @@ def collect(*, day=None, session=None, delay_seconds=0.3):
     day=day or datetime.now(timezone.utc).date()
     session=session or requests.Session()
     output=[]
+    fingerprints=set()
     for position in POSITIONS:
         response=session.get(URL,params={"position":position,"year":day.year if day.month>=10 else day.year-1},
                              headers={"User-Agent":"Mozilla/5.0 (compatible; PropHunterResearch/1.0)"},
                              timeout=7)
         response.raise_for_status()
-        output.extend(parse_page(response.text,position=position,day=day))
+        rows=parse_page(response.text,position=position,day=day)
+        fingerprint=tuple(sorted((r["opponent_team"],r["stat"],r["allowed_per_game"],r["games"]) for r in rows))
+        if fingerprint in fingerprints:
+            raise ValueError("identical DvP tables across positions")
+        fingerprints.add(fingerprint)
+        output.extend(dict(row,position_basis=DVP_POSITION_BASIS) for row in rows)
         if delay_seconds:time.sleep(delay_seconds)
     assert len(output)>=500, "insufficient position coverage"
     return {"collected_at":datetime.now(timezone.utc).isoformat(),
             "season":current_season(day),"source":"fantasypros_dvp",
-            "rows":output,"model_ready":False}
+            "rows":output,"position_basis":DVP_POSITION_BASIS,"model_ready":False}
 
 
 def main():
@@ -114,3 +142,4 @@ def main():
 
 if __name__=="__main__":
     sys.exit(main())
+

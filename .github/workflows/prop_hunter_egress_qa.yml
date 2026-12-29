@@ -11,6 +11,13 @@ on:
       - 'prop_hunter_nba_usage_features_test.py'
       - 'prop_hunter_nba_usage_mirror_probe.py'
       - 'prop_hunter_nba_live_context.py'
+      - 'prop_hunter_nba_context_sources.py'
+      - 'prop_hunter_nba_context_engine.py'
+      - 'prop_hunter_nba_dvp_scraper.py'
+      - 'prop_hunter_nba_dvp_scraper_test.py'
+      - 'test_prop_hunter_nba_dvp_observed_position.py'
+      - 'prop_hunter_nba_context_engine_test.py'
+      - 'prop_hunter_nba_context_sources_test.py'
       - 'prop_hunter_snapshot_manifest.py'
       - 'test_prop_hunter_snapshot_manifest.py'
       - 'prop_hunter_http.py'
@@ -96,7 +103,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install offline test dependencies
-        run: python -m pip install 'requests>=2.31' 'supabase>=2,<3' 'PyYAML>=6,<7'
+        run: python -m pip install 'requests>=2.31' 'supabase>=2,<3' 'PyYAML>=6,<7' 'beautifulsoup4==4.15.0'
       - name: Syntax and fake Supabase transport
         run: |
           python -m py_compile prop_hunter_shared_utils.py prop_hunter_dual_supabase_test.py prop_hunter_coverage_watchdog.py prop_hunter_market_discovery.py
@@ -161,6 +168,13 @@ jobs:
         run: |
           python -m py_compile prop_hunter_http.py prop_hunter_odds_pp_ud.py prophunter_core_1391.py test_prop_hunter_http_denial.py
           python -m unittest -v test_prop_hunter_http_denial
+      - name: NBA DvP observed identity offline
+        run: |
+          python -m py_compile prop_hunter_nba_context_sources.py prop_hunter_nba_context_engine.py prop_hunter_nba_dvp_scraper.py prop_hunter_nba_dvp_scraper_test.py prop_hunter_nba_live_context.py test_prop_hunter_nba_dvp_observed_position.py
+          python prop_hunter_nba_context_sources_test.py
+          python prop_hunter_nba_context_engine_test.py
+          python prop_hunter_nba_dvp_scraper_test.py
+          python -m unittest -v test_prop_hunter_nba_dvp_observed_position
       - name: NBA usage source-freshness offline
         run: |
           python -m py_compile prop_hunter_nba_usage_features.py prop_hunter_nba_usage_mirror_probe.py prop_hunter_nba_live_context.py prop_hunter_nba_usage_features_test.py

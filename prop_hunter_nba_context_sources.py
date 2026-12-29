@@ -35,8 +35,15 @@ SOURCES = {
     "rotogrinders": ("https://rotogrinders.com", "dfs", "subscription_review"),
 }
 POSITIONS = frozenset(("PG", "SG", "SF", "PF", "C"))
+# Internal provenance marker; only set after explicit position evidence is parsed.
+DVP_POSITION_BASIS = "observed_page_position_v1"
 DVP_STATS = frozenset(("points", "rebounds", "assists", "threes"))
 SHOT_STATS = frozenset(("attempts", "makes", "zone"))
+
+
+def current_dvp_season(day):
+    start = day.year if day.month >= 10 else day.year - 1
+    return f"{start}-{str(start + 1)[-2:]}"
 
 
 def observed_dvp(row, *, as_of, max_age_days=8):
@@ -59,8 +66,9 @@ def observed_dvp(row, *, as_of, max_age_days=8):
         published = date.fromisoformat(str(row["observed_on"]))
         today = date.fromisoformat(str(as_of))
         if not (sample >= 5 and 0 <= val <= 150 and isfinite(val)
-                and 0 <= (today - published).days <= max_age_days and len(season) == 7
-                and season[4] == "-" and season[:4].isdigit() and season[5:].isdigit()):
+                and 0 <= (today - published).days <= max_age_days
+                and season == current_dvp_season(today)
+                and season == current_dvp_season(published)):
             return None
     except (ValueError, TypeError, KeyError, OverflowError):
         return None
@@ -68,3 +76,4 @@ def observed_dvp(row, *, as_of, max_age_days=8):
             "allowed_per_game": val, "games": sample,
             "season": season, "observed_on": published.isoformat(),
             "source": row["source"], "model_ready": False}
+
