@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-29T18:08:15.046408+00:00",
+  "updated_at": "2026-12-29T23:09:29.905226+00:00",
   "markets": [
     {
       "market_base": "points",
       "sample": "points",
-      "observations": 2053,
+      "observations": 2055,
       "sports": {
-        "NBA": 1914,
+        "NBA": 1916,
         "NHL": 122,
         "EUROLEAGUE": 17
       },
@@ -46,6 +46,17 @@
       "auto_enable": true
     },
     {
+      "market_base": "passing yards",
+      "sample": "passing_yards",
+      "observations": 584,
+      "sports": {
+        "NFL": 568,
+        "NCAAF": 16
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
       "market_base": "assists",
       "sample": "assists",
       "observations": 575,
@@ -53,17 +64,6 @@
         "NBA": 506,
         "NHL": 59,
         "EUROLEAGUE": 10
-      },
-      "status": "known",
-      "auto_enable": true
-    },
-    {
-      "market_base": "passing yards",
-      "sample": "passing_yards",
-      "observations": 567,
-      "sports": {
-        "NFL": 551,
-        "NCAAF": 16
       },
       "status": "known",
       "auto_enable": true
@@ -174,9 +174,9 @@
     {
       "market_base": "anytime td",
       "sample": "anytime_td",
-      "observations": 84,
+      "observations": 87,
       "sports": {
-        "NFL": 84
+        "NFL": 87
       },
       "status": "known",
       "auto_enable": true
