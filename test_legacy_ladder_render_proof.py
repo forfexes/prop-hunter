@@ -26,7 +26,7 @@ def run(path="prophunter_results.py"):
          "_combo_leg_result":lambda leg,*args,**kwargs:({"actual_value":21}, "loss" if leg["point"]<21 else "win"),
          "_EDIT_STATE":{},"TG_TOKEN":"mock","TG_CHAT":"","TIMEOUT":1,"_original_photo_caption_only":lambda *a:False,
          "requests":SimpleNamespace(post=never)}
-    extract(path,{"_settle_combo","_leg_rows","_record_combo_leg","_settle_proven_losing_accumulator","_profit_for","_to_float","_combo_snapshot","_result_pick","_card_visual_with_history","_legacy_ladder_settled_rungs","_result_context","_line_of_pick","_norm","_explicit_combo_side","_commence_dt","_edit_message"},env)
+    extract(path,{"_settle_combo","_leg_rows","_record_combo_leg","_settle_proven_losing_accumulator","_archived_formula_profit_is_null","_profit_for","_to_float","_combo_snapshot","_result_pick","_card_visual_with_history","_legacy_ladder_settled_rungs","_result_context","_line_of_pick","_norm","_explicit_combo_side","_commence_dt","_edit_message"},env)
     extract("prop_hunter_image_cards.py",{"_result_text"},env)
     fixture=dict(game="A @ B",event_id="evt",date="2026-12-01",commence_time="2026-12-01T00:00:00Z",player="Example Player",sport="NBA",nba_player_id=112233,event_source="sports_feed")
     rungs=[dict(fixture,market="Points",point=p,direction="under",odds=1.9,stake=1.0) for p in (19.5,21.5,23.5)]
