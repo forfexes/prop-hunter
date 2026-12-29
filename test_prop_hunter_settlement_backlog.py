@@ -29,6 +29,35 @@ class PlannerTest(unittest.TestCase):
         self.card.update(settlement_text="formatted",settlement_updated_at="present")
         self.assertIn("prior_edit_needs_receipt_review",plan(self.history,self.db,self.now)[0]["counts"])
 
+    def test_prior_edit_is_not_a_verdict_for_pending_ticket(self):
+        self.tip["result"]="pending"
+        self.card.update(settlement_text="visual refresh",settlement_updated_at="present")
+        for result in ("pending", "void"):
+            self.db[0]["result"]=result
+            report,targets=plan(self.history,self.db,self.now)
+            self.assertEqual(report["counts"], {"pending_after_prior_edit":1})
+            self.assertFalse(targets)
+        self.card.update(pick_keys=[],combo_ids=["c"])
+        self.tip.update(combo_id="c")
+        self.history[0]["kombis"]=[self.tip]
+        self.assertEqual(plan(self.history,self.db,self.now)[0]["counts"],
+                         {"pending_after_prior_edit":1})
+
+    def test_nonparticipation_requires_manual_official_proof(self):
+        for value in ("void","dnp"):
+            self.db[0]["result"]=self.tip["result"]=value
+            report,targets=plan(self.history,self.db,self.now)
+            self.assertEqual(report["counts"], {"nonparticipation_or_void_review":1})
+            self.assertFalse(targets)
+
+    def test_invalidated_or_conflicting_evidence_cannot_enter_manifest(self):
+        for item in (self.tip,self.db[0]):
+            for field,value in (("settlement_invalidated",True),("quote_invalidated",True),
+                                ("quality_invalidated",True),("status","pending"),("status","loss")):
+                item[field]=value
+                self.assertFalse(plan(self.history,self.db,self.now)[1],field)
+                del item[field]
+
     def test_ladder_identity_missing_swapped_or_pending(self):
         self.card.update(pick_keys=[],combo_ids=["c"],card_kind="ladder")
         a={"point":2,"direction":"over","odds":2,"market":"2+ shots"}
@@ -37,7 +66,7 @@ class PlannerTest(unittest.TestCase):
                         ladder_legs=[a,b],settlement_legs=[dict(b,result="win"),dict(a,result="win")])
         self.history[0]["kombis"]=[self.tip]
         self.assertEqual(len(plan(self.history,self.db,self.now)[1]),1)
-        for changed in [dict(a,result="pending"),dict(a,result="win",point=3),dict(a,result="win",game="Other")]:
+        for changed in [dict(a,result="pending"),dict(a,result="void"),dict(a,result="win",status="loss"),dict(a,result="win",point=3),dict(a,result="win",game="Other")]:
             self.tip["settlement_legs"][1]=changed
             self.assertFalse(plan(self.history,self.db,self.now)[1])
 
