@@ -1,0 +1,43 @@
+name: Prop Hunter ML History Audit Offline QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/prop_hunter_ml_history_audit_qa.yml'
+      - 'prop_hunter_ml_history_audit.py'
+      - 'test_prop_hunter_ml_history_audit.py'
+permissions:
+  contents: read
+concurrency:
+  group: ph-ml-history-audit-qa-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          lfs: false
+          submodules: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/prop_hunter_ml_history_audit_qa.yml
+            /prop_hunter_ml_history_audit.py
+            /test_prop_hunter_ml_history_audit.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned synthetic test dependency
+        run: python -m pip install 'scikit-learn==1.8.0'
+      - name: Synthetic aggregate diagnostics only
+        run: |
+          test ! -e picks_history.json
+          test ! -e ml_model.pkl
+          test ! -e prop_hunter_ml_validation.json
+          python -B -m unittest -v test_prop_hunter_ml_history_audit.py
+          test ! -e picks_history.json
+          test ! -e ml_model.pkl
+          test ! -e prop_hunter_ml_validation.json
