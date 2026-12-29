@@ -35,7 +35,7 @@ def make(source, keys, script):
            ODDS_BASE="https://synthetic.invalid",log=NopLog(),_contextvars=contextvars)
     tr=ast.parse(source)
     for node in tr.body:
-        if isinstance(node,ast.FunctionDef) and node.name in names|{'_note_event_outcome','classify_odds_api_payload','odds_api_coverage_line'}:
+        if isinstance(node,ast.FunctionDef) and node.name in names|{'_note_event_outcome','classify_odds_api_payload','odds_api_coverage_line','odds_api_event_entry_ok'}:
             exec(compile(ast.Module(body=[node],type_ignores=[]),'<test>','exec'),g)
         if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='_EVENT_OBS_SINK' for t in node.targets):
             exec(compile(ast.Module(body=[node],type_ignores=[]),'<test>','exec'),g)
@@ -157,8 +157,9 @@ class CoverageTest(TestCase):
                 self.assertNotIn("Synthetic",got[0])
                 if kw.get("injured"):self.assertIn("extracted=1",got[0])
                 if kw.get("cached"):self.assertFalse(saves)
-        (out,calls,saves),_,sink=go(SOURCE,{"bookmakers":"x"})
-        self.assertEqual(out,"AttributeError");self.assertIsNone(sink.get())
+        (out,calls,saves),lines,sink=go(SOURCE,{"bookmakers":"x"})
+        self.assertEqual((out,len(calls),saves),([],1,[]));self.assertIsNone(sink.get())
+        self.assertTrue(any("sport_stopped=malformed_payload" in l for l in lines))
         (out,_,_),_,sink=go(SOURCE,None,events_fail=True)
         self.assertEqual(out,"RuntimeError");self.assertIsNone(sink.get())
 
