@@ -1,0 +1,26 @@
+name: PROP HUNTER Odds API Coverage Offline QA
+"on":
+  pull_request:
+    branches: [main]
+    paths:
+      - prophunter_core_1391.py
+      - test_prop_hunter_odds_api_local_coverage.py
+      - .github/workflows/prop_hunter_odds_api_coverage_offline_qa.yml
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TELEGRAM_TOKEN: ''
+      SUPABASE_URL: ''
+      SUPABASE_KEY: ''
+      ODDS_API_KEY: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m py_compile prophunter_core_1391.py test_prop_hunter_odds_api_local_coverage.py
+      - run: python -m unittest -v test_prop_hunter_odds_api_local_coverage

@@ -2414,25 +2414,83 @@ def _req(url,params,retries=1):
     return None
 _events_cache: dict = {}
 _odds_api_given_up: bool = False
+# Diagnostics only. gather() installs a fresh dict as the sink for the duration of ONE
+# fetch_events() call (ContextVar, reset in a finally). Outside that window the sink is None and
+# nothing is recorded, so no state outlives a call; an untouched sink means "unknown".
+import contextvars as _contextvars
+_EVENT_OBS_SINK = _contextvars.ContextVar("ph_event_obs_sink", default=None)
+def _note_event_outcome(label):
+    try:
+        sink = _EVENT_OBS_SINK.get()
+        if sink is not None: sink["events_outcome"] = label
+    except Exception:
+        pass
 def fetch_events(sport):
     global _odds_api_given_up
-    if not ODDS_API_KEYS: return []
+    if not ODDS_API_KEYS:
+        _note_event_outcome("skipped_no_key"); return []
     # ODDS API IST FALLBACK: sobald einmal alle Keys tot waren, gar nicht mehr versuchen.
     if _odds_api_given_up or _all_keys_dead():
         _odds_api_given_up = True
+        _note_event_outcome("skipped_given_up_or_all_dead")
         return []
     # Check in-memory cache first (valid for 30min)
     cached = _events_cache.get(sport)
     if cached and time.time() - cached[0] < 1800:
         log.debug("%s: %d events (cached)", sport, len(cached[1]))
+        # A cached [] may be a cached failed request: ambiguous by design.
+        _note_event_outcome("cache_hit_malformed_non_list" if not isinstance(cached[1], list)
+                            else ("cache_hit_nonempty" if cached[1] else "cache_hit_empty_ambiguous"))
         return cached[1]
-    if _all_keys_dead(): return []
+    if _all_keys_dead():
+        _note_event_outcome("skipped_given_up_or_all_dead"); return []
     now=datetime.now(timezone.utc); end=now+timedelta(hours=LOOKAHEAD_H)
-    data=_req(f"{ODDS_BASE}/sports/{sport}/events",{"apiKey":_key(),"dateFormat":"iso",
+    _raw_events=_req(f"{ODDS_BASE}/sports/{sport}/events",{"apiKey":_key(),"dateFormat":"iso",
         "commenceTimeFrom":now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "commenceTimeTo":end.strftime("%Y-%m-%dT%H:%M:%SZ")}) or []
+        "commenceTimeTo":end.strftime("%Y-%m-%dT%H:%M:%SZ")})
+    data=_raw_events or []
+    _note_event_outcome("request_returned_none" if _raw_events is None
+                        else ("request_malformed_non_list" if not isinstance(_raw_events, list)
+                              else ("request_ok_empty" if not _raw_events else "request_ok_nonempty")))
     _events_cache[sport] = (time.time(), data)
     log.info("%s: %d events",sport,len(data)); return data
+def classify_odds_api_payload(data, mkeys):
+    """Label an already-held Odds API event payload. Pure: no I/O, never raises.
+    A malformed shape is reported as malformed, never as the source lacking quotes."""
+    try:
+        if data is None: return "none"
+        if not isinstance(data, dict): return "malformed_non_dict"
+        if not data: return "empty"
+        if "bookmakers" not in data: return "missing_bookmakers"
+        books = data["bookmakers"]
+        if not isinstance(books, list): return "malformed_shape"
+        if not books: return "no_bookmakers"
+        wanted = set(mkeys or ())
+        malformed = False; wanted_seen = False
+        for bm in books:
+            if not isinstance(bm, dict): malformed = True; continue
+            markets = bm.get("markets")
+            if not isinstance(markets, list): malformed = True; continue
+            for mk in markets:
+                if not isinstance(mk, dict): malformed = True; continue
+                if mk.get("key") not in wanted: continue
+                wanted_seen = True
+                outs = mk.get("outcomes")
+                if not isinstance(outs, list): malformed = True; continue
+                if any(isinstance(o, dict) for o in outs): return "markets_present"
+                if outs: malformed = True
+        if malformed: return "malformed_shape"
+        return "requested_markets_without_outcomes" if wanted_seen else "no_requested_markets"
+    except Exception:
+        return "malformed_shape"
+
+
+def odds_api_coverage_line(sport_key, cov):
+    """Aggregate-only line. Scope: The Odds API path inside gather(); says nothing about other sources."""
+    keys = sorted(cov)
+    return "odds_api coverage sport=%s %s" % (sport_key, " ".join("%s=%s" % (k, cov[k]) for k in keys))
+
+
 def fetch_props(sport,eid,mkeys):
     return _req(f"{ODDS_BASE}/sports/{sport}/events/{eid}/odds",
         {"apiKey":_key(),"regions":"us,eu,uk","markets":",".join(mkeys+["totals"]),
@@ -4359,8 +4417,23 @@ def gather(sport_filter=None):
     if sport_filter:
         sports={k:v for k,v in SPORTS.items() if v.name.lower()==sport_filter.lower()}
     for sk,cfg in sports.items():
-        events=fetch_events(sk)
+        cov={}; _sink={}
+        try: _tok=_EVENT_OBS_SINK.set(_sink)
+        except Exception: _tok=None
+        try:
+            events=fetch_events(sk)
+        finally:
+            try:
+                if _tok is not None: _EVENT_OBS_SINK.reset(_tok)
+            except Exception: pass
+        try:
+            cov["events_outcome"]=_sink.get("events_outcome","unknown")
+            cov["events_listed"]=len(events) if isinstance(events,(list,tuple)) else ("malformed" if events else 0)
+        except Exception:
+            pass
         if not events:
+            try: log.info(odds_api_coverage_line(sk,cov))
+            except Exception: pass
             # Wenn Odds API keine Events → ProCruncher als direkte Quelle nutzen
             sport_label = {"baseball_mlb":"MLB","basketball_nba":"NBA",
                           "basketball_wnba":"WNBA","icehockey_nhl":"NHL",
@@ -4398,14 +4471,27 @@ def gather(sport_filter=None):
             ck=f"{sk}_{ev['id']}"
             from prop_hunter_combo_prices import verified_cached_oddsapi_payload
             cached=verified_cached_oddsapi_payload(cache.get(ck),ev["id"],home,away,ct,datetime.now(timezone.utc))
+            _src="cached" if cached else "fetched"
+            try: _dead_before=len(_dead_keys)
+            except Exception: _dead_before=None
             data=cached or fetch_props(sk,ev["id"],mkeys)
+            _extracted=0; _kept=0
+            try:   # diagnostics only: never affects data, requests or selection
+                _k=f"{_src}_{classify_odds_api_payload(data,mkeys)}"
+                cov[_k]=cov.get(_k,0)+1
+                cov["events_scanned"]=cov.get("events_scanned",0)+1
+                if _src=="fetched" and _dead_before is not None and len(_dead_keys)>_dead_before:
+                    cov["events_with_key_died_during_fetch"]=cov.get("events_with_key_died_during_fetch",0)+1
+            except Exception: pass
             if not data: continue
             if cached is None and data.get("_ph_cache_fallback") is not True:
                 new_cache[ck]=data
             total=extract_total(data)
             for m in cfg.markets:
-                for p in extract_props_from_data(data,m.key,m.label,m.min_point,m.min_odds,
-                                                  cfg.name,cfg.emoji,home,away,ct):
+                _extracted_rows=extract_props_from_data(data,m.key,m.label,m.min_point,m.min_odds,
+                                                  cfg.name,cfg.emoji,home,away,ct)
+                for p in _extracted_rows:
+                    _extracted+=1
                     p.game_total=total; extras=[]
                     # MLB enrichment
                     if cfg.name=="MLB":
@@ -4442,7 +4528,13 @@ def gather(sport_filter=None):
                         pass
                     if extras: p.enrichment=" | ".join(extras)
                     p.event_id=ev["id"]; p.sport_key=sk
-                    all_props.append(p)
+                    all_props.append(p); _kept+=1
+            try:
+                cov["extracted"]=cov.get("extracted",0)+_extracted
+                cov["kept_after_enrichment_filters"]=cov.get("kept_after_enrichment_filters",0)+_kept
+            except Exception: pass
+        try: log.info(odds_api_coverage_line(sk,cov))
+        except Exception: pass
     # OddsPapi: always query as a real observed-odds source (quota-capped/cached).
     # It must not wait until every The Odds API key is dead; otherwise we never
     # compare its Pinnacle/Bet365/etc. player-prop prices on normal runs.
