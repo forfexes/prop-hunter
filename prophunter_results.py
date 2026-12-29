@@ -1103,6 +1103,34 @@ def _combo_snapshot(combo):
         "settlement_decisive_leg", "settlement_invalidated", "status")}, sort_keys=True, default=str)
 
 
+def _archived_formula_profit_is_null(combo):
+    """Preserve unknown P/L on explicitly archived, zero-stake formula cards."""
+    from prop_hunter_combo_prices import confirmed_ticket
+
+    f = combo.get("features")
+    if not isinstance(f, dict):
+        return False
+    kind = combo.get("type")
+    if kind not in ("kombi", "kombi2", "kombi3", "combo", "cross", "cross_mix",
+                    "big", "super", "lottery", "builder", "betbuilder"):
+        return False
+    stake = combo.get("stake")
+    return (
+        type(stake) in (int, float) and stake == 0
+        and combo.get("profit") is None and combo.get("profit_units") is None
+        and f.get("price_type") == "calculated_from_leg_odds"
+        and combo.get("price_type") in (None, "calculated_from_leg_odds")
+        and f.get("combined_odds_observed") is False
+        and (combo.get("combined_odds_observed") is None or combo.get("combined_odds_observed") is False)
+        and f.get("builder_odds_estimated_from_legs") is True
+        and (combo.get("builder_odds_estimated_from_legs") is None or combo.get("builder_odds_estimated_from_legs") is True)
+        and f.get("combined_quote_id") is None and combo.get("combined_quote_id") is None
+        and not confirmed_ticket(combo)
+    )
+
+
+
+
 def _settle_proven_losing_accumulator(combo, legs, by_dedup, by_signature, context_picks):
     """Retain a proven loss only while the decisive observation is still valid."""
     if combo.get("type") == "ladder" or combo.get("quote_invalidated") or combo.get("quality_invalidated"):
@@ -1163,7 +1191,7 @@ def _settle_proven_losing_accumulator(combo, legs, by_dedup, by_signature, conte
                 combo["leg_details"] = prepared
             return old != _combo_snapshot(combo)
         return None
-    profit = None if combo.get("calculated_display_quote") is not None else round(-(_to_float(combo.get("stake"), 0.0) or 0.0), 2)
+    profit = None if (combo.get("calculated_display_quote") is not None or _archived_formula_profit_is_null(combo)) else round(-(_to_float(combo.get("stake"), 0.0) or 0.0), 2)
     combo.update(result="loss", profit=profit, settlement_decisive_leg=decisive)
     if "status" in combo:
         combo["status"] = "loss"
@@ -1261,7 +1289,7 @@ def _settle_combo(combo: dict, by_dedup: dict, by_signature: dict, context_picks
         combo["status"] = final
     if final != "loss":
         combo.pop("settlement_decisive_leg", None)
-    combo["profit"] = round(profit, 2) if profit is not None else None
+    combo["profit"] = None if _archived_formula_profit_is_null(combo) else round(profit, 2) if profit is not None else None
     combo["leg_details"] = legs if combo.get("leg_details") else combo.get("leg_details", [])
     combo["settlement_legs"] = legs
     return old != _combo_snapshot(combo)

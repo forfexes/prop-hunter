@@ -61,6 +61,7 @@ on:
       - 'prop_hunter_results_mlb.py'
       - 'prop_hunter_backfill_365.py'
       - 'prophunter_results.py'
+      - 'test_prop_hunter_archived_formula_null.py'
       - 'test_prop_hunter_mlb_pa.py'
       - 'test_prop_hunter_mlb_batter_k.py'
       - 'prop_hunter_combo_prices.py'
@@ -110,6 +111,8 @@ jobs:
           python prop_hunter_dual_supabase_test.py
           python -m unittest -v test_prop_hunter_coverage_keyset
           python test_prop_hunter_results_egress.py
+          python -m unittest -v test_prop_hunter_archived_formula_null
+          python prop_hunter_decisive_leg_test.py
           python prop_hunter_snapshot_retention_test.py
           python -m py_compile prophunter_core_1391.py test_prop_hunter_live_gamelog_quota.py
           python test_prop_hunter_live_gamelog_quota.py
