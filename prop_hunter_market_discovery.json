@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-28T20:58:25.407520+00:00",
+  "updated_at": "2026-12-29T01:36:05.860192+00:00",
   "markets": [
     {
       "market_base": "points",
       "sample": "points",
-      "observations": 3151,
+      "observations": 3168,
       "sports": {
-        "NBA": 2722,
-        "NHL": 394,
+        "NBA": 2741,
+        "NHL": 392,
         "EUROLEAGUE": 35
       },
       "status": "known",
@@ -16,9 +16,9 @@
     {
       "market_base": "rebounds",
       "sample": "rebounds",
-      "observations": 1317,
+      "observations": 1313,
       "sports": {
-        "NBA": 1295,
+        "NBA": 1291,
         "EUROLEAGUE": 22
       },
       "status": "known",
@@ -27,9 +27,9 @@
     {
       "market_base": "pra",
       "sample": "pra",
-      "observations": 1185,
+      "observations": 1181,
       "sports": {
-        "NBA": 1185
+        "NBA": 1181
       },
       "status": "known",
       "auto_enable": true
@@ -37,9 +37,9 @@
     {
       "market_base": "assists",
       "sample": "assists",
-      "observations": 1085,
+      "observations": 1084,
       "sports": {
-        "NBA": 904,
+        "NBA": 903,
         "NHL": 170,
         "EUROLEAGUE": 11
       },
@@ -49,10 +49,10 @@
     {
       "market_base": "receiving yards",
       "sample": "receiving_yards",
-      "observations": 960,
+      "observations": 956,
       "sports": {
         "NCAAF": 129,
-        "NFL": 831
+        "NFL": 827
       },
       "status": "known",
       "auto_enable": true
@@ -70,9 +70,9 @@
     {
       "market_base": "pa",
       "sample": "pa",
-      "observations": 779,
+      "observations": 776,
       "sports": {
-        "NBA": 779
+        "NBA": 776
       },
       "status": "shadow",
       "auto_enable": false
@@ -90,23 +90,12 @@
     {
       "market_base": "shots on goal",
       "sample": "shots_on_goal",
-      "observations": 663,
+      "observations": 662,
       "sports": {
-        "NHL": 663
+        "NHL": 662
       },
       "status": "shadow",
       "auto_enable": false
-    },
-    {
-      "market_base": "receptions",
-      "sample": "receptions",
-      "observations": 570,
-      "sports": {
-        "NFL": 518,
-        "NCAAF": 52
-      },
-      "status": "known",
-      "auto_enable": true
     },
     {
       "market_base": "alternate spread",
@@ -120,25 +109,26 @@
       "auto_enable": false
     },
     {
-      "market_base": "passing yards",
-      "sample": "passing_yards",
-      "observations": 452,
+      "market_base": "receptions",
+      "sample": "receptions",
+      "observations": 567,
       "sports": {
-        "NFL": 386,
-        "NCAAF": 66
+        "NFL": 515,
+        "NCAAF": 52
       },
       "status": "known",
       "auto_enable": true
     },
     {
-      "market_base": "goals",
-      "sample": "goals",
-      "observations": 391,
+      "market_base": "passing yards",
+      "sample": "passing_yards",
+      "observations": 461,
       "sports": {
-        "NHL": 391
+        "NFL": 395,
+        "NCAAF": 66
       },
-      "status": "shadow",
-      "auto_enable": false
+      "status": "known",
+      "auto_enable": true
     },
     {
       "market_base": "threes",
@@ -152,11 +142,21 @@
       "auto_enable": true
     },
     {
+      "market_base": "goals",
+      "sample": "goals",
+      "observations": 390,
+      "sports": {
+        "NHL": 390
+      },
+      "status": "shadow",
+      "auto_enable": false
+    },
+    {
       "market_base": "rushing yards",
       "sample": "rushing_yards",
-      "observations": 370,
+      "observations": 368,
       "sports": {
-        "NCAAF": 76,
+        "NCAAF": 74,
         "NFL": 294
       },
       "status": "known",
@@ -176,9 +176,9 @@
     {
       "market_base": "blocks",
       "sample": "blocks",
-      "observations": 163,
+      "observations": 162,
       "sports": {
-        "NBA": 163
+        "NBA": 162
       },
       "status": "known",
       "auto_enable": true
@@ -196,9 +196,9 @@
     {
       "market_base": "td",
       "sample": "2_plus_td",
-      "observations": 139,
+      "observations": 138,
       "sports": {
-        "NFL": 96,
+        "NFL": 95,
         "NCAAF": 43
       },
       "status": "shadow",
@@ -269,9 +269,9 @@
     {
       "market_base": "double double",
       "sample": "double_double",
-      "observations": 41,
+      "observations": 40,
       "sports": {
-        "NBA": 41
+        "NBA": 40
       },
       "status": "shadow",
       "auto_enable": false

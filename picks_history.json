@@ -630693,7 +630693,7 @@
         "commence_time": "2026-12-29 01:00:00+00:00",
         "event_id": null,
         "probability": 0.3028,
-        "result": "pending",
+        "result": "withdrawn",
         "created_at": "2026-12-29T00:53:38.221914+00:00",
         "dedup_key": "c91848468b1050740a7b1b3c7372ec591a61b5c1",
         "combo_id": "b0318dea734cd0b3",
@@ -630706,7 +630706,15 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "quote_original_result": "pending",
+        "quote_original_profit": null,
+        "quote_invalidated": true,
+        "settlement_invalidated": true,
+        "quote_invalidation_reason": "Same-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote",
+        "status": "withdrawn",
+        "profit": null,
+        "actual_value": null
       },
       {
         "type": "betbuilder",
@@ -630866,7 +630874,7 @@
         "commence_time": "2026-12-29 01:00:00+00:00",
         "event_id": null,
         "probability": 0.485,
-        "result": "pending",
+        "result": "withdrawn",
         "created_at": "2026-12-29T00:53:38.576926+00:00",
         "dedup_key": "ac82ef11d00eabd85dc19cc00164c78ddb775859",
         "combo_id": "479c4e250cdfdb8e",
@@ -630879,7 +630887,15 @@
         "builder_odds_estimated_from_legs": true,
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
-        "same_player_multistat": false
+        "same_player_multistat": false,
+        "quote_original_result": "pending",
+        "quote_original_profit": null,
+        "quote_invalidated": true,
+        "settlement_invalidated": true,
+        "quote_invalidation_reason": "Same-Game-Gesamtquote nur aus Einzelquoten berechnet; keine bestätigte Buchmacherquote",
+        "status": "withdrawn",
+        "profit": null,
+        "actual_value": null
       }
     ],
     "cards": [
@@ -630989,13 +631005,13 @@
             "venue": "Mortgage Matchup Center|Phoenix"
           },
           "leg_details": null,
-          "result": null,
+          "result": "pending",
           "actual_value": null,
           "profit": null,
           "stake": 1.0,
           "commence_time": "2026-12-29T02:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-29",
           "team": "",
           "combo_scope": null,
           "probability": 0.6897,
@@ -631008,7 +631024,16 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3472",
+          "upload_sha256": "1a792f4f2e876b26a1227fed359a24922ec53c1e97c317237eeef0e7a99f4e1f"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 29.12.2026\n\n🏀 Miles Bridges\n🏟 Golden State Warriors @ Phoenix Suns\n\n• points Under 16.5 @1.72 → 1.0u\n📈 Prob 69% · Edge +10.7% · Confidence 80/100\n💡 src:22bet | Form L5 4/5 · L15 avg 12.9, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "settlement_updated_at": "2026-12-29T01:35:00.187774+00:00"
       },
       {
         "created_at": "2026-12-29T00:53:38.916893+00:00",

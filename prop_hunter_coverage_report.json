@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-28T20:58:10.531635+00:00",
+  "updated_at": "2026-12-29T01:35:50.666986+00:00",
   "window_hours": 36,
-  "scan_until": "2026-12-28T20:57:58.413566+00:00",
+  "scan_until": "2026-12-29T01:35:48.540413+00:00",
   "scan_capped": false,
   "scan_scope": "best_effort_keyset",
-  "rows_scanned": 8776,
+  "rows_scanned": 473,
   "page_size": 1000,
   "page_cap_check": "limit1_probe_after_short_page",
   "sports": {
@@ -22,17 +22,17 @@
       ]
     },
     "NBA": {
-      "rows": 5068,
+      "rows": 236,
       "sources": [
-        "22bet_linefeed",
-        "betrivers_direct",
-        "bovada_direct",
-        "fanduel_direct",
-        "kambi"
+        "22bet_linefeed"
       ],
-      "market_count": 12,
-      "latest": "2026-12-28T18:05:03.589537+00:00",
-      "missing_core": []
+      "market_count": 1,
+      "latest": "2026-12-29T00:49:09.881633+00:00",
+      "missing_core": [
+        "rebounds",
+        "assists",
+        "threes"
+      ]
     },
     "WNBA": {
       "rows": 0,
@@ -47,30 +47,33 @@
       ]
     },
     "NFL": {
-      "rows": 2905,
+      "rows": 121,
       "sources": [
         "22bet_linefeed",
         "betandyou_linefeed",
-        "betrivers_direct",
-        "bovada_direct",
-        "fanduel_direct",
         "megapari_linefeed"
       ],
-      "market_count": 40,
-      "latest": "2026-12-28T18:07:45.348486+00:00",
-      "missing_core": []
+      "market_count": 2,
+      "latest": "2026-12-29T00:51:03.841893+00:00",
+      "missing_core": [
+        "touchdown",
+        "receiving",
+        "rushing",
+        "receptions"
+      ]
     },
     "NHL": {
-      "rows": 638,
+      "rows": 116,
       "sources": [
         "22bet_linefeed",
-        "betrivers_direct",
-        "fanduel_direct",
         "megapari_linefeed"
       ],
-      "market_count": 5,
+      "market_count": 1,
       "latest": "2026-12-28T18:06:48.429645+00:00",
       "missing_core": [
+        "goals",
+        "points",
+        "assists",
         "saves"
       ]
     }
@@ -94,6 +97,24 @@
       ]
     },
     {
+      "sport": "NBA",
+      "severity": "medium",
+      "issue": "single_source",
+      "sources": [
+        "22bet_linefeed"
+      ]
+    },
+    {
+      "sport": "NBA",
+      "severity": "low",
+      "issue": "market_gaps",
+      "markets": [
+        "rebounds",
+        "assists",
+        "threes"
+      ]
+    },
+    {
       "sport": "WNBA",
       "severity": "high",
       "issue": "no_recent_rows"
@@ -110,10 +131,24 @@
       ]
     },
     {
+      "sport": "NFL",
+      "severity": "low",
+      "issue": "market_gaps",
+      "markets": [
+        "touchdown",
+        "receiving",
+        "rushing",
+        "receptions"
+      ]
+    },
+    {
       "sport": "NHL",
       "severity": "low",
       "issue": "market_gaps",
       "markets": [
+        "goals",
+        "points",
+        "assists",
         "saves"
       ]
     }
