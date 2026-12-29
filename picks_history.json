@@ -628976,7 +628976,11 @@
               "quote_observed_at": "2026-12-28T18:05:02.732103+00:00"
             },
             "event_id": "783034586",
-            "commence_time": "2026-12-29 00:30:00+00:00"
+            "commence_time": "2026-12-29 00:30:00+00:00",
+            "date": "2026-12-28",
+            "created_at": "2026-12-28T18:11:31.493154+00:00",
+            "result": "loss",
+            "actual_value": 6
           },
           {
             "player": "James Harden",
@@ -629038,7 +629042,11 @@
               "quote_observed_at": "2026-12-28T18:05:03.580462+00:00"
             },
             "event_id": "783041941",
-            "commence_time": "2026-12-29 01:00:00+00:00"
+            "commence_time": "2026-12-29 01:00:00+00:00",
+            "date": "2026-12-28",
+            "created_at": "2026-12-28T18:11:31.493154+00:00",
+            "result": "win",
+            "actual_value": 24
           }
         ],
         "odds": 3.7632,
@@ -629063,7 +629071,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": 0.4896,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-28T18:11:31.493154+00:00",
         "dedup_key": "722e673aab10adc85f134fe298cc0d1dd3cce2e7",
         "combo_id": "9df89748c28ac5c4",
@@ -629077,7 +629085,155 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "cross_game",
         "same_player_multistat": false,
-        "date": "2026-12-28"
+        "date": "2026-12-28",
+        "profit": null,
+        "settlement_decisive_leg": {
+          "player": "Derik Queen",
+          "market": "Points Over 8.5",
+          "actual_value": 6,
+          "result_id": "69ab0b1c8cc16c18de12ea8c6a6b5f39",
+          "official_game_id": "401910207",
+          "fixture": [
+            "2026-12-28",
+            "783034586"
+          ],
+          "side": "over",
+          "line": 8.5
+        },
+        "settlement_legs": [
+          {
+            "player": "Derik Queen",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 8.5",
+            "direction": "over",
+            "point": 8.5,
+            "odds": 1.92,
+            "probability": 0.7655,
+            "bookmaker": "22bet",
+            "game": "New Orleans Pelicans @ Toronto Raptors",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-29",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-18",
+              "gamelog_l15_hits": 12,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 8.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 8.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 8.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 11.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 12,
+                  "avg": 11.2667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 10
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Scotiabank Arena|Toronto",
+              "nba_usage_l5": 18.76,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 20.8,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 22.1667,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783034586-toronto-raptors-new-orleans-pelicans",
+              "quote_observed_at": "2026-12-28T18:05:02.732103+00:00"
+            },
+            "event_id": "783034586",
+            "commence_time": "2026-12-29 00:30:00+00:00",
+            "date": "2026-12-28",
+            "created_at": "2026-12-28T18:11:31.493154+00:00",
+            "result": "loss",
+            "actual_value": 6
+          },
+          {
+            "player": "James Harden",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 17.5",
+            "direction": "over",
+            "point": 17.5,
+            "odds": 1.96,
+            "probability": 0.6582,
+            "bookmaker": "22bet",
+            "game": "Cleveland Cavaliers @ Boston Celtics",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-29",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-18",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 17.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 17.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 17.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 22.2
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 21.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Rocket Arena|Cleveland",
+              "nba_usage_l5": 23.06,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 22.64,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 24.2333,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783041941-boston-celtics-cleveland-cavaliers",
+              "quote_observed_at": "2026-12-28T18:05:03.580462+00:00"
+            },
+            "event_id": "783041941",
+            "commence_time": "2026-12-29 01:00:00+00:00",
+            "date": "2026-12-28",
+            "created_at": "2026-12-28T18:11:31.493154+00:00",
+            "result": "win",
+            "actual_value": 24
+          }
+        ]
       },
       {
         "type": "betbuilder",
@@ -630122,7 +630278,11 @@
                 "quote_observed_at": "2026-12-28T18:05:02.732103+00:00"
               },
               "event_id": "783034586",
-              "commence_time": "2026-12-29 00:30:00+00:00"
+              "commence_time": "2026-12-29 00:30:00+00:00",
+              "date": "2026-12-28",
+              "created_at": "2026-12-28T18:11:31.493154+00:00",
+              "result": "loss",
+              "actual_value": 6
             },
             {
               "player": "James Harden",
@@ -630184,16 +630344,20 @@
                 "quote_observed_at": "2026-12-28T18:05:03.580462+00:00"
               },
               "event_id": "783041941",
-              "commence_time": "2026-12-29 01:00:00+00:00"
+              "commence_time": "2026-12-29 01:00:00+00:00",
+              "date": "2026-12-28",
+              "created_at": "2026-12-28T18:11:31.493154+00:00",
+              "result": "win",
+              "actual_value": 24
             }
           ],
-          "result": null,
+          "result": "loss",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
-          "date": null,
+          "date": "2026-12-28",
           "team": "",
           "combo_scope": null,
           "probability": 0.4896,
@@ -630201,9 +630365,31 @@
           "confidence_score": null,
           "model_confidence": null,
           "picks": [],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "settlement_decisive_leg": {
+            "player": "Derik Queen",
+            "market": "Points Over 8.5",
+            "actual_value": 6,
+            "result_id": "69ab0b1c8cc16c18de12ea8c6a6b5f39",
+            "official_game_id": "401910207",
+            "fixture": [
+              "2026-12-28",
+              "783034586"
+            ],
+            "side": "over",
+            "line": 8.5
+          }
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3470",
+          "upload_sha256": "b4b41cf649a2356ae22213bbb4101b358185a7029d8fe25bb61679ae74f15b6f"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🌐 PROP HUNTER PRO TIP — CROSS MIX — 28.12.2026\n\n🏟 SAFE\n❌ 2-Leg SAFE · Berechnete Gesamtquote @3.76 · +0.00u\n  ├ Derik Queen Points Over 8.5 @1.92\n  └ James Harden Points Over 17.5 @1.96\n🌐 Cross-Game\nEinzelquoten multipliziert · keine Buchmacherquote\n\n🏁 Auswertung: 0✅ 1❌ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-29T14:51:52.786380+00:00"
       },
       {
         "created_at": "2026-12-28T18:11:33.308383+00:00",
@@ -630422,8 +630608,8 @@
           "bookmaker": "22bet",
           "source": "22bet_linefeed"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-29T00:53:37.736906+00:00",
@@ -630468,7 +630654,10 @@
           "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
           "nba_usage_l15": 19.5867,
           "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced"
-        }
+        },
+        "actual_value": 21,
+        "settled_at": "2026-12-29T14:51:27.179902+00:00",
+        "settlement_source": "prop_hunter_results"
       }
     ],
     "kombis": [
@@ -631005,9 +631194,9 @@
             "venue": "Mortgage Matchup Center|Phoenix"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 21,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-29T02:00:00+00:00",
           "game_date": null,
@@ -631029,11 +631218,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3472",
-          "upload_sha256": "1a792f4f2e876b26a1227fed359a24922ec53c1e97c317237eeef0e7a99f4e1f"
+          "upload_sha256": "af0679997109ec3533575f91099f50c4aa1b691898c52704b48c5e9b53c69e7b"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 29.12.2026\n\n🏀 Miles Bridges\n🏟 Golden State Warriors @ Phoenix Suns\n\n• points Under 16.5 @1.72 → 1.0u\n📈 Prob 69% · Edge +10.7% · Confidence 80/100\n💡 src:22bet | Form L5 4/5 · L15 avg 12.9, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-29T01:35:00.187774+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 29.12.2026\n\n🏀 Miles Bridges\n🏟 Golden State Warriors @ Phoenix Suns\n\n   ❌ • points Under 16.5 @1.72 → 1.0u · Ergebnis 21 · -1.00u\n📈 Prob 69% · Edge +10.7% · Confidence 80/100\n💡 src:22bet | Form L5 4/5 · L15 avg 12.9, 86% unter Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-29T14:51:45.011962+00:00"
       },
       {
         "created_at": "2026-12-29T00:53:38.916893+00:00",
