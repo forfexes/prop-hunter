@@ -2488,6 +2488,17 @@ def _sync_pick_table(pick: dict) -> None:
     if d:
         targets[0][1]["date"] = f"eq.{d}"
         targets[1][1]["sent_date"] = f"eq.{d}"
+    from prop_hunter_shared_utils import _single_pick_scope_required, _single_pick_scope
+    single = _single_pick_scope_required(pick)
+    if single:
+        scope = _single_pick_scope(pick)
+        if scope is None:
+            # 1391-era history has no retained native event/book. Never copy
+            # a status or profit across a same-day signature without that proof.
+            print("Source pick mirror held: unscoped historical single")
+            return
+        for _table, params, _payload in targets:
+            params.update(event_id=f"eq.{scope[0]}", bookmaker=f"eq.{scope[1]}")
     for table, params, payload in targets:
         try:
             requests.patch(

@@ -1107,12 +1107,21 @@ def mark_source_pick_settled(pick: Dict[str, Any], status: str) -> None:
         except Exception as e:
             warn(f"reviewed NBA settlement mirror failed for {dk}: {e}")
         return
+    from prop_hunter_shared_utils import _single_pick_scope_required, _single_pick_scope
+    single = _single_pick_scope_required(pick)
+    scope = _single_pick_scope(pick) if single else None
+    if single and scope is None:
+        warn("Source pick mirror held: unscoped historical single")
+        return
     for table in (pick.get("_source_tables") or [pick.get("_source_table")]):
         if table not in {"prop_hunter_picks", "prop_picks"}:
             continue
         payload = {"result": status, "status": status}
         try:
-            sb.table(table).update(payload).eq("dedup_key", dk).eq("date", str(dt)[:10]).execute()
+            q = sb.table(table).update(payload).eq("dedup_key", dk).eq("date", str(dt)[:10])
+            if single:
+                q = q.eq("event_id", scope[0]).eq("bookmaker", scope[1])
+            q.execute()
         except Exception as e:
             warn(f"{table} settlement mirror failed for {dk}: {e}")
 
