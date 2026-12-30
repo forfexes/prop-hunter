@@ -192,6 +192,21 @@ def persist_gamelogs(rows):
                     'sport,league,season,game_id,normalized_name', insert_only=True)
 
 
+def _native_home_away(g, team, opponent):
+    """Only the official game-log side flag; no name/date or schedule inference."""
+    flag = g.get("homeRoadFlag")
+    if type(flag) is not str or flag not in ("H", "R"):
+        return None
+    side = "home" if flag == "H" else "away"
+    if any(key in g and g[key] != side for key in ("home_away", "homeAway")):
+        return None
+    home, away = (team, opponent) if side == "home" else (opponent, team)
+    if any(key in g and g[key] != expected
+           for key, expected in (("homeTeamAbbrev", home), ("awayTeamAbbrev", away))):
+        return None
+    return side
+
+
 def _native_log_row(name, pid, g, today):
     if not isinstance(g, dict):
         return None
@@ -230,13 +245,15 @@ def _native_log_row(name, pid, g, today):
     ppp = observed_count(g, "powerPlayPoints")
     if points is not None and ppp is not None and ppp > points:
         ppp = None
+    side = _native_home_away(g, team, opponent)
     return {"sport":"NHL","league":"NHL","season":season,"source":"nhl_official_api",
             "source_game_id":gid,"game_id":gid,"game_date":day,
             "player_name":name,"normalized_name":norm_name(name),"team":team,"opponent":opponent,
             "goals":goals,"assists_hockey":assists,"hockey_points":points,
             "shots_on_goal":observed_count(g, "shots"),"goalie_saves":saves,
             "blocked_shots":blocked_shots(g),"power_play_points":ppp,
-            "toi":toi,"minutes":minutes,"raw":raw}
+            "toi":toi,"minutes":minutes,"raw":raw,
+            **({"home_away": side} if side is not None else {})}
 
 
 def logs_for(name,last_n=30):
