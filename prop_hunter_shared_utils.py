@@ -16,7 +16,7 @@ import math
 import copy
 from pathlib import Path
 from datetime import datetime, timezone, date, timedelta
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 
@@ -568,19 +568,79 @@ def _normalise_pick_row(row: Dict[str, Any], source_table: str) -> Dict[str, Any
     return out
 
 
+def _single_pick_scope_required(row: dict) -> bool:
+    """Only a consistent, explicit existing combination type uses its legacy key."""
+    raw = row.get("raw") if isinstance(row.get("raw"), dict) else {}
+    values = (row.get("pick_type"), row.get("type"), raw.get("type"))
+    if any(value is not None and not isinstance(value, str) for value in values):
+        return True
+    kinds = [v.strip().casefold() for v in values if isinstance(v, str) and v.strip()]
+    combo_kinds = {"betbuilder", "builder", "ladder", "acca", "lottery", "big",
+                   "super", "kombi2", "kombi3", "combo", "cross_mix", "cross",
+                   "cross_game"}
+    return not kinds or any(kind not in combo_kinds for kind in kinds)
+
+
+def _single_pick_scope(row: dict) -> Optional[Tuple[str, str]]:
+    """Bind a single to corroborating native event and bookmaker scalars.
+
+    Missing aliases do not supply evidence; malformed or contradictory aliases
+    fail closed. Neither result-provider IDs nor selection signatures alone
+    may establish this source ticket scope.
+    """
+    raw = row.get("raw") if isinstance(row.get("raw"), dict) else {}
+    features = row.get("features") if isinstance(row.get("features"), dict) else {}
+
+    def one(values, *, event=False):
+        present = set()
+        for value in values:
+            if value is None or value == "":
+                continue
+            if type(value) is int and event:
+                if value <= 0 or value.bit_length() > 425:
+                    return None
+                value = str(value)
+            if not isinstance(value, str) or len(value) > 128:
+                return None
+            if not value.strip():
+                continue
+            if value != value.strip() or value.casefold() in {"none", "null", "unknown", "nan", "n/a", "0", "false", "true", "-"}:
+                return None
+            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}" if event else r"[A-Za-z0-9][A-Za-z0-9_ .:/-]{0,127}", value):
+                return None
+            present.add(value)
+        return next(iter(present)) if len(present) == 1 else None
+
+    event = one([row.get(k) for k in ("event_id", "game_id", "source_game_id", "source_event_id")] +
+                [raw.get(k) for k in ("source_event_id", "event_id", "game_id", "source_game_id")] +
+                [features.get(k) for k in ("source_event_id", "event_id", "game_id", "source_game_id")], event=True)
+    book = one([row.get(k) for k in ("bookmaker", "book")] +
+               [raw.get(k) for k in ("bookmaker", "book")] +
+               [features.get(k) for k in ("bookmaker", "book")])
+    dates = {str(row[k])[:10] for k in ("sent_date", "date") if row.get(k)}
+    if len(dates) > 1:
+        return None
+    return (event, book) if event and book else None
+
+
 def select_pick_rows(limit: int = 5000) -> List[Dict[str, Any]]:
     """Read and merge legacy ``prop_picks`` and modern ``prop_hunter_picks``.
 
     The project has used both schemas over time.  Reading only the first non-empty
     table silently hid historical picks, settlement and learning rows.  This helper
-    normalises both tables and deduplicates by date + dedup key.
+    normalises both tables; a single must additionally match native event and book.
     """
-    merged: Dict[str, Dict[str, Any]] = {}
+    merged: Dict[tuple, Dict[str, Any]] = {}
     for table in ("prop_hunter_picks", "prop_picks"):
         for raw in select_rows(table, limit=limit, order_by="id", desc=True):
             row = _normalise_pick_row(raw, table)
             date_key = str(row.get("sent_date") or row.get("date") or "")
-            key = f"{date_key}|{row.get('dedup_key')}"
+            base = (date_key, row.get("dedup_key"))
+            if _single_pick_scope_required(row):
+                scope = _single_pick_scope(row)
+                key = ("single", *base, *scope) if scope else ("unscoped", table, len(merged))
+            else:
+                key = ("combo", *base)
             current = merged.get(key)
             if current is None:
                 row["_source_tables"] = [table]

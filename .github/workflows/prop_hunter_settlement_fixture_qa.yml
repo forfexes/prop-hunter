@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'prop_hunter_settler.py'
+      - 'prop_hunter_shared_utils.py'
+      - 'test_prop_hunter_single_fixture_scope.py'
       - 'prop_hunter_pending_audit.py'
       - 'test_prop_hunter_reviewed_nonparticipation.py'
       - 'prophunter_results.py'
@@ -34,6 +36,7 @@ jobs:
         run: |
           python -m py_compile prop_hunter_settler.py prophunter_results.py prop_hunter_results_nba.py test_prop_hunter_settlement_fixture_fail_closed.py test_prop_hunter_reviewed_nba_inactive.py test_prop_hunter_reviewed_nba_inactive_cards.py
           python -m unittest -v test_prop_hunter_settlement_fixture_fail_closed
+          python -m pytest -q test_prop_hunter_single_fixture_scope.py
           python prop_hunter_settler_fast_test.py
           python prop_hunter_settlement_backlog_test.py
           python -m pytest -q test_prop_hunter_history_leg_fixture.py test_prop_hunter_george_dnd.py test_prop_hunter_reviewed_nonparticipation.py test_prop_hunter_mixed_league_settlement_guard.py
