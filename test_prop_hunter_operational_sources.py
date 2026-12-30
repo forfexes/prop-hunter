@@ -172,6 +172,35 @@ class OperationalSources(unittest.TestCase):
              ]):
             self.assertEqual(shadow._fetch_oddspapi("icehockey_ahl"), ([], "http_429"))
 
+    def test_shadow_defers_exhausted_oddspapi_without_another_fetch(self):
+        for status in (401, 429):
+            with patch.object(oddspapi, "configured", return_value=True), \
+                 patch.object(oddspapi, "last_http", return_value={
+                     "sports": {"status": status, "all_keys_exhausted": True}}), \
+                 patch.object(oddspapi, "fetch_oddspapi_props") as fetch:
+                self.assertEqual(shadow._fetch_oddspapi("icehockey_ahl"), ([], f"deferred_http_{status}"))
+                fetch.assert_not_called()
+
+    def test_shadow_reports_first_refusal_then_deferred_and_preserves_other_sources(self):
+        diag = {}
+        def refused(*args, **kwargs):
+            diag["sports"] = {"status": 429, "all_keys_exhausted": True}
+            return []
+        plans = {k: shadow.SHADOW_LEAGUES[k] for k in ("SWISS_NL", "AHL", "CFL")}
+        with patch.object(shadow, "SHADOW_LEAGUES", plans), \
+             patch.object(oddspapi, "configured", return_value=True), \
+             patch.object(oddspapi, "fetch_oddspapi_props", side_effect=refused) as fetch, \
+             patch.object(oddspapi, "last_http", side_effect=lambda: dict(diag)), \
+             patch.object(shadow, "_fetch_sgo", return_value=([], "not_configured")) as sgo_fetch, \
+             patch.object(shadow, "upsert_rows") as write:
+            shadow.main()
+        self.assertEqual(fetch.call_count, 1)
+        self.assertEqual(sgo_fetch.call_count, 2)
+        audits = write.call_args.args[1]
+        self.assertEqual([r["status"] for r in audits], ["degraded"] * 3)
+        self.assertEqual([r["raw"]["attempts"][-1]["status"] for r in audits],
+                         ["http_429", "deferred_http_429", "deferred_http_429"])
+
     def test_g_league_has_supported_sgo_fallback(self):
         key = shadow.SHADOW_LEAGUES["NBA_G_LEAGUE"]["sgo"]
         self.assertEqual(sgo.LEAGUE_BY_SPORT[key], "NBA_G_LEAGUE")
