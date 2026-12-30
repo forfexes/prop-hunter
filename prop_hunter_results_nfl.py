@@ -257,11 +257,9 @@ def nflreadpy_weekly(seasons=None, players=None) -> List[Dict[str, Any]]:
     cap = max(1, int(os.getenv("NFL_RESULT_ROW_CAP", "5000")))
     # Limit matching output, not the league-wide input: late weeks and players
     # near the end of the nflverse frame must remain reachable.
-    identities = {}
+    identities, adverse_participation = {}, set()
     for _, r in df.iterrows():
         r = _json_clean(dict(r))
-        if r.get("did_not_play") is True or r.get("participated") is False:
-            continue
         name = r.get("player_display_name") or r.get("player_name") or r.get("name")
         if not isinstance(name, str) or norm_name(name) not in wanted:
             continue
@@ -272,6 +270,11 @@ def nflreadpy_weekly(seasons=None, players=None) -> List[Dict[str, Any]]:
         season, week = gid[:4], str(int(gid[5:7]))
         key = (gid, norm_name(name))
         identities.setdefault(key, set()).add(pid)
+        # An explicit non-participant must still count in the fixture/name
+        # identity inventory and must veto conflicting active evidence.
+        if r.get("did_not_play") is True or r.get("participated") is False:
+            adverse_participation.add(key)
+            continue
         # Missing/NaN/invalid TD cells are unknown, never 0: only two valid parts give
         # an exact aggregate; partial evidence writes only a proven win flag.
         td = producer_fields(r.get("receiving_tds"), r.get("rushing_tds"))
@@ -302,7 +305,7 @@ def nflreadpy_weekly(seasons=None, players=None) -> List[Dict[str, Any]]:
         })
     # A later conflicting occurrence must not be hidden by the output cap.
     # Exact duplicate payloads can collapse, contradictory duplicate cells cannot.
-    unique, conflicts = {}, set()
+    unique, conflicts = {}, set(adverse_participation)
     for row in rows:
         key = (row["game_id"], row["normalized_name"])
         clean = _json_clean(row)
