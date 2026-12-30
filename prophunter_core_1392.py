@@ -351,6 +351,75 @@ def sb_insert(row):
             return
 
 
+def _confirmed_formula_display_quote(pick, sent, index):
+    """Recover the existing display-only formula contract after an exact photo send.
+
+    This is not a publication gate: the normal send has already verified its
+    real individual quotes, fixture and owner image. Never upgrade uncertain,
+    synthetic or confirmed bookmaker tickets into the formula history path.
+    """
+    from prop_hunter_combo_prices import calculated_combo_quote
+
+    def encode(value):
+        def clean(item):
+            if item is None or type(item) in (str, int, float, bool):
+                return item
+            if isinstance(item, datetime):
+                return str(item)  # identical to the existing photo snapshot
+            if type(item) is list:
+                return [clean(x) for x in item]
+            if type(item) is dict and all(type(k) is str for k in item):
+                return {k: clean(v) for k,v in item.items()}
+            raise TypeError("unsupported snapshot value")
+        return json.dumps(clean(value), sort_keys=True, allow_nan=False)
+
+    def value(obj,key):
+        return obj.get(key) if isinstance(obj,dict) else getattr(obj,key,None)
+
+    try:
+        quote = calculated_combo_quote(pick)
+        if quote is None or not isinstance(sent,dict):
+            return None
+        if (type(sent.get("message_id")) is not int or sent["message_id"] <= 0
+                or sent.get("media_type") != "photo" or sent.get("kind") != pick.type
+                or sent.get("single_indices") != [] or sent.get("include_singles") is not False
+                or type(sent.get("combo_indices")) is not list or len(sent["combo_indices"]) != 1
+                or type(sent["combo_indices"][0]) is not int or sent["combo_indices"][0] != index):
+            return None
+        snapshot=sent.get("image_pick")
+        if not isinstance(snapshot,dict) or calculated_combo_quote(snapshot) != quote:
+            return None
+        for obj in (pick,snapshot):
+            f=value(obj,"features")
+            if (not isinstance(f,dict) or f.get("price_type") != "calculated_from_leg_odds"
+                    or f.get("builder_odds_estimated_from_legs") is not True
+                    or f.get("combined_odds_observed") is not False
+                    or f.get("combined_quote_id") not in (None,"")
+                    or type(value(obj,"stake")) not in (int,float) or value(obj,"stake") != 0
+                    or type(value(obj,"odds")) not in (int,float) or value(obj,"odds") != quote
+                    or value(obj,"profit") is not None or value(obj,"result") not in (None,"pending")):
+                return None
+        for key in ("type","player","market","sport","source_sport","game","commence_time",
+                    "odds","stake","features","leg_details","probability","direction","point",
+                    "game_date","date","team","combo_scope","result","actual_value","profit",
+                    "edge_pct","confidence_score","model_confidence"):
+            if key not in snapshot or encode(value(pick,key)) != encode(value(snapshot,key)):
+                return None
+        text=sent.get("text")
+        if not isinstance(text,str):
+            return None
+        lines=text.splitlines()
+        label=value(pick,"market") or f"{len(value(pick,'legs') or [])}-Leg"
+        if (lines.count("Einzelquoten multipliziert · keine Buchmacherquote") != 1
+                or lines.count(f"• {label} · Berechnete Gesamtquote @{quote:.2f}") != 1
+                or sum("Berechnete Gesamtquote" in line for line in lines) != 1
+                or not lines or lines[-1] != "@prophunter"):
+            return None
+        return quote
+    except (AttributeError,TypeError,ValueError,OverflowError,RecursionError):
+        return None
+
+
 def persist(picks, telegram_message_id=None, telegram_text=None, telegram_cards=None):
     today=datetime.now(timezone.utc).strftime("%Y-%m-%d")
     h=load_history()
@@ -398,6 +467,17 @@ def persist(picks, telegram_message_id=None, telegram_text=None, telegram_cards=
                 raise RuntimeError("Original Telegram photo snapshot missing")
         if len(seen_singles)!=len(singles) or len(seen_combos)!=len(combos):
             raise RuntimeError("Telegram card coverage incomplete")
+    # Only the explicitly passed, fully validated confirmed manifest proves
+    # a sent formula photo; the legacy single-message/fallback path does not.
+    formula_quotes={}
+    if telegram_cards is not None:
+        for sent in delivered:
+            ci=sent.get("combo_indices") or []
+            if len(ci)==1:
+                index=int(ci[0])
+                quote=_confirmed_formula_display_quote(combos[index],sent,index)
+                if quote is not None:
+                    formula_quotes[index]=quote
     sport_map={"⚾":"MLB","🏀":"NBA/WNBA","🏈":"NFL"}
     def _clean_sport(p):
         s = (getattr(p, "source_sport", "") or getattr(p, "sport", "") or "").upper()
@@ -425,7 +505,7 @@ def persist(picks, telegram_message_id=None, telegram_text=None, telegram_cards=
         from prop_hunter_form_quality import evidence
         entry["picks"].append(dict(hp.model_dump(), features=evidence(_features)))
         sb_insert({**hp.model_dump(),"league":real_sport,"features":_features})
-    for p in combos:
+    for combo_index,p in enumerate(combos):
         combo = {
             "type":p.type,"category":getattr(p,"category",None),"player":p.player or "",
             "market":p.market or "","sport":_clean_sport(p),"legs":p.legs or [],
@@ -434,6 +514,14 @@ def persist(picks, telegram_message_id=None, telegram_text=None, telegram_cards=
             "commence_time":getattr(p,"commence_time",None),"event_id":getattr(p,"event_id",None),
             "probability":p.probability,"result":"pending","created_at":datetime.now(timezone.utc).isoformat()
         }
+        formula_quote=formula_quotes.get(combo_index)
+        if formula_quote is not None:
+            # Mirror the established 1391 non-bookable history contract.
+            # Do not change the Pick, original photo, price or any other route.
+            combo["calculated_display_quote"]=formula_quote
+            combo["stake"]=0.0
+            combo["profit"]=None
+            combo["probability"]=None
         if p.type == "ladder":
             combo["ladder_legs"]=[x.model_dump() for x in (p.picks or [])]
             combo["direction"]=p.direction or "over"
