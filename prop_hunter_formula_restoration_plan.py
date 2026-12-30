@@ -12,6 +12,8 @@ import hashlib
 import io
 import json
 import math
+import os
+import sys
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -243,23 +245,83 @@ def plan(history_bytes,canonical_bytes,results_bytes,manifest_bytes,photo_loader
             "classification":"restore_original_pending_formula_analysis_only",
             "tickets":results}
 
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
+# CLI limits are deliberately local/offline, not provider budgets.
+MAX_SNAPSHOT_BYTES=64*1024*1024
+MAX_RESULT_BYTES=8*1024*1024
+MAX_MANIFEST_BYTES=2*1024*1024
+MAX_PHOTO_BYTES=20*1024*1024
+
+def read_bounded(path,limit):
+    with path.open("rb") as f:
+        data=f.read(limit+1)
+    require(len(data)<=limit,"input_size_limit")
+    return data
+
+def write_plan_exclusive(out,result,input_paths):
+    # Never put private review artifacts inside the public code checkout.
+    # Resolve the parent, not an existing leaf symlink.
+    require(not out.is_symlink(),"unsafe_output_symlink")
+    path=out.parent.resolve(strict=True)/out.name
+    require(not path.is_relative_to(Path(__file__).resolve().parent),"output_inside_code_checkout")
+    require(path not in input_paths,"output_matches_input")
+    body=(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+"\n").encode("utf-8")
+    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+    inode=os.fstat(fd)
+    try:
+        with os.fdopen(fd,"wb") as f:
+            f.write(body)
+    except BaseException:
+        # Only remove our own failed exclusive output, never an input or a
+        # replacement created by another process.
+        try:
+            now=path.lstat()
+            if (inode.st_dev,inode.st_ino)==(now.st_dev,now.st_ino):
+                path.unlink()
+        except OSError:
+            pass
+        raise
+
+class _PrivateParser(argparse.ArgumentParser):
+    def error(self,message):
+        # argparse ordinarily echoes bad arguments, potentially private paths.
+        raise PlanError("invalid_cli_arguments")
+
+def run_cli(argv=None):
+    # Refuse accidental invocation with private inputs in public Actions.
+    require(os.getenv("GITHUB_ACTIONS","").lower()!="true","not_for_ci")
+    parser=_PrivateParser(description=__doc__)
     parser.add_argument("--history",required=True,type=Path)
     parser.add_argument("--canonical",required=True,type=Path)
     parser.add_argument("--results",required=True,type=Path)
     parser.add_argument("--manifest",required=True,type=Path)
-    args=parser.parse_args()
-    base=args.manifest.resolve().parent
+    parser.add_argument("--out",required=True,type=Path,help="exclusive new private local plan outside code checkout")
+    args=parser.parse_args(argv)
+    inputs={p.resolve(strict=True) for p in (args.history,args.canonical,args.results,args.manifest)}
+    base=args.manifest.resolve(strict=True).parent
     def photo(review):
         raw=review.get("photo_file")
         require(type(raw) is str and raw,"photo_file_missing")
-        path=(base/raw).resolve()
+        path=(base/raw).resolve(strict=True)
         require(path.is_relative_to(base) and path.is_file(),"photo_outside_review_directory")
-        return path.read_bytes()
-    # stdout only; there is deliberately no apply flag or file mutation.
-    print(json.dumps(plan(args.history.read_bytes(),args.canonical.read_bytes(),args.results.read_bytes(),args.manifest.read_bytes(),photo),
-                     ensure_ascii=False,indent=2,allow_nan=False))
+        inputs.add(path)
+        return read_bounded(path,MAX_PHOTO_BYTES)
+    result=plan(read_bounded(args.history,MAX_SNAPSHOT_BYTES),
+                read_bounded(args.canonical,MAX_SNAPSHOT_BYTES),
+                read_bounded(args.results,MAX_RESULT_BYTES),
+                read_bounded(args.manifest,MAX_MANIFEST_BYTES),photo)
+    write_plan_exclusive(args.out,result,inputs)
+    # No paths, row IDs, snapshots, captions or plan JSON in logs.
+    print(f"RESTORATION_PLAN_ONLY count={len(result['tickets'])} apply_allowed=false")
+    return 0
+
+def main(argv=None):
+    try:
+        return run_cli(argv)
+    except (Exception,KeyboardInterrupt):
+        # Do not include exception text or traceback; decoder and file errors
+        # may contain a private identifier, row fragment, or path.
+        print("RESTORATION_PLAN_REJECTED",file=sys.stderr)
+        return 1
 
 if __name__=="__main__":
-    main()
+    raise SystemExit(main())
