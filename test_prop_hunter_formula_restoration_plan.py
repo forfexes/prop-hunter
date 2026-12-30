@@ -2,6 +2,12 @@
 import copy
 import json
 import io
+import os
+import stat
+import tempfile
+from pathlib import Path
+from contextlib import redirect_stdout,redirect_stderr
+from unittest.mock import patch
 from PIL import Image
 import unittest
 
@@ -161,6 +167,114 @@ class RestorationPlanTests(unittest.TestCase):
         manifest=p.strict_json(mb);manifest["tickets"]*=2
         with self.assertRaises(p.PlanError):p.plan(hb,cb,rb,p.canonical(manifest),lambda _:PHOTO)
         with self.assertRaises(p.PlanError):p.strict_json(b'{"duplicate":1,"duplicate":2}')
+
+class PrivateCliTests(unittest.TestCase):
+    def inputs(self,directory):
+        base=Path(directory)
+        h,r,x=fixture()
+        hb,cb,rb,mb=bundle(h,r,x)
+        manifest=p.strict_json(mb)
+        manifest["tickets"][0]["photo_file"]="private-original.png"
+        files=[base/"private-history.json",base/"private-canonical.json",
+               base/"private-results.json",base/"private-review.json"]
+        for path,data in zip(files,(hb,cb,rb,p.canonical(manifest))): path.write_bytes(data)
+        photo=base/"private-original.png";photo.write_bytes(PHOTO)
+        args=[v for flag,path in zip(("--history","--canonical","--results","--manifest"),files)
+              for v in (flag,str(path))]
+        return args,files,photo
+
+    def invoke(self,args,*,ci=False):
+        out,err=io.StringIO(),io.StringIO()
+        with patch.dict(os.environ,{"GITHUB_ACTIONS":"true" if ci else "false"}):
+            with redirect_stdout(out),redirect_stderr(err):
+                rc=p.main(args)
+        return rc,out.getvalue(),err.getvalue()
+
+    def assert_rejected(self,receipt):
+        self.assertEqual(receipt,(1,"","RESTORATION_PLAN_REJECTED\n"))
+
+    def test_exclusive_private_output_and_sanitized_summary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            args,files,photo=self.inputs(tmp)
+            target=Path(tmp)/"private-planned.json"
+            with patch.object(p,"__file__",str(Path(tmp)/"public-code"/"planner.py"),create=True):
+                call=args+["--out",str(target)]
+                self.assertEqual(self.invoke(call),(0,"RESTORATION_PLAN_ONLY count=1 apply_allowed=false\n",""))
+                self.assertTrue(target.is_file())
+                content=target.read_bytes()
+                self.assertFalse(p.strict_json(content)["apply_allowed"])
+                if os.name=="posix":
+                    self.assertEqual(stat.S_IMODE(target.stat().st_mode)&0o077,0)
+                self.assert_rejected(self.invoke(call))
+                self.assertEqual(target.read_bytes(),content)
+                for source in files+[photo]:
+                    with self.subTest(source=source.name):
+                        before=source.read_bytes()
+                        self.assert_rejected(self.invoke(args+["--out",str(source)]))
+                        self.assertEqual(source.read_bytes(),before)
+                link=Path(tmp)/"private-link.json"
+                link.symlink_to(target)
+                self.assert_rejected(self.invoke(args+["--out",str(link)]))
+                self.assertTrue(link.is_symlink())
+                self.assertEqual(target.read_bytes(),content)
+
+    def test_invalid_input_ci_and_private_path_not_disclosed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            args,files,photo=self.inputs(tmp)
+            target=Path(tmp)/"private-plan.json"
+            with patch.object(p,"__file__",str(Path(tmp)/"public-code"/"planner.py"),create=True):
+                call=args+["--out",str(target)]
+                self.assert_rejected(self.invoke(args)) # missing explicit output
+                self.assert_rejected(self.invoke(call+["--private-unknown-file","private-sensitive-id"]))
+                self.assert_rejected(self.invoke(call,ci=True))
+                self.assertFalse(target.exists())
+                content=files[0].read_bytes()
+                files[0].write_bytes(content+b" ")
+                self.assert_rejected(self.invoke(call))
+                self.assertFalse(target.exists())
+                files[0].write_bytes(content)
+                photo.write_bytes(PHOTO+b"changed")
+                self.assert_rejected(self.invoke(call))
+                self.assertFalse(target.exists())
+                photo.write_bytes(PHOTO)
+                with patch.object(p,"MAX_MANIFEST_BYTES",1):
+                    self.assert_rejected(self.invoke(call))
+                    self.assertFalse(target.exists())
+                checkout=Path(tmp)/"public-code"
+                checkout.mkdir()
+                inside=checkout/"private-plan.json"
+                self.assert_rejected(self.invoke(args+["--out",str(inside)]))
+                self.assertFalse(inside.exists())
+
+class PrivateCliPureTests(unittest.TestCase):
+    def test_exclusive_flags_and_no_output_to_checkout_or_inputs(self):
+        from unittest.mock import MagicMock
+        from types import SimpleNamespace
+        file_handle=MagicMock()
+        fd=99
+        target=Path("/private-review/new-plan.json")
+        with patch.object(p,"__file__","/public-code/planner.py",create=True), \
+             patch.object(Path,"resolve",lambda self,strict=False:self), \
+             patch.object(Path,"is_symlink",return_value=False), \
+             patch.object(p.os,"open",return_value=fd) as op, \
+             patch.object(p.os,"fstat",return_value=SimpleNamespace(st_dev=1,st_ino=2)), \
+             patch.object(p.os,"fdopen",return_value=file_handle):
+            p.write_plan_exclusive(target,{"apply_allowed":False},{Path("/private-review/input.json")})
+            op.assert_called_once_with(target,p.os.O_WRONLY|p.os.O_CREAT|p.os.O_EXCL,0o600)
+            self.assertEqual(p.strict_json(file_handle.__enter__.return_value.write.call_args.args[0]),
+                             {"apply_allowed":False})
+            for path,inputs in ((Path("/public-code/private-plan.json"),set()),(target,{target})):
+                with self.assertRaises(p.PlanError):
+                    p.write_plan_exclusive(path,{},inputs)
+            self.assertEqual(op.call_count,1)
+
+    def test_main_redacts_exception_and_invalid_arguments(self):
+        for exc in (ValueError("private-secret-row"),OSError("private-sensitive-path")):
+            out,err=io.StringIO(),io.StringIO()
+            with patch.object(p,"run_cli",side_effect=exc),redirect_stdout(out),redirect_stderr(err):
+                self.assertEqual(p.main([]),1)
+            self.assertEqual(out.getvalue(),"")
+            self.assertEqual(err.getvalue(),"RESTORATION_PLAN_REJECTED\n")
 
 if __name__=="__main__":
     unittest.main()
