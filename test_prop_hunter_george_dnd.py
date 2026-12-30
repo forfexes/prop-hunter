@@ -3,7 +3,7 @@ from datetime import datetime,timezone,timedelta
 from pathlib import Path
 src=Path(__file__).with_name('prop_hunter_settler.py').read_text()
 m=ast.parse(src)
-names={'detect_stat','side_of_pick','line_of_pick','result_for_value','_date_only','_pick_commence_dt','_pick_ready_for_settlement','_reviewed_george_dnd','main','persist_settlements','_nba_accumulator_legs'}
+names={'unsupported_interception_market','detect_stat','side_of_pick','line_of_pick','result_for_value','_date_only','_pick_commence_dt','_pick_ready_for_settlement','_reviewed_george_dnd','main','persist_settlements','_nba_accumulator_legs'}
 class Fixed(datetime):
  @classmethod
  def now(cls, tz=None): return datetime(2026,12,19,tzinfo=timezone.utc)

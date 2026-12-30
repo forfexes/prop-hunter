@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import pytest
 
 TREE = ast.parse(Path(__file__).with_name("prop_hunter_settler.py").read_text())
-NAMES = {"detect_stat", "side_of_pick", "line_of_pick", "result_for_value",
+NAMES = {"unsupported_interception_market", "detect_stat", "side_of_pick", "line_of_pick", "result_for_value",
          "_date_only", "_pick_commence_dt", "_pick_ready_for_settlement",
          "_reviewed_george_dnd", "main", "persist_settlements", "mark_source_pick_settled",
          "_nba_accumulator_legs"}
