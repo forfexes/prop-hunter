@@ -84,32 +84,75 @@ def preview(payload, *, authorised=False):
     """Return null-only proposed patches. Does not open network or database."""
     if authorised is not True:
         raise PermissionError("Verified source reuse permission required")
-    blocks, ppp, targets, final = {}, {}, {}, {}
+    blocks, ppp, targets, final, participation = {}, {}, {}, {}, {}
     for box in payload["boxscores"]:
+        if not isinstance(box, dict):
+            continue
         fixture = game(box.get("id"), box.get("gameDate"))
         sides = ("homeTeam", "awayTeam")
-        teams = [team((box.get(side) or {}).get("abbrev")) for side in sides]
+        teams = [team((box.get(side) or {}).get("abbrev")) if isinstance(box.get(side), dict) else None for side in sides]
         if not fixture or box.get("gameState") not in ("FINAL", "OFF") or not all(teams) or teams[0] == teams[1]:
             continue
+        roster = box.get("playerByGameStats")
+        if not isinstance(roster, dict) or any(
+                not isinstance(roster.get(side), dict) or any(
+                    not isinstance(roster[side].get(role), list)
+                    for role in ("forwards", "defense", "goalies")) for side in sides):
+            continue
         put(final, fixture, frozenset(teams))
+        inventory = {}
         for side, code in zip(sides, teams):
-            roster = (box.get("playerByGameStats") or {}).get(side) or {}
-            for role in ("forwards", "defense"):
-                for player in roster.get(role) or []:
-                    player_id = native(player.get("playerId"), 7)
-                    if player_id and played(player.get("toi")):
-                        put(blocks, (*fixture, code, player_id), count(player.get("blockedShots")))
+            for role in ("forwards", "defense", "goalies"):
+                for player in roster[side][role]:
+                    if not isinstance(player, dict):
+                        continue
+                    ids = {native(player.get(alias), 7)
+                           for alias in ("playerId", "player_id", "source_player_id")} - {None}
+                    for pid in ids:
+                        inventory.setdefault(pid, []).append((code, role, player))
+        for pid, appearances in inventory.items():
+            if len(appearances) != 1:
+                continue
+            code, role, player = appearances[0]
+            seconds = _toi_seconds(player.get("toi"))
+            if (role not in ("forwards", "defense") or not seconds
+                    or native(player.get("playerId"),7) != pid
+                    or player_identity({"raw":player}) != pid
+                    or player.get("didNotPlay") is True):
+                continue
+            k = (*fixture, code, pid)
+            put(participation, k, seconds)
+            put(blocks, k, count(player.get("blockedShots")))
     for player_id, log in payload["game_logs"]:
         player_id = native(player_id, 7)
-        if "playerId" in log and native(log["playerId"], 7) != player_id:
+        if not isinstance(log, dict) or not player_id or player_identity({"raw": {
+                "source_player_id": player_id, **{alias: log[alias] for alias in
+                    ("playerId", "player_id", "source_player_id") if alias in log}}}) != player_id:
             continue
         for row in log.get("gameLog") or []:
+            if not isinstance(row, dict):
+                continue
             fixture = game(row.get("gameId"), row.get("gameDate"))
             code = team(row.get("teamAbbrev"))
-            if fixture and code in (final.get(fixture) or ()) and player_id and played(row.get("toi")):
-                put(ppp, (*fixture, code, player_id), count(row.get("powerPlayPoints")))
+            k = (*fixture, code, player_id) if fixture else None
+            if not k or code not in (final.get(fixture) or ()) or not participation.get(k):
+                continue
+            seconds = _toi_seconds(row.get("toi"))
+            if (seconds != participation[k] or row.get("didNotPlay") is True
+                    or ("gameState" in row and row["gameState"] not in ("FINAL","OFF"))
+                    or ("opponentAbbrev" in row and row["opponentAbbrev"] not in final[fixture] - {code})
+                    or player_identity({"raw": {"source_player_id": player_id, **{alias: row[alias] for alias in
+                        ("playerId", "player_id", "source_player_id") if alias in row}}}) != player_id):
+                put(ppp, k, None)
+                continue
+            ppp_value = count(row.get("powerPlayPoints"))
+            if row.get("points") is not None:
+                total = count(row.get("points"))
+                if total is None or (ppp_value is not None and ppp_value > total):
+                    ppp_value = None
+            put(ppp, k, ppp_value)
     for row in payload["rows"]:
-        if (row.get("league") or row.get("sport")) != "NHL":
+        if not isinstance(row, dict) or row.get("league") != "NHL" or row.get("source") != "nhl_official_api":
             continue
         fixture = game(row.get("game_id"), row.get("game_date"))
         code = team(row.get("team"))
@@ -117,18 +160,25 @@ def preview(payload, *, authorised=False):
         player_id = player_identity(row)
         if not fixture or not player_id or not isinstance(raw, dict):
             continue
-        # An available second receipt must also identify the same game and team.
+        k = (*fixture, code, player_id)
+        seconds = participation.get(k)
+        if not seconds or code not in (final.get(fixture) or ()):
+            continue
+        opponents = final[fixture] - {code}
         if ("source_game_id" in row and native(row["source_game_id"], 10) != fixture[0]
                 or "gameId" in raw and native(raw["gameId"], 10) != fixture[0]
                 or "gameDate" in raw and raw["gameDate"] != fixture[1]
-                or "teamAbbrev" in raw and team(raw["teamAbbrev"]) != code):
+                or "teamAbbrev" in raw and team(raw["teamAbbrev"]) != code
+                or any(obj.get(alias) is not None and obj[alias] not in opponents
+                       for obj,alias in ((row,"opponent"),(raw,"opponentAbbrev")))
+                or row.get("didNotPlay") is True or raw.get("didNotPlay") is True
+                or ("gameState" in raw and raw["gameState"] not in ("FINAL","OFF"))):
             continue
-        # Where stored TOI is supplied it cannot contradict played source evidence.
-        if (any(not played(obj["toi"]) for obj in (row, raw)
-                if "toi" in obj and obj["toi"] is not None)):
+        to_times = [obj["toi"] for obj in (row, raw) if obj.get("toi") is not None]
+        if not to_times or any(_toi_seconds(v) != seconds for v in to_times):
             continue
-        if code in (final.get(fixture) or ()) and row.get("id") is not None:
-            put(targets, (*fixture, code, player_id), row)
+        if row.get("id") is not None:
+            put(targets, k, row)
     result = []
     for key, row in sorted(targets.items()):
         if row is None:
@@ -137,6 +187,14 @@ def preview(payload, *, authorised=False):
         patch = {name: value for name, value in received.items()
                  if row.get(name) is None and value is not None
                  and retained_field_agrees(row["raw"], name, value, key, final[key[:2]])}
+        for name, receipt_key in (("blocked_shots","nhl_boxscore_blocks"), ("power_play_points","nhl_boxscore_ppp")):
+            receipt = row["raw"].get(receipt_key)
+            if name in patch and receipt is not None and _toi_seconds(receipt.get("toi")) != participation[key]:
+                del patch[name]
+        if "power_play_points" in patch and any(
+                _normalized_count(value) is None or patch["power_play_points"] > _normalized_count(value)
+                for value in (row.get("hockey_points"), row["raw"].get("points")) if value is not None):
+            del patch["power_play_points"]
         if patch:
             result.append({"id": row["id"], **patch})
     return result

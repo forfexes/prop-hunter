@@ -10,11 +10,11 @@ class NHLTest(unittest.TestCase):
         self.data = {
             "boxscores": [{"id": 2026020515, "gameDate":"2026-12-12", "gameState":"OFF",
                 "homeTeam":{"abbrev":"CBJ"}, "awayTeam":{"abbrev":"MTL"},
-                "playerByGameStats":{"awayTeam":{"forwards":[
+                "playerByGameStats":{"homeTeam":{"forwards":[],"defense":[],"goalies":[]},"awayTeam":{"defense":[],"goalies":[],"forwards":[
                    {"playerId":8471234, "toi":"12:50", "blockedShots":0}]}}}],
             "game_logs": [[8471234, {"gameLog":[{"gameId":2026020515,"gameDate":"2026-12-12",
                "teamAbbrev":"MTL","toi":"12:50","powerPlayPoints":2}]}]],
-            "rows":[{"league":"NHL","game_id":"2026020515","game_date":"2026-12-12",
+            "rows":[{"league":"NHL","source":"nhl_official_api","game_id":"2026020515","game_date":"2026-12-12",
                "team":"MTL","raw":{"source_player_id":"8471234","gameId":2026020515,"gameDate":"2026-12-12","teamAbbrev":"MTL","toi":"12:50"},"id":77}]}
 
     def test_cli_actual_output(self):
@@ -113,6 +113,58 @@ class NHLTest(unittest.TestCase):
         raw["powerPlayPoints"]=1
         raw["nhl_boxscore_ppp"]=self.receipt("power_play_points",2)
         self.assertEqual(preview(self.data,authorised=True),[{"id":77,"blocked_shots":0}])
+
+
+    def test_wrong_source_not_a_native_target(self):
+        self.data["rows"][0]["source"] = "espn"
+        self.assertEqual(preview(self.data, authorised=True), [])
+
+    def test_full_roster_identity_collisions(self):
+        for side,group in (("homeTeam","forwards"),("awayTeam","goalies"),("awayTeam","defense")):
+            with self.subTest(side=side,group=group):
+                d=copy.deepcopy(self.data)
+                d["boxscores"][0]["playerByGameStats"][side][group].append(
+                    {"playerId":8471234,"toi":"00:00"})
+                self.assertEqual(preview(d,authorised=True), [])
+        del self.data["boxscores"][0]["playerByGameStats"]["homeTeam"]["goalies"]
+        self.assertEqual(preview(self.data,authorised=True), [])
+
+    def test_target_raw_or_row_toi_mismatch(self):
+        for location in ("row","raw"):
+            d=copy.deepcopy(self.data)
+            row=d["rows"][0]
+            (row if location=="row" else row["raw"])["toi"]="12:51"
+            self.assertEqual(preview(d,authorised=True), [])
+
+    def test_log_toi_conflict_is_ppp_only(self):
+        self.data["game_logs"][0][1]["gameLog"][0]["toi"]="12:51"
+        self.assertEqual(preview(self.data,authorised=True), [{"id":77,"blocked_shots":0}])
+
+    def test_ppp_cannot_exceed_observed_points(self):
+        for location in ("row","raw"):
+            d=copy.deepcopy(self.data)
+            row=d["rows"][0]
+            if location=="row":
+                row["hockey_points"]=1
+            else:
+                row["raw"]["points"]=1
+            self.assertEqual(preview(d,authorised=True), [{"id":77,"blocked_shots":0}])
+
+    def test_fresh_log_points_bound_field_local(self):
+        for bad in (0, 1, True, -1, "2", 2.0):
+            with self.subTest(points=bad):
+                d=copy.deepcopy(self.data)
+                d["game_logs"][0][1]["gameLog"][0]["points"]=bad
+                self.assertEqual(preview(d,authorised=True), [{"id":77,"blocked_shots":0}])
+        for good in (2, 3, None):
+            with self.subTest(points=good):
+                d=copy.deepcopy(self.data)
+                d["game_logs"][0][1]["gameLog"][0]["points"]=good
+                self.assertEqual(preview(d,authorised=True), [{"id":77,"blocked_shots":0,"power_play_points":2}])
+
+    def test_receipt_toi_mismatch_field_local(self):
+        self.data["rows"][0]["raw"]["nhl_boxscore_blocks"]=dict(self.receipt("blocked_shots",0),toi="12:51")
+        self.assertEqual(preview(self.data,authorised=True), [{"id":77,"power_play_points":2}])
 
     def test_requires_rights(self):
         with self.assertRaises(PermissionError): preview(self.data)
