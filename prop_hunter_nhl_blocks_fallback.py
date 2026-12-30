@@ -50,7 +50,7 @@ def fixture(matches, away, home, expected_start):
         except ValueError:
             return None
     t = as_utc(expected_start)
-    if not t or not key(home) or key(home) == key(away):
+    if not t or not key(away) or not key(home) or key(home) == key(away):
         return None
     hits = set()
     for m in matches:
