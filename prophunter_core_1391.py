@@ -1910,13 +1910,22 @@ def enrich_matchup(props: list) -> list:
     try:
         from prop_hunter_matchup import matchup_rating, combo_matchup_rating, STAT_MATCH, COMBO_STATS
         from prop_hunter_matchup import _ranked as _warm
-        for _sp in {str(getattr(p, "sport", "")).upper() for p in props}:
-            try:
-                _warm(_sp)
-            except Exception:
-                pass
     except Exception:
         return props
+
+    # Defense history is expensive (many completed-game box scores per
+    # league). Warm only when the first rateable prop has an identified
+    # opponent and a mapped market; never fetch for a wholly blocked batch.
+    defense_sports_attempted = set()
+    def _warm_for(p):
+        sport = str(getattr(p, "sport", "")).upper()
+        if sport in defense_sports_attempted:
+            return
+        defense_sports_attempted.add(sport)
+        try:
+            _warm(sport)
+        except Exception:
+            pass
 
     def _combo_for(market: str):
         """Kombinierte Maerkte erkennen (DD/TD/PRA/P+R/...) -> (key, stats)."""
@@ -1989,6 +1998,7 @@ def enrich_matchup(props: list) -> list:
                 for team in cand:
                     if not team:
                         continue
+                    _warm_for(p)
                     r = combo_matchup_rating(p.sport, _espn_abbr(team), combo_stats, "over")
                     if r and (best is None or r["favourability"] > best["favourability"]):
                         best = r
@@ -2001,6 +2011,7 @@ def enrich_matchup(props: list) -> list:
                 for team in cand:
                     if not team:
                         continue
+                    _warm_for(p)
                     r = matchup_rating(p.sport, _espn_abbr(team), stat, direction)
                     if r and (best is None or r["favourability"] > best["favourability"]):
                         best = r
@@ -2031,14 +2042,18 @@ def enrich_matchup(props: list) -> list:
             if os.getenv("PH_MATCHUP_DEBUG"):
                 log.warning("matchup error on %s: %s", getattr(p, "player", "?"), str(_mx)[:80])
             continue
-    # Diagnose: immer loggen, damit sichtbar ist ob Defense-Daten geladen wurden.
-    try:
-        from prop_hunter_matchup import _ranked as _mr
-        teams_nba = len(_mr("NBA"))
-    except Exception:
-        teams_nba = -1
+    # Diagnostics cannot cause a second, unrelated league fetch. Keep the
+    # historical numeric field (-1 = not loaded) and state which leagues were attempted.
+    teams_nba = -1
+    if "NBA" in defense_sports_attempted:
+        try:
+            teams_nba = len(_warm("NBA"))
+        except Exception:
+            pass
     log.info("matchup enrichment: %d/%d picks rated (NBA defense teams=%d)",
              enriched, len(props), teams_nba)
+    log.info("matchup defense prefetch: attempted_sports=%s",
+             ",".join(sorted(defense_sports_attempted)) or "none")
     # One exclusive terminal reason per unrated prop; no names, IDs or values.
     log.info("MATCHUP_ENRICHMENT_GAPS %s", json.dumps({
         "total": len(props), "rated": enriched,
