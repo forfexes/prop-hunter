@@ -690,6 +690,43 @@ def _verified_nfl_crosswalk(pick, gl, quoted_start, player_logs) -> bool:
             or any(type(schedule.get(k)) is not int for k in ("home_score", "away_score"))):
         return False
     matched = _ordered_fixture_match(pick, raw)
+    if matched is None and gid == "2026_16_NE_NYJ":
+        # Reviewed BetRivers fixture label only. NFL Game Book pp. 1–2
+        # https://static.www.nfl.com/image/upload/v1798457124/gamecenter/ac9e4134-4feb-11f1-abca-2c54536568a9.pdf
+        # Canonicalize the two exact names for this ticket only. Retain all
+        # native schedule, ordered team, GSIS identity and participation gates.
+        features = pick.get("features")
+        event = "1028825152"
+        label = "NE Patriots @ NY Jets"
+        start = "2026-12-27T18:00:00+00:00"
+        if (not isinstance(features, dict) or pick.get("id") != 2481
+                or pick.get("_source_tables") != ["prop_hunter_picks"]
+                or pick.get("result") != "pending" or pick.get("status") != "pending"
+                or pick.get("dedup_key") != "mason taylor|receiving_yards over 19.5|19.5|over"
+                or pick.get("odds") != 1.76 or type(pick.get("stake")) not in (int, float) or pick["stake"] != 1
+                or pick.get("pick_type") != "single" or pick.get("legs") or pick.get("leg_details")
+                or pick.get("date") != "2026-12-27" or pick.get("sent_date") != pick["date"]
+                or pick.get("market") != "receiving_yards Over 19.5"
+                or pick.get("line") != 19.5 or pick.get("prop_line") != 19.5
+                or pick.get("direction") != "over" or pick.get("side") != "over"
+                or any(pick.get(k) != event for k in ("event_id", "game_id", "source_game_id"))
+                or raw_pick.get("game") != label or pick.get("game", label) != label
+                or features.get("home_team") != "NY Jets" or features.get("away_team") != "NE Patriots"
+                or features.get("odds_observed") is not True
+                or any(layer.get("source") != "betrivers_direct" or layer.get("bookmaker") != "betrivers"
+                       or layer.get("commence_time", start if layer is pick else None) != start
+                       or layer.get("source_event_id", event if layer is pick else None) != event
+                       or any(layer.get(k) for k in ("quote_invalidated", "quality_invalidated", "settlement_invalidated"))
+                       for layer in (pick, raw_pick, features))
+                or pid != "00-0040736" or pick.get("player") != "Mason Taylor"
+                or raw.get("player_display_name") != pick["player"]
+                or gl.get("team") != "NYJ" or raw.get("team") != "NYJ" or gl.get("opponent") != "NE"
+                or schedule.get("start_time_utc") != start or schedule.get("game_date") != pick["date"]
+                or (schedule["away_score"], schedule["home_score"]) != (0, 34)
+                or (gl.get("targets"), gl.get("receptions")) != (3, 2)
+                or gl.get("receiving_yards") != 15 or raw.get("receiving_yards") != 15):
+            return False
+        matched = _ordered_fixture_match(dict(pick, game="New England Patriots @ New York Jets"), raw)
     if matched is None:
         return False
     ordered = raw["fixture_home_away"]
