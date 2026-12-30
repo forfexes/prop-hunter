@@ -1111,6 +1111,7 @@ def mark_source_pick_settled(pick: Dict[str, Any], status: str) -> None:
     single = _single_pick_scope_required(pick)
     scope = _single_pick_scope(pick) if single else None
     if single and scope is None:
+        warn("Source pick mirror held: unscoped historical single")
         return
     for table in (pick.get("_source_tables") or [pick.get("_source_table")]):
         if table not in {"prop_hunter_picks", "prop_picks"}:

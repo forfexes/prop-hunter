@@ -1,4 +1,9 @@
 from unittest.mock import MagicMock, patch
+import ast
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Optional
+from pydantic import BaseModel, Field
 import unittest
 import prop_hunter_shared_utils as U
 import prop_hunter_settler as S
@@ -61,6 +66,44 @@ class ScopeTest(unittest.TestCase):
         with patch.object(S,"supabase_client",return_value=db):
             S.mark_source_pick_settled(row(None,_source_tables=["prop_hunter_picks"]),"win")
         db.table.assert_not_called()
+    def test_actual_active_history_schema_mirrors_and_legacy_without_scope_holds(self):
+        # The active prophunter wrapper exec-loads 1392, overriding the older
+        # 1391 HistoricalPick. Exercise the real Pydantic class from each.
+        package = Path(__file__).parent
+        entry = (package / "prophunter.py").read_text()
+        self.assertIn("prophunter_core_1392.py", entry)
+        self.assertIn("exec(compile(_src", entry)
+
+        def model(filename):
+            source = ast.parse((package / filename).read_text())
+            node = next(n for n in source.body if isinstance(n, ast.ClassDef)
+                        and n.name == "HistoricalPick")
+            namespace = dict(BaseModel=BaseModel, Field=Field, Optional=Optional,
+                             datetime=datetime, timezone=timezone)
+            exec(compile(ast.Module(body=[node], type_ignores=[]), filename, "exec"), namespace)
+            return namespace["HistoricalPick"]
+        fields = dict(date=DAY, player="Synthetic Player", team="Test Team",
+                      market="points", sport="NBA", odds=1.9, stake=1,
+                      dedup_key="synthetic|points|2.5|under", direction="under")
+        active = model("prophunter_core_1392.py")(
+            **fields, game_id="fixture-101", event_id="fixture-101", bookmaker="book_a",
+            raw={"source_event_id":"fixture-101","bookmaker":"book_a"}).model_dump()
+        legacy = model("prophunter_core_1391.py")(**fields).model_dump()
+        self.assertEqual(U._single_pick_scope(active), ("fixture-101","book_a"))
+        self.assertIsNone(U._single_pick_scope(legacy))
+        with patch.object(R,"SUPABASE_URL","https://fixture.invalid"), patch.object(R,"SUPABASE_KEY","fixture"), patch.object(R.requests,"patch") as req:
+            R._sync_pick_table(dict(active,result="win",profit=0.9))
+            self.assertEqual(req.call_count,2)
+            for args in req.call_args_list:
+                self.assertEqual(args.kwargs["params"]["event_id"],"eq.fixture-101")
+                self.assertEqual(args.kwargs["params"]["bookmaker"],"eq.book_a")
+                self.assertEqual(args.kwargs["json"]["profit"],0.9)
+            req.reset_mock()
+            R._sync_pick_table(dict(legacy,result="win",profit=0.9))
+            req.assert_not_called()
+            R._sync_pick_table(dict(legacy,result="pending",profit=None))
+            req.assert_not_called()
+
     def test_reporter_mirror_scopes_and_holds(self):
         with patch.object(R,"SUPABASE_URL","https://fixture.invalid"),patch.object(R,"SUPABASE_KEY","fixture"),patch.object(R.requests,"patch") as request:
             R._sync_pick_table(row(result="loss"))
