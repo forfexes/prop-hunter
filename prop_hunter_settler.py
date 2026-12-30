@@ -710,6 +710,89 @@ def _verified_nfl_crosswalk(pick, gl, quoted_start, player_logs) -> bool:
     return True
 
 
+def _reviewed_nhl_points_log(pick, logs):
+    """Bind one archived sportsbook single to a reviewed final NHL game.
+
+    Official source https://api-web.nhle.com/v1/gamecenter/2026020587/boxscore
+    State OFF, CBJ at PHI, 2026-12-22 00:00 UTC. Home forward 8481533
+    recorded 0 goals, 1 assist, 1 point, 16:22 TOI. The stored log and
+    its independent boxscore receipt must still agree. No grade override.
+    """
+    gid, pid = "2026020587", "8481533"
+    start = "2026-12-22T00:00:00+00:00"
+    event = "1028410739"
+    day = "2026-12-21"
+    key = "trevor zegras|points under 1|1|under"
+    fixture = "Columbus Blue Jackets @ Philadelphia Flyers"
+    raw, features = pick.get("raw"), pick.get("features")
+    if not isinstance(raw, dict) or not isinstance(features, dict):
+        return None
+    if (pick.get("_source_table") != "prop_hunter_picks"
+            or pick.get("_source_tables") != ["prop_hunter_picks"]
+            or pick.get("id") != 2442 or pick.get("pick_type") != "single"
+            or pick.get("dedup_key") != key or pick.get("pick_key") != key
+            or pick.get("date") != day or pick.get("sent_date") != day
+            or pick.get("result") != "pending" or pick.get("status") != "pending"
+            or pick.get("legs") or pick.get("leg_details") or pick.get("_reporter_only")
+            or pick.get("sport") != "NHL" or pick.get("league") != "NHL"
+            or pick.get("player") != "Trevor Zegras" or pick.get("player_name") != pick["player"]
+            or any(pick.get(k) != event for k in ("game_id", "source_game_id", "event_id"))
+            or any(pick.get(k) != "points Under 1" for k in ("market", "market_key", "selection", "prop_type"))
+            or pick.get("direction") != "under" or pick.get("side") != "under"
+            or any(type(pick.get(k)) not in (int, float) or pick[k] != 1 for k in ("line", "prop_line"))
+            or pick.get("book") != "kambi_ub" or pick.get("odds") != 1.92
+            or pick.get("odds_decimal") != pick.get("odds")
+            or type(pick.get("stake")) not in (int, float) or pick["stake"] != 1
+            or raw.get("game") != fixture or features.get("away_team") != "Columbus Blue Jackets"
+            or features.get("home_team") != "Philadelphia Flyers"
+            or features.get("odds_observed") is not True):
+        return None
+    for obj in (pick, raw, features):
+        if (obj.get("source") != "kambi" or obj.get("bookmaker") != "kambi_ub"
+                or any(obj[k] != event for k in ("source_event_id", "game_id", "event_id", "source_game_id") if k in obj)
+                or obj.get("commence_time", start) != start
+                or obj.get("game", fixture) != fixture
+                or str(obj.get("official_player_id", pid)) != pid
+                or any(obj.get(k) for k in ("quote_invalidated", "settlement_invalidated", "quality_invalidated"))):
+            return None
+    if any(obj.get("commence_time") != start or obj.get("source_event_id") != event
+           for obj in (raw, features)):
+        return None
+    matches = [r for r in logs if gid in (r.get("game_id"), r.get("source_game_id"))]
+    if len(matches) != 1:
+        return None
+    row = matches[0]
+    native = row.get("raw")
+    if not isinstance(native, dict) or unobserved_log(row):
+        return None
+    from prop_hunter_results_nhl import player_identity
+    if (player_identity(row) != pid or native.get("start_time_utc", start) != start
+            or native.get("fixture_final", True) is not True
+            or any(row.get(k) is not None and row[k] != 1 for k in ("points", "nhl_points"))):
+        return None
+    url = f"https://api-web.nhle.com/v1/gamecenter/{gid}/boxscore"
+    receipt = native.get("nhl_boxscore_blocks")
+    if (row.get("source") != "nhl_official_api" or row.get("league") != "NHL"
+            or row.get("player_name") != pick["player"]
+            or row.get("game_id") != gid or row.get("source_game_id") != gid
+            or row.get("game_date") != day or native.get("gameDate") != day
+            or str(native.get("gameId")) != gid or native.get("source_player_id") != pid
+            or row.get("team") != "PHI" or row.get("opponent") != "CBJ"
+            or native.get("teamAbbrev") != "PHI" or native.get("opponentAbbrev") != "CBJ"
+            or native.get("homeRoadFlag") != "H"
+            or row.get("toi") != "16:22" or native.get("toi") != "16:22"
+            or not isinstance(receipt, dict) or receipt.get("source") != url
+            or receipt.get("game_id") != gid or receipt.get("game_date") != day
+            or receipt.get("player_id") != pid or receipt.get("toi") != "16:22"
+            or receipt.get("team") != "PHI" or receipt.get("opponent") != "CBJ"):
+        return None
+    for obj, counts in ((row, {"hockey_points": 1, "goals": 0, "assists_hockey": 1}),
+                        (native, {"points": 1, "goals": 0, "assists": 1})):
+        if any(type(obj.get(k)) not in (int, float) or obj[k] != v for k, v in counts.items()):
+            return None
+    return dict(row, reviewed_final_boxscore=url, start_time_utc=start)
+
+
 def find_gamelog(
     pick: Dict[str, Any],
     logs: List[Dict[str, Any]],
@@ -831,6 +914,8 @@ def find_gamelog(
                 continue
             dated.append((-1 if verified_start else abs(delta), 0 if delta == 0 else 1, gl))
     if not dated:
+        if league == "NHL" and pick.get("id") == 2442 and not strict_fixture:
+            return _reviewed_nhl_points_log(pick, identity_logs)
         return None  # No name/day-only fallback after missing or conflicting fixture proof.
     dated.sort(key=lambda x: (x[0], x[1]))
     best_rank = dated[0][:2]
@@ -953,6 +1038,15 @@ def mark_source_pick_settled(pick: Dict[str, Any], status: str) -> None:
     dk = pick.get("dedup_key")
     dt = pick.get("sent_date") or pick.get("date")
     if not dk or not dt:
+        return
+    if (status == "push" and pick.get("id") == 2442 and pick.get("league") == "NHL"
+            and pick.get("_source_tables") == ["prop_hunter_picks"]
+            and pick.get("event_id") == "1028410739" and dt == "2026-12-21"
+            and dk == "trevor zegras|points under 1|1|under"):
+        # Only the still-pending reviewed source row, never a date/key sweep.
+        sb.table("prop_hunter_picks").update({"result": status, "status": status}).eq(
+            "id", pick["id"]).eq("dedup_key", dk).eq("date", dt).eq(
+            "event_id", pick["event_id"]).eq("status", "pending").eq("result", "pending").execute()
         return
     if status == "void" and str(pick.get("id")) in {"2437", "2439"}:
         # Exact source table + primary key; the two reviewed inactive singles

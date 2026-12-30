@@ -240,6 +240,53 @@ class FixtureTests(unittest.TestCase):
                     self.assertEqual(nba.espn_pending_logs([PICK]),[])
                 summary.assert_not_called()
 
+    def test_reviewed_nhl_points_uses_exact_native_log_only(self):
+        event, gid = "1028410739", "2026020587"
+        key = "trevor zegras|points under 1|1|under"
+        day = "2026-12-21"
+        start = "2026-12-22T00:00:00+00:00"
+        market = "points Under 1"
+        game = "Columbus Blue Jackets @ Philadelphia Flyers"
+        shared = dict(source="kambi", bookmaker="kambi_ub", source_event_id=event, commence_time=start)
+        pick = dict(id=2442, _source_table="prop_hunter_picks", _source_tables=["prop_hunter_picks"],
+                    pick_type="single", player="Trevor Zegras", player_name="Trevor Zegras",
+                    sport="NHL", league="NHL", sent_date=day, date=day, result="pending", status="pending",
+                    pick_key=key, dedup_key=key, game_id=event, source_game_id=event, event_id=event,
+                    market=market, selection=market, prop_type=market, market_key=market,
+                    line=1, prop_line=1, side="under", direction="under", stake=1, odds=1.92, odds_decimal=1.92,
+                    source="kambi", book="kambi_ub", bookmaker="kambi_ub", raw=dict(shared, game=game),
+                    features=dict(shared, odds_observed=True, away_team="Columbus Blue Jackets",
+                                  home_team="Philadelphia Flyers"))
+        url = f"https://api-web.nhle.com/v1/gamecenter/{gid}/boxscore"
+        receipt = dict(source=url, game_id=gid, player_id="8481533", game_date=day,
+                       toi="16:22", team="PHI", opponent="CBJ")
+        log = dict(source="nhl_official_api", league="NHL", player_name="Trevor Zegras",
+                   game_id=gid, source_game_id=gid, game_date=day, team="PHI", opponent="CBJ",
+                   hockey_points=1, goals=0, assists_hockey=1, toi="16:22",
+                   raw=dict(gameId=int(gid), gameDate=day, source_player_id="8481533",
+                            teamAbbrev="PHI", opponentAbbrev="CBJ", homeRoadFlag="H", toi="16:22",
+                            points=1, assists=1, goals=0, nhl_boxscore_blocks=receipt))
+        with patch.object(settler, "_pick_ready_for_settlement", return_value=True):
+            found = settler.find_gamelog(pick,[log])
+            self.assertEqual(found["reviewed_final_boxscore"], url)
+            actual = settler.stat_value(found, settler.detect_stat(market))
+            self.assertEqual(settler.result_for_value(actual, settler.line_of_pick(pick),
+                                                      settler.side_of_pick(pick)), "push")
+            for changes in (dict(id=2443), dict(pick_type="ladder"), dict(quality_invalidated=True),
+                            dict(_source_tables=["prop_picks"]),dict(line=True),dict(line=0.5),
+                            dict(official_player_id="8470000"),dict(event_id="other"),
+                            dict(raw=dict(pick["raw"], game="Philadelphia Flyers @ Columbus Blue Jackets")),
+                            dict(features=dict(pick["features"], commence_time=None))):
+                self.assertIsNone(settler.find_gamelog(dict(pick,**changes),[log]),changes)
+            for changes in (dict(source="other"),dict(hockey_points=True),dict(hockey_points=2),
+                            dict(raw=dict(log["raw"], goals=1)),dict(raw=dict(log["raw"], fixture_final=False)),
+                            dict(raw=dict(log["raw"], source_player_id="8481500")),
+                            dict(raw=dict(log["raw"], nhl_boxscore_blocks=dict(receipt,player_id="other")))):
+                self.assertIsNone(settler.find_gamelog(pick,[dict(log,**changes)]),changes)
+            self.assertIsNone(settler.find_gamelog(pick,[log,deepcopy(log)]))
+        with patch.object(settler, "_pick_ready_for_settlement", return_value=False):
+            self.assertIsNone(settler.find_gamelog(pick,[log]))
+
     def test_existing_reviewed_lyles_crosswalk_only(self):
         pick={"player":"Trey Lyles","sport":"NBA","game":"Los Angeles Lakers @ Minnesota Timberwolves",
               "market":"points","side":"under","line":9.5,"commence_time":"2026-12-17T02:30:00Z"}
