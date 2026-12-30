@@ -162,7 +162,7 @@ class FeatureRefreshDeferred(RuntimeError):
     """Scoped history could not be read completely; retain existing features."""
 
 
-def _swiss_feature_logs(client, page_size):
+def _dated_feature_logs(client, page_size, *, league, columns, label):
     """Use the existing league/game-date index instead of a sparse global ID scan."""
     from prop_hunter_shared_utils import execute_budgeted_read
     table = "prop_hunter_player_gamelogs"
@@ -173,13 +173,14 @@ def _swiss_feature_logs(client, page_size):
     # Undated rows were previously visible through created_at. Do not silently
     # drop them or manufacture ordering; defer until they can be reconciled.
     undated = execute_budgeted_read(
-        client.table(table).select("id").eq("league","SWISS_NL").is_("game_date","null").limit(1),
+        client.table(table).select("id").eq("league",league).is_("game_date","null").limit(1),
         table, "id", 1)
     if undated:
-        raise FeatureRefreshDeferred("Swiss NL retained history has undated rows")
+        raise FeatureRefreshDeferred(f"{label} retained history has undated rows")
     rows, cursor = [], None
+    euro_seen_ids = set()
     for _ in range(max_pages):
-        query=(client.table(table).select(_SWISS_FEATURE_COLUMNS).eq("league","SWISS_NL")
+        query=(client.table(table).select(columns).eq("league",league)
                .not_.is_("game_date","null").order("game_date",desc=True).order("id",desc=True)
                .limit(page_size))
         if cursor is not None:
@@ -188,7 +189,7 @@ def _swiss_feature_logs(client, page_size):
             # integer ID only. No page offsets or retry with unscoped history.
             query=query.lte("game_date",day).or_(
                 f"game_date.lt.{day},and(game_date.eq.{day},id.lt.{row_id})")
-        batch=execute_budgeted_read(query,table,_SWISS_FEATURE_COLUMNS,page_size)
+        batch=execute_budgeted_read(query,table,columns,page_size)
         if not batch:
             # Existing feature builder received rows ordered by ascending id.
             # Preserve that tie-breaker after the indexed date/id transport.
@@ -200,19 +201,28 @@ def _swiss_feature_logs(client, page_size):
                 valid_day = date.fromisoformat(day).isoformat() == day
             except (TypeError, ValueError):
                 valid_day=False
-            if (row.get("league") != "SWISS_NL" or not valid_day
+            if (row.get("league") != league or not valid_day
                     or type(row_id) is not int or row_id <= 0):
-                raise FeatureRefreshDeferred("Swiss NL history page has invalid fixture cursor")
+                raise FeatureRefreshDeferred(f"{label} history page has invalid fixture cursor")
             next_cursor=(day,row_id)
             if cursor is not None and next_cursor >= cursor:
-                raise FeatureRefreshDeferred("Swiss NL history cursor did not advance")
+                raise FeatureRefreshDeferred(f"{label} history cursor did not advance")
+            if league == "EUROLEAGUE":
+                if row_id in euro_seen_ids:
+                    raise FeatureRefreshDeferred(f"{label} history repeated a row ID")
+                euro_seen_ids.add(row_id)
             cursor=next_cursor
             rows.append(row)
             if len(rows)>max_rows:
-                raise FeatureRefreshDeferred("Swiss NL history exceeds bounded row budget")
+                raise FeatureRefreshDeferred(f"{label} history exceeds bounded row budget")
         # Always request the next keyset page, even after a short page. Server
         # row limits may be lower than the requested page size.
-    raise FeatureRefreshDeferred("Swiss NL history exceeds bounded page budget")
+    raise FeatureRefreshDeferred(f"{label} history exceeds bounded page budget")
+
+
+def _swiss_feature_logs(client, page_size):
+    return _dated_feature_logs(client, page_size, league="SWISS_NL",
+                               columns=_SWISS_FEATURE_COLUMNS, label="Swiss NL")
 
 
 def load_feature_logs(scope="", page_size=1000):
@@ -222,6 +232,11 @@ def load_feature_logs(scope="", page_size=1000):
         raise RuntimeError("Supabase required for feature rebuild")
     if scope == "SWISS_NL":
         return _swiss_feature_logs(client, page_size)
+    if scope == "EUROLEAGUE":
+        # Preserve the previous full projection: raw/optional volume fields
+        # are feature inputs and must not silently disappear.
+        return _dated_feature_logs(client, page_size, league=scope,
+                                   columns="*", label="EuroLeague")
     rows=[]
     last_id=None
     while True:
