@@ -5,6 +5,7 @@ on:
       - 'prop_hunter_form_windows.py'
       - 'prop_hunter_feature_builder.py'
       - 'test_prop_hunter_nhl_feature_dedupe.py'
+      - 'prop_hunter_hockey_feature_test.py'
       - '.github/workflows/prop_hunter_nhl_feature_dedupe_qa.yml'
 permissions:
   contents: read
@@ -19,3 +20,4 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install requests
       - run: python -m unittest -v test_prop_hunter_nhl_feature_dedupe
+      - run: python prop_hunter_hockey_feature_test.py
