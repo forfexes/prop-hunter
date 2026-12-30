@@ -106,9 +106,42 @@ def _audit(source: str, status: str, rows: List[Dict[str, Any]], elapsed: float,
     }
 
 
+def _linefeed_denied(source: str) -> bool:
+    """Existing shared LineFeed transport denial, not a per-book attribution.
+
+    1xBet, 22bet and the configured group adapters reuse the same sticky guard.
+    Do not reinterpret that refusal as ordinary missing data or try another
+    transport/host. No network activity or new permission is granted here.
+    """
+    name = str(source or "").lower()
+    family = any(name == prefix or name.startswith(prefix + "_")
+                 for prefix in ("1xbet", "22bet"))
+    if name in {"megapari_all", "betandyou_all"}:
+        family = True
+    if not family and name.endswith("_all"):
+        # The wrapper schedules custom group books as <book>_all.
+        family = any(book.strip().lower() == name[:-4] and host.strip()
+                     for book, _, host in (part.partition("=")
+                                           for part in os.getenv("PH_XBET_GROUP", "").split(",")))
+    if not family:
+        return False
+    from prop_hunter_1xbet import _SOURCE_DENIED
+    return _SOURCE_DENIED is True
+
+
+def _linefeed_denied_result(source: str, elapsed: float):
+    # The adapter does not expose a request-specific status or attribution.
+    # Report proved transport scope only, never claim a specific host refused.
+    audit = _audit(source, "blocked", [], elapsed, "shared LineFeed denial guard active")
+    audit["payload"]["block_reason"] = "shared_linefeed_denial"
+    return [], audit
+
+
 def _call(source: str, fn: Callable[[], List[Dict[str, Any]]], max_cache_age: float) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     started = time.monotonic()
     error = ""
+    if _linefeed_denied(source):
+        return _linefeed_denied_result(source, 0.0)
     try:
         raw = fn() or []
         rows = [x for x in (_normalise(r, source) for r in raw) if x]
@@ -121,6 +154,10 @@ def _call(source: str, fn: Callable[[], List[Dict[str, Any]]], max_cache_age: fl
         rows = []
         error = f"{type(exc).__name__}: {exc}"
     elapsed = time.monotonic() - started
+    if _linefeed_denied(source):
+        # Match the explicit ProviderAccessError path: withhold the entire
+        # job's result and never read/write its cache after a refusal.
+        return _linefeed_denied_result(source, elapsed)
     if rows:
         _write_cache(source, rows)
         return rows, _audit(source, "active", rows, elapsed, error)
