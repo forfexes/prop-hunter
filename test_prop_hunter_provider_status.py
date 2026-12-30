@@ -1,7 +1,9 @@
 """Offline adapter-to-orchestrator source health regression tests."""
 import unittest
+import os
 from unittest.mock import Mock, patch
 
+import prop_hunter_1xbet as linefeed
 import prop_hunter_opticodds as opticodds
 import prop_hunter_parlayapi as parlayapi
 import prop_hunter_propline as propline
@@ -55,6 +57,71 @@ class ProviderStatusTest(unittest.TestCase):
                     self.assertEqual(h["status"], "cached" if cached else "empty")
                     self.assertEqual(bool(rows), cached)
                     self.assertNotIn("http_status", h["payload"])
+
+    def test_linefeed_denial_blocks_cache_and_other_shared_adapters(self):
+        for code in (401, 402, 403, 406, 429):
+            with self.subTest(status=code), \
+                 patch.object(linefeed, "_SOURCE_DENIED", False), \
+                 patch.object(linefeed, "ENABLED", True), \
+                 patch.object(linefeed, "HOSTS", ["https://fixture.invalid"]), \
+                 patch.object(linefeed.requests, "get", return_value=response(code)) as get, \
+                 patch.object(orchestrator, "_read_cache", return_value=[{"odds_decimal": 2}]) as read, \
+                 patch.object(orchestrator, "_write_cache") as write:
+                rows, health = orchestrator._call("1xbet_nba", lambda: linefeed.fetch_1xbet_props("NBA"), 8)
+                self.assertEqual(rows, [])
+                self.assertEqual(health["status"], "blocked")
+                self.assertEqual(health["payload"]["block_reason"], "shared_linefeed_denial")
+                self.assertNotIn("http_status", health["payload"])
+                self.assertFalse(health["payload"]["cached"])
+                for source in ("22bet_nfl", "22bet_all_nfl", "megapari_all", "betandyou_all"):
+                    never = Mock(return_value=[])
+                    rows, health = orchestrator._call(source, never, 8)
+                    self.assertEqual((rows, health["status"]), ([], "blocked"))
+                    never.assert_not_called()
+                with patch.dict(os.environ, {"PH_XBET_GROUP": "fixturebook=https://fixture.invalid"}):
+                    never = Mock(return_value=[])
+                    rows, health = orchestrator._call("fixturebook_all", never, 8)
+                    self.assertEqual((rows, health["status"]), ([], "blocked"))
+                    never.assert_not_called()
+                get.assert_called_once()
+                read.assert_not_called()
+                write.assert_not_called()
+
+    def test_linefeed_existing_denial_does_not_block_unrelated_source(self):
+        current = {"player_name": "Test Player", "market": "points",
+                   "line": 2.5, "odds_decimal": 2}
+        with patch.object(linefeed, "_SOURCE_DENIED", True), \
+             patch.object(orchestrator, "_read_cache", return_value=[current]) as read, \
+             patch.object(orchestrator, "_write_cache") as write:
+            rows, health = orchestrator._call("draftkings_direct_nba", lambda: [], 8)
+            self.assertEqual((rows, health["status"]), ([current], "cached"))
+            read.assert_called_once()
+            write.assert_not_called()
+
+    def test_linefeed_successful_empty_keeps_cache_policy(self):
+        row = {"odds_decimal": 2}
+        with patch.object(linefeed, "_SOURCE_DENIED", False), \
+             patch.object(orchestrator, "_read_cache", return_value=[row]) as read, \
+             patch.object(orchestrator, "_write_cache") as write:
+            rows, health = orchestrator._call("22bet_nba", lambda: [], 8)
+            self.assertEqual((rows, health["status"]), ([row], "cached"))
+            read.assert_called_once()
+            write.assert_not_called()
+
+    def test_linefeed_partial_result_after_denial_is_withheld(self):
+        row = {"player_name": "Test Player", "market": "points",
+               "line": 2.5, "odds_decimal": 1.9}
+        def partial():
+            linefeed._SOURCE_DENIED = True
+            return [row]
+        with patch.object(linefeed, "_SOURCE_DENIED", False), \
+             patch.object(orchestrator, "_normalise", side_effect=lambda r, source: r), \
+             patch.object(orchestrator, "_read_cache") as read, \
+             patch.object(orchestrator, "_write_cache") as write:
+            rows, health = orchestrator._call("1xbet_nba", partial, 8)
+            self.assertEqual((rows, health["status"]), ([], "blocked"))
+            read.assert_not_called()
+            write.assert_not_called()
 
     def test_unrelated_active_source_and_legacy_cache_unchanged(self):
         row = {"player_name": "Test Player", "market": "points", "line": 2.5, "odds_decimal": 2}
