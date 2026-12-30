@@ -44,6 +44,7 @@ on:
       - test_prop_hunter_nfl_td_l15_and_results.py
       - test_prop_hunter_nfl_td_archive_proof.py
       - test_prop_hunter_nfl_tackles.py
+      - test_prop_hunter_nfl_interception_safety.py
       - prop_hunter_nfl_proof_repair.py
       - prop_hunter_nfl_proof_plan_preview.py
       - test_prop_hunter_nfl_proof_plan_preview.py
@@ -78,6 +79,8 @@ jobs:
         run: python -m pytest -q test_prop_hunter_nfl_td_unknown_open.py test_prop_hunter_nfl_td_pipeline.py test_prop_hunter_nfl_td_l15_and_results.py test_prop_hunter_nfl_td_archive_proof.py
       - name: NFL measured tackle-total mapping (offline producers)
         run: python -m unittest -v test_prop_hunter_nfl_tackles.py && python prop_hunter_nfl_espn_test.py
+      - name: NFL passing-interception safety (offline)
+        run: python -m unittest -v test_prop_hunter_nfl_interception_safety.py
       - name: NFL native fixture proof, kickoff and repair planner (offline)
         run: python -m pytest -q test_prop_hunter_nfl_fixture_proof.py test_prop_hunter_nfl_schedule_kickoff.py test_prop_hunter_nfl_proof_plan_preview.py
       - name: Verify 17 canvas renders and PNG encodings in Chrome

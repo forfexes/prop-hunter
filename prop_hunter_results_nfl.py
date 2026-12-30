@@ -294,7 +294,7 @@ def nflreadpy_weekly(seasons=None, players=None, *, adverse_veto=None) -> List[D
             "rushing_attempts": to_float(r.get("carries")),
             "passing_yards": to_float(r.get("passing_yards")),
             "passing_touchdowns": pass_td,
-            "interceptions": to_float(r.get("passing_interceptions")) if r.get("passing_interceptions") is not None else to_float(r.get("interceptions")),
+            "interceptions": passing_interceptions(r),
             **td,
             "targets": to_float(r.get("targets")),
             **kicking_stats(r),
@@ -320,6 +320,18 @@ def nflreadpy_weekly(seasons=None, players=None, *, adverse_veto=None) -> List[D
     eligible = [row for key,row in unique.items() if key not in conflicts]
     return sorted(eligible, key=lambda row: (row["game_date"], row["game_id"], row["normalized_name"]),
                   reverse=True)[:cap]
+
+def passing_interceptions(row):
+    """Passing-only observed count; unknown passing opportunity stays unknown."""
+    value = td_count(row.get("passing_interceptions"))
+    attempts = [td_count(row[k]) for k in ("attempts", "passing_attempts")
+                if k in row and row[k] is not None]
+    if (value is None or not attempts or None in attempts
+            or any(n != attempts[0] for n in attempts)
+            or attempts[0] <= 0 or value > attempts[0]):
+        return None
+    return value
+
 
 def defensive_tackles(row):
     """Only a documented total; an explicit component cannot exceed that total."""

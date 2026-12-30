@@ -324,10 +324,21 @@ def _wnba_result_participation_proven(row: dict) -> bool:
     return wnba_measured_participation(gl)
 
 
+def _unsupported_interception_pick(pick):
+    from prop_hunter_settler import unsupported_interception_market
+    if not isinstance(pick, dict):
+        return False
+    raw = pick.get("raw") if isinstance(pick.get("raw"), dict) else {}
+    fields = ("market", "market_key", "source_market", "original_market", "prop_type", "selection", "stat_key")
+    return any(unsupported_interception_market(obj.get(key)) for obj in (pick, raw) for key in fields)
+
+
 def _index_results(rows: Iterable[dict], *, preserve_explicit_dnp=False):
     by_dedup: Dict[Tuple[str, str, str], dict] = {}
     by_signature: Dict[Tuple[Tuple[str, str, Optional[float], str], str, str], dict] = {}
     for row in rows:
+        if _unsupported_interception_pick(row) or _unsupported_interception_pick(_result_pick(row)):
+            continue
         if (unobserved_log(row.get("result_raw") or {})
                 and not (preserve_explicit_dnp and _result_status(row) == "void" and _explicit_dnp(row))):
             row = dict(row, result="withdrawn", actual_value=None, profit=None)
@@ -400,6 +411,8 @@ def _fixture_compatible(pick: dict, result_row: dict) -> bool:
 
 
 def _match_result(pick: dict, by_dedup: dict, by_signature: dict) -> Optional[dict]:
+    if _unsupported_interception_pick(pick):
+        return None
     from prop_hunter_mlb_pa import batter_k_scope
     if batter_k_scope(pick) == "blocked":
         return None
@@ -438,7 +451,7 @@ def _match_actual_stat(pick: dict, by_signature: dict) -> Optional[dict]:
     grade every independently observed ladder threshold.
     """
     from prop_hunter_mlb_pa import batter_k_scope
-    if batter_k_scope(pick) == "blocked":
+    if _unsupported_interception_pick(pick) or batter_k_scope(pick) == "blocked":
         return None
     d, _event = _result_context(pick)
     sig = _signature(pick)
@@ -1175,6 +1188,7 @@ def _settle_proven_losing_accumulator(combo, legs, by_dedup, by_signature, conte
             and not combo.get("settlement_invalidated") and old_decisive.get("result_id")
             and old_decisive.get("official_game_id") and not corrected_decisive):
         matching = [leg for leg in prepared if _decisive_matches(leg, old_decisive)
+                    and not _unsupported_interception_pick(leg)
                     and leg.get("result") in {"loss", "lost"}
                     and leg.get("actual_value") == old_decisive.get("actual_value")
                     and _settlement_ready_time(leg)]
