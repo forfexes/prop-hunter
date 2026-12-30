@@ -1,0 +1,31 @@
+name: Prop Hunter History Archive Parity QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'prop_hunter_history_parity.py'
+      - 'test_prop_hunter_history_parity.py'
+      - 'prop_hunter_history_sqlite.py'
+      - 'prop_hunter_snapshot_manifest.py'
+      - '.github/workflows/prop_hunter_history_parity_qa.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            prop_hunter_history_parity.py
+            test_prop_hunter_history_parity.py
+            prop_hunter_history_sqlite.py
+            prop_hunter_snapshot_manifest.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify synthetic independent archive parity
+        run: python -B -m unittest -v test_prop_hunter_history_parity
