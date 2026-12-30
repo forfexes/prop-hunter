@@ -40,6 +40,30 @@ def evidence_context(pick, index):
             'loaded_player_rows': len(candidates),
             'loaded_game_dates': dates}
 
+def combo_evidence(pick):
+    """Expose only each original leg's own fields; do not grade or inherit a parent fixture."""
+    raw = pick.get('raw') if isinstance(pick.get('raw'), dict) else {}
+    legs = pick.get('leg_details') or raw.get('leg_details') or raw.get('ladder_legs') or []
+    if not isinstance(legs, list):
+        return {'leg_count': 0, 'quoted_legs': [], 'invalid_leg_container': True}
+    quoted = []
+    for pos, leg in enumerate(legs, 1):
+        if not isinstance(leg, dict):
+            quoted.append({'position': pos, 'malformed_leg': True})
+            continue
+        own_raw = leg.get('raw') if isinstance(leg.get('raw'), dict) else {}
+        quoted.append({
+            'position': pos,
+            'player': leg.get('player_name') or leg.get('player'),
+            'market': leg.get('market') or leg.get('prop_type'),
+            'league': leg.get('league') or leg.get('sport'),
+            'quoted_game_id': leg.get('game_id') or leg.get('source_game_id') or leg.get('event_id'),
+            'quoted_kickoff': leg.get('commence_time') or own_raw.get('commence_time'),
+            'quoted_game': leg.get('game') or own_raw.get('game'),
+        })
+    return {'leg_count': len(legs), 'quoted_legs': quoted}
+
+
 def verified_nonparticipation(pick, index, reviews):
     """Use explicit, independently reviewed evidence; absence from logs proves nothing."""
     if not isinstance(reviews, dict):
@@ -128,7 +152,8 @@ def main():
                         'player': p.get('player') or p.get('player_name'),
                         'market': p.get('market'), 'reason': reason,
                         'evidence': (verified_nonparticipation(p, index, reviews) if reason == 'confirmed_did_not_play'
-                                     else evidence_context(p, index) if reason == 'no_unique_official_game' else None)})
+                                     else evidence_context(p, index) if reason == 'no_unique_official_game'
+                                     else combo_evidence(p) if reason == 'awaiting_combo_legs' else None)})
     # ─── AUTO-VOID: terminale Altlasten aufräumen ───────────────────────────
     # Picks mit einem endgültigen (nicht-wartenden) Grund, deren Spiel lange vorbei
     # ist, werden nie gradebar (DNP/verletzt, Fantasy/Season-Futures, Team-Märkte,
