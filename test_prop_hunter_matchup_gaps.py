@@ -93,6 +93,33 @@ class MatchupGapTests(unittest.TestCase):
         rating.assert_not_called()
         combined.assert_not_called()
 
+    def test_all_snapshot_props_without_team_skip_every_defense_fetch(self):
+        props = [pick(sport="NBA") for _ in range(42)]
+        props += [pick(sport="NHL") for _ in range(48)]
+        before = deepcopy(props)
+        result, log, warm, rating, combo = run(props)
+        self.assertEqual(result, before)
+        self.assertEqual(gap_report(log), {"total": 90, "rated": 0,
+                                           "rejected": {"missing_player_team": 90}})
+        warm.assert_not_called()
+        rating.assert_not_called()
+        combo.assert_not_called()
+
+    def test_warm_only_rateable_league_without_nba_diagnostic_fetch(self):
+        # NBA was present but cannot rate a player without a verified team.
+        # The WNBA prop has an exact opponent and a combo market.
+        valid = pick("Atlanta Hawks", market="points+rebounds", sport="WNBA")
+        combo = Mock(return_value=dict(favourability=0.75, label="Measured", components=2))
+        props = [pick(sport="NBA"), pick("Atlanta Hawks", market="unmapped"),
+                 valid, pick("Atlanta Hawks", market="points+rebounds", sport="WNBA")]
+        result, log, warm, rating, combo = run(props, combined=combo)
+        self.assertEqual(gap_report(log), {"total": 4, "rated": 2,
+            "rejected": {"missing_player_team": 1, "unknown_stat": 1}})
+        warm.assert_called_once_with("WNBA")
+        rating.assert_not_called()
+        self.assertEqual(combo.call_count, 2)
+        self.assertEqual(result[2].features["fair_prob"], 0.615)
+
     def test_combo_path_counts_rating_and_preserves_adjustment_behavior(self):
         p = pick("Atlanta Hawks", market="points+rebounds")
         p.features["matchup_adj"] = 0.02
