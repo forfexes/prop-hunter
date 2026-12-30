@@ -6172,6 +6172,13 @@ def run(dry_run=False,sport_filter=None):
             picks = filter_picks(rescue2)  # auch hier gegen heute Gepostete deduppen
             log.info("relaxed rescue: %d picks", len(picks))
         if not picks:
+            # Optional structural diagnosis only. Never re-enter candidate delivery.
+            if os.getenv("PH_INDEPENDENT_BUILDER_DIAG", "0") == "1":
+                try:
+                    from prop_hunter_early_empty_diagnostics import diagnose
+                    log.info("EARLY_EMPTY_STRUCTURAL_DIAG %s", diagnose(props))
+                except Exception:
+                    log.warning("EARLY_EMPTY_STRUCTURAL_DIAG failed")
             # A real model response followed by successful quality/rescue evaluation
             # may legitimately yield no eligible bets. Never send or persist an empty card.
             # A missing/invalid model response is still a diagnostic failure.

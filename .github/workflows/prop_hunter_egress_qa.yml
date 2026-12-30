@@ -33,6 +33,8 @@ on:
       - 'prop_hunter_daily_control.py'
       - 'test_prop_hunter_results_egress.py'
       - 'prophunter_core_1391.py'
+      - 'prop_hunter_early_empty_diagnostics.py'
+      - 'test_prop_hunter_early_empty_diagnostics.py'
       - 'test_prop_hunter_matchup_gaps.py'
       - 'test_prop_hunter_live_gamelog_quota.py'
       - 'prop_hunter_settler.py'
@@ -119,6 +121,8 @@ jobs:
           python prop_hunter_snapshot_retention_test.py
           python -m py_compile prophunter_core_1391.py test_prop_hunter_live_gamelog_quota.py
           python test_prop_hunter_live_gamelog_quota.py
+          python -m py_compile prop_hunter_early_empty_diagnostics.py test_prop_hunter_early_empty_diagnostics.py
+          python -m unittest -v test_prop_hunter_early_empty_diagnostics
           python -m unittest -v test_prop_hunter_matchup_gaps
           python -m py_compile prop_hunter_settler.py prop_hunter_settler_basketball_threshold_test.py
           python prop_hunter_settler_basketball_threshold_test.py
