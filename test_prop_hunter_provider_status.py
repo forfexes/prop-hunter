@@ -135,6 +135,15 @@ class ProviderStatusTest(unittest.TestCase):
             empty, h = orchestrator._call("unrelated", lambda: [], 3600)
             self.assertEqual((empty, h["status"]), ([row], "cached"))
 
+def load_tests(loader, tests, pattern):
+    # Existing provider-status Offline QA is the integration gate; don't
+    # create a separate workflow or change the concurrent egress draft.
+    import test_prop_hunter_propline_upstream
+    import test_prop_hunter_propline_defensive
+    tests.addTests(loader.loadTestsFromModule(test_prop_hunter_propline_upstream))
+    tests.addTests(loader.loadTestsFromModule(test_prop_hunter_propline_defensive))
+    return tests
+
 
 if __name__ == "__main__":
     unittest.main()
