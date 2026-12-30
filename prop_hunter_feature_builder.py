@@ -334,10 +334,19 @@ def main():
         rows.append({"feature_id":hash_key(sport,league,nk),"sport":sport,"league":league,"player_name":historical_name,"normalized_name":nk,"games_total":len(current_observed),"features":feat,"updated_at":now_iso()})
     if nhl_duplicate_counts:
         log("NHL feature native duplicate audit " + " ".join(f"{k}={v}" for k,v in sorted(nhl_duplicate_counts.items())))
-    safe_json_write(OUT,rows)
+    if scope == "EUROLEAGUE":
+        if not rows:
+            raise FeatureRefreshDeferred("EuroLeague feature refresh generated no rows")
+    else:
+        safe_json_write(OUT,rows)
     for start in range(0,len(rows),FEATURE_WRITE_BATCH):
         batch=rows[start:start+FEATURE_WRITE_BATCH]
-        upsert_rows("prop_hunter_player_features",batch,"feature_id")
+        if scope == "EUROLEAGUE":
+            upsert_rows("prop_hunter_player_features",batch,"feature_id",strict=True)
+        else:
+            upsert_rows("prop_hunter_player_features",batch,"feature_id")
         log(f"feature builder saved batch={start//FEATURE_WRITE_BATCH+1} rows={len(batch)} progress={min(start+len(batch),len(rows))}/{len(rows)}")
+    if scope == "EUROLEAGUE":
+        safe_json_write(OUT,rows)
     log(f"feature builder done players={len(rows)}")
 if __name__=="__main__": main()

@@ -85,6 +85,7 @@ on:
       - 'prop_hunter_backfill_euroleague_test.py'
       - 'prop_hunter_feature_builder.py'
       - 'test_prop_hunter_euroleague_feature_read.py'
+      - 'test_prop_hunter_euroleague_feature_write.py'
       - 'prop_hunter_backfill_ahl.py'
       - 'prop_hunter_backfill_ahl_test.py'
       - 'asset_coverage_audit.py'
@@ -163,6 +164,8 @@ jobs:
           python prop_hunter_backfill_euroleague_test.py
           python -m py_compile prop_hunter_feature_builder.py test_prop_hunter_euroleague_feature_read.py
           python -m unittest -v test_prop_hunter_euroleague_feature_read
+          python -m py_compile test_prop_hunter_euroleague_feature_write.py
+          python -m unittest -v test_prop_hunter_euroleague_feature_write
       - name: AHL native profile observations offline
         run: |
           python -m py_compile prop_hunter_backfill_ahl.py prop_hunter_backfill_ahl_test.py
