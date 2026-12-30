@@ -245,9 +245,17 @@ def collect(sport_filter=None,mode='fast'):
     row_target=max(1,int(os.getenv('PH_DIRECT_ROWS_PER_SPORT_TARGET','50')));book_target=max(1,int(os.getenv('PH_DIRECT_BOOK_TARGET','5')));pair_target=max(1,int(os.getenv('PH_DIRECT_PAIR_TARGET','15')));source_budget=max(30,int(os.getenv('PH_SOURCE_BUDGET_SEC','165')));started=time.monotonic()
     _pub_books={x.strip().lower() for x in os.getenv('PH_PUBLISH_BOOKS','').split(',') if x.strip()}
     fallback_prefixes=(() if _pub_books else ('1xbet_',))+('sportsgameodds_','opticodds_','oddspapi_','parlayapi_','propline_','oddsapi_io_')
-    for source,fn in _prioritize_publish_jobs(_direct_jobs(sports), _pub_books):
+    planned_jobs = _prioritize_publish_jobs(_direct_jobs(sports), _pub_books)
+    for index, (source, fn) in enumerate(planned_jobs):
         if time.monotonic()-started>source_budget:
-            audits.append(_audit('source_budget','budget_exhausted',[],time.monotonic()-started,f'budget={source_budget}s'));print(f'source budget exhausted after {source_budget}s',flush=True);break
+            # Planned adapters beyond the deadline have no observed result.
+            # Keep one existing audit row; never label unattempted jobs empty or blocked.
+            deferred = [name for name, _ in planned_jobs[index:]]
+            audit = _audit('source_budget','budget_exhausted',[],time.monotonic()-started,f'budget={source_budget}s')
+            audit['payload']['deferred_sources'] = deferred
+            audits.append(audit)
+            print(f'source budget exhausted after {source_budget}s; not attempted: {len(deferred)} {json.dumps(deferred)}',flush=True)
+            break
         source_sport=source.rsplit('_',1)[-1].upper() if '_' in source else ''
         if source.startswith(fallback_prefixes) and source_sport in sports:
             nrows,nbooks,npairs=_coverage(all_rows,source_sport)
