@@ -603855,8 +603855,8 @@
           "bookmaker": "kambi_ub",
           "source": "kambi"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "push",
+        "profit": 0.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-21T15:04:45.475437+00:00",
@@ -603895,7 +603895,10 @@
           },
           "gamelog_n": 15,
           "venue": "Xfinity Mobile Arena|Philadelphia"
-        }
+        },
+        "actual_value": 1,
+        "settled_at": "2026-12-30T01:03:31.31749+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-21",
@@ -609432,7 +609435,8 @@
         "card_design_version": 5,
         "image_settlement_version": 1,
         "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 21.12.2026\n\n🏒 Trevor Zegras\n🏟 Columbus Blue Jackets @ Philadelphia Flyers\n\n• points Under 1 @1.92 → 1.0u\n📈 Prob 73% · Edge +20.4% · Confidence 91/100\n💡 src:kambi_ub | Form L5 2/5 · L15 avg 0.3, 73% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-21T16:32:37.609019+00:00"
+        "settlement_updated_at": "2026-12-21T16:32:37.609019+00:00",
+        "tg_gone": true
       },
       {
         "created_at": "2026-12-21T15:04:48.944019+00:00",
@@ -619591,8 +619595,8 @@
           "bookmaker": "betrivers",
           "source": "betrivers_direct"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-27T14:55:42.191872+00:00",
@@ -619631,7 +619635,10 @@
           },
           "gamelog_n": 15,
           "venue": "MetLife Stadium|East Rutherford"
-        }
+        },
+        "actual_value": 15,
+        "settled_at": "2026-12-30T01:03:31.313435+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-27",
@@ -624169,9 +624176,9 @@
             "venue": "MetLife Stadium|East Rutherford"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 15,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2026-12-27 18:00:00+00:00",
           "game_date": null,
@@ -624191,11 +624198,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3441",
-          "upload_sha256": "c778cbfc1b06e9112e3a95927c2e8cf6dc9691c9c8987e86e77fc3c76e865cce"
+          "upload_sha256": "5124215915849c955ea213f87c508c59de126f72353481d359a6c646721a1c75"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Mason Taylor\n🏟 NE Patriots @ NY Jets\n\n• receiving_yards Over 19.5 @1.76 → 1.0u\n📈 Prob 80% · Edge +23.1% · Confidence 95/100\n💡 src:betrivers | Form L5 4/5 · L15(+10 Vorsaison) avg 32.9, 80% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-27T21:57:23.776812+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 27.12.2026\n\n🏈 Mason Taylor\n🏟 NE Patriots @ NY Jets\n\n   ❌ • receiving_yards Over 19.5 @1.76 → 1.0u · Ergebnis 15 · -1.00u\n📈 Prob 80% · Edge +23.1% · Confidence 95/100\n💡 src:betrivers | Form L5 4/5 · L15(+10 Vorsaison) avg 32.9, 80% über Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-30T01:03:51.929251+00:00"
       },
       {
         "created_at": "2026-12-27T14:55:50.204226+00:00",
