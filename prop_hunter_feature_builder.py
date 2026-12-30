@@ -162,24 +162,29 @@ class FeatureRefreshDeferred(RuntimeError):
     """Scoped history could not be read completely; retain existing features."""
 
 
-def _swiss_feature_logs(client, page_size):
-    """Use the existing league/game-date index instead of a sparse global ID scan."""
+def _indexed_feature_logs(client, page_size, scope):
+    """Read a bounded league history by ordered date/id rather than a sparse global ID scan."""
+    if scope not in {"SWISS_NL", "EUROLEAGUE"}:
+        raise ValueError("unsupported indexed feature scope")
     from prop_hunter_shared_utils import execute_budgeted_read
     table = "prop_hunter_player_gamelogs"
     page_size = max(1, min(250, int(page_size)))
     # With 12,005 retained rows in the observed cohort this leaves headroom,
     # yet a growing table cannot turn one scheduled refresh into a full export.
-    max_rows, max_pages = 20000, 81
+    # EuroLeague retains up to 40 games/player. Preserve full-row feature
+    # input (including optional volume fields) while bounding each request.
+    max_rows, max_pages = (20000, 81) if scope == "SWISS_NL" else (40000, 161)
+    columns = _SWISS_FEATURE_COLUMNS if scope == "SWISS_NL" else "*"
     # Undated rows were previously visible through created_at. Do not silently
     # drop them or manufacture ordering; defer until they can be reconciled.
     undated = execute_budgeted_read(
-        client.table(table).select("id").eq("league","SWISS_NL").is_("game_date","null").limit(1),
+        client.table(table).select("id").eq("league",scope).is_("game_date","null").limit(1),
         table, "id", 1)
     if undated:
-        raise FeatureRefreshDeferred("Swiss NL retained history has undated rows")
-    rows, cursor = [], None
+        raise FeatureRefreshDeferred(f"{scope} retained history has undated rows")
+    rows, cursor, seen_ids = [], None, set()
     for _ in range(max_pages):
-        query=(client.table(table).select(_SWISS_FEATURE_COLUMNS).eq("league","SWISS_NL")
+        query=(client.table(table).select(columns).eq("league",scope)
                .not_.is_("game_date","null").order("game_date",desc=True).order("id",desc=True)
                .limit(page_size))
         if cursor is not None:
@@ -188,7 +193,7 @@ def _swiss_feature_logs(client, page_size):
             # integer ID only. No page offsets or retry with unscoped history.
             query=query.lte("game_date",day).or_(
                 f"game_date.lt.{day},and(game_date.eq.{day},id.lt.{row_id})")
-        batch=execute_budgeted_read(query,table,_SWISS_FEATURE_COLUMNS,page_size)
+        batch=execute_budgeted_read(query,table,columns,page_size)
         if not batch:
             # Existing feature builder received rows ordered by ascending id.
             # Preserve that tie-breaker after the indexed date/id transport.
@@ -200,19 +205,20 @@ def _swiss_feature_logs(client, page_size):
                 valid_day = date.fromisoformat(day).isoformat() == day
             except (TypeError, ValueError):
                 valid_day=False
-            if (row.get("league") != "SWISS_NL" or not valid_day
+            if (row.get("league") != scope or not valid_day
                     or type(row_id) is not int or row_id <= 0):
-                raise FeatureRefreshDeferred("Swiss NL history page has invalid fixture cursor")
+                raise FeatureRefreshDeferred(f"{scope} history page has invalid fixture cursor")
             next_cursor=(day,row_id)
-            if cursor is not None and next_cursor >= cursor:
-                raise FeatureRefreshDeferred("Swiss NL history cursor did not advance")
+            if (cursor is not None and next_cursor >= cursor) or row_id in seen_ids:
+                raise FeatureRefreshDeferred(f"{scope} history cursor did not advance or repeated an ID")
+            seen_ids.add(row_id)
             cursor=next_cursor
             rows.append(row)
             if len(rows)>max_rows:
-                raise FeatureRefreshDeferred("Swiss NL history exceeds bounded row budget")
+                raise FeatureRefreshDeferred(f"{scope} history exceeds bounded row budget")
         # Always request the next keyset page, even after a short page. Server
         # row limits may be lower than the requested page size.
-    raise FeatureRefreshDeferred("Swiss NL history exceeds bounded page budget")
+    raise FeatureRefreshDeferred(f"{scope} history exceeds bounded page budget")
 
 
 def load_feature_logs(scope="", page_size=1000):
@@ -220,8 +226,8 @@ def load_feature_logs(scope="", page_size=1000):
     client=supabase_client()
     if client is None:
         raise RuntimeError("Supabase required for feature rebuild")
-    if scope == "SWISS_NL":
-        return _swiss_feature_logs(client, page_size)
+    if scope in {"SWISS_NL", "EUROLEAGUE"}:
+        return _indexed_feature_logs(client, page_size, scope)
     rows=[]
     last_id=None
     while True:
