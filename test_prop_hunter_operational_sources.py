@@ -80,6 +80,9 @@ class OperationalSources(unittest.TestCase):
             self.assertEqual(orchestrator.collect("NBA"), [])
         self.assertEqual(calls, ["1xbet_nfl", "22bet_nba"])
         self.assertEqual(write.call_args_list[1].args[1][-1]["status"], "budget_exhausted")
+        budget = write.call_args_list[1].args[1][-1]["payload"]
+        self.assertEqual(budget["deferred_sources"], ["1xbet_nba", "1xbet_nhl", "draftkings_nba"])
+        self.assertEqual(len(write.call_args_list[1].args[1]), 3)
 
     def test_budget_runs_allowed_book_before_context(self):
         clock = [0]
@@ -102,6 +105,8 @@ class OperationalSources(unittest.TestCase):
         self.assertEqual(calls, ["22bet_nba"])
         audits = write.call_args_list[1].args[1]
         self.assertEqual(audits[-1]["status"], "budget_exhausted")
+        self.assertEqual(audits[-1]["payload"]["deferred_sources"], ["draftkings_nba"])
+        self.assertEqual(len(audits), 2)
 
     def test_snapshot_projection_preserves_label_without_mutation(self):
         row = self.sample(market_label="Player shots", observed_at="fixture")
