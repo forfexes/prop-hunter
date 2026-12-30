@@ -100,8 +100,8 @@ print("TELEGRAM PER-CARD ID / LADDER MAPPING / ATOMIC HISTORY REGRESSIONS PASSED
 # Exercise that production implementation too, not just the legacy baseline.
 production_ast=ast.parse(Path("prophunter_core_1392.py").read_text(encoding="utf-8"))
 prod_persist=[x for x in production_ast.body
-              if isinstance(x,ast.FunctionDef) and x.name=="persist"]
-assert len(prod_persist)==1
+              if isinstance(x,ast.FunctionDef) and x.name in {"persist","_confirmed_formula_display_quote"}]
+assert {x.name for x in prod_persist}=={"persist","_confirmed_formula_display_quote"}
 legacy_defs=[x for x in source.body if isinstance(x,ast.FunctionDef)
              and x.name in {"load_history","save_history",
                             "persist_confirmed_telegram_cards"}]
