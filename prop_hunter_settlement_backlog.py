@@ -1,7 +1,9 @@
 """Offline original Telegram card audit. No networking. Output manifest is sensitive/local only.
 
 Supply trusted read-only prop_hunter_picks export (date/sent_date, dedup_key, result)
-and the exact immutable picks_history.json used for the page. Resume with next_offset
+and the exact immutable picks_history.json used for the page. Include status and
+invalidation fields where available. A match only identifies records for independent
+official evidence and receipt review. It never authorizes an edit. Resume with next_offset
 only on the same snapshot (check --history-sha256). No output file is overwritten.
 """
 import argparse
@@ -20,6 +22,15 @@ TERMINAL = {"win":"win","won":"win","loss":"loss","lost":"loss",
 
 def verdict(obj):
     return TERMINAL.get(str(obj.get("result") or "").strip().lower())
+
+
+def consistent_result(record):
+    result = verdict(record)
+    if not result or any(record.get(flag) for flag in
+                         ("quality_invalidated", "quote_invalidated", "settlement_invalidated")):
+        return False
+    status = str(record.get("status") or "").strip().lower()
+    return not status or TERMINAL.get(status) == result
 
 
 def norm(value):
@@ -57,7 +68,8 @@ def compound_proven(ticket, ladder):
     first=[leg_key(x,ticket,ladder) for x in original]
     second=[leg_key(x,ticket,ladder) for x in settled]
     return (None not in first+second and len(set(first))==len(first)
-            and Counter(first)==Counter(second) and all(verdict(x) for x in settled))
+            and Counter(first)==Counter(second) and all(
+                consistent_result(x) and verdict(x) not in {"void","dnp"} for x in settled))
 
 
 def kickoff(card,ticket):
@@ -97,9 +109,7 @@ def plan(history, db, now, offset=0, limit=100):
         if not target or frequency[target]!=1 or card.get("tg_gone"):
             status["unsafe_original"]+=1
             continue
-        if card.get("settlement_updated_at") and card.get("settlement_text"):
-            status["prior_edit_needs_receipt_review"]+=1
-            continue
+        prior_edit = bool(card.get("settlement_updated_at") and card.get("settlement_text"))
         pk, ck=card.get("pick_keys") or [],card.get("combo_ids") or []
         if len(pk)+len(ck)!=1:
             status["ambiguous_ticket"]+=1
@@ -113,16 +123,25 @@ def plan(history, db, now, offset=0, limit=100):
             status["ambiguous_ticket"]+=1
             continue
         t=found[0]
+        if prior_edit:
+            # A design refresh can carry the same markers as a result edit.
+            # Neither group may be scheduled for another edit by this audit.
+            pending = norm(t.get("result")) in {"pending","open","unsettled"}
+            status["pending_after_prior_edit" if pending else "prior_edit_needs_receipt_review"]+=1
+            continue
         start=kickoff(card,t)
         if not start or start>=now:
             status["missing_or_future_kickoff"]+=1
             continue
         source_key=t.get("dedup_key")
         matches=evidence[day,str(source_key or "")]
-        if (not source_key or len(matches)!=1 or not verdict(t)
-                or verdict(t)!=verdict(matches[0])
-                or t.get("quality_invalidated") or t.get("quote_invalidated")):
+        if (not source_key or len(matches)!=1 or not consistent_result(t)
+                or not consistent_result(matches[0]) or verdict(t)!=verdict(matches[0])):
             status["unresolved_or_conflicting_result"]+=1
+            continue
+        # A matching label alone cannot prove a void or a nonparticipation.
+        if verdict(t) in {"void","dnp"}:
+            status["nonparticipation_or_void_review"]+=1
             continue
         ladder=norm(t.get("type"))=="ladder" or norm(card.get("card_kind")) in {"ladder","ladders"}
         if ((is_combo or ladder) and not compound_proven(t,ladder)):
