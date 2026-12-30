@@ -415,5 +415,81 @@ class NativeLiveProducerTest(unittest.TestCase):
         self.assertEqual(write.call_args.args[1][0]["minutes"],428/60)
 
 
+
+class NativeHomeAwayTest(unittest.TestCase):
+    def fixture(self, **overrides):
+        return dict(gameId=2026020547, gameDate="2026-12-16", teamAbbrev="PHI",
+                    opponentAbbrev="NYR", toi="16:21", blockedShots=0,
+                    powerPlayPoints=0, goals=0, assists=0, points=0) | overrides
+
+    def log(self, game):
+        from datetime import date
+        return collector._native_log_row("Test Skater", "8476461", game, date(2026,12,25))
+
+    def test_native_explicit_home_and_road_only(self):
+        for flag, expected in (("H", "home"), ("R", "away")):
+            game=self.fixture(homeRoadFlag=flag)
+            row=self.log(game)
+            self.assertEqual(row["home_away"], expected)
+            self.assertEqual(row["raw"]["homeRoadFlag"], flag)
+            self.assertEqual(row["game_id"], row["source_game_id"])
+            self.assertEqual(row["team"], "PHI")
+            self.assertEqual(row["opponent"], "NYR")
+            self.assertNotIn("home_away", game)
+
+    def test_unknown_or_contradictory_side_stays_absent_only(self):
+        missing=self.log(self.fixture())
+        self.assertNotIn("home_away", missing)
+        for extra in ({'homeRoadFlag': x} for x in (None,"","h","A","Home", " H",True,0,[],{})):
+            row=self.log(self.fixture(**extra))
+            self.assertNotIn("home_away", row)
+            self.assertEqual({k:v for k,v in row.items() if k!="raw"},
+                             {k:v for k,v in missing.items() if k!="raw"})
+        for extra in (
+            {"homeRoadFlag":"H","home_away":"away"},
+            {"homeRoadFlag":"R","homeAway":"home"},
+            {"homeRoadFlag":"H","homeTeamAbbrev":"NYR"},
+            {"homeRoadFlag":"R","awayTeamAbbrev":"NYR"},
+            {"homeRoadFlag":"H","home_away":False},
+        ):
+            row=self.log(self.fixture(**extra))
+            self.assertNotIn("home_away", row)
+        self.assertEqual(self.log(self.fixture(homeRoadFlag="H", home_away="home",
+                         homeTeamAbbrev="PHI", awayTeamAbbrev="NYR"))["home_away"], "home")
+
+    def test_invalid_native_identity_is_not_rescued_by_side(self):
+        for extra in (
+            {"gameId":2026020547.0},{"opponentAbbrev":"PHI"},
+            {"teamAbbrev":"???"},
+            {"source_game_id":"2026020548"},{"toi":"00:00"},
+            {"gameState":"LIVE"},{"source_player_id":"8476462"},
+        ):
+            with self.subTest(extra=extra):
+                self.assertIsNone(self.log(self.fixture(homeRoadFlag="H") | extra))
+
+    def test_main_no_extra_provider_calls_and_new_rows_only(self):
+        one=self.fixture(homeRoadFlag="H")
+        two=self.fixture(gameId=2026020548, gameDate="2026-12-17", homeRoadFlag="R")
+        three=self.fixture(gameId=2026020549, gameDate="2026-12-18", homeRoadFlag="unknown")
+        data={"playerId":8476461,"gameLog":[one,two,three]}
+        stored={"2026020547":{"home_away":None,"blocked_shots":5}}
+        def write(table,batch,conflict,insert_only=False):
+            self.assertTrue(insert_only)
+            self.assertTrue(all(set(row)==set(batch[0]) for row in batch))
+            for row in batch:
+                stored.setdefault(row["game_id"],row)
+        with patch.object(collector,"pending_players",return_value=["Test Skater"]), \
+             patch.object(collector,"active_roster_players",return_value=[]), \
+             patch.object(collector,"player_id",return_value=8476461), \
+             patch.object(collector,"http_json",return_value=data) as get, \
+             patch.object(collector,"datetime",NHLClock), \
+             patch.object(collector,"safe_json_write"), \
+             patch.object(collector,"upsert_rows",side_effect=write):
+            collector.main()
+        self.assertEqual(get.call_count,1)
+        self.assertEqual(stored["2026020547"],{"home_away":None,"blocked_shots":5})
+        self.assertEqual(stored["2026020548"]["home_away"],"away")
+        self.assertNotIn("home_away",stored["2026020549"])
+
 if __name__=='__main__':
     unittest.main()
