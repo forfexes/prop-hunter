@@ -1,0 +1,57 @@
+name: Prop Hunter withdrawn original captions
+on:
+  pull_request:
+    paths:
+      - prop_hunter_withdrawn_caption.py
+      - test_prop_hunter_withdrawn_caption.py
+      - .github/workflows/prop_hunter_withdrawn_captions.yml
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: '1–20 exact original chat:message pairs, comma-separated'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: prop-hunter-history-writer
+  cancel-in-progress: false
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_prop_hunter_withdrawn_caption
+  captions:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install requests
+      - name: Update the selected original captions
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+          PH_WITHDRAWAL_TARGETS: ${{ inputs.targets }}
+        run: python prop_hunter_withdrawn_caption.py
+      - name: Save acknowledged caption receipts
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- picks_history.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Record acknowledged original withdrawal captions'
+          git push origin HEAD:main
