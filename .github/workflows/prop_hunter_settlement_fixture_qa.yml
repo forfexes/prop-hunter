@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'prop_hunter_settler.py'
+      - 'prop_hunter_pending_audit.py'
+      - 'test_prop_hunter_reviewed_nonparticipation.py'
       - 'prophunter_results.py'
       - 'prop_hunter_image_cards.py'
       - 'test_prop_hunter_reviewed_nba_inactive.py'
