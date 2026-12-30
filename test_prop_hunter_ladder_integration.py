@@ -144,7 +144,7 @@ class LadderIntegration(unittest.TestCase):
         scope=self.scope
         scope.update(TG_CHAT="offline",sb_insert=lambda row:db.append(copy.deepcopy(row)),
                      log=N(info=lambda *args:None,warning=lambda *args:None))
-        extract("prophunter_core_1392.py",{"persist"},scope)
+        extract("prophunter_core_1392.py",{"persist", "_confirmed_formula_display_quote"},scope)
         with tempfile.TemporaryDirectory() as tmp:
             scope["HISTORY_FILE"]=str(Path(tmp)/"history.json")
             snapshot=ticket.model_dump(mode="json")
