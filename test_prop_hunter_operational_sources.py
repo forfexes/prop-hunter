@@ -36,6 +36,51 @@ class OperationalSources(unittest.TestCase):
         ])
         self.assertEqual(orchestrator._prioritize_publish_jobs(jobs, set()), jobs)
 
+    def test_1xbet_recovery_rotates_before_other_publish_books_without_dropping_jobs(self):
+        names = ("draftkings_nba", "1xbet_nba", "1xbet_nfl", "1xbet_nhl",
+                 "1xbet_ncaab", "1xbet_ncaaf", "1xbet_euroleague",
+                 "22bet_all_nfl", "megapari_all", "betandyou_all", "1xbetfake_nba")
+        jobs = [(name, lambda: []) for name in names]
+        allowed = {"1xbet", "22bet", "megapari", "betandyou"}
+        first_probes = []
+        for run in range(6):
+            with patch.dict(os.environ, {"GITHUB_RUN_NUMBER": str(run)}):
+                ordered = orchestrator._prioritize_publish_jobs(jobs, allowed)
+            result = [j[0] for j in ordered]
+            first_probes.append(result[0])
+            self.assertEqual(result[1:4], ["22bet_all_nfl", "megapari_all", "betandyou_all"])
+            self.assertEqual(result[-2:], ["draftkings_nba", "1xbetfake_nba"])
+            self.assertCountEqual(result, names)
+        self.assertEqual(first_probes, list(names[1:7]))
+        with patch.dict(os.environ, {"GITHUB_RUN_NUMBER": "not-a-run"}):
+            ordered = orchestrator._prioritize_publish_jobs(jobs, allowed)
+        self.assertEqual(ordered[0][0], "1xbet_nba")
+        only_1xbet = orchestrator._prioritize_publish_jobs(jobs, {"1xbet"})
+        self.assertEqual([j[0] for j in only_1xbet][:6], list(names[1:7]))
+
+    def test_budget_reaches_other_publish_book_after_one_empty_1xbet_probe(self):
+        clock = [0]
+        calls = []
+        def call(source, fetch, age):
+            calls.append(source)
+            clock[0] += 10 if source.startswith("1xbet_") else 156
+            return [], orchestrator._audit(source, "empty", [], 0)
+        jobs = [(name, lambda: []) for name in (
+            "1xbet_nba", "1xbet_nfl", "1xbet_nhl", "22bet_nba", "draftkings_nba")]
+        with patch.dict(os.environ, {"PH_PUBLISH_BOOKS": "22bet,1xbet",
+                                     "PH_SOURCE_BUDGET_SEC": "165",
+                                     "GITHUB_RUN_NUMBER": "1",
+                                     "PH_BROWSER_ENABLED": "0"}), \
+             patch.object(orchestrator, "_direct_jobs", return_value=jobs), \
+             patch.object(orchestrator, "_call", side_effect=call), \
+             patch.object(orchestrator.time, "monotonic", side_effect=lambda: clock[0]), \
+             patch.object(orchestrator, "safe_json_write") as write, \
+             patch.object(orchestrator, "_upsert_chunks"), \
+             patch.object(orchestrator, "persist_registry"):
+            self.assertEqual(orchestrator.collect("NBA"), [])
+        self.assertEqual(calls, ["1xbet_nfl", "22bet_nba"])
+        self.assertEqual(write.call_args_list[1].args[1][-1]["status"], "budget_exhausted")
+
     def test_budget_runs_allowed_book_before_context(self):
         clock = [0]
         calls = []

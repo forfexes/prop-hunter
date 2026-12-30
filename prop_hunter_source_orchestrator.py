@@ -218,10 +218,26 @@ def _prioritize_publish_jobs(jobs, publish_books):
     if not publish_books:
         return jobs
     allowed = {str(book).strip().lower() for book in publish_books if str(book).strip()}
-    def priority(job):
+    def matches(job, book):
         name = job[0].lower()
-        return 0 if any(name == book or name.startswith(book + "_") for book in allowed) else 1
-    return sorted(jobs, key=priority)
+        return name == book or name.startswith(book + "_")
+    publish = [job for job in jobs if any(matches(job, book) for book in allowed)]
+    context = [job for job in jobs if not any(matches(job, book) for book in allowed)]
+    # Production audit 27-30 Dec: all six 1xBet league paths were empty in
+    # each of 11 attempts, burning ~35s before the other permitted books.
+    # Keep one rotating recovery probe early every run; let other permitted
+    # books run before the remaining 1xBet probes. Never remove a source or
+    # relax the existing observed-price and publish allowlist gates.
+    probes = [job for job in publish if matches(job, "1xbet")]
+    others = [job for job in publish if not matches(job, "1xbet")]
+    if len(probes) > 1 and others:
+        try:
+            run_number = int(os.getenv("GITHUB_RUN_NUMBER", "0"))
+        except (ValueError, TypeError):
+            run_number = 0
+        index = max(0, run_number) % len(probes)
+        return [probes[index]] + others + probes[:index] + probes[index+1:] + context
+    return publish + context
 
 
 def collect(sport_filter=None,mode='fast'):
