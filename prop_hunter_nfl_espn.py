@@ -65,6 +65,17 @@ def summary_rows(summary,event,wanted):
     observed=timestamp(competitions[0].get('date'))
     if not start or not observed or abs((start-observed).total_seconds())>900:return []
     athletes={}; names={}; conflicts=set()
+    adverse_ids=set()
+    # Inventory explicit non-participation before category/stat filtering.
+    # An unsupported category can still contradict an active athlete record.
+    for team in (summary.get('boxscore') or {}).get('players') or []:
+        for group in team.get('statistics') or []:
+            for athlete in group.get('athletes') or []:
+                info=athlete.get('athlete') or {}; aid=str(info.get('id') or '')
+                nk=norm_name(info.get('displayName') or '')
+                if not aid or athlete.get('didNotPlay') is not True:continue
+                if nk in wanted:names.setdefault(nk,set()).add(aid)
+                adverse_ids.add(aid)
     for team in (summary.get('boxscore') or {}).get('players') or []:
         for group in team.get('statistics') or []:
             category=group.get('name');mapping=MAP.get(category)
@@ -105,7 +116,7 @@ def summary_rows(summary,event,wanted):
                     row[column]=value
     rows=[]
     for aid,row in athletes.items():
-        if aid in conflicts or len(names[row['normalized_name']])!=1:continue
+        if aid in conflicts or aid in adverse_ids or len(names[row['normalized_name']])!=1:continue
         if not any(key in row for mapping in MAP.values() for key in mapping.values()):continue
         # Do not assume absent rushing/receiving categories imply zero TDs.
         # Exact aggregate only from two valid parts; a partial part proves a win flag at most.
@@ -116,7 +127,7 @@ def summary_rows(summary,event,wanted):
         rows.append(row)
     return rows
 
-def collect(picks,primary,get=http_json,max_dates=5,max_events=8):
+def collect(picks,primary,get=http_json,max_dates=5,max_events=8,*,adverse_veto=None):
     eligible=[p for p in picks if str(p.get('league') or p.get('sport') or '').upper()=='NFL' and str(p.get('status') or p.get('result') or 'pending').lower() in {'pending','open','unsettled'}]
     by_date={}
     for p in eligible:
@@ -144,6 +155,9 @@ def collect(picks,primary,get=http_json,max_dates=5,max_events=8):
         log(f'NFL ESPN event budget {max_events} ueberschritten ({len(requests)} events) — kappe auf {max_events}')
         requests=dict(list(requests.items())[:max_events])
     native={(norm_name(r.get('player_name') or ''),r.get('game_date')) for r in primary}
+    # Both suppliers' game_date is America/New_York. The veto only excludes
+    # observations; it does not assert native identity or participation.
+    native.update(adverse_veto or ())
     rows=[]
     for eid,names in requests.items():
         summary=get(BASE+'summary',params={'event':eid})
