@@ -46,3 +46,38 @@ assert not collect([p],[],lambda url,params:{'events':[E,other]}), 'same-time am
 x=deepcopy(S);x['boxscore']['players'][0]['statistics'][0]['athletes'][0]['stats'][1]='--'
 assert 'passing_yards' not in summary_rows(x,E,{'josh allen'})[0]
 print('NFL SAME-KICKOFF EVENT DISAMBIGUATION / MISSING VALUE GUARDS PASSED')
+
+# Explicit non-participation in any category is still identity evidence.
+for aid in ('17','99'):
+    for category in ('receiving','unsupported'):
+        for before in (False,True):
+            x=deepcopy(S); groups=x['boxscore']['players'][0]['statistics']
+            adverse={'name':category,'labels':[],'athletes':[{'athlete':{'id':aid,'displayName':'Josh Allen'},'didNotPlay':True,'stats':[]}]}
+            groups.insert(0 if before else len(groups),adverse)
+            assert not summary_rows(x,E,{'josh allen'})
+assert not collect([p],[],get,adverse_veto={('josh allen','2026-10-29')})
+assert len(collect([p],[],get,adverse_veto={('josh allen','2026-10-30')}))==1
+assert len(collect([p],[],get,adverse_veto={('other player','2026-10-29')}))==1
+
+# Actual main path, both providers mocked, no write or network.
+import sys, types
+from datetime import datetime, timezone
+from unittest.mock import patch
+import prop_hunter_results_nfl as R
+class _Frame:
+    def __init__(self, rows): self.rows=rows
+    def iterrows(self): return iter(enumerate(self.rows))
+class _Clock(datetime):
+    @classmethod
+    def now(cls,tz=None): return cls(2026,12,30,tzinfo=timezone.utc)
+sched={'game_id':'2026_08_BUF_MIA','season':2026,'week':8,'game_type':'REG','gameday':'2026-10-29','gametime':'20:15','away_team':'BUF','home_team':'MIA','away_score':20,'home_score':17}
+active=dict(player_id='00-0000001',player_display_name='Josh Allen',season=2026,week=8,season_type='REG',team='BUF',opponent_team='MIA',game_id=sched['game_id'],passing_yards=191)
+inactive=dict(active,participated=False)
+def mocked_collect(picks,primary,**kw): return collect(picks,primary,get=get,**kw)
+for weekly in ([inactive], [active, inactive], [inactive, active]):
+    src=types.SimpleNamespace(load_player_stats=lambda **k:_Frame(weekly),load_schedules=lambda **k:_Frame([sched]))
+    with patch.dict(sys.modules,{'nflreadpy':src}),patch.object(R,'datetime',_Clock),patch.object(R,'select_pick_rows',return_value=[p]),patch('prop_hunter_nfl_espn.collect',mocked_collect),patch.object(R,'safe_json_write') as write,patch.object(R,'upsert_rows') as up:
+        R.main()
+        assert write.call_args.args[1]==[]
+        up.assert_not_called()
+print('NFL ESPN DNP CONFLICT / ET DATE VETO / MAIN PATH PASSED')

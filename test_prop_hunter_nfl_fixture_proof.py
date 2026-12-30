@@ -168,6 +168,20 @@ def test_collector_sets_unique_flag_only_for_one_native_athlete(monkeypatch):
     plain = _collect([_stat_row("00-0000001")], monkeypatch, lookup=(None, {}))
     assert len(plain) == 1 and "fixture_proof_version" not in plain[0]["raw"]
 
+def test_collector_does_not_drop_adverse_participation_before_conflict_check(monkeypatch):
+    active = _stat_row("00-0000001")
+    unrelated = _stat_row("00-0000002", player_display_name="Other Player")
+    assert len(_collect([active, unrelated], monkeypatch)) == 1
+    for adverse in ({"did_not_play": True}, {"participated": False}):
+        for pid in ("00-0000001", "00-0000002"):
+            inactive = _stat_row(pid, **adverse)
+            assert _collect([inactive], monkeypatch) == []
+            assert _collect([active, inactive], monkeypatch) == []
+            assert _collect([inactive, active], monkeypatch) == []
+    assert len(_collect([active, dict(active)], monkeypatch)) == 1
+    assert len(_collect([dict(active, participated=True, did_not_play=False)], monkeypatch)) == 1
+
+
 def test_zero_or_bare_row_is_not_participation():
     assert bind(dict(PICK, market="passing_yards Under 10.5"), [row(passing_yards=0.0)]) is None
     assert bind(PICK, [row(passing_yards=None)]) is None
