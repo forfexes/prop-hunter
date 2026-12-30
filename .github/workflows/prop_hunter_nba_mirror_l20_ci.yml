@@ -1,0 +1,39 @@
+name: PH NBA mirror L20 additive SQL QA
+on:
+  pull_request:
+    paths:
+      - 'sql/prop_hunter_nba_mirror_usage_l20_additive.sql'
+      - 'sql/test_prop_hunter_nba_mirror_usage_l20.sql'
+      - 'sql/test_prop_hunter_nba_mirror_usage_l20_synthetic.sql'
+      - 'sql/prop_hunter_nba_mirror_usage.sql'
+      - 'sql/prop_hunter_nba_mirror_usage_form.sql'
+      - '.github/workflows/prop_hunter_nba_mirror_l20_ci.yml'
+permissions:
+  contents: read
+jobs:
+  offline-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17.6
+        env:
+          POSTGRES_PASSWORD: ephemeral-test-only
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exercise existing schema, one-shot migration and ACL on isolated PostgreSQL
+        shell: bash
+        run: |
+          container='${{ job.services.postgres.id }}'
+          docker cp sql "$container":/tmp/ph-sql
+          docker exec -w /tmp/ph-sql "$container" sh -c 'mkdir sql && cp *.sql sql/'
+          docker exec -w /tmp/ph-sql "$container" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f sql/test_prop_hunter_nba_mirror_usage_l20.sql
+          docker exec -w /tmp/ph-sql "$container" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f sql/test_prop_hunter_nba_mirror_usage_l20_synthetic.sql
+          if docker exec -w /tmp/ph-sql "$container" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f sql/prop_hunter_nba_mirror_usage_l20_additive.sql; then
+            echo "Reapply unexpectedly succeeded"
+            exit 1
+          fi
