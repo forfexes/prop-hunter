@@ -6,7 +6,8 @@ from datetime import datetime, timedelta
 import os
 from urllib.parse import urlsplit
 import requests
-from prop_hunter_nhl_blocks_fallback import blocks, fixture, key, reconcile, TEAM
+from prop_hunter_nhl_blocks_fallback import blocks, fixture, key, reconcile, toi, TEAM
+from prop_hunter_nhl_stat_preview import native, player_identity, game as native_game, retained_field_agrees
 from prop_hunter_shared_utils import table_supabase_client
 
 TABLE = "prop_hunter_player_gamelogs"
@@ -41,12 +42,84 @@ def load_games(session, date1, date2):
 
 def read_game(db, game, day):
     results=db.table(TABLE).select(
-        "id,game_id,game_date,player_name,team,opponent,toi,source,blocked_shots"
+        "id,game_id,source_game_id,game_date,player_name,team,opponent,toi,source,blocked_shots,raw"
     ).eq("league","NHL").eq("game_id",game).eq("game_date",day).limit(FINAL_LIMIT+1).execute()
     rows = results.data or []
     if len(rows)>FINAL_LIMIT:
         raise ValueError("Unexpected player row budget")
     return rows
+
+
+def _native_donor_identity(row):
+    raw = row.get("raw")
+    gid = str(row.get("game_id") or "")
+    day = row.get("game_date")
+    own, opp = row.get("team"), row.get("opponent")
+    pid = player_identity(row)
+    seconds = toi(row.get("toi"))
+    if (row.get("source") != "nhl_official_api" or not pid or not isinstance(raw, dict)
+            or not native_game(gid, day) or native(row.get("source_game_id"), 10) != gid
+            or native(raw.get("source_player_id"), 7) != pid
+            or native(raw.get("gameId"), 10) != gid or raw.get("gameDate") != day
+            or raw.get("teamAbbrev") != own or raw.get("opponentAbbrev") != opp
+            or any(native(raw[k],10) != gid for k in ("game_id", "source_game_id") if k in raw)
+            or ("game_date" in raw and raw["game_date"] != day)
+            or ("team" in raw and raw["team"] != own)
+            or ("opponent" in raw and raw["opponent"] != opp)
+            or not seconds or toi(raw.get("toi")) != seconds
+            or row.get("didNotPlay") is True or raw.get("didNotPlay") is True
+            or ("gameState" in raw and raw["gameState"] not in ("OFF", "FINAL"))):
+        return None
+    return gid, day, own, opp, pid, seconds
+
+
+def plan_existing(games, away, home):
+    """No inferred copies: existing donors need one exact native measured peer."""
+    inventory = {}
+    for row in games:
+        inventory.setdefault((key(row.get("player_name")), row.get("team")), []).append(row)
+    primary = [r for r in games if r.get("source") == "nhl_official_api" and r.get("team") in (away, home)
+               and r.get("opponent") == (home if r.get("team") == away else away)]
+    target = [r for r in primary if r.get("blocked_shots") is None]
+    known, unresolved = {}, []
+    for row in target:
+        peers = inventory[(key(row.get("player_name")), row.get("team"))]
+        donors = [p for p in peers if p.get("blocked_shots") is not None]
+        if not donors:
+            unresolved.append(row)
+            continue
+        # Preserve the existing no-provider-fallback rule for every key with
+        # a pre-existing observation, even if its provenance is inadequate.
+        if len(peers) != 2 or len(donors) != 1:
+            continue
+        donor = donors[0]
+        identity = _native_donor_identity(row)
+        n = blocks(donor["blocked_shots"])
+        if not identity or _native_donor_identity(donor) != identity or n is None:
+            continue
+        gid, day, own, opp, pid, seconds = identity
+        raw = donor["raw"]
+        receipt = raw.get("nhl_boxscore_blocks")
+        if raw.get("blockedShots") is None and receipt is None:
+            continue
+        if not retained_field_agrees(raw, "blocked_shots", n, (gid, day, own, pid), {own, opp}):
+            continue
+        if receipt is not None and (receipt.get("opponent") != opp or toi(receipt.get("toi")) != seconds):
+            continue
+        if not retained_field_agrees(row["raw"], "blocked_shots", n, (gid, day, own, pid), {own, opp}):
+            continue
+        target_receipt = row["raw"].get("nhl_boxscore_blocks")
+        if target_receipt is not None and (target_receipt.get("opponent") != opp or toi(target_receipt.get("toi")) != seconds):
+            continue
+        rid = row.get("id")
+        if type(rid) is int and rid > 0:
+            known[rid] = n
+    return primary, target, known, unresolved
+
+
+def provider_matches(inventory, unresolved, candidates, game):
+    eligible = {r.get("id") for r in unresolved}
+    return {rid: n for rid, n in reconcile(inventory, candidates, game).items() if rid in eligible}
 
 
 def main():
@@ -71,17 +144,7 @@ def main():
     if not 0<=(utc-gd).days<=1:
         raise SystemExit("Scheduled start does not belong to the requested game day")
     games=read_game(db,a.official_game_id,a.game_day)
-    existing={}
-    for row in games:
-        if row.get("blocked_shots") is not None:
-            existing.setdefault((key(row.get("player_name")),row.get("team")),set()).add(row["blocked_shots"])
-    primary=[r for r in games if r.get("source")=="nhl_official_api" and r.get("team") in (a.away,a.home)
-             and r.get("opponent")==(a.home if r.get("team")==a.away else a.away)]
-    target=[r for r in primary if r.get("blocked_shots") is None]
-    known={r["id"]:next(iter(v)) for r in target
-           if len(v:=existing.get((key(r["player_name"]),r["team"]),set()))==1
-           and blocks(next(iter(v))) is not None}
-    unresolved=[r for r in target if (key(r.get("player_name")),r.get("team")) not in existing]
+    primary,target,known,unresolved=plan_existing(games,a.away,a.home)
     changes={**known}
     provider={}
     if unresolved:
@@ -97,7 +160,7 @@ def main():
             box=payload.get("data",{})
             if not isinstance(box,dict) or not isinstance(box.get("players"),list):
                 raise SystemExit("No usable player rows")
-            provider=reconcile(unresolved,box["players"],a.official_game_id)
+            provider=provider_matches(games,unresolved,box["players"],a.official_game_id)
             changes.update(provider)
     print(f"NHL blocks: missing={len(target)} existing_source_matches={len(known)} fallback_matches={len(provider)} unresolved={len(target)-len(changes)}",flush=True)
 
