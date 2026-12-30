@@ -33,7 +33,7 @@ class Query:
         self.not_=self;self.size=None;self.date_bound=None
     def select(self, columns): self.columns=columns;return self
     def eq(self,key,value):
-        assert (key,value)==("league","SWISS_NL");return self
+        assert (key,value)==("league",self.db.scope);return self
     def is_(self,key,value):
         assert (key,value)==("game_date","null")
         self.undated=self.columns=="id"
@@ -55,7 +55,7 @@ class Query:
         if self.undated:
             return SimpleNamespace(data=[{"id":r["id"]} for r in self.db.rows if r["game_date"] is None][:1])
         assert self.orders==[("game_date",True),("id",True)]
-        assert self.columns==fb._SWISS_FEATURE_COLUMNS
+        assert self.columns==(fb._SWISS_FEATURE_COLUMNS if self.db.scope=="SWISS_NL" else "*")
         assert self.size<=250
         kept=[r for r in self.db.rows if r["game_date"] and (self.cursor is None or
               (r["game_date"],r["id"])<self.cursor)]
@@ -65,8 +65,8 @@ class Query:
         return SimpleNamespace(data=kept[:size])
 
 class DB:
-    def __init__(self, rows, fail_at=None,error=None,server_cap=2):
-        self.rows=rows;self.calls=[];self.fail_at=fail_at;self.error=error;self.server_cap=server_cap
+    def __init__(self, rows, fail_at=None,error=None,server_cap=2,scope="SWISS_NL"):
+        self.rows=rows;self.calls=[];self.fail_at=fail_at;self.error=error;self.server_cap=server_cap;self.scope=scope
     def table(self, name):
         assert name=="prop_hunter_player_gamelogs"
         return Query(self)
@@ -123,3 +123,37 @@ with patch.multiple(shared,_SUPABASE_QUOTA_BLOCKED=False,_EGRESS_BYTES=0,_MAX_EG
         else:raise AssertionError("bounded page cap returned partial history")
     assert len(db.calls)==82
 print("SWISS NL INDEXED FEATURE REFRESH / TIMEOUT FAIL-CLOSED REGRESSIONS PASSED")
+
+
+# EuroLeague production feature read timed out after a successful 118-row import.
+# Preserve the full feature inputs, exact league, ascending-ID tie break and
+# fail-closed behavior; do not treat incomplete history as an empty season.
+euro=[dict(r,league="EUROLEAGUE",sport="BASKETBALL",points=12,fga=9) for r in records]
+with patch.multiple(shared,_SUPABASE_QUOTA_BLOCKED=False,_EGRESS_BYTES=0,_MAX_EGRESS_ROW_BYTES={}), \
+     patch.dict(os.environ,{"PH_SUPABASE_RUN_EGRESS_BYTES":"0","PH_FEATURE_LEAGUE":"EUROLEAGUE"}):
+    db=DB(euro,scope="EUROLEAGUE")
+    with patch.object(fb,"supabase_client",return_value=db):
+        got=fb.load_feature_logs("EUROLEAGUE",page_size=3)
+    assert [r["id"] for r in got]==[1,2,3,4,8]
+    assert all(r["fga"]==9 for r in got)
+    assert len(db.calls)==5
+    with patch.object(fb,"load_feature_logs",return_value=sorted(euro,key=lambda r:r["id"])), \
+         patch.object(fb,"now_iso",return_value="fixture"),patch.object(fb,"safe_json_write") as old_out, \
+         patch.object(fb,"upsert_rows"):
+        fb.main()
+    expected={r["feature_id"]:r for r in old_out.call_args.args[1]}
+    db=DB(euro,scope="EUROLEAGUE")
+    with patch.object(fb,"supabase_client",return_value=db),patch.object(fb,"now_iso",return_value="fixture"), \
+         patch.object(fb,"safe_json_write") as out,patch.object(fb,"upsert_rows") as write:
+        fb.main()
+    assert {r["feature_id"]:r for r in out.call_args.args[1]}==expected
+    write.assert_called_once()
+    for db in (DB(euro,scope="EUROLEAGUE",fail_at=3,error=APIError("57014")),
+               DB(euro+[dict(euro[0],id=10,game_date=None)],scope="EUROLEAGUE")):
+        with patch.object(fb,"supabase_client",return_value=db),patch.object(fb,"safe_json_write") as out, \
+             patch.object(fb,"upsert_rows") as write:
+            try:fb.main()
+            except (APIError,fb.FeatureRefreshDeferred):pass
+            else:raise AssertionError("incomplete EuroLeague history must fail visibly")
+        assert not out.called and not write.called
+print("EUROLEAGUE INDEXED FEATURE REBUILD / TIMEOUT FAIL-CLOSED REGRESSIONS PASSED")
