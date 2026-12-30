@@ -77,6 +77,13 @@ def _fetch_oddspapi(key: str, max_events: int = 1):
         if not op.configured():
             return [], "not_configured"
         before = op.last_http()
+        # The adapter has already latched all configured keys as exhausted.
+        # Further league calls cannot make a new request in this process.
+        # Report this separately from the actual provider refusal and no games.
+        for item in before.values():
+            if (isinstance(item, dict) and item.get("all_keys_exhausted") is True
+                    and item.get("status") in (401, 429)):
+                return [], f"deferred_http_{item['status']}"
         rows = op.fetch_oddspapi_props(key, max_events=max_events, pregame_only=True)
         if rows:
             return rows, "ok"
