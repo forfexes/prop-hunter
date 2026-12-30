@@ -28,5 +28,17 @@ class TestNhlBlocks(unittest.TestCase):
         self.assertIsNone(fixture([m],"New York Rangers","Columbus Blue Jackets",t))
         self.assertIsNone(fixture([m],"Columbus Blue Jackets","New York Rangers","2026-12-13T23:01:00Z"))
 
+    def test_both_ordered_labels_must_be_present(self):
+        mid="b5ee3a37-f398-4456-99d2-dcc0979207f9"
+        t="2026-12-13T23:00:00Z"
+        for blank in ("", None, "—", " "):
+            nameless=dict(id=mid,away={"name":None},home={"name":"New York Rangers"},status="final",kickoff_utc=t)
+            self.assertIsNone(fixture([nameless],blank,"New York Rangers",t))
+            self.assertIsNone(fixture([dict(nameless,away={"name":"—"})],blank,"New York Rangers",t))
+            self.assertIsNone(fixture([dict(nameless,away={"name":"Columbus Blue Jackets"},home={"name":None})],"Columbus Blue Jackets",blank,t))
+        ok=dict(id=mid,away={"name":"Columbus Blue Jackets"},home={"name":"New York Rangers"},status="final",kickoff_utc=t)
+        self.assertEqual(fixture([ok],"Columbus Blue Jackets","New York Rangers",t),mid)       # exact unique fixture unchanged
+        self.assertEqual(fixture([ok,dict(ok,id=mid[:-1]+"0",status="live")],"Columbus Blue Jackets","New York Rangers",t),mid)
+
 if __name__=="__main__":
     unittest.main()
