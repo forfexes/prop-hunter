@@ -95,7 +95,14 @@ MARKET_STAT_MAP = {
 }
 
 
+def unsupported_interception_market(market: Any) -> bool:
+    """No dedicated passing-interception settlement contract is active."""
+    return isinstance(market, str) and bool(re.search(r"\binterceptions?\b", norm_market(market)))
+
+
 def detect_stat(market: Any) -> Optional[str]:
+    if unsupported_interception_market(market):
+        return None
     from prop_hunter_mlb_pa import explicit_batter_strikeouts
     if explicit_batter_strikeouts(market):
         return "strikeouts_batter"
@@ -249,6 +256,8 @@ def _pitcher_outs_value(row):
 
 
 def stat_value(gl: Dict[str, Any], stat: str) -> Any:
+    if unsupported_interception_market(stat):
+        return None
     if str(gl.get("league") or gl.get("sport") or "").upper() == "WNBA":
         from prop_hunter_basketball_boxscore import wnba_measured_participation
         if not wnba_measured_participation(gl):
