@@ -5353,7 +5353,7 @@ def _pick_features(p: dict):
 
 def build_ml_dataset():
     from ml_validation import dataset
-    X, y, _ = dataset(load_history(), _pick_features)
+    X, y, _, _ = dataset(load_history(), _pick_features)
     return X, y
 
 def train_ml_model():
@@ -5362,8 +5362,8 @@ def train_ml_model():
         return None
     from ml_validation import dataset, evaluate
     import json
-    X, y, days = dataset(load_history(), _pick_features)
-    report, model, scaler = evaluate(X, y, days)
+    X, y, days, settled_days = dataset(load_history(), _pick_features)
+    report, model, scaler = evaluate(X, y, days, settled_days)
     report["trained_at"] = datetime.now(timezone.utc).isoformat()
     log.info("ML validation: %s", json.dumps(report, sort_keys=True))
     payload = dict(report, model=model, scaler=scaler)

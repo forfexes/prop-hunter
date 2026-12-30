@@ -1,25 +1,53 @@
 from ml_validation import dataset,evaluate
 import numpy as np
 # Scrambled issue times and invalid historical tips must not contaminate folds.
-h=[dict(date='2026-10-02',picks=[dict(result='win',odds=2,created_at='2026-10-02T10:00:00Z'),dict(result='loss',odds=2,quote_invalidated=True)]),dict(date='2026-10-01',picks=[dict(result='loss',odds=2)])]
-X,y,d=dataset(h,lambda p:[p['odds'],0])
-assert d==['2026-10-01','2026-10-02'] and y==[0,1]
-r,m,s=evaluate(X,y,d);assert not r['validated_for_live'] and m is None
+from datetime import datetime, timezone
+from unittest.mock import patch
+from sklearn.preprocessing import StandardScaler
+
+as_of = datetime(2026, 10, 5, tzinfo=timezone.utc)
+row = dict(result="win", odds=2, created_at="2026-10-02T10:00:00Z",
+           settled_at="2026-10-02T20:00:00Z")
+h = [dict(date="2026-10-02", picks=[
+    row, dict(row, result="loss", created_at="2026-10-01T16:00:00Z",
+              settled_at="2026-10-02T00:30:00+02:00"),
+    dict(row, quote_invalidated=True), dict(row, quality_invalidated=True),
+    dict(row, settlement_invalidated=True), dict(row, settled_at=None),
+    dict(row, created_at=None), dict(row, created_at="2026-10-02T00:00:00"),
+    dict(row, settled_at="2026-10-02T22:00:00"),
+    dict(row, settled_at=row["created_at"]), dict(row, settled_at="2026-10-01T00:00Z"),
+    dict(row, settled_at="2026-10-05T00:01Z")])]
+X,y,d,settled = dataset(h,lambda p:[p['odds'],0],as_of=as_of)
+assert d == settled == ["2026-10-01","2026-10-02"] and y == [0,1]
+r,m,s=evaluate(X,y,d,settled);assert not r['validated_for_live'] and m is None
+
+# A day-one pick settles at the start of the first test block. Its label
+# must not influence the first scaler even if the issue day was in training.
+days = [f"2026-10-{i//10+1:02}" for i in range(120)]
+settled = days.copy()
+settled[0] = "2026-10-03"
+X = np.column_stack([np.full(120,2),np.arange(120)])
+with patch.object(StandardScaler, "fit", autospec=True, side_effect=RuntimeError("probe")) as fit:
+    try:
+        evaluate(X, np.tile([0,1],60), days, settled)
+    except RuntimeError as exc:
+        assert str(exc) == "probe"
+    assert fit.call_args.args[1][:,1].tolist() == list(range(1,20))
+
 # A genuine predictive signal must pass against uninformative even-money odds.
 n=360;y=np.tile([0,1],n//2);X=np.column_stack([np.full(n,2),y]);days=[f'2026-10-{i//15+1:02}' for i in range(n)]
-r,m,s=evaluate(X,y,days)
+r,m,s=evaluate(X,y,days,days)
 assert r['validated_for_live'] and m is not None
-assert all(f['train_last_day']<f['test_first_day'] for f in r['folds'])
+assert all(max(f['train_last_day'],f['train_last_settled_day'])<f['test_first_day'] for f in r['folds'])
 # A flat signal must not deploy against the same even-money baseline.
 X[:,1]=0
-r,m,s=evaluate(X,y,days)
+r,m,s=evaluate(X,y,days,days)
 assert not r['validated_for_live'] and m is None
 print('ML CHRONOLOGY / INVALIDATION / BASELINE DEPLOYMENT GATE PASSED')
 
 
 # Actual prediction entrypoint, without loading models or initializing collectors.
 import ast
-from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
