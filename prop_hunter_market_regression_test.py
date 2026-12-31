@@ -85,6 +85,73 @@ def main():
     check(clean is not None and clean["line"] == 2.5 and clean["odds_decimal"] == 1.5882,
           "valid full-game shot threshold rejected")
 
+    # Native sportsbook keys and display labels must agree on full-game scorer thresholds.
+    for key, label, expected, threshold in (
+        ("to_score_a_touchdown", "Yes", "anytime_td", .5),
+        ("player_anytime_touchdown", "To Score A Touchdown", "anytime_td", .5),
+        ("player_2plus_touchdowns", "2+ Touchdowns", "2_plus_td", 1.5),
+        ("player_2plus_touchdowns", "Multiple Touchdowns", "2_plus_td", 1.5),
+        ("2_plus_td", "Yes", "2_plus_td", 1.5),
+        ("3_plus_td", "Yes", "3_plus_td", 2.5),
+        ("3+ Touchdowns", "3 or more touchdowns", "3_plus_td", 2.5),
+    ):
+        for side in ("yes", "no"):
+            row = _row("Test Player", key, None, 4.0)
+            row.update(sport="NFL", league="NFL", market_key=key, market_original=label,
+                       raw={}, selection=side, direction=side)
+            clean = sanitize_row(row)
+            check(clean is not None and clean["market_key"] == expected
+                  and clean["line"] == threshold and clean["direction"] == ("over" if side=="yes" else "under")
+                  and clean["odds_decimal"] == 4.0, f"TD native alias/side failed: {key}/{label}/{side}")
+
+    for sport, key, label in (
+        ("NFL", "player_first_touchdown", "First Touchdown Scorer"),
+        ("NFL", "player_last_touchdown", "Last Touchdown Scorer"),
+        ("NFL", "anytime_td", "Player To Score First Touchdown"),
+        ("NFL", "anytime_td", "First Player To Score A Touchdown"),
+        ("NFL", "2_plus_td", "To Score 3 Touchdowns"),
+        ("NFL", "2_plus_td", "Anytime Touchdown"),
+        ("NFL", "anytime_td", "Passing Touchdowns"),
+        ("NFL", "2_plus_td", "2+ Touchdowns First Half"),
+        ("NFL", "2_plus_td", "2+ Touchdowns First Quarter"),
+        ("MLB", "player_first_home_run", "First Home Run"),
+        ("MLB", "home_runs", "Player To Hit Last Home Run"),
+        ("MLB", "home_runs", "First To Hit A Home Run"),
+        ("NBA", "player_double_double", "First Half Double Double"),
+        ("NBA", "triple_double", "Triple Double 1st Quarter"),
+    ):
+        row = _row("Test Player", key, .5, 4.0)
+        row.update(sport=sport, league=sport, market_key=key, market_original=label,
+                   raw={}, selection="Yes", direction="over")
+        check(sanitize_row(row) is None, f"Unsupported or contradictory quote reached full-game pool: {key}/{label}")
+
+    for source, key, label, supplied, expected in (
+        ("bet365", "player_2plus_touchdowns", "Multiple Touchdowns", .5, 1.5),
+        ("fanduel_direct", "2_plus_td", "2+ Touchdowns", .5, None),
+        ("fanduel_direct", "anytime_td", "Anytime Touchdown", 4.5, None),
+        ("fanduel_direct", "3_plus_td", "3+ Touchdowns", 1.5, None),
+    ):
+        row = _row("Test Player", key, supplied, 4.0)
+        row.update(source=source, sport="NFL", league="NFL", market_key=key,
+                   market_original=label, raw={}, selection="Yes", direction="over")
+        clean = sanitize_row(row)
+        check((clean is None if expected is None else clean is not None and clean["line"] == expected),
+              f"Contradictory/native placeholder line guard failed: {source}/{key}/{supplied}")
+
+    # Real binary basketball labels and numbered HR total lines remain distinct.
+    for sport, key, label, expected, line in (
+        ("NBA", "player_double_double", "Double Double", "double_double", .5),
+        ("NBA", "player_triple_double", "Triple Double", "triple_double", .5),
+        ("MLB", "batter_home_runs", "2+ Home Runs", "home_runs", 1.5),
+        ("NFL", "player_passing_touchdowns", "Passing Touchdowns", "passing_touchdowns", 2.5),
+    ):
+        row = _row("Test Player", key, line, 4.0)
+        row.update(sport=sport, league=sport, market_key=key, market_original=label,
+                   raw={}, selection="Over", direction="over")
+        clean = sanitize_row(row)
+        check(clean is not None and clean["market_key"] == expected and clean["line"] == line,
+              f"Valid quote lost: {key}/{label}")
+
     print("MARKET REGRESSION OK: threshold lines + single/double/triple mapping + probability guard")
 
 if __name__ == "__main__":
