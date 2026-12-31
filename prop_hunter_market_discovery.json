@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-30T23:20:59.631636+00:00",
+  "updated_at": "2026-12-31T14:14:09.967808+00:00",
   "markets": [
     {
       "market_base": "points",
       "sample": "points",
-      "observations": 2178,
+      "observations": 2234,
       "sports": {
-        "NBA": 2039,
+        "NBA": 2095,
         "NHL": 122,
         "EUROLEAGUE": 17
       },
@@ -25,6 +25,16 @@
       "auto_enable": true
     },
     {
+      "market_base": "shots on goal",
+      "sample": "shots_on_goal",
+      "observations": 710,
+      "sports": {
+        "NHL": 710
+      },
+      "status": "shadow",
+      "auto_enable": false
+    },
+    {
       "market_base": "pra",
       "sample": "pra",
       "observations": 703,
@@ -33,16 +43,6 @@
       },
       "status": "known",
       "auto_enable": true
-    },
-    {
-      "market_base": "shots on goal",
-      "sample": "shots_on_goal",
-      "observations": 644,
-      "sports": {
-        "NHL": 644
-      },
-      "status": "shadow",
-      "auto_enable": false
     },
     {
       "market_base": "rebounds",
@@ -162,8 +162,8 @@
       "auto_enable": false
     },
     {
-      "market_base": "passing attempts",
-      "sample": "passing_attempts",
+      "market_base": "anytime td",
+      "sample": "anytime_td",
       "observations": 90,
       "sports": {
         "NFL": 90
@@ -172,11 +172,11 @@
       "auto_enable": true
     },
     {
-      "market_base": "anytime td",
-      "sample": "anytime_td",
-      "observations": 89,
+      "market_base": "passing attempts",
+      "sample": "passing_attempts",
+      "observations": 90,
       "sports": {
-        "NFL": 89
+        "NFL": 90
       },
       "status": "known",
       "auto_enable": true
