@@ -8,6 +8,7 @@ name: PROP HUNTER Snapshot Dedupe QA
       - 'prophunter.py'
       - 'prop_hunter_shared_utils.py'
       - 'prop_hunter_market_consensus.py'
+      - 'test_prop_hunter_mirror_consensus.py'
       - 'prop_hunter_quote_guard.py'
       - 'prop_hunter_combo_prices.py'
       - '.github/workflows/prop_hunter_snapshot_dedupe_qa.yml'
@@ -44,7 +45,9 @@ jobs:
       - name: Compile exact snapshot boundary
         run: python -m py_compile prophunter.py prop_hunter_hard_test.py prop_hunter_shared_utils.py
       - name: Validate bookmaker best-price dedup and no-vig fair, offline
-        run: python prop_hunter_hard_test.py
+        run: |
+          python prop_hunter_hard_test.py
+          python -m unittest -v test_prop_hunter_mirror_consensus
       - name: Remaining Daily Control offline integrity checks (PR only)
         if: github.event_name == 'pull_request'
         run: |
