@@ -631950,7 +631950,11 @@
               "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
             },
             "event_id": "783742660",
-            "commence_time": "2026-12-31 18:00:00+00:00"
+            "commence_time": "2026-12-31 18:00:00+00:00",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:14.855605+00:00",
+            "result": "win",
+            "actual_value": 28
           },
           {
             "player": "Victor Wembanyama",
@@ -632012,7 +632016,11 @@
               "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
             },
             "event_id": "783742660",
-            "commence_time": "2026-12-31 18:00:00+00:00"
+            "commence_time": "2026-12-31 18:00:00+00:00",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:14.855605+00:00",
+            "result": "win",
+            "actual_value": 31
           },
           {
             "player": "Devin Vassell",
@@ -632074,7 +632082,11 @@
               "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
             },
             "event_id": "783742660",
-            "commence_time": "2026-12-31 18:00:00+00:00"
+            "commence_time": "2026-12-31 18:00:00+00:00",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:14.855605+00:00",
+            "result": "win",
+            "actual_value": 16
           }
         ],
         "odds": 5.8362,
@@ -632099,7 +632111,7 @@
         "commence_time": "2026-12-31 18:00:00+00:00",
         "event_id": null,
         "probability": null,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-31T15:43:14.855605+00:00",
         "calculated_display_quote": 5.8362,
         "profit": null,
@@ -632115,7 +632127,207 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
         "same_player_multistat": false,
-        "date": "2026-12-31"
+        "date": "2026-12-31",
+        "settlement_legs": [
+          {
+            "player": "Stephon Castle",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 16.5",
+            "direction": "over",
+            "point": 16.5,
+            "odds": 1.95,
+            "probability": 0.7092,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ Charlotte Hornets",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-31",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-25",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 16.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 16.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 15.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 18.3
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 18.7333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Spectrum Center|Charlotte",
+              "nba_usage_l5": 25.58,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 26.16,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 25.04,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783742660-charlotte-hornets-san-antonio-spurs",
+              "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
+            },
+            "event_id": "783742660",
+            "commence_time": "2026-12-31 18:00:00+00:00",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:14.855605+00:00",
+            "result": "win",
+            "actual_value": 28
+          },
+          {
+            "player": "Victor Wembanyama",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 27.5",
+            "direction": "over",
+            "point": 27.5,
+            "odds": 1.73,
+            "probability": 0.7469,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ Charlotte Hornets",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-31",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-25",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 27.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 27.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 38.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 36.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 33.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Spectrum Center|Charlotte",
+              "nba_usage_l5": 35.44,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 37.28,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 38.7,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783742660-charlotte-hornets-san-antonio-spurs",
+              "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
+            },
+            "event_id": "783742660",
+            "commence_time": "2026-12-31 18:00:00+00:00",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:14.855605+00:00",
+            "result": "win",
+            "actual_value": 31
+          },
+          {
+            "player": "Devin Vassell",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 10.5",
+            "direction": "over",
+            "point": 10.5,
+            "odds": 1.73,
+            "probability": 0.6188,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ Charlotte Hornets",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-31",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-25",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 10.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 10.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 14.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 13.5
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 12.3333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Spectrum Center|Charlotte",
+              "nba_usage_l5": 17.2,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 16.38,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 15.3133,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783742660-charlotte-hornets-san-antonio-spurs",
+              "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
+            },
+            "event_id": "783742660",
+            "commence_time": "2026-12-31 18:00:00+00:00",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:14.855605+00:00",
+            "result": "win",
+            "actual_value": 16
+          }
+        ]
       },
       {
         "type": "betbuilder",
@@ -632188,7 +632400,11 @@
               "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
             },
             "event_id": "783742660",
-            "commence_time": "2026-12-31 18:00:00+00:00"
+            "commence_time": "2026-12-31 18:00:00+00:00",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:15.239333+00:00",
+            "result": "win",
+            "actual_value": 28
           },
           {
             "player": "Victor Wembanyama",
@@ -632250,7 +632466,11 @@
               "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
             },
             "event_id": "783742660",
-            "commence_time": "2026-12-31 18:00:00+00:00"
+            "commence_time": "2026-12-31 18:00:00+00:00",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:15.239333+00:00",
+            "result": "win",
+            "actual_value": 31
           }
         ],
         "odds": 3.3735,
@@ -632275,7 +632495,7 @@
         "commence_time": "2026-12-31 18:00:00+00:00",
         "event_id": null,
         "probability": null,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-31T15:43:15.239333+00:00",
         "calculated_display_quote": 3.3735,
         "profit": null,
@@ -632291,7 +632511,141 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
         "same_player_multistat": false,
-        "date": "2026-12-31"
+        "date": "2026-12-31",
+        "settlement_legs": [
+          {
+            "player": "Stephon Castle",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 16.5",
+            "direction": "over",
+            "point": 16.5,
+            "odds": 1.95,
+            "probability": 0.7092,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ Charlotte Hornets",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-31",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-25",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 16.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 16.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 15.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 18.3
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 18.7333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Spectrum Center|Charlotte",
+              "nba_usage_l5": 25.58,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 26.16,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 25.04,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783742660-charlotte-hornets-san-antonio-spurs",
+              "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
+            },
+            "event_id": "783742660",
+            "commence_time": "2026-12-31 18:00:00+00:00",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:15.239333+00:00",
+            "result": "win",
+            "actual_value": 28
+          },
+          {
+            "player": "Victor Wembanyama",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 27.5",
+            "direction": "over",
+            "point": 27.5,
+            "odds": 1.73,
+            "probability": 0.7469,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ Charlotte Hornets",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-31",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-25",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 27.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 27.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 38.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 36.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 33.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Spectrum Center|Charlotte",
+              "nba_usage_l5": 35.44,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 37.28,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 38.7,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783742660-charlotte-hornets-san-antonio-spurs",
+              "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
+            },
+            "event_id": "783742660",
+            "commence_time": "2026-12-31 18:00:00+00:00",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:15.239333+00:00",
+            "result": "win",
+            "actual_value": 31
+          }
+        ]
       },
       {
         "type": "betbuilder",
@@ -632365,7 +632719,11 @@
             },
             "event_id": "783742660",
             "commence_time": "2026-12-31 18:00:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:15.614245+00:00",
+            "result": "win",
+            "actual_value": 28
           },
           {
             "player": "Devin Vassell",
@@ -632428,7 +632786,11 @@
             },
             "event_id": "783742660",
             "commence_time": "2026-12-31 18:00:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:15.614245+00:00",
+            "result": "win",
+            "actual_value": 16
           }
         ],
         "odds": 3.3735,
@@ -632456,7 +632818,7 @@
         "commence_time": "2026-12-31 18:00:00+00:00",
         "event_id": null,
         "probability": null,
-        "result": "pending",
+        "result": "win",
         "created_at": "2026-12-31T15:43:15.614245+00:00",
         "calculated_display_quote": 3.3735,
         "profit": null,
@@ -632472,7 +632834,143 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
         "same_player_multistat": false,
-        "date": "2026-12-31"
+        "date": "2026-12-31",
+        "settlement_legs": [
+          {
+            "player": "Stephon Castle",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 16.5",
+            "direction": "over",
+            "point": 16.5,
+            "odds": 1.95,
+            "probability": 0.7092,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ Charlotte Hornets",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-31",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-25",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 16.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 16.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 15.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 18.3
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 18.7333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Spectrum Center|Charlotte",
+              "nba_usage_l5": 25.58,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 26.16,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 25.04,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783742660-charlotte-hornets-san-antonio-spurs",
+              "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
+            },
+            "event_id": "783742660",
+            "commence_time": "2026-12-31 18:00:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:15.614245+00:00",
+            "result": "win",
+            "actual_value": 28
+          },
+          {
+            "player": "Devin Vassell",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 10.5",
+            "direction": "over",
+            "point": 10.5,
+            "odds": 1.73,
+            "probability": 0.6188,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ Charlotte Hornets",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-31",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-25",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 10.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 10.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 14.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 13.5
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 12.3333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Spectrum Center|Charlotte",
+              "nba_usage_l5": 17.2,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 16.38,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 15.3133,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783742660-charlotte-hornets-san-antonio-spurs",
+              "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
+            },
+            "event_id": "783742660",
+            "commence_time": "2026-12-31 18:00:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:15.614245+00:00",
+            "result": "win",
+            "actual_value": 16
+          }
+        ]
       },
       {
         "type": "betbuilder",
@@ -632547,7 +633045,11 @@
             },
             "event_id": "783742660",
             "commence_time": "2026-12-31 18:00:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:15.984352+00:00",
+            "result": "win",
+            "actual_value": 28
           },
           {
             "player": "Victor Wembanyama",
@@ -632610,7 +633112,11 @@
             },
             "event_id": "783742660",
             "commence_time": "2026-12-31 18:00:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:15.984352+00:00",
+            "result": "win",
+            "actual_value": 31
           },
           {
             "player": "Moussa Diabate",
@@ -632667,7 +633173,11 @@
             },
             "event_id": "783742660",
             "commence_time": "2026-12-31 18:00:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:15.984352+00:00",
+            "result": "loss",
+            "actual_value": 8
           }
         ],
         "odds": 5.8362,
@@ -632695,7 +633205,7 @@
         "commence_time": "2026-12-31 18:00:00+00:00",
         "event_id": null,
         "probability": null,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-31T15:43:15.984352+00:00",
         "calculated_display_quote": 5.8362,
         "profit": null,
@@ -632711,7 +633221,217 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
         "same_player_multistat": false,
-        "date": "2026-12-31"
+        "date": "2026-12-31",
+        "settlement_decisive_leg": {
+          "player": "Moussa Diabate",
+          "market": "Points Over 8.5",
+          "actual_value": 8,
+          "result_id": "d29f54e0e5901b3311693bf8979a8552",
+          "official_game_id": "401910226",
+          "fixture": [
+            "2026-12-31",
+            "783742660"
+          ],
+          "side": "over",
+          "line": 8.5
+        },
+        "settlement_legs": [
+          {
+            "player": "Stephon Castle",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 16.5",
+            "direction": "over",
+            "point": 16.5,
+            "odds": 1.95,
+            "probability": 0.7092,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ Charlotte Hornets",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-31",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-25",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 16.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 16.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 15.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 18.3
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 18.7333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Spectrum Center|Charlotte",
+              "nba_usage_l5": 25.58,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 26.16,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 25.04,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783742660-charlotte-hornets-san-antonio-spurs",
+              "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
+            },
+            "event_id": "783742660",
+            "commence_time": "2026-12-31 18:00:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:15.984352+00:00",
+            "result": "win",
+            "actual_value": 28
+          },
+          {
+            "player": "Victor Wembanyama",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 27.5",
+            "direction": "over",
+            "point": 27.5,
+            "odds": 1.73,
+            "probability": 0.7469,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ Charlotte Hornets",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-31",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-25",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 27.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 27.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 38.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 36.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 33.4
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Spectrum Center|Charlotte",
+              "nba_usage_l5": 35.44,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 37.28,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 38.7,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783742660-charlotte-hornets-san-antonio-spurs",
+              "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
+            },
+            "event_id": "783742660",
+            "commence_time": "2026-12-31 18:00:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:15.984352+00:00",
+            "result": "win",
+            "actual_value": 31
+          },
+          {
+            "player": "Moussa Diabate",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 8.5",
+            "direction": "over",
+            "point": 8.5,
+            "odds": 1.73,
+            "probability": 0.6073,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ Charlotte Hornets",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-31",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-19",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 8.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 8.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 9.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 10.8
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 10.4667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Spectrum Center|Charlotte",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783742660-charlotte-hornets-san-antonio-spurs",
+              "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
+            },
+            "event_id": "783742660",
+            "commence_time": "2026-12-31 18:00:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:15.984352+00:00",
+            "result": "loss",
+            "actual_value": 8
+          }
+        ]
       },
       {
         "type": "betbuilder",
@@ -633027,11 +633747,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3476",
-          "upload_sha256": "112b59d497b1ef5a14a2e65936d1e6c3f5de89c0c450717151828add47b3e183"
+          "upload_sha256": "e50eed883d9d94ace7e5753d88b21ca42e54474712d65079a5c098baf12e47fe"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 31.12.2026\n\n🏀 Zuby Ejiofor\n🏟 Milwaukee Bucks @ Atlanta Hawks\n\n• points Under 9.5 @1.79 → 1.0u\n📈 Prob 70% · Edge +13.9% · Confidence 84/100\n💡 src:22bet | Form L5 4/5 · L15(+4 Vorsaison) avg 5.2, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-31T18:01:17.970085+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 31.12.2026\n\n🏀 Zuby Ejiofor\n🏟 Milwaukee Bucks @ Atlanta Hawks\n\n• points Under 9.5 @1.79 → 1.0u\n📈 Prob 70% · Edge +13.9% · Confidence 84/100\n💡 src:22bet | Form L5 4/5 · L15(+4 Vorsaison) avg 5.2, 86% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-31T23:12:50.758187+00:00"
       },
       {
         "created_at": "2026-12-31T15:43:16.726037+00:00",
@@ -633164,11 +633884,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3477",
-          "upload_sha256": "3aef3988e102ebac13e1bdbbd23ece70acdc039e643d29ffe7e0230a32aa8637"
+          "upload_sha256": "68d9f84fe8793c333320e0ff5dfe7d5af35835652b6e5486073f5ff94d245c80"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 31.12.2026\n\n🏀 Kingston Flemings\n🏟 Milwaukee Bucks @ Atlanta Hawks\n\n• points Under 12.5 @1.89 → 1.0u\n📈 Prob 67% · Edge +14.2% · Confidence 83/100\n💡 src:22bet | Form L5 3/5 · L15(+1 Vorsaison) avg 6.6, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-31T18:01:24.142552+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 31.12.2026\n\n🏀 Kingston Flemings\n🏟 Milwaukee Bucks @ Atlanta Hawks\n\n• points Under 12.5 @1.89 → 1.0u\n📈 Prob 67% · Edge +14.2% · Confidence 83/100\n💡 src:22bet | Form L5 3/5 · L15(+1 Vorsaison) avg 6.6, 86% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-31T23:12:55.955380+00:00"
       },
       {
         "created_at": "2026-12-31T15:43:16.726043+00:00",
@@ -633293,11 +634013,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3478",
-          "upload_sha256": "841917145266746d37fb6002133265493add76d033b6bc196a79227d1466d266"
+          "upload_sha256": "8a9306dc92998114ee8784f7a0e553e208e4b1694c7328037fcce581cc6f08cf"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 31.12.2026\n\n🏈 Jacoby Brissett\n🏟 Baltimore Ravens @ Cincinnati Bengals\n\n• passing_yards Over 236.5 @1.83 → 1.0u\n📈 Prob 56% · Edge +1.6% · Confidence 65/100\n💡 src:betandyou | Form L5 4/5 · L15(+3 Vorsaison) avg 236.5, 60% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2026-12-31T18:01:29.112824+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 31.12.2026\n\n🏈 Jacoby Brissett\n🏟 Baltimore Ravens @ Cincinnati Bengals\n\n• passing_yards Over 236.5 @1.83 → 1.0u\n📈 Prob 56% · Edge +1.6% · Confidence 65/100\n💡 src:betandyou | Form L5 4/5 · L15(+3 Vorsaison) avg 236.5, 60% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-31T23:13:00.546052+00:00"
       },
       {
         "created_at": "2026-12-31T15:43:16.726047+00:00",
@@ -633397,7 +634117,11 @@
                 "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
               },
               "event_id": "783742660",
-              "commence_time": "2026-12-31 18:00:00+00:00"
+              "commence_time": "2026-12-31 18:00:00+00:00",
+              "date": "2026-12-31",
+              "created_at": "2026-12-31T15:43:14.855605+00:00",
+              "result": "win",
+              "actual_value": 28
             },
             {
               "player": "Victor Wembanyama",
@@ -633459,7 +634183,11 @@
                 "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
               },
               "event_id": "783742660",
-              "commence_time": "2026-12-31 18:00:00+00:00"
+              "commence_time": "2026-12-31 18:00:00+00:00",
+              "date": "2026-12-31",
+              "created_at": "2026-12-31T15:43:14.855605+00:00",
+              "result": "win",
+              "actual_value": 31
             },
             {
               "player": "Devin Vassell",
@@ -633521,16 +634249,20 @@
                 "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
               },
               "event_id": "783742660",
-              "commence_time": "2026-12-31 18:00:00+00:00"
+              "commence_time": "2026-12-31 18:00:00+00:00",
+              "date": "2026-12-31",
+              "created_at": "2026-12-31T15:43:14.855605+00:00",
+              "result": "win",
+              "actual_value": 16
             }
           ],
-          "result": null,
+          "result": "win",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
           "commence_time": "2026-12-31 18:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-31",
           "team": "",
           "combo_scope": null,
           "probability": 0.3169,
@@ -633540,7 +634272,16 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3479",
+          "upload_sha256": "2a5c9a64aaae8fcea773b1e6b2e9062be586094265a5a2e698f2b094f7c5abd2"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — BUILDER — 31.12.2026\n\n🏟 San Antonio Spurs @ Charlotte Hornets\n✅ 3-Leg VALUE · Berechnete Gesamtquote @5.84 · +0.00u\n  ├ Stephon Castle Points Over 16.5 @1.95\n  ├ Victor Wembanyama Points Over 27.5 @1.73\n  └ Devin Vassell Points Over 10.5 @1.73\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n🏁 Auswertung: 1✅ 0❌ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-31T23:13:06.131318+00:00"
       },
       {
         "created_at": "2026-12-31T15:43:16.726051+00:00",
@@ -633640,7 +634381,11 @@
                 "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
               },
               "event_id": "783742660",
-              "commence_time": "2026-12-31 18:00:00+00:00"
+              "commence_time": "2026-12-31 18:00:00+00:00",
+              "date": "2026-12-31",
+              "created_at": "2026-12-31T15:43:15.239333+00:00",
+              "result": "win",
+              "actual_value": 28
             },
             {
               "player": "Victor Wembanyama",
@@ -633702,16 +634447,20 @@
                 "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
               },
               "event_id": "783742660",
-              "commence_time": "2026-12-31 18:00:00+00:00"
+              "commence_time": "2026-12-31 18:00:00+00:00",
+              "date": "2026-12-31",
+              "created_at": "2026-12-31T15:43:15.239333+00:00",
+              "result": "win",
+              "actual_value": 31
             }
           ],
-          "result": null,
+          "result": "win",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
           "commence_time": "2026-12-31 18:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-31",
           "team": "",
           "combo_scope": null,
           "probability": 0.5121,
@@ -633721,7 +634470,16 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3480",
+          "upload_sha256": "e7384e2dbd678bd7fb5a713bad81eea7b81ae5b17f088ee2ff8ad0bd7acabe25"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — BUILDER — 31.12.2026\n\n🏟 San Antonio Spurs @ Charlotte Hornets\n✅ 2-Leg SAFE · Berechnete Gesamtquote @3.37 · +0.00u\n  ├ Stephon Castle Points Over 16.5 @1.95\n  └ Victor Wembanyama Points Over 27.5 @1.73\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n🏁 Auswertung: 1✅ 0❌ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-31T23:13:11.487386+00:00"
       },
       {
         "created_at": "2026-12-31T15:43:16.726056+00:00",
@@ -633825,7 +634583,11 @@
               },
               "event_id": "783742660",
               "commence_time": "2026-12-31 18:00:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2026-12-31",
+              "created_at": "2026-12-31T15:43:15.614245+00:00",
+              "result": "win",
+              "actual_value": 28
             },
             {
               "player": "Devin Vassell",
@@ -633888,16 +634650,20 @@
               },
               "event_id": "783742660",
               "commence_time": "2026-12-31 18:00:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2026-12-31",
+              "created_at": "2026-12-31T15:43:15.614245+00:00",
+              "result": "win",
+              "actual_value": 16
             }
           ],
-          "result": null,
+          "result": "win",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
           "commence_time": "2026-12-31 18:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-31",
           "team": "",
           "combo_scope": null,
           "probability": 0.4257,
@@ -633907,7 +634673,16 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3481",
+          "upload_sha256": "6dbc1cf9d8807de710dcff99ceb6c83d5cec9fc8b461cfb08ce7e06b56b30b89"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — BUILDER — 31.12.2026\n\n🏟 San Antonio Spurs @ Charlotte Hornets\n✅ 2-Leg VALUE SGP · Berechnete Gesamtquote @3.37 · +0.00u\n  ├ Stephon Castle Points Over 16.5 @1.95\n  └ Devin Vassell Points Over 10.5 @1.73\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n🏁 Auswertung: 1✅ 0❌ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-31T23:13:16.803237+00:00"
       },
       {
         "created_at": "2026-12-31T15:43:16.726060+00:00",
@@ -634011,7 +634786,11 @@
               },
               "event_id": "783742660",
               "commence_time": "2026-12-31 18:00:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2026-12-31",
+              "created_at": "2026-12-31T15:43:15.984352+00:00",
+              "result": "win",
+              "actual_value": 28
             },
             {
               "player": "Victor Wembanyama",
@@ -634074,7 +634853,11 @@
               },
               "event_id": "783742660",
               "commence_time": "2026-12-31 18:00:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2026-12-31",
+              "created_at": "2026-12-31T15:43:15.984352+00:00",
+              "result": "win",
+              "actual_value": 31
             },
             {
               "player": "Moussa Diabate",
@@ -634131,16 +634914,20 @@
               },
               "event_id": "783742660",
               "commence_time": "2026-12-31 18:00:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2026-12-31",
+              "created_at": "2026-12-31T15:43:15.984352+00:00",
+              "result": "loss",
+              "actual_value": 8
             }
           ],
-          "result": null,
+          "result": "loss",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
           "commence_time": "2026-12-31 18:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2026-12-31",
           "team": "",
           "combo_scope": null,
           "probability": 0.2937,
@@ -634148,9 +634935,31 @@
           "confidence_score": null,
           "model_confidence": null,
           "picks": [],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "settlement_decisive_leg": {
+            "player": "Moussa Diabate",
+            "market": "Points Over 8.5",
+            "actual_value": 8,
+            "result_id": "d29f54e0e5901b3311693bf8979a8552",
+            "official_game_id": "401910226",
+            "fixture": [
+              "2026-12-31",
+              "783742660"
+            ],
+            "side": "over",
+            "line": 8.5
+          }
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3482",
+          "upload_sha256": "d28a07c67a4b3e78d03574516ff44e66bbf70277252397c8acc627b8dc0f862e"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — BUILDER — 31.12.2026\n\n🏟 San Antonio Spurs @ Charlotte Hornets\n❌ 3-Leg AGGRESSIVE SGP · Berechnete Gesamtquote @5.84 · +0.00u\n  ├ Stephon Castle Points Over 16.5 @1.95\n  ├ Victor Wembanyama Points Over 27.5 @1.73\n  └ Moussa Diabate Points Over 8.5 @1.73\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n🏁 Auswertung: 0✅ 1❌ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2026-12-31T23:13:22.107317+00:00"
       },
       {
         "created_at": "2026-12-31T15:43:16.726064+00:00",
