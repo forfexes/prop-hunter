@@ -1,11 +1,92 @@
 {
-  "generated_at": "2026-12-31T14:13:46.674300+00:00",
-  "unresolved": 16,
+  "generated_at": "2026-12-31T18:02:05.244215+00:00",
+  "unresolved": 29,
   "counts": {
+    "awaiting_game_completion": 13,
     "no_unique_official_game": 13,
     "awaiting_combo_legs": 3
   },
   "picks": [
+    {
+      "pick_id": "03858c4aaf8a15d2164923e8b326518f",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-31",
+      "league": "NBA",
+      "player": "Stephon Castle + Onyeka Okongwu",
+      "market": "2-Leg SAFE ACCA",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "57c1de6e8996db0a9788957c1a988348",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-31",
+      "league": "NBA",
+      "player": "Stephon Castle + Victor Wembanyama + Moussa Diabate",
+      "market": "3-Leg AGGRESSIVE SGP",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "bd8dbdbf4e5706d1b3c41d8afd80b1c0",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-31",
+      "league": "NBA",
+      "player": "Stephon Castle + Devin Vassell",
+      "market": "2-Leg VALUE SGP",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "66c25db263cb913d64277f96b83841da",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-31",
+      "league": "NBA",
+      "player": "Stephon Castle + Victor Wembanyama",
+      "market": "2-Leg SAFE",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "a8917933d645b9cab67fe22c7b4fa87a",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-31",
+      "league": "NBA",
+      "player": "Stephon Castle + Victor Wembanyama + Devin Vassell",
+      "market": "3-Leg VALUE",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "ee18465c344b719c208f247a2869fff6",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-31",
+      "league": "NFL",
+      "player": "Jacoby Brissett",
+      "market": "passing_yards Over 236.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "bafde3cd7eb4fdcf20417f9f4f1deb9c",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-31",
+      "league": "NBA",
+      "player": "Kingston Flemings",
+      "market": "points Under 12.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "81c65d28818b12eda06017294cabf6b9",
+      "source": "prop_hunter_picks",
+      "date": "2026-12-31",
+      "league": "NBA",
+      "player": "Zuby Ejiofor",
+      "market": "points Under 9.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
     {
       "pick_id": "e951876bce72c46d98d7d0824e2369b9",
       "source": "prop_hunter_picks",
@@ -449,13 +530,63 @@
           "2026-12-25"
         ]
       }
+    },
+    {
+      "pick_id": "5f75f30eb5afaf122e41455297500a92",
+      "source": "history_leg",
+      "date": "2026-12-31",
+      "league": "NBA",
+      "player": "Stephon Castle",
+      "market": "Points Over 16.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "2fffeda5e71b412aace7304e2c929559",
+      "source": "history_leg",
+      "date": "2026-12-31",
+      "league": "NBA",
+      "player": "Victor Wembanyama",
+      "market": "Points Over 27.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "2255efdfbbda7d747e6faf002b5b747e",
+      "source": "history_leg",
+      "date": "2026-12-31",
+      "league": "NBA",
+      "player": "Devin Vassell",
+      "market": "Points Over 10.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "11e0ec62046c879a007979a2248e5813",
+      "source": "history_leg",
+      "date": "2026-12-31",
+      "league": "NBA",
+      "player": "Moussa Diabate",
+      "market": "Points Over 8.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "1ea2be45024cb1715aebe987882b4627",
+      "source": "history_leg",
+      "date": "2026-12-31",
+      "league": "NBA",
+      "player": "Onyeka Okongwu",
+      "market": "Points Over 15.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
     }
   ],
   "history_pending_counts": {
-    "kombis": 7,
-    "picks": 1
+    "kombis": 12,
+    "picks": 4
   },
-  "history_pending_total": 8,
+  "history_pending_total": 16,
   "history_pending": [
     {
       "group": "kombis",
@@ -511,6 +642,62 @@
       "date": "2026-12-27",
       "player": "Mack Hollins",
       "market": "receiving_yards Over 29.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-31",
+      "player": "Zuby Ejiofor",
+      "market": "points Under 9.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-31",
+      "player": "Kingston Flemings",
+      "market": "points Under 12.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2026-12-31",
+      "player": "Jacoby Brissett",
+      "market": "passing_yards Over 236.5",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2026-12-31",
+      "player": "Stephon Castle + Victor Wembanyama + Devin Vassell",
+      "market": "3-Leg VALUE",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2026-12-31",
+      "player": "Stephon Castle + Victor Wembanyama",
+      "market": "2-Leg SAFE",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2026-12-31",
+      "player": "Stephon Castle + Devin Vassell",
+      "market": "2-Leg VALUE SGP",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2026-12-31",
+      "player": "Stephon Castle + Victor Wembanyama + Moussa Diabate",
+      "market": "3-Leg AGGRESSIVE SGP",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2026-12-31",
+      "player": "Stephon Castle + Onyeka Okongwu",
+      "market": "2-Leg SAFE ACCA",
       "id": null
     }
   ]
