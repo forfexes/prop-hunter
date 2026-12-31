@@ -1,0 +1,27 @@
+name: Prop Hunter Specialty Quote Guard Offline PR
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - prop_hunter_quote_guard.py
+      - prop_hunter_market_regression_test.py
+      - .github/workflows/prop_hunter_specialty_quotes_pr_ci.yml
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: ''
+      SUPABASE_KEY: ''
+      TELEGRAM_BOT_TOKEN: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile and run specialty market regression
+        run: |
+          python -m py_compile prop_hunter_quote_guard.py prop_hunter_market_regression_test.py
+          python prop_hunter_market_regression_test.py
