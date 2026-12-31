@@ -5,9 +5,10 @@ import os
 import re
 import sys
 from collections import defaultdict
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
-from typing import Optional
+from typing import Dict, List, NamedTuple, Optional
 from unittest import TestCase, main
 from unittest.mock import patch
 
@@ -53,6 +54,56 @@ class BinaryOffers(TestCase):
 
     def both(self, pick):
         return [self.ns["quality_filter_picks"]([pick]), self.ns["rescue_picks_from_props"]([pick])]
+
+    def test_nba_triple_double_source_floor_and_observed_yes_price(self):
+        # Exercise the real configured source floor and the runtime override,
+        # with synthetic offers only; no network calls or real player claims.
+        config = [node for node in ast.parse(SOURCE).body
+                  if (isinstance(node, ast.ClassDef) and node.name in {"Market", "SportCfg"})
+                  or (isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name)
+                      and node.target.id == "SPORTS")]
+        namespace = dict(globals(), Prop=SimpleNamespace, SHARP_BOOK="pinnacle",
+                         no_vig=lambda *_: None)
+        exec(compile(ast.Module(body=config, type_ignores=[]), "<source markets>", "exec"), namespace)
+        runtime = Path(__file__).with_name("prophunter_core_1392.py").read_text(encoding="utf-8")
+        extractor = [node for node in ast.parse(runtime).body
+                     if isinstance(node, ast.FunctionDef) and node.name == "extract_props_from_data"]
+        self.assertEqual(len(extractor), 1)
+        exec(compile(ast.Module(body=extractor, type_ignores=[]), "<runtime extractor>", "exec"), namespace)
+
+        def offers(sport, price, side="Yes", book="test_book"):
+            cfg = namespace["SPORTS"][sport]
+            market = next(m for m in cfg.markets if m.key == "player_triple_double")
+            payload = {"id": "test-event", "bookmakers": [{"key": book, "markets": [{
+                "key": market.key, "last_update": "2026-01-01T12:00:00Z",
+                "outcomes": [{"name": side, "description": "Test Player", "price": price}]
+            }]}]}
+            return namespace["extract_props_from_data"](
+                payload, market.key, market.label, market.min_point, market.min_odds,
+                cfg.name, cfg.emoji, "Home", "Away", "2026-01-01T20:00:00Z")
+
+        for price in (4.50, 8.25):
+            rows = offers("basketball_nba", price)
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0].odds, price)
+            self.assertIs(rows[0].features["odds_observed"], True)
+            self.assertEqual(rows[0].features["bookmaker"], "test_book")
+            self.assertEqual(rows[0].features["source_event_id"], "test-event")
+        self.assertEqual(offers("basketball_nba", 4.49), [])
+        self.assertEqual(offers("basketball_nba", 8.25, side="No"), [])
+        self.assertEqual(offers("basketball_nba", 8.25, book=""), [])
+        self.assertEqual(offers("basketball_wnba", 4.50), [])
+        self.assertEqual(len(offers("basketball_wnba", 6.00)), 1)
+
+    def test_lower_source_floor_does_not_relax_selection(self):
+        for price, rate in ((4.50, 4 / 15), (8.25, 3 / 15)):
+            for rows in self.both(self.quote(price=price, rate=rate, point=None)):
+                self.assertEqual(len(rows), 1)
+                self.assertAlmostEqual(rows[0].probability, rate, places=4)
+        for quote in (self.quote(price=4.50, rate=3 / 15),
+                      self.quote(price=8.25, n=9),
+                      self.quote(price=4.50, odds_observed=False)):
+            self.assertEqual(self.both(quote), [[], []])
 
     def test_binary_yes_uses_its_own_thresholds(self):
         for market, odds, rate, point in (("Triple Double", 7.5, .20, None),

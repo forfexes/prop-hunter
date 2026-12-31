@@ -309,7 +309,7 @@ SPORTS:Dict[str,SportCfg]={
         Market("player_points_alternate","Points",25,3.5),
         Market("player_blocks_alternate","Blocks",2,3.5),
         Market("player_steals_alternate","Steals",2,3.5),
-        Market("player_triple_double","Triple Double",None,6.0),
+        Market("player_triple_double","Triple Double",None,4.5),
     ]),
     "basketball_wnba":SportCfg("🏀","WNBA",[
         Market("player_rebounds_assists","Rebounds+Assists",8,1.8),
