@@ -110,6 +110,30 @@ def _explicit_threshold_line(label: str) -> Optional[float]:
             return float(int(m_td.group(1))) - 0.5
     return None
 
+def _explicit_scorer_td(label: Any) -> Optional[int]:
+    """Full-game scorer threshold only; never infer from a generic TD total."""
+    raw = str(label or "").strip().lower()
+    text = _norm(raw)
+    if not text:
+        return None
+    if text in {"anytime td", "anytime touchdown", "anytime touchdown scorer",
+                "player anytime touchdown", "to score a touchdown",
+                "player to score a touchdown"}:
+        return 1
+    for n in (2, 3):
+        if re.fullmatch(rf"(?:player )?{n}\s*plus\s*(?:tds?|touchdowns?)", text):
+            return n
+        if re.fullmatch(rf"(?:player[ _]+)?{n}\s*\+\s*(?:tds?|touchdowns?)", raw):
+            return n
+        if re.fullmatch(rf"(?:player )?{n} or more touchdowns?", text):
+            return n
+        if (f"to score {n} touchdowns" in text
+                or f"{n} touchdown to be scored by the player" in text
+                or f"{n} touchdowns to be scored by the player" in text):
+            return n
+    return None
+
+
 def canonical_market(market: Any, original_market: Any = "") -> str:
     """Canonical market key used before any gamelog/stat matching."""
     raw = _norm(original_market)
@@ -127,20 +151,35 @@ def canonical_market(market: Any, original_market: Any = "") -> str:
     if re.search(r"\b(?:(?:1st|2nd|3rd|first|second|third) period|period [123]|[123]p)\b", text):
         return "unsupported_period"
 
+    # Period-specific player props cannot be graded against full-game gamelogs.
+    if any(x in text for x in (
+        "first half", "1st half", "second half", "2nd half",
+        "quarter 1", "quarter 2", "quarter 3", "quarter 4",
+        "1st quarter", "2nd quarter", "3rd quarter", "4th quarter",
+        "first quarter", "second quarter", "third quarter", "fourth quarter",
+        "drive 1", "first drive", "1st drive",
+    )):
+        return "unsupported_period"
+
+    # First/last scorer is a different event, not an ordinary full-game count.
+    if (re.search(r"\b(?:first|last|1st|final)\s+(?:touchdowns?|tds?|home runs?|hrs?)\b", text)
+            or re.search(r"\b(?:first|last|1st|final)\s+(?:player\s+)?to\s+(?:score|hit)\s+(?:an?\s+)?(?:touchdowns?|tds?|home runs?|hrs?)\b", text)):
+        return "unsupported_scorer_order"
+    # Accept explicit native scorer aliases only when the two quote labels agree.
+    scorer_thresholds = {n for n in (_explicit_scorer_td(market),
+                                     _explicit_scorer_td(original_market)) if n is not None}
+    if scorer_thresholds:
+        if len(scorer_thresholds) != 1 or re.search(
+                r"\b(?:passing|pass|receiving|rushing|rush)\s+(?:touchdowns?|tds?)\b", text):
+            return "unsupported_scorer_conflict"
+        return {1: "anytime_td", 2: "2_plus_td", 3: "3_plus_td"}[next(iter(scorer_thresholds))]
+
     if "triple double" in text:
         return "triple_double"
     if "double double" in text:
         return "double_double"
     if any(x in text for x in ("points rebounds assists", "points rebounds and assists")) or text == "pra":
         return "pra"
-    # Period-specific player props cannot be graded against full-game gamelogs.
-    if any(x in text for x in (
-        "first half", "1st half", "second half", "2nd half",
-        "quarter 1", "quarter 2", "quarter 3", "quarter 4",
-        "1st quarter", "2nd quarter", "3rd quarter", "4th quarter",
-        "drive 1", "first drive", "1st drive",
-    )):
-        return "unsupported_period"
 
     # Cross-sport labels that generic word matching would misclassify.
     if "three point field goal" in text or "3 point field goal" in text:
@@ -197,21 +236,6 @@ def canonical_market(market: Any, original_market: Any = "") -> str:
         "drive 1", "first drive", "1st drive", "first touchdown", "1st touchdown",
     )):
         return "unsupported_period_td"
-
-    # Full-game scorer thresholds. Passing-TD totals are a separate QB market.
-    if "pass" not in text:
-        if (
-            "to score 3 touchdowns" in text
-            or "3 touchdown to be scored by the player" in text
-            or "3 touchdowns to be scored by the player" in text
-        ):
-            return "3_plus_td"
-        if (
-            "to score 2 touchdowns" in text
-            or "2 touchdown to be scored by the player" in text
-            or "2 touchdowns to be scored by the player" in text
-        ):
-            return "2_plus_td"
 
     aliases = (
         (("passing touchdowns", "pass tds", "pass td"), "passing_touchdowns"),
@@ -280,8 +304,21 @@ def sanitize_row(row: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     if _looks_futures(player, market, str(original_market or ""), selection):
         return None
 
+    canon = canonical_market(market, original_market)
     explicit_line = _explicit_threshold_line(str(original_market or ""))
     line = _f(out.get("line") if out.get("line") is not None else out.get("point"))
+    if canon in {"anytime_td", "2_plus_td", "3_plus_td"} and (
+            _explicit_scorer_td(market) is not None or _explicit_scorer_td(original_market) is not None):
+        explicit_line = {"anytime_td": 0.5, "2_plus_td": 1.5, "3_plus_td": 2.5}[canon]
+        # An explicit scorer count may repair a missing/zero/count placeholder,
+        # not a contradictory quoted handicap. Bet365's binary producer emits
+        # 0.5 for its native 2plus market without a numeric selection line.
+        allowed_lines = {0.0, explicit_line, explicit_line + 0.5}
+        if (str(out.get("source") or "").lower() == "bet365"
+                and _norm(market) == "player 2plus touchdowns" and canon == "2_plus_td"):
+            allowed_lines.add(0.5)
+        if line is not None and line not in allowed_lines:
+            return None
     if explicit_line is not None:
         line = explicit_line
     if line is None and _binary_market(market, selection):
@@ -291,7 +328,6 @@ def sanitize_row(row: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     if line > float(os.getenv("PH_MAX_PROP_LINE", "1000")):
         return None
 
-    canon = canonical_market(market, original_market)
     sport = str(out.get("sport") or out.get("league") or "").upper().strip()
     if sport == "NHL":
         from prop_hunter_nhl_stat_preview import nhl_exact_form_market
@@ -309,7 +345,7 @@ def sanitize_row(row: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         return None
     # Combined passing+rushing yards is distinct from both pure yardage stats.
     # Until dedicated gamelog/settlement support exists, keep it off cards.
-    if canon in {"passing_rushing_yards", "rushing_receiving_yards", "unsupported_longest", "unsupported_period_td", "unsupported_period"}:
+    if canon in {"passing_rushing_yards", "rushing_receiving_yards", "unsupported_longest", "unsupported_period_td", "unsupported_period", "unsupported_scorer_order", "unsupported_scorer_conflict"}:
         return None
     out["player_name"] = player
     out["market"] = canon
