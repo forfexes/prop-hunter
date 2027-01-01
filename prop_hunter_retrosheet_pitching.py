@@ -6,6 +6,8 @@ native Retrosheet IDs, not provider IDs. An absent pitcher is never called DNP.
 from collections import Counter, defaultdict
 from datetime import date
 import argparse
+import csv
+import io
 import json
 from pathlib import Path
 import re
@@ -116,15 +118,112 @@ def audit_pitching(archive, season, retro_game_ids, retro_player_ids):
     return result
 
 
+PLAY_FIELDS = {"gid", "pn", "event", "date", "gametype", "pbp",
+               "batteam", "pitteam", "vis_home", "pitcher", "nump", "pitches",
+               "pa", "k", "outs_pre", "outs_post", "runs"}
+
+
+def audit_pitch_counts(archive, season, retro_game_ids, retro_player_ids):
+    """Add exact PBP pitch counts to independently checked native box evidence.
+
+    Full game sequence and score must agree. A missing pitch count is not zero,
+    except an explicit non-play substitution marker without any action.
+    No extra download, canonical crosswalk, model input or DB write.
+    """
+    base = audit_pitching(archive, season, retro_game_ids, retro_player_ids)
+    candidates = {(r["retro_game_id"], r["retro_player_id"]): r
+                  for r in base["observations"] if r["date"] == r["completed_date"]}
+    games = {gid: r for (gid, _), r in candidates.items()}
+    counters = defaultdict(Counter)
+    seq = defaultdict(set)
+    scores = defaultdict(Counter)
+    bad_games, bad_pitchers = set(), set()
+    name = f"{int(season)}plays.csv"
+    # The 2025/26 member is about 110 MB; stream, never extract or read it all.
+    with ZipFile(archive) as z:
+        fixture_types = {g["gid"]: g["gametype"] for g in _read(z, int(season), "gameinfo", {"gid", "gametype"})
+                         if g["gid"] in games}
+        if z.namelist().count(name) != 1 or z.getinfo(name).file_size > 160_000_000:
+            raise ValueError(f"invalid archive member: {name}")
+        with z.open(name) as raw, io.TextIOWrapper(raw, encoding="utf-8-sig", newline="") as fp:
+            reader = csv.DictReader(fp)
+            if not PLAY_FIELDS.issubset(reader.fieldnames or ()) or len(set(reader.fieldnames)) != len(reader.fieldnames):
+                raise ValueError(f"missing or duplicate expected headings: {name}")
+            for play in reader:
+                gid = play["gid"]
+                if gid not in games:
+                    continue
+                g = games[gid]
+                pn = natural(play["pn"])
+                pa, k, pre, post, runs = (natural(play[f]) for f in ("pa", "k", "outs_pre", "outs_post", "runs"))
+                side = play["vis_home"]
+                expected = ((g["away"], g["home"]) if side == "0" else
+                            (g["home"], g["away"]) if side == "1" else (None, None))
+                pid = play["pitcher"]
+                if (None in play or not pn or pn in seq[gid] or play["date"] != g["date"].replace("-", "")
+                        or play["gametype"] != fixture_types.get(gid) or play["pbp"] != "full"
+                        or (play["batteam"], play["pitteam"]) != expected
+                        or not isinstance(pid, str) or not re.fullmatch(r"[a-z-]{4}[a-z][0-9]{3}", pid)
+                        or pa not in (0, 1) or k not in (0, 1) or k > pa
+                        or pre not in (0, 1, 2) or post is None or not pre <= post <= 3
+                        or runs is None):
+                    bad_games.add(gid)
+                    continue
+                seq[gid].add(pn)
+                scores[gid][play["batteam"]] += runs
+                key = (gid, pid)
+                if key in candidates and play["pitteam"] != candidates[key]["team"]:
+                    bad_pitchers.add(key)
+                c = counters[key]
+                c["pa"] += pa
+                c["k"] += k
+                c["outs"] += post - pre
+                n = natural(play["nump"])
+                # NP describes substitution, not a pitch; never reinterpret BK
+                # or a different action with unknown count as zero pitches.
+                if (play["event"] == "NP" and play["nump"] == "" and play["pitches"] == ""
+                        and pa == k == runs == 0 and pre == post):
+                    continue
+                if n is None or (n > 0 and not play["pitches"]):
+                    bad_pitchers.add(key)
+                    continue
+                c["pitches"] += n
+    for gid, g in games.items():
+        numbers = seq[gid]
+        if (not numbers or min(numbers) != 1 or max(numbers) != len(numbers)
+                or scores[gid][g["away"]] != g["away_runs"]
+                or scores[gid][g["home"]] != g["home_runs"]):
+            bad_games.add(gid)
+    counts = Counter()
+    observations = []
+    for key, row in candidates.items():
+        c = counters.get(key)
+        if key[0] in bad_games:
+            counts["unproven_game_sequence_or_score"] += 1
+        elif key in bad_pitchers or not c or c["pitches"] <= 0:
+            counts["unknown_pitch_count"] += 1
+        elif (c["pa"], c["k"], c["outs"]) != (row["batters_faced"], row["pitcher_strikeouts"], row["pitcher_outs"]):
+            counts["boxscore_disagreement"] += 1
+        else:
+            counts["observed_pitch_count"] += 1
+            observations.append(dict(row, pitcher_pitches=c["pitches"]))
+    counts["suspended_excluded"] = len(base["observations"]) - len(candidates)
+    return {"season": int(season), "attribution": CREDIT, "observations": observations,
+            "counts": dict(counts), "box_counts": base["counts"],
+            "usage": "source_native_evidence_only"}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--season", required=True, type=int)
     for arg in ("archive", "games", "players"):
         parser.add_argument(f"--{arg}", type=Path, required=True)
+    parser.add_argument("--pitch-counts", action="store_true", help="cross-check exact PBP pitch counts")
     args = parser.parse_args()
     games, players = (json.loads(p.read_text(encoding="utf-8"))
                       for p in (args.games, args.players))
-    print(json.dumps(audit_pitching(args.archive, args.season, games, players), indent=2))
+    fn = audit_pitch_counts if args.pitch_counts else audit_pitching
+    print(json.dumps(fn(args.archive, args.season, games, players), indent=2))
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 from io import BytesIO
 from unittest import TestCase
 from zipfile import ZipFile
-from prop_hunter_retrosheet_pitching import audit_pitching
+from prop_hunter_retrosheet_pitching import audit_pitching, audit_pitch_counts
 
 GID1 = "NYA202609011"
 GID2 = "NYA202609012"
@@ -94,6 +94,62 @@ class RetrosheetPitching(TestCase):
         self.assertEqual(self.audit(ONE, fixtures=line + line)["counts"], {"fixture_mismatch": 1})
         with self.assertRaises(ValueError):
             self.audit(ONE, ["MLBAM123"])
+
+
+PLAYHEAD = "gid,pn,event,date,gametype,pbp,batteam,pitteam,vis_home,pitcher,nump,pitches,pa,k,outs_pre,outs_post,runs\n"
+PLAYS = [
+    f"{GID1},1,W,20260901,regular,full,NYA,BOS,1,pitch001,4,BBBB,1,0,0,0,0",
+    f"{GID1},2,S,20260901,regular,full,NYA,BOS,1,pitch001,1,X,1,0,0,0,0",
+    f"{GID1},3,HR,20260901,regular,full,NYA,BOS,1,pitch001,2,BX,1,0,0,0,3",
+    f"{GID1},4,HR,20260901,regular,full,BOS,NYA,0,other001,1,X,1,0,0,0,2",
+]
+
+
+class RetrosheetPitchCounts(TestCase):
+    def report(self, plays=None, pitchers=ONE, fixtures=None):
+        data = archive(pitchers, fixtures)
+        with ZipFile(data, "a") as z:
+            z.writestr("2026plays.csv", PLAYHEAD + "\n".join(PLAYS if plays is None else plays) + "\n")
+        data.seek(0)
+        return audit_pitch_counts(data, 2026, [GID1], ["pitch001"])
+
+    def test_exact_pitches_crosschecked_against_box(self):
+        r = self.report()
+        self.assertEqual(r["observations"][0]["pitcher_pitches"], 7)
+        self.assertEqual(r["counts"]["observed_pitch_count"], 1)
+        self.assertEqual(r["usage"], "source_native_evidence_only")
+
+    def test_missing_pitch_is_not_zero(self):
+        plays = PLAYS.copy()
+        plays[1] = plays[1].replace(",1,X,1,", ",,,1,")
+        self.assertEqual(self.report(plays)["counts"]["unknown_pitch_count"], 1)
+
+    def test_np_substitution_does_not_inflate_counts(self):
+        extra = f"{GID1},5,NP,20260901,regular,full,NYA,BOS,1,pitch001,,,0,0,0,0,0"
+        self.assertEqual(self.report(PLAYS + [extra])["observations"][0]["pitcher_pitches"], 7)
+        self.assertEqual(self.report(PLAYS+[extra.replace(",NP,",",BK,")])["counts"]["unknown_pitch_count"], 1)
+
+    def test_duplicate_missing_sequence_and_score_mismatch(self):
+        for plays in (PLAYS+[PLAYS[0]], PLAYS[:1]+PLAYS[2:],
+                      PLAYS[:-1]+[PLAYS[-1][:-1]+"1"]):
+            self.assertEqual(self.report(plays)["counts"]["unproven_game_sequence_or_score"], 1)
+
+    def test_native_team_date_and_pbp_coverage(self):
+        for old,new in ((",NYA,BOS,1,",",BOS,NYA,1,"),(",20260901,",",20260902,"),
+                        (",full,",",deduced,"),(",regular,",",worldseries,")):
+            plays = [PLAYS[0].replace(old,new)] + PLAYS[1:]
+            self.assertEqual(self.report(plays)["counts"]["unproven_game_sequence_or_score"], 1)
+
+    def test_same_pitcher_wrong_side_rejected(self):
+        plays = PLAYS[:-1] + [PLAYS[-1].replace("other001", "pitch001")]
+        self.assertEqual(self.report(plays)["counts"]["unknown_pitch_count"], 1)
+
+    def test_box_disagreement(self):
+        self.assertEqual(self.report(pitchers=ONE.replace(",3,0,0,",",4,0,0,"))["counts"]["boxscore_disagreement"], 1)
+
+    def test_suspended_games_excluded(self):
+        fixture = f"{GID1},20260901,1,BOS,NYA,2,3,NYA,BOS,,20260903,regular,y,2026\n"
+        self.assertEqual(self.report(fixtures=fixture)["counts"]["suspended_excluded"], 1)
 
 
 if __name__ == "__main__":
