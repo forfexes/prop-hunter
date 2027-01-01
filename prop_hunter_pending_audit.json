@@ -1,11 +1,32 @@
 {
-  "generated_at": "2027-01-01T14:50:37.318566+00:00",
-  "unresolved": 16,
+  "generated_at": "2027-01-01T18:18:30.076919+00:00",
+  "unresolved": 20,
   "counts": {
+    "awaiting_game_completion": 4,
     "no_unique_official_game": 13,
     "awaiting_combo_legs": 3
   },
   "picks": [
+    {
+      "pick_id": "a70fe95219e44313e444865af8dc7256",
+      "source": "prop_hunter_picks",
+      "date": "2027-01-01",
+      "league": "NBA",
+      "player": "Victor Wembanyama + Devin Vassell",
+      "market": "2-Leg SAFE",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "0d458581b3e50bc3776316c142d0e76a",
+      "source": "prop_hunter_picks",
+      "date": "2027-01-01",
+      "league": "NBA",
+      "player": "Trae Young",
+      "market": "assists Over 8.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
     {
       "pick_id": "e951876bce72c46d98d7d0824e2369b9",
       "source": "prop_hunter_picks",
@@ -406,7 +427,7 @@
         "quoted_game_id": null,
         "quoted_kickoff": "2026-12-01 01:00:00+00:00",
         "quoted_game": "San Antonio Spurs @ Milwaukee Bucks",
-        "loaded_player_rows": 11,
+        "loaded_player_rows": 12,
         "loaded_game_dates": [
           "2026-11-15",
           "2026-11-17",
@@ -418,7 +439,8 @@
           "2026-12-02",
           "2026-12-04",
           "2026-12-08",
-          "2026-12-25"
+          "2026-12-25",
+          "2026-12-31"
         ]
       }
     },
@@ -434,7 +456,7 @@
         "quoted_game_id": null,
         "quoted_kickoff": "2026-12-01 01:00:00+00:00",
         "quoted_game": "San Antonio Spurs @ Milwaukee Bucks",
-        "loaded_player_rows": 11,
+        "loaded_player_rows": 12,
         "loaded_game_dates": [
           "2026-11-15",
           "2026-11-17",
@@ -446,16 +468,37 @@
           "2026-12-02",
           "2026-12-04",
           "2026-12-08",
-          "2026-12-25"
+          "2026-12-25",
+          "2026-12-31"
         ]
       }
+    },
+    {
+      "pick_id": "189cf8637eb65a19fc51b9d9337bd4c4",
+      "source": "history_leg",
+      "date": "2027-01-01",
+      "league": "NBA",
+      "player": "Victor Wembanyama",
+      "market": "Points Over 29.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "ab679364b81f406898d3036c55a9dc20",
+      "source": "history_leg",
+      "date": "2027-01-01",
+      "league": "NBA",
+      "player": "Devin Vassell",
+      "market": "Points Over 11.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
     }
   ],
   "history_pending_counts": {
-    "kombis": 7,
-    "picks": 1
+    "kombis": 8,
+    "picks": 2
   },
-  "history_pending_total": 8,
+  "history_pending_total": 10,
   "history_pending": [
     {
       "group": "kombis",
@@ -511,6 +554,20 @@
       "date": "2026-12-27",
       "player": "Mack Hollins",
       "market": "receiving_yards Over 29.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2027-01-01",
+      "player": "Trae Young",
+      "market": "assists Over 8.5",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2027-01-01",
+      "player": "Victor Wembanyama + Devin Vassell",
+      "market": "2-Leg SAFE",
       "id": null
     }
   ]
