@@ -635344,5 +635344,555 @@
         "settlement_updated_at": "2027-01-01T14:50:08.891417+00:00"
       }
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "picks": [
+      {
+        "date": "2027-01-01",
+        "player": "Trae Young",
+        "team": "",
+        "market": "assists Over 8.5",
+        "sport": "NBA",
+        "odds": 2.43,
+        "stake": 1.0,
+        "direction": "over",
+        "probability": 0.6858,
+        "dedup_key": "trae young|assists over 8.5|8.5|over",
+        "point": 8.5,
+        "line": 8.5,
+        "game": "San Antonio Spurs @ Washington Wizards",
+        "game_id": "6aaf2faa33b42f9639075b084d480ddb",
+        "event_id": "6aaf2faa33b42f9639075b084d480ddb",
+        "commence_time": "2027-01-01T22:10:00Z",
+        "bookmaker": "draftkings",
+        "source": "the_odds_api",
+        "raw": {
+          "game": "San Antonio Spurs @ Washington Wizards",
+          "commence_time": "2027-01-01T22:10:00Z",
+          "source_event_id": "6aaf2faa33b42f9639075b084d480ddb",
+          "bookmaker": "draftkings",
+          "source": "the_odds_api"
+        },
+        "result": "pending",
+        "profit": null,
+        "closing_odds": null,
+        "clv_pct": null,
+        "created_at": "2027-01-01T16:08:25.126056+00:00",
+        "features": {
+          "venue": "Spectrum Center|Charlotte",
+          "form_window_policy": "current_season",
+          "form_reference_date": "2027-01-01",
+          "form_season_start": "2026-10-20",
+          "form_last_game_date": "2026-12-20",
+          "gamelog_l15_hits": 10,
+          "gamelog_l15_n": 15,
+          "gamelog_l15_line": 8.5,
+          "gamelog_l15_direction": "over",
+          "recent_form": {
+            "version": 1,
+            "line": 8.5,
+            "direction": "over",
+            "l5": {
+              "n": 5,
+              "hits": 5,
+              "avg": 11.0
+            },
+            "l10": {
+              "n": 10,
+              "hits": 8,
+              "avg": 10.2
+            },
+            "l15": {
+              "n": 15,
+              "hits": 10,
+              "avg": 9.9333
+            },
+            "previous": {
+              "n": 10,
+              "hits": 5
+            }
+          },
+          "gamelog_n": 15,
+          "nba_usage_l5": 24.0,
+          "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+          "nba_usage_l10": 23.98,
+          "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+          "nba_usage_l15": 22.92,
+          "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced"
+        }
+      }
+    ],
+    "kombis": [
+      {
+        "type": "betbuilder",
+        "category": "safe",
+        "player": "Victor Wembanyama + Devin Vassell",
+        "market": "2-Leg SAFE",
+        "sport": "NBA",
+        "legs": [
+          "Victor Wembanyama Points Over 29.5 @1.79",
+          "Devin Vassell Points Over 11.5 @1.87"
+        ],
+        "leg_details": [
+          {
+            "player": "Victor Wembanyama",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 29.5",
+            "direction": "over",
+            "point": 29.5,
+            "odds": 1.79,
+            "probability": 0.7526,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ Washington Wizards",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2027-01-01",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-31",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 29.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 29.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 36.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 37.2
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 33.5333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Spectrum Center|Charlotte",
+              "nba_usage_l5": 35.44,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 37.28,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 38.7,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783970825-washington-wizards-san-antonio-spurs",
+              "quote_observed_at": "2027-01-01T16:01:12.788629+00:00"
+            },
+            "event_id": "783970825",
+            "commence_time": "2027-01-01 22:00:00+00:00"
+          },
+          {
+            "player": "Devin Vassell",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 11.5",
+            "direction": "over",
+            "point": 11.5,
+            "odds": 1.87,
+            "probability": 0.6797,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ Washington Wizards",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2027-01-01",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-31",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 11.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 11.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 14.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 13.5
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 12.9333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Spectrum Center|Charlotte",
+              "nba_usage_l5": 17.2,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 16.38,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 15.3133,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783970825-washington-wizards-san-antonio-spurs",
+              "quote_observed_at": "2027-01-01T16:01:12.788629+00:00"
+            },
+            "event_id": "783970825",
+            "commence_time": "2027-01-01 22:00:00+00:00"
+          }
+        ],
+        "odds": 3.3473,
+        "stake": 0.0,
+        "features": {
+          "odds_observed": true,
+          "price_type": "calculated_from_leg_odds",
+          "bookmaker": "22bet",
+          "builder_odds_estimated_from_legs": true,
+          "combo_scope": "same_game",
+          "formula_indicative_leg_product": 3.3473,
+          "formula_joint_probability": null,
+          "formula_fair_odds": null,
+          "formula_method": "insufficient_probability_or_dependence_data",
+          "formula_scope": "shared_game_correlated",
+          "formula_ev_real_ticket_only": null,
+          "formula_individual_odds_verified": true,
+          "combined_odds_observed": false,
+          "calculated_combined_odds": 3.3473
+        },
+        "game": "San Antonio Spurs @ Washington Wizards",
+        "commence_time": "2027-01-01 22:00:00+00:00",
+        "event_id": null,
+        "probability": null,
+        "result": "pending",
+        "created_at": "2027-01-01T16:08:25.770046+00:00",
+        "calculated_display_quote": 3.3473,
+        "profit": null,
+        "dedup_key": "0299bc03c4f2cbfb4da36938d45183e39db9c58f",
+        "combo_id": "d445da89cfd4da01",
+        "edge_pct": 68.2,
+        "ev": 0.6825,
+        "analysis": "SAFE · gemeinsame Prob 50.3% · Korrelation 0.97 · 22bet (60+ Settlements)",
+        "bookmaker": "22bet",
+        "source": null,
+        "builder_profile": null,
+        "builder_odds_estimated_from_legs": true,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": "same_game",
+        "same_player_multistat": false
+      }
+    ],
+    "cards": [
+      {
+        "created_at": "2027-01-01T16:08:26.560181+00:00",
+        "message_id": 3485,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — SINGLE — 01.01.2027\n\n🏀 Trae Young\n🏟 San Antonio Spurs @ Washington Wizards\n\n• assists Over 8.5 @2.43 → 1.0u\n📈 Prob 69% · Edge +27.4% · Confidence 88/100\n💡 O/U217.6 | DATA+: Basket Line vorhanden | Form L5 5/5 · L15 avg 9.9, 66% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "pick_keys": [
+          "trae young|assists over 8.5|8.5|over"
+        ],
+        "combo_ids": [],
+        "card_kind": "single",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "single",
+          "player": "Trae Young",
+          "market": "assists Over 8.5",
+          "direction": "over",
+          "point": 8.5,
+          "odds": 2.43,
+          "game": "San Antonio Spurs @ Washington Wizards",
+          "source_sport": "NBA",
+          "sport": "NBA",
+          "features": {
+            "odds_observed": true,
+            "price_type": "bookmaker",
+            "bookmaker": "draftkings",
+            "source": "the_odds_api",
+            "source_event_id": "6aaf2faa33b42f9639075b084d480ddb",
+            "commence_time": "2027-01-01T22:10:00Z",
+            "home_team": "Washington Wizards",
+            "away_team": "San Antonio Spurs",
+            "market_observed_at": "2027-01-01T16:02:54+00:00",
+            "venue": "Spectrum Center|Charlotte",
+            "data_plus_score": 0.3,
+            "data_plus_reasons": [
+              "Basket Line vorhanden"
+            ],
+            "form_window_policy": "current_season",
+            "form_reference_date": "2027-01-01",
+            "form_season_start": "2026-10-20",
+            "form_games_available": 15,
+            "form_first_game_date": "2026-11-12",
+            "form_last_game_date": "2026-12-20",
+            "form_current_games": 15,
+            "form_prev_season_games": 0,
+            "gamelog_l15_hits": 10,
+            "gamelog_l15_n": 15,
+            "gamelog_l15_empirical_rate": 0.666667,
+            "gamelog_l15_line": 8.5,
+            "gamelog_l15_direction": "over",
+            "recent_form": {
+              "version": 1,
+              "line": 8.5,
+              "direction": "over",
+              "l5": {
+                "n": 5,
+                "hits": 5,
+                "avg": 11.0
+              },
+              "l10": {
+                "n": 10,
+                "hits": 8,
+                "avg": 10.2
+              },
+              "l15": {
+                "n": 15,
+                "hits": 10,
+                "avg": 9.9333
+              },
+              "previous": {
+                "n": 10,
+                "hits": 5
+              }
+            },
+            "monte_carlo_prob": 0.7213,
+            "monte_carlo_n": 15,
+            "fair_prob": 0.6858,
+            "gamelog_model_rate": 0.685788,
+            "gamelog_l15_rate": 0.667,
+            "gamelog_l10_n": 10,
+            "gamelog_l10_hits": 8,
+            "gamelog_l10_rate": 0.8,
+            "gamelog_n": 15,
+            "nba_usage_l5": 24.0,
+            "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+            "nba_usage_l10": 23.98,
+            "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+            "nba_usage_l15": 22.92,
+            "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced"
+          },
+          "leg_details": null,
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 1.0,
+          "commence_time": null,
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.6858,
+          "edge_pct": 27.43,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_nba_usage_single_v1": false,
+          "_owner_layered_original_v1": true,
+          "_owner_single_master_20261122": true,
+          "_owner_single_centered_20261125": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2027-01-01T16:08:26.560201+00:00",
+        "message_id": 3486,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — BUILDER — 01.01.2027\n\n🏟 San Antonio Spurs @ Washington Wizards\n• 2-Leg SAFE · Berechnete Gesamtquote @3.35\n  ├ Victor Wembanyama Points Over 29.5 @1.79\n  └ Devin Vassell Points Over 11.5 @1.87\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "d445da89cfd4da01"
+        ],
+        "card_kind": "betbuilder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "betbuilder",
+          "player": "Victor Wembanyama + Devin Vassell",
+          "market": "2-Leg SAFE",
+          "direction": "over",
+          "point": null,
+          "odds": 3.3473,
+          "game": "San Antonio Spurs @ Washington Wizards",
+          "source_sport": null,
+          "sport": "NBA",
+          "features": {
+            "odds_observed": true,
+            "price_type": "calculated_from_leg_odds",
+            "bookmaker": "22bet",
+            "builder_odds_estimated_from_legs": true,
+            "combo_scope": "same_game",
+            "formula_indicative_leg_product": 3.3473,
+            "formula_joint_probability": null,
+            "formula_fair_odds": null,
+            "formula_method": "insufficient_probability_or_dependence_data",
+            "formula_scope": "shared_game_correlated",
+            "formula_ev_real_ticket_only": null,
+            "formula_individual_odds_verified": true,
+            "combined_odds_observed": false,
+            "calculated_combined_odds": 3.3473
+          },
+          "leg_details": [
+            {
+              "player": "Victor Wembanyama",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 29.5",
+              "direction": "over",
+              "point": 29.5,
+              "odds": 1.79,
+              "probability": 0.7526,
+              "bookmaker": "22bet",
+              "game": "San Antonio Spurs @ Washington Wizards",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2027-01-01",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-31",
+                "gamelog_l15_hits": 11,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 29.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 29.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 5,
+                    "avg": 36.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 9,
+                    "avg": 37.2
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 11,
+                    "avg": 33.5333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 6
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Spectrum Center|Charlotte",
+                "nba_usage_l5": 35.44,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 37.28,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 38.7,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783970825-washington-wizards-san-antonio-spurs",
+                "quote_observed_at": "2027-01-01T16:01:12.788629+00:00"
+              },
+              "event_id": "783970825",
+              "commence_time": "2027-01-01 22:00:00+00:00"
+            },
+            {
+              "player": "Devin Vassell",
+              "team": "",
+              "sport": "NBA",
+              "market": "Points Over 11.5",
+              "direction": "over",
+              "point": 11.5,
+              "odds": 1.87,
+              "probability": 0.6797,
+              "bookmaker": "22bet",
+              "game": "San Antonio Spurs @ Washington Wizards",
+              "features": {
+                "form_window_policy": "current_season",
+                "form_reference_date": "2027-01-01",
+                "form_season_start": "2026-10-20",
+                "form_last_game_date": "2026-12-31",
+                "gamelog_l15_hits": 10,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 11.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 11.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 4,
+                    "avg": 14.0
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 7,
+                    "avg": 13.5
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 10,
+                    "avg": 12.9333
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 6
+                  }
+                },
+                "gamelog_n": 15,
+                "venue": "Spectrum Center|Charlotte",
+                "nba_usage_l5": 17.2,
+                "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l10": 16.38,
+                "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+                "nba_usage_l15": 15.3133,
+                "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+                "odds_observed": true,
+                "price_type": "bookmaker",
+                "bookmaker": "22bet",
+                "source": "22bet_linefeed",
+                "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783970825-washington-wizards-san-antonio-spurs",
+                "quote_observed_at": "2027-01-01T16:01:12.788629+00:00"
+              },
+              "event_id": "783970825",
+              "commence_time": "2027-01-01 22:00:00+00:00"
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 0.0,
+          "commence_time": "2027-01-01 22:00:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.5026,
+          "edge_pct": 68.2,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_owner_layered_original_v1": true
+        },
+        "card_design_version": 5
+      }
+    ]
   }
 ]
