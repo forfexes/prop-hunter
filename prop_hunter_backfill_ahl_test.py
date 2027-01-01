@@ -2,8 +2,29 @@
 from pathlib import Path
 from copy import deepcopy
 from unittest.mock import patch
+import os
 import prop_hunter_backfill_ahl as collector
 from prop_hunter_backfill_ahl import _clean_jsonp, profile_to_rows, KEEP
+
+# The rights gate must prevent network AND database work for every incomplete
+# configuration. Dummy credentials are local fixtures only.
+for env in ({}, {"PH_AHL_DATA_RIGHTS_VERIFIED":"1"}, {"PH_AHL_HOCKEYTECH_KEY":"dummy"}):
+    with patch.dict(os.environ, env, clear=True), \
+         patch.object(collector.requests, "get") as request, \
+         patch.object(collector, "existing_player_ids") as inventory:
+        assert not collector._authorized()
+        assert collector._get({"view":"test"}) is None
+        collector.main()
+        assert not request.called and not inventory.called
+with patch.dict(os.environ, {"PH_AHL_DATA_RIGHTS_VERIFIED":"1", "PH_AHL_HOCKEYTECH_KEY":"dummy"}, clear=True):
+    assert collector._authorized()
+
+# Remaining original regression cases use mocked providers and DB; explicitly
+# bypass the rights gate only inside this standalone offline regression.
+def run_authorized():
+    with patch.object(collector, "_authorized", return_value=True):
+        collector.main()
+
 
 assert _clean_jsonp('cb({"SiteKit":{"current_season_id":92}});')["SiteKit"]["current_season_id"] == 92
 assert _clean_jsonp('cb([{"x":1}]);')[0]["x"] == 1
@@ -104,7 +125,7 @@ with patch.object(collector,"resolve_regular_seasons",return_value=[92,90]), \
      patch.object(collector,"existing_player_ids",return_value={}), \
      patch.object(collector,"fetch_profile",side_effect=[profile,profile]), \
      patch.object(collector,"upsert_rows") as upsert:
-    collector.main()
+    run_authorized()
 assert upsert.call_count == 1 and len(upsert.call_args.args[1]) == 1
 
 # Pure diagnostics must be exclusive and accept no ambiguous shape as proof.
@@ -141,7 +162,7 @@ with patch.object(collector,"resolve_regular_seasons",return_value=[92,90]), \
                                                           empty_profiles[0],competing,profile,profile]) as fetch, \
      patch.object(collector,"upsert_rows") as upsert, \
      patch.object(collector,"log") as log:
-    collector.main()
+    run_authorized()
 assert [call.args for call in fetch.call_args_list] == [
     (p["_player_id"], season) for p in (player,other,third,fourth) for season in (92,90)
 ]
@@ -159,7 +180,7 @@ with patch.object(collector,"resolve_regular_seasons",return_value=[92]), \
      patch.object(collector,"fetch_profile",return_value=profile) as fetch, \
      patch.object(collector,"upsert_rows") as upsert, \
      patch.object(collector,"log") as log:
-    collector.main()
+    run_authorized()
 assert fetch.call_count == upsert.call_count == 1
 assert log.call_args.args[0].endswith("exactly_one_parsed_season_players=0")
 
@@ -306,7 +327,7 @@ for pages in bad_pages:
         blocked=[stack.enter_context(patch.object(collector,name)) for name in
                  ("resolve_regular_seasons","current_players","fetch_profile","upsert_rows")]
         try:
-            collector.main()
+            run_authorized()
         except RuntimeError:
             pass
         else:
@@ -356,7 +377,7 @@ for status in (402,429):
          patch.object(collector,"_reserve_read"), patch.object(collector,"_measure_read"), \
          patch.object(collector,"resolve_regular_seasons") as resolve:
         try:
-            collector.main()
+            run_authorized()
         except shared.SupabaseQuotaError:
             assert status==402 and shared._SUPABASE_QUOTA_BLOCKED
         except HTTPFailure as exc:
