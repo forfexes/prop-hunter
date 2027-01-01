@@ -5,6 +5,7 @@ on:
       - prop_hunter_getodds_board_audit.py
       - test_prop_hunter_getodds_board_audit.py
       - .github/workflows/getodds_board_offline.yml
+      - .github/workflows/prop_hunter_maintenance.yml
 permissions:
   contents: read
 jobs:
@@ -18,3 +19,4 @@ jobs:
           python-version: '3.11'
       - run: python -m py_compile prop_hunter_getodds_board_audit.py test_prop_hunter_getodds_board_audit.py
       - run: python -m unittest -v test_prop_hunter_getodds_board_audit
+      - run: grep -F 'python prop_hunter_getodds_board_audit.py --public' .github/workflows/prop_hunter_maintenance.yml
