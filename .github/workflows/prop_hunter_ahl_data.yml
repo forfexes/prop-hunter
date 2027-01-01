@@ -30,8 +30,23 @@ jobs:
           python -m py_compile prop_hunter_backfill_ahl.py prop_hunter_gamelog_retention.py prop_hunter_feature_builder.py
           python prop_hunter_backfill_ahl_test.py
           python prop_hunter_hockey_feature_test.py
-      - name: Backfill AHL and rebuild features
+      - name: Check AHL data authorization
+        id: rights
         env:
+          PH_AHL_DATA_RIGHTS_VERIFIED: ${{ vars.PH_AHL_DATA_RIGHTS_VERIFIED }}
+          PH_AHL_HOCKEYTECH_KEY: ${{ secrets.PH_AHL_HOCKEYTECH_KEY }}
+        run: |
+          if [ "$PH_AHL_DATA_RIGHTS_VERIFIED" = "1" ] && [ -n "${PH_AHL_HOCKEYTECH_KEY//[[:space:]]/}" ]; then
+            echo "authorized=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "authorized=false" >> "$GITHUB_OUTPUT"
+            echo "AHL source blocked: verified data rights and configured key required"
+          fi
+      - name: Backfill AHL and rebuild features
+        if: steps.rights.outputs.authorized == 'true'
+        env:
+          PH_AHL_DATA_RIGHTS_VERIFIED: ${{ vars.PH_AHL_DATA_RIGHTS_VERIFIED }}
+          PH_AHL_HOCKEYTECH_KEY: ${{ secrets.PH_AHL_HOCKEYTECH_KEY }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           SUPABASE_SECONDARY_URL: ${{ secrets.SUPABASE_SECONDARY_URL }}
