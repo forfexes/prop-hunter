@@ -42,6 +42,10 @@ jobs:
           python prop_hunter_market_regression_test.py
           python prop_hunter_expansion_test.py
           python prop_hunter_euroleague_test.py
+      - name: GetOdds public coverage (read-only)
+        timeout-minutes: 1
+        continue-on-error: true
+        run: python prop_hunter_getodds_board_audit.py --public
       - name: Source health and discovery
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
