@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T23:14:15.520344+00:00",
+  "updated_at": "2027-01-01T14:50:58.364087+00:00",
   "markets": [
     {
       "market_base": "points",
@@ -27,9 +27,9 @@
     {
       "market_base": "shots on goal",
       "sample": "shots_on_goal",
-      "observations": 802,
+      "observations": 816,
       "sports": {
-        "NHL": 802
+        "NHL": 816
       },
       "status": "shadow",
       "auto_enable": false
@@ -45,23 +45,23 @@
       "auto_enable": true
     },
     {
+      "market_base": "passing yards",
+      "sample": "passing_yards",
+      "observations": 634,
+      "sports": {
+        "NFL": 618,
+        "NCAAF": 16
+      },
+      "status": "known",
+      "auto_enable": true
+    },
+    {
       "market_base": "rebounds",
       "sample": "rebounds",
       "observations": 630,
       "sports": {
         "NBA": 616,
         "EUROLEAGUE": 14
-      },
-      "status": "known",
-      "auto_enable": true
-    },
-    {
-      "market_base": "passing yards",
-      "sample": "passing_yards",
-      "observations": 624,
-      "sports": {
-        "NFL": 608,
-        "NCAAF": 16
       },
       "status": "known",
       "auto_enable": true

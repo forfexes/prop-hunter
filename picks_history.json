@@ -631686,8 +631686,8 @@
           "bookmaker": "22bet",
           "source": "22bet_linefeed"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.79,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-31T15:43:13.029570+00:00",
@@ -631732,7 +631732,10 @@
           "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
           "nba_usage_l15": 15.24,
           "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced"
-        }
+        },
+        "actual_value": 7,
+        "settled_at": "2027-01-01T14:49:37.308176+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-31",
@@ -631760,8 +631763,8 @@
           "bookmaker": "22bet",
           "source": "22bet_linefeed"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.89,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-31T15:43:13.813457+00:00",
@@ -631806,7 +631809,10 @@
           "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
           "nba_usage_l15": 16.6467,
           "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced"
-        }
+        },
+        "actual_value": 12,
+        "settled_at": "2027-01-01T14:49:37.307988+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2026-12-31",
@@ -631834,8 +631840,8 @@
           "bookmaker": "betandyou",
           "source": "betandyou_linefeed"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.83,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2026-12-31T15:43:14.454374+00:00",
@@ -631874,7 +631880,10 @@
           },
           "gamelog_n": 15,
           "venue": "Paycor Stadium|Cincinnati"
-        }
+        },
+        "actual_value": 328,
+        "settled_at": "2027-01-01T14:49:37.307728+00:00",
+        "settlement_source": "prop_hunter_results"
       }
     ],
     "kombis": [
@@ -633505,7 +633514,11 @@
             },
             "event_id": "783742660",
             "commence_time": "2026-12-31 18:00:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:16.375594+00:00",
+            "result": "win",
+            "actual_value": 28
           },
           {
             "player": "Onyeka Okongwu",
@@ -633568,7 +633581,11 @@
             },
             "event_id": "783743009",
             "commence_time": "2026-12-31 20:00:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:16.375594+00:00",
+            "result": "loss",
+            "actual_value": 13
           }
         ],
         "odds": 3.627,
@@ -633596,7 +633613,7 @@
         "commence_time": null,
         "event_id": null,
         "probability": null,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2026-12-31T15:43:16.375594+00:00",
         "calculated_display_quote": 3.627,
         "profit": null,
@@ -633612,7 +633629,156 @@
         "acca_odds_estimated_from_legs": true,
         "combo_scope": "cross_game",
         "same_player_multistat": false,
-        "date": "2026-12-31"
+        "date": "2026-12-31",
+        "settlement_decisive_leg": {
+          "player": "Onyeka Okongwu",
+          "market": "Points Over 15.5",
+          "actual_value": 13,
+          "result_id": "f84d24c2fa2be35c9076d38bd4c95a23",
+          "official_game_id": "401910227",
+          "fixture": [
+            "2026-12-31",
+            "783743009"
+          ],
+          "side": "over",
+          "line": 15.5
+        },
+        "settlement_legs": [
+          {
+            "player": "Stephon Castle",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 16.5",
+            "direction": "over",
+            "point": 16.5,
+            "odds": 1.95,
+            "probability": 0.7092,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ Charlotte Hornets",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-31",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-25",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 16.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 16.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 15.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 18.3
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 18.7333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 8
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Spectrum Center|Charlotte",
+              "nba_usage_l5": 25.58,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 26.16,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 25.04,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783742660-charlotte-hornets-san-antonio-spurs",
+              "quote_observed_at": "2026-12-31T15:36:19.176225+00:00"
+            },
+            "event_id": "783742660",
+            "commence_time": "2026-12-31 18:00:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:16.375594+00:00",
+            "result": "win",
+            "actual_value": 28
+          },
+          {
+            "player": "Onyeka Okongwu",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 15.5",
+            "direction": "over",
+            "point": 15.5,
+            "odds": 1.86,
+            "probability": 0.5683,
+            "bookmaker": "22bet",
+            "game": "Milwaukee Bucks @ Atlanta Hawks",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2026-12-31",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-17",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 15.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 15.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 14.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 4,
+                  "avg": 13.7
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 14.9333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "State Farm Arena|Atlanta",
+              "nba_usage_l5": 24.42,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 22.9,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 20.54,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783743009-atlanta-hawks-milwaukee-bucks",
+              "quote_observed_at": "2026-12-31T15:36:20.286766+00:00"
+            },
+            "event_id": "783743009",
+            "commence_time": "2026-12-31 20:00:00+00:00",
+            "market_family": "points",
+            "date": "2026-12-31",
+            "created_at": "2026-12-31T15:43:16.375594+00:00",
+            "result": "loss",
+            "actual_value": 13
+          }
+        ]
       }
     ],
     "cards": [
@@ -633723,9 +633889,9 @@
             "venue": "State Farm Arena|Atlanta"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 7,
+          "profit": 0.79,
           "stake": 1.0,
           "commence_time": "2026-12-31T20:00:00+00:00",
           "game_date": null,
@@ -633747,11 +633913,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3476",
-          "upload_sha256": "e50eed883d9d94ace7e5753d88b21ca42e54474712d65079a5c098baf12e47fe"
+          "upload_sha256": "827de44bf8f0a6dda09dc4df26c03ca1c1a4f2bed9ff786ca93c7e59337317ac"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 31.12.2026\n\n🏀 Zuby Ejiofor\n🏟 Milwaukee Bucks @ Atlanta Hawks\n\n• points Under 9.5 @1.79 → 1.0u\n📈 Prob 70% · Edge +13.9% · Confidence 84/100\n💡 src:22bet | Form L5 4/5 · L15(+4 Vorsaison) avg 5.2, 86% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-31T23:12:50.758187+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 31.12.2026\n\n🏀 Zuby Ejiofor\n🏟 Milwaukee Bucks @ Atlanta Hawks\n\n   ✅ • points Under 9.5 @1.79 → 1.0u · Ergebnis 7 · +0.79u\n📈 Prob 70% · Edge +13.9% · Confidence 84/100\n💡 src:22bet | Form L5 4/5 · L15(+4 Vorsaison) avg 5.2, 86% unter Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.79u\n@prophunter",
+        "settlement_updated_at": "2027-01-01T14:49:55.248719+00:00"
       },
       {
         "created_at": "2026-12-31T15:43:16.726037+00:00",
@@ -633860,9 +634026,9 @@
             "venue": "State Farm Arena|Atlanta"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 12,
+          "profit": 0.89,
           "stake": 1.0,
           "commence_time": "2026-12-31T20:00:00+00:00",
           "game_date": null,
@@ -633884,11 +634050,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3477",
-          "upload_sha256": "68d9f84fe8793c333320e0ff5dfe7d5af35835652b6e5486073f5ff94d245c80"
+          "upload_sha256": "de94c4303ba5f356a40e7b62b8521ccaa7386779daf65865cce121c82229c4e7"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 31.12.2026\n\n🏀 Kingston Flemings\n🏟 Milwaukee Bucks @ Atlanta Hawks\n\n• points Under 12.5 @1.89 → 1.0u\n📈 Prob 67% · Edge +14.2% · Confidence 83/100\n💡 src:22bet | Form L5 3/5 · L15(+1 Vorsaison) avg 6.6, 86% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-31T23:12:55.955380+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 31.12.2026\n\n🏀 Kingston Flemings\n🏟 Milwaukee Bucks @ Atlanta Hawks\n\n   ✅ • points Under 12.5 @1.89 → 1.0u · Ergebnis 12 · +0.89u\n📈 Prob 67% · Edge +14.2% · Confidence 83/100\n💡 src:22bet | Form L5 3/5 · L15(+1 Vorsaison) avg 6.6, 86% unter Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.89u\n@prophunter",
+        "settlement_updated_at": "2027-01-01T14:50:00.017425+00:00"
       },
       {
         "created_at": "2026-12-31T15:43:16.726043+00:00",
@@ -633991,9 +634157,9 @@
             "venue": "Paycor Stadium|Cincinnati"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 328,
+          "profit": 0.83,
           "stake": 1.0,
           "commence_time": "2027-01-01 01:15:00+00:00",
           "game_date": null,
@@ -634013,11 +634179,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3478",
-          "upload_sha256": "8a9306dc92998114ee8784f7a0e553e208e4b1694c7328037fcce581cc6f08cf"
+          "upload_sha256": "a8f59b5e7d53ccdf346049c53d5cbcf304bcca45bfeb6f61d55df7195e149bc4"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 31.12.2026\n\n🏈 Jacoby Brissett\n🏟 Baltimore Ravens @ Cincinnati Bengals\n\n• passing_yards Over 236.5 @1.83 → 1.0u\n📈 Prob 56% · Edge +1.6% · Confidence 65/100\n💡 src:betandyou | Form L5 4/5 · L15(+3 Vorsaison) avg 236.5, 60% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2026-12-31T23:13:00.546052+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 31.12.2026\n\n🏈 Jacoby Brissett\n🏟 Baltimore Ravens @ Cincinnati Bengals\n\n   ✅ • passing_yards Over 236.5 @1.83 → 1.0u · Ergebnis 328 · +0.83u\n📈 Prob 56% · Edge +1.6% · Confidence 65/100\n💡 src:betandyou | Form L5 4/5 · L15(+3 Vorsaison) avg 236.5, 60% über Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.83u\n@prophunter",
+        "settlement_updated_at": "2027-01-01T14:50:04.106438+00:00"
       },
       {
         "created_at": "2026-12-31T15:43:16.726047+00:00",
@@ -635063,7 +635229,11 @@
               },
               "event_id": "783742660",
               "commence_time": "2026-12-31 18:00:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2026-12-31",
+              "created_at": "2026-12-31T15:43:16.375594+00:00",
+              "result": "win",
+              "actual_value": 28
             },
             {
               "player": "Onyeka Okongwu",
@@ -635126,16 +635296,20 @@
               },
               "event_id": "783743009",
               "commence_time": "2026-12-31 20:00:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2026-12-31",
+              "created_at": "2026-12-31T15:43:16.375594+00:00",
+              "result": "loss",
+              "actual_value": 13
             }
           ],
-          "result": null,
+          "result": "loss",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
           "commence_time": null,
           "game_date": null,
-          "date": null,
+          "date": "2026-12-31",
           "team": "",
           "combo_scope": null,
           "probability": 0.39095,
@@ -635143,9 +635317,31 @@
           "confidence_score": null,
           "model_confidence": null,
           "picks": [],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "settlement_decisive_leg": {
+            "player": "Onyeka Okongwu",
+            "market": "Points Over 15.5",
+            "actual_value": 13,
+            "result_id": "f84d24c2fa2be35c9076d38bd4c95a23",
+            "official_game_id": "401910227",
+            "fixture": [
+              "2026-12-31",
+              "783743009"
+            ],
+            "side": "over",
+            "line": 15.5
+          }
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3483",
+          "upload_sha256": "e619e9c9f2b12dd15765656c72a7efcaa8832f04d043e847a194d84b94794260"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🌐 PROP HUNTER PRO TIP — CROSS MIX — 31.12.2026\n\n🏟 MULTI-GAME\n❌ 2-Leg SAFE ACCA · Berechnete Gesamtquote @3.63 · +0.00u\n  ├ Stephon Castle Points Over 16.5 @1.95\n  └ Onyeka Okongwu Points Over 15.5 @1.86\n🌐 Cross-Game\nEinzelquoten multipliziert · keine Buchmacherquote\n\n🏁 Auswertung: 0✅ 1❌ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2027-01-01T14:50:08.891417+00:00"
       }
     ]
   }
