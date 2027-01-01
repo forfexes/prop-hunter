@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-16T00:22:46Z",
+  "generated_at": "2027-01-01T12:49:52Z",
   "queries": [
     "sports betting player props API SDK language:Python",
     "sports betting odds player props language:Python",
@@ -15,43 +15,46 @@
     "DraftKings FanDuel odds scraper props"
   ],
   "min_score": 50,
-  "repositories_scanned": 11,
-  "qualified": 9,
+  "repositories_scanned": 12,
+  "qualified": 10,
   "new_qualified": 1,
   "new_candidates": [
     {
-      "full_name": "fetchthebrand/ProfitPilot-Sports-AI",
-      "html_url": "https://github.com/fetchthebrand/ProfitPilot-Sports-AI",
-      "description": "Live sports betting research dashboard featuring NFL, NBA, MLB, NHL, college football, college basketball, soccer, and tennis. Track odds, analyze moneylines, spreads, totals, player props, and parlays, and manage paper bets with performance tracking. Powered by available live sports data. No real-money betting or automatic bet placements.",
+      "full_name": "JacobiusMakes/ev-arbitrage-screen",
+      "html_url": "https://github.com/JacobiusMakes/ev-arbitrage-screen",
+      "description": "Positive EV and arbitrage screen for sports betting odds, plus player props next to PrizePicks lines. One Python file you run yourself.",
       "language": "Python",
       "stars": 0,
-      "forks": 1,
+      "forks": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-06T06:15:30Z",
-      "created_at": "2026-12-05T20:18:03Z",
+      "pushed_at": "2026-12-25T05:14:58Z",
+      "created_at": "2026-12-23T20:44:30Z",
       "archived": false,
       "fork": false,
-      "topics": [],
-      "score": 79,
+      "topics": [
+        "arbitrage",
+        "odds-api",
+        "player-props",
+        "positive-ev",
+        "sports-betting"
+      ],
+      "score": 97,
       "reasons": [
         "player props+16",
+        "player-props+16",
         "props+8",
         "odds+10",
+        "sportsbook+8",
         "betting+7",
         "nba+5",
         "nfl+5",
-        "mlb+5",
-        "nhl+5",
+        "api+4",
         "python+6",
         "updated<=30d+12"
       ],
-      "first_seen": "2026-12-16T00:22:46Z",
+      "first_seen": "2027-01-01T12:49:52Z",
       "seen_via": [
-        "sports betting odds player props language:Python",
-        "NBA player props betting odds language:Python",
-        "NFL player props betting odds language:Python",
-        "MLB player props betting odds language:Python",
-        "NHL player props betting odds language:Python"
+        "sports betting odds player props language:Python"
       ]
     }
   ],
@@ -64,7 +67,7 @@
       "stars": 1,
       "forks": 1,
       "open_issues": 3,
-      "pushed_at": "2026-12-11T02:43:23Z",
+      "pushed_at": "2026-12-31T21:01:39Z",
       "created_at": "2026-04-05T23:32:24Z",
       "archived": false,
       "fork": false,
@@ -137,7 +140,7 @@
         "sports-odds",
         "xg"
       ],
-      "score": 135,
+      "score": 131,
       "reasons": [
         "player props+16",
         "player-props+16",
@@ -157,7 +160,7 @@
         "analytics+4",
         "stars>=2+2",
         "python+6",
-        "updated<=30d+12"
+        "updated<=90d+8"
       ],
       "first_seen": "2026-11-15T11:57:08Z",
       "seen_via": [
@@ -187,7 +190,7 @@
         "sports-data",
         "sports-odds"
       ],
-      "score": 127,
+      "score": 123,
       "reasons": [
         "player props+16",
         "player-props+16",
@@ -208,7 +211,7 @@
         "apify actor-15",
         "player props api+10",
         "js/ts+2",
-        "updated<=30d+12"
+        "updated<=90d+8"
       ],
       "first_seen": "2026-12-01T22:38:49Z",
       "seen_via": [
@@ -216,11 +219,49 @@
       ]
     },
     {
+      "full_name": "JacobiusMakes/ev-arbitrage-screen",
+      "html_url": "https://github.com/JacobiusMakes/ev-arbitrage-screen",
+      "description": "Positive EV and arbitrage screen for sports betting odds, plus player props next to PrizePicks lines. One Python file you run yourself.",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "pushed_at": "2026-12-25T05:14:58Z",
+      "created_at": "2026-12-23T20:44:30Z",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "arbitrage",
+        "odds-api",
+        "player-props",
+        "positive-ev",
+        "sports-betting"
+      ],
+      "score": 97,
+      "reasons": [
+        "player props+16",
+        "player-props+16",
+        "props+8",
+        "odds+10",
+        "sportsbook+8",
+        "betting+7",
+        "nba+5",
+        "nfl+5",
+        "api+4",
+        "python+6",
+        "updated<=30d+12"
+      ],
+      "first_seen": "2027-01-01T12:49:52Z",
+      "seen_via": [
+        "sports betting odds player props language:Python"
+      ]
+    },
+    {
       "full_name": "Ken-Mutisya/sports-odds-scraper",
       "html_url": "https://github.com/Ken-Mutisya/sports-odds-scraper",
       "description": "Live sports odds from DraftKings, Pinnacle, FanDuel, BetMGM. Moneyline, spreads, totals, props in one normalized schema. Best price across books and arbitrage detection. Apify actor.",
       "language": "JavaScript",
-      "stars": 1,
+      "stars": 2,
       "forks": 0,
       "open_issues": 0,
       "pushed_at": "2026-04-29T11:15:01Z",
@@ -236,7 +277,7 @@
         "sports-data",
         "web-scraping"
       ],
-      "score": 86,
+      "score": 88,
       "reasons": [
         "player props+16",
         "props+8",
@@ -258,6 +299,7 @@
         "pay per row-20",
         "apify actor-15",
         "no third party api key+6",
+        "stars>=2+2",
         "js/ts+2",
         "updated<=365d+4"
       ],
@@ -271,7 +313,7 @@
       "html_url": "https://github.com/fetchthebrand/ProfitPilot-Sports-AI",
       "description": "Live sports betting research dashboard featuring NFL, NBA, MLB, NHL, college football, college basketball, soccer, and tennis. Track odds, analyze moneylines, spreads, totals, player props, and parlays, and manage paper bets with performance tracking. Powered by available live sports data. No real-money betting or automatic bet placements.",
       "language": "Python",
-      "stars": 0,
+      "stars": 1,
       "forks": 1,
       "open_issues": 0,
       "pushed_at": "2026-12-06T06:15:30Z",
@@ -341,7 +383,7 @@
       "stars": 1,
       "forks": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-10T15:00:50Z",
+      "pushed_at": "2026-12-25T15:00:56Z",
       "created_at": "2026-06-03T17:25:12Z",
       "archived": false,
       "fork": false,
