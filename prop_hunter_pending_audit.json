@@ -1,12 +1,62 @@
 {
-  "generated_at": "2027-01-01T18:18:30.076919+00:00",
-  "unresolved": 20,
+  "generated_at": "2027-01-01T23:18:46.198383+00:00",
+  "unresolved": 30,
   "counts": {
-    "awaiting_game_completion": 4,
+    "awaiting_game_completion": 14,
     "no_unique_official_game": 13,
     "awaiting_combo_legs": 3
   },
   "picks": [
+    {
+      "pick_id": "a31f3cafc16e7c570b68c9f24d68c673",
+      "source": "prop_hunter_picks",
+      "date": "2027-01-01",
+      "league": "NBA",
+      "player": "Desmond Bane + Kevin Huerter + Daniss Jenkins + Ausar Thompson + Tristan da Silva",
+      "market": "5-Leg AGGRESSIVE SGP",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "4b80b7799b3fa55f9261460abec200fe",
+      "source": "prop_hunter_picks",
+      "date": "2027-01-01",
+      "league": "NBA",
+      "player": "Desmond Bane + Kevin Huerter",
+      "market": "2-Leg SAFE",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "f98f4f1990177257e8b30d2a2f4e01f0",
+      "source": "prop_hunter_picks",
+      "date": "2027-01-01",
+      "league": "NBA",
+      "player": "Desmond Bane + Kevin Huerter + Daniss Jenkins",
+      "market": "3-Leg VALUE",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "7d4497e63a33f91a5c5b4845cb2f0d22",
+      "source": "prop_hunter_picks",
+      "date": "2027-01-01",
+      "league": "NBA",
+      "player": "Collin Murray-Boyles",
+      "market": "points Under 15.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "6e1cb5cc4c3a555ffdf2901b40ad5c9f",
+      "source": "prop_hunter_picks",
+      "date": "2027-01-01",
+      "league": "NBA",
+      "player": "Keaton Wagler",
+      "market": "points Under 15.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
     {
       "pick_id": "a70fe95219e44313e444865af8dc7256",
       "source": "prop_hunter_picks",
@@ -492,13 +542,63 @@
       "market": "Points Over 11.5",
       "reason": "awaiting_game_completion",
       "evidence": null
+    },
+    {
+      "pick_id": "979d1d4e14971695b6f93831308a9982",
+      "source": "history_leg",
+      "date": "2027-01-01",
+      "league": "NBA",
+      "player": "Desmond Bane",
+      "market": "Points Over 18.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "4d895611f04a615b870e2a25520149e0",
+      "source": "history_leg",
+      "date": "2027-01-01",
+      "league": "NBA",
+      "player": "Kevin Huerter",
+      "market": "Points Over 8.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "265afd78adb3cf2e03938af080083acf",
+      "source": "history_leg",
+      "date": "2027-01-01",
+      "league": "NBA",
+      "player": "Daniss Jenkins",
+      "market": "Points Over 13.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "674520c2b94b162220f0fa3809d147a3",
+      "source": "history_leg",
+      "date": "2027-01-01",
+      "league": "NBA",
+      "player": "Ausar Thompson",
+      "market": "Points Over 10.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "da80dff88aee532469726c50e33d72d7",
+      "source": "history_leg",
+      "date": "2027-01-01",
+      "league": "NBA",
+      "player": "Tristan da Silva",
+      "market": "Points Over 12.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
     }
   ],
   "history_pending_counts": {
-    "kombis": 8,
-    "picks": 2
+    "kombis": 11,
+    "picks": 4
   },
-  "history_pending_total": 10,
+  "history_pending_total": 15,
   "history_pending": [
     {
       "group": "kombis",
@@ -564,10 +664,45 @@
       "id": null
     },
     {
+      "group": "picks",
+      "date": "2027-01-01",
+      "player": "Keaton Wagler",
+      "market": "points Under 15.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2027-01-01",
+      "player": "Collin Murray-Boyles",
+      "market": "points Under 15.5",
+      "id": null
+    },
+    {
       "group": "kombis",
       "date": "2027-01-01",
       "player": "Victor Wembanyama + Devin Vassell",
       "market": "2-Leg SAFE",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2027-01-01",
+      "player": "Desmond Bane + Kevin Huerter + Daniss Jenkins",
+      "market": "3-Leg VALUE",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2027-01-01",
+      "player": "Desmond Bane + Kevin Huerter",
+      "market": "2-Leg SAFE",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2027-01-01",
+      "player": "Desmond Bane + Kevin Huerter + Daniss Jenkins + Ausar Thompson + Tristan da Silva",
+      "market": "5-Leg AGGRESSIVE SGP",
       "id": null
     }
   ]
