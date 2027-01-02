@@ -119,7 +119,21 @@ def fetch_snapshot_props(sport_filter=None) -> list:
             if not book:
                 continue
             observed_direction = str(r.get("direction") or "").lower().strip()
-            if observed_direction not in {"over", "under"}:
+            from types import SimpleNamespace
+            special = _basket_binary_special(SimpleNamespace(sport=sport, market=market))
+            binary_key = {
+                "player_double_double": "double double", "double_double": "double double",
+                "player_triple_double": "triple double", "triple_double": "triple double",
+            }.get(str(r.get("market_key") or "").strip().lower())
+            if sport in {"NBA", "WNBA"} and (special or binary_key):
+                # Never infer Yes from a missing or opposite stored side.
+                # Explicit Over 0.5 denotes the same binary achievement.
+                if (not special or (binary_key and special[0] != binary_key)
+                        or special[1].startswith(("no", "under"))
+                        or observed_direction not in {"yes", "over"}
+                        or float(line) != 0.5):
+                    continue
+            elif observed_direction not in {"over", "under"}:
                 observed_direction = "under" if "under" in market.lower() else "over"
             try:
                 ct = None
@@ -173,6 +187,7 @@ def fetch_bdl_props(sport="nba"):
 def extract_props_from_data(data,mkey,label,min_pt,min_odds,sport,emoji,home,away,ct_iso):
     """Normalize The Odds API rows while preserving a real, placeable book price."""
     agg={}
+    binary_ddtd = mkey in {"player_double_double", "player_triple_double"}
     from prop_hunter_combo_prices import _formula_datetime
     cached=data.get("_ph_cache_fallback") is True
     for bm in data.get("bookmakers",[]):
@@ -195,6 +210,10 @@ def extract_props_from_data(data,mkey,label,min_pt,min_odds,sport,emoji,home,awa
                 else:
                     pl,ot=nf,desc
                 if not pl or pl in {"Over","Under","Yes","No",""}:
+                    continue
+                # Binary achievements are explicitly Yes/No, not numeric or
+                # unnamed outcomes. Do not let an ambiguous price displace Yes.
+                if binary_ddtd and ot not in {"Yes", "No"}:
                     continue
                 if min_pt and pt is not None and pt<min_pt:
                     continue
@@ -249,10 +268,13 @@ def extract_props_from_data(data,mkey,label,min_pt,min_odds,sport,emoji,home,awa
                 feats["quote_observed_at"]=receipt.isoformat()
         if fair is not None:
             feats["fair_prob"]=fair
+        # Every retained DD/TD offer above is explicitly Yes. Keep that side
+        # paired with the selected price; other market shapes stay unchanged.
+        extra = {"direction": "yes"} if binary_ddtd else {}
         out.append(Prop(
             player=rec["player"],market=label,odds=round(best_price,2),point=rec["point"],
             sport=sport,emoji=emoji,game=f"{away} @ {home}",home=home,away=away,
-            commence_time=ct,pinnacle_odds=rec["po"],pinnacle_opp_odds=rec["pu"],features=feats
+            commence_time=ct,pinnacle_odds=rec["po"],pinnacle_opp_odds=rec["pu"],features=feats,**extra
         ))
     return out
 
