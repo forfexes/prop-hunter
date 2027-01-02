@@ -163,3 +163,36 @@ def test_production_snapshot_reader_selects_verified_price(monkeypatch):
     assert props[0].commence_time == when
     assert props[0].features["bookmaker"] == "betrivers"
     assert props[0].features["quote_observed_at"] == now.isoformat()
+
+
+def test_live_gate_keeps_exact_source_offer_and_other_leagues():
+    _, away, home, when = CASES[0]
+    def get_json(url):
+        if url.endswith("/standings/now"):
+            return {"standings": [{"teamAbbrev": {"default": c}, "teamName": {"default": TEAMS[c]}}
+                                  for c in (away, home)]}
+        return {"gameWeek": [{"games": [{"awayTeam": {"abbrev": away},
+                 "homeTeam": {"abbrev": home}, "startTimeUTC": when}]}]}
+    exact = SimpleNamespace(sport="NHL", game="NY Islanders @ CAR Hurricanes",
+                            commence_time=when, odds=1.90)
+    high = SimpleNamespace(**{**vars(exact), "commence_time": "2026-12-12T00:10:00Z", "odds": 2.45})
+    missing = SimpleNamespace(**{**vars(exact), "commence_time": None})
+    reverse = SimpleNamespace(**{**vars(exact), "game": "CAR Hurricanes @ NY Islanders"})
+    nba = SimpleNamespace(sport="NBA")
+    result, rejected = nhl.verified_live_fixtures([high, nba, missing, exact, reverse], get_json)
+    assert result == [nba, exact] and result[1] is exact and rejected == 3
+    assert high.odds == 2.45 and high.commence_time.endswith("00:10:00Z")
+    assert nhl.verified_live_fixtures([nba], lambda _: (_ for _ in ()).throw(AssertionError("unexpected call"))) == ([nba], 0)
+    assert nhl.verified_live_fixtures([exact, nba], lambda _: None) == ([nba], 1)
+
+
+def test_live_gate_runs_before_snapshot_merge():
+    import ast
+    from pathlib import Path
+    tree = ast.parse(Path("prophunter_core_1391.py").read_text())
+    gather = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "gather")
+    calls = {name: [n.lineno for n in ast.walk(gather) if isinstance(n, ast.Call)
+                   and isinstance(n.func, ast.Name) and n.func.id == name]
+             for name in ("verified_live_fixtures", "enrich_commence", "fetch_snapshot_props")}
+    assert len(calls["verified_live_fixtures"]) == 1
+    assert calls["verified_live_fixtures"][0] < min(calls["enrich_commence"] + calls["fetch_snapshot_props"])

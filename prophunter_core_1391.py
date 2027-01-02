@@ -4632,6 +4632,15 @@ def gather(sport_filter=None):
                 all_props.extend(bdl_props)
                 active.append(f'(BDL){SPORTS[sk].name}({len(bdl_props)})')
 
+    # Verify direct NHL fixture receipts before enrichment and before the
+    # same-player/market/book snapshot merge can displace an exact offer.
+    if any(p.sport == "NHL" for p in all_props):
+        from prop_hunter_image_cards import _get_json
+        from prop_hunter_nhl_cards import verified_live_fixtures
+        all_props, nhl_unverified = verified_live_fixtures(all_props, _get_json)
+        if nhl_unverified:
+            log.info("NHL direct fixture gate: excluded %d unverified receipts", nhl_unverified)
+
     # NBA/WNBA batch enrichment
     nba=[p for p in all_props if p.sport=="NBA"]
     if nba:
