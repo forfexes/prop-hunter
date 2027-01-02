@@ -8,6 +8,7 @@ from __future__ import annotations
 from collections import defaultdict
 import re
 from datetime import datetime, timezone, timedelta
+from prop_hunter_market_audit_keys import SPECIAL, normalized_label, special_key
 from prop_hunter_shared_utils import table_supabase_client, execute_budgeted_read, safe_json_write, now_iso, log
 
 CORE={
@@ -113,7 +114,7 @@ def main():
     upper = datetime.now(timezone.utc)
     cutoff = upper - timedelta(hours=36)
     rows, capped = read_recent(cutoff, upper)
-    bysport=defaultdict(lambda:{"rows":0,"sources":set(),"markets":set(),"latest":None})
+    bysport=defaultdict(lambda:{"rows":0,"sources":set(),"markets":set(),"latest":None,"special":defaultdict(int),"special_sources":defaultdict(set)})
     for r in rows:
         d=_dt(r.get("created_at") or r.get("created_at_utc"))
         if d and d<cutoff: continue
@@ -121,16 +122,27 @@ def main():
         x=bysport[sport]; x["rows"]+=1
         s=str(r.get("source") or r.get("bookmaker") or "").lower().strip()
         if s: x["sources"].add(s)
-        m=str(r.get("market_key") or r.get("market") or "").lower()
-        if m: x["markets"].add(m)
+        m=r.get("market_key") or r.get("market") or ""
+        label=normalized_label(m)
+        if label: x["markets"].add(label)
+        special=special_key(sport,m)
+        if special:
+            x["special"][special]+=1
+            if s: x["special_sources"][special].add(s)
         if d and (x["latest"] is None or d>x["latest"]): x["latest"]=d
     issues=[{"sport":"ALL","severity":"medium","issue":"coverage_scan_cap_reached"}] if capped else []
     summary={}
     for sport,expected in CORE.items():
-        x=bysport.get(sport,{"rows":0,"sources":set(),"markets":set(),"latest":None})
+        x=bysport.get(sport,{"rows":0,"sources":set(),"markets":set(),"latest":None,"special":{},"special_sources":{}})
         missing=[]
         for needle in expected:
-            if not any(needle in m for m in x["markets"]): missing.append(needle)
+            if sport=="NFL" and needle=="touchdown":
+                present=bool(x["special"].get("anytime_td"))
+            elif sport=="MLB" and needle=="home run":
+                present=bool(x["special"].get("home_runs"))
+            else:
+                present=any(re.search(r"\b"+re.escape(needle)+r"\b", m) for m in x["markets"])
+            if not present: missing.append(needle)
         if not capped:
             if x["rows"]==0: issues.append({"sport":sport,"severity":"high","issue":"no_recent_rows"})
             elif len(x["sources"])<2: issues.append({"sport":sport,"severity":"medium","issue":"single_source","sources":sorted(x["sources"])})
@@ -140,6 +152,12 @@ def main():
                         "missing_core":None if capped else missing}
         if capped:
             summary[sport]["not_observed_in_sample"]=missing
+        # Raw snapshot observation counts, not distinct offers or eligible picks.
+        summary[sport]["special_market_snapshots"]={
+            k: {"rows":x["special"].get(k,0), "sources":sorted(x["special_sources"].get(k,set())),
+                "status":("observed" if x["special"].get(k) else
+                          "not_observed_in_sample" if capped else "not_observed")}
+            for k in SPECIAL.get(sport,())}
     safe_json_write("prop_hunter_coverage_report.json",{"updated_at":now_iso(),"window_hours":36,
                     "scan_until":upper.isoformat(),"scan_capped":capped,
                     "scan_scope":"best_effort_keyset","rows_scanned":len(rows),
