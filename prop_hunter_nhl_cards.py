@@ -147,6 +147,28 @@ def verified_snapshot_fixtures(rows, get_json):
     return out, rejected
 
 
+def verified_live_fixtures(props, get_json):
+    """Apply the same exact schedule gate to direct source props before merge.
+
+    Preserve original objects and prices; use the ordered source matchup as
+    the renderer does. No official-time substitution or inferred game ID.
+    """
+    rows = []
+    for index, prop in enumerate(props):
+        sport = str(getattr(prop, "sport", "") or "").upper()
+        if sport != "NHL":
+            rows.append({"sport": sport, "_index": index})
+            continue
+        game = str(getattr(prop, "game", "") or "")
+        parts = game.split(" @ ")
+        away, home = parts if len(parts) == 2 else ("", "")
+        value = getattr(prop, "commence_time", None)
+        rows.append({"sport": sport, "_index": index, "away_team": away,
+                     "home_team": home, "commence_time": value})
+    verified, rejected = verified_snapshot_fixtures(rows, get_json)
+    return [props[row["_index"]] for row in verified], rejected
+
+
 def _legacy_render_nhl_pick(pick, details, cards, *, formula_quote=None, draw=None):
     import cairosvg
 
