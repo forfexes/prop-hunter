@@ -7,6 +7,9 @@ on:
       - 'prop_hunter_shared_utils.py'
       - 'test_prop_hunter_single_fixture_scope.py'
       - 'prop_hunter_pending_audit.py'
+      - 'prop_hunter_original_card_audit.py'
+      - 'test_prop_hunter_original_card_audit.py'
+      - 'test_prop_hunter_pending_audit_readonly.py'
       - 'test_prop_hunter_reviewed_nonparticipation.py'
       - 'prophunter_results.py'
       - 'prop_hunter_image_cards.py'
@@ -35,6 +38,7 @@ jobs:
       - name: Compile and verify strict settlement identity
         run: |
           python -m py_compile prop_hunter_settler.py prophunter_results.py prop_hunter_results_nba.py test_prop_hunter_settlement_fixture_fail_closed.py test_prop_hunter_reviewed_nba_inactive.py test_prop_hunter_reviewed_nba_inactive_cards.py
+          python -m unittest -v test_prop_hunter_original_card_audit test_prop_hunter_pending_audit_readonly
           python -m unittest -v test_prop_hunter_settlement_fixture_fail_closed
           python -m pytest -q test_prop_hunter_single_fixture_scope.py
           python prop_hunter_settler_fast_test.py
