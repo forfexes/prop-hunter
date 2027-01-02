@@ -1968,16 +1968,31 @@ def enrich_matchup(props: list) -> list:
         # Kein verifizierter Spielerverein -> keine Gegneranpassung.
         # Return the existing opponent decision and a diagnostic-only reason.
         f = p.features or {}
-        pt = f.get("player_team") or f.get("team")
         home, away = (p.home or ""), (p.away or "")
-        if pt:
-            ptn = _norm_team(pt)
-            if _norm_team(home) and ptn == _norm_team(home):
-                return away, None if away else "missing_fixture_side"
-            if _norm_team(away) and ptn == _norm_team(away):
-                return home, None if home else "missing_fixture_side"
-            return None, "team_mismatch" if home and away else "missing_fixture_side"
-        return None, "missing_player_team"
+        # Multiple collectors carry an observed player team under distinct
+        # field names. Accept a roster-team field only as a claimed exact
+        # source identity, and reject conflicting claims rather than selecting
+        # the favourable opposing side. No game/roster lookup or guess.
+        claims = [str(f.get(k)).strip() for k in
+                  ("player_team", "roster_team", "actual_team", "team")
+                  if isinstance(f.get(k), str) and str(f.get(k)).strip()]
+        own = getattr(p, "team", None)
+        if isinstance(own, str) and own.strip():
+            claims.append(own.strip())
+        if not claims:
+            return None, "missing_player_team"
+        normal = {_norm_team(v) for v in claims}
+        if len(normal) != 1 or not next(iter(normal)):
+            return None, "team_mismatch"
+        ptn = next(iter(normal))
+        htn, atn = _norm_team(home), _norm_team(away)
+        if not htn or not atn or htn == atn:
+            return None, "missing_fixture_side"
+        if ptn == htn:
+            return away, None
+        if ptn == atn:
+            return home, None
+        return None, "team_mismatch"
 
     enriched = 0
     gaps = defaultdict(int)
