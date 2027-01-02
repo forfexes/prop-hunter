@@ -122,9 +122,10 @@ def render_owner(pick, key: str, rows: list, teams: list,
               else render_family)
     if family not in ("single", "ladder", "builder", "lottery"):
         raise ValueError("Owner original release is not approved for this family")
+    optional_media = os.getenv("PH_MEDIA_OPTIONAL", "0").strip() == "1"
     if family != "lottery" and (len(teams) != 2 or any(
-            not team or logo is None for team,logo in teams)):
-        raise ValueError("Owner original must show two genuine NBA teams")
+            not team or (logo is None and not optional_media) for team,logo in teams)):
+        raise ValueError("Owner original must show two verified NBA teams")
     if family == "lottery" and not 2 <= len(rows) <= 12:
         raise ValueError("Original Lottery supports 2-12 verified selections")
     if not (BASE / (family + ".png")).is_file():
@@ -203,7 +204,7 @@ def render_owner(pick, key: str, rows: list, teams: list,
     labels=[]
     for i, row in enumerate(rows):
         photo=row.get("photo")
-        if not isinstance(photo,Image.Image):
+        if not isinstance(photo,Image.Image) and not (optional_media and photo is None):
             raise ValueError(f"Authentic athlete photo missing for leg {i+1}")
         price = values.get("odds") if family == "single" else values.get(
             f"leg_{i+1}_odds")
