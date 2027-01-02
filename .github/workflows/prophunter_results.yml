@@ -214,6 +214,7 @@ jobs:
           PH_NHL_PREMIUM_CARDS: '1'
           PH_NFL_PREMIUM_CARDS: '1'
           PH_NBA_OWNER_ORIGINALS: '1'  # settle in the SAME approved original artwork as the posted tip
+          PH_MEDIA_OPTIONAL: '1'  # original posted card may have blank real-photo/logo slots; keep them blank on edit
           PH_NBA_USER_SINGLE_20261122: '1'  # only source-tagged new Singles; historical originals retain old template
           PH_NBA_CENTERED_SINGLE_RELEASE: '1'  # Owner approved visual release 2026-11-25; existing photo/quote gates stay active
           # Explicit owner-controlled visual approval; CI cannot grant it.
