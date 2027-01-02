@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import os
 import re
 from contextvars import ContextVar
 from functools import lru_cache
