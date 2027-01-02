@@ -41,3 +41,20 @@ def mark_official_conflict(prop, official_start):
         features["verified_fixture_kickoff_expected"] = str(official_start)
         prop.features = features
     return outcome
+
+
+def without_known_nba_conflicts(props):
+    """Keep original source objects; remove only independently marked NBA conflicts.
+
+    Missing schedule evidence is not an approval: all existing final gates still
+    apply. Other sports and the source price/time fields remain untouched.
+    """
+    kept = []
+    for prop in props:
+        features = getattr(prop, "features", {}) or {}
+        marked = (str(getattr(prop, "sport", "") or "").upper() == "NBA"
+                  and isinstance(features, dict)
+                  and features.get("verified_fixture_kickoff_conflict") is True)
+        if not marked:
+            kept.append(prop)
+    return kept, len(props) - len(kept)
