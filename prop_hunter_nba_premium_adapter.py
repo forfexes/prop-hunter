@@ -36,8 +36,15 @@ def _verified_player_key(value):
 
 
 
+def _media_optional():
+    """Owner-authorized image omission; price and fixture gates stay strict."""
+    return os.getenv("PH_MEDIA_OPTIONAL", "0").strip() == "1"
+
+
 def _photo(img, slot):
     if img is None:
+        if _media_optional():
+            return None  # no generated portrait, crest, or other fake asset
         raise PremiumDataMissing(f"Missing authentic {slot}")
     if not isinstance(img, Image.Image):
         raise PremiumDataMissing(f"Unexpected {slot} type")
@@ -359,8 +366,9 @@ def render_nba_pick(pick, rows, teams, *, formula_preview=False, formula_product
         "settlement": str(_get(pick, "settlement_summary") or "OFFEN"),
     }
     if not multi_game:
-        if len(teams) != 2 or not all(name and logo is not None for name, logo in teams):
-            raise PremiumDataMissing("Verified home/away team logos missing")
+        if len(teams) != 2 or not all(name and (_media_optional() or logo is not None)
+                                              for name, logo in teams):
+            raise PremiumDataMissing("Verified home/away team names and artwork policy required")
         date, time = _tipoff(pick)
         values.update({"home_name": str(teams[0][0]), "away_name": str(teams[1][0]),
                        "date": date, "time": time, "venue": str(feats.get("venue") or "")})

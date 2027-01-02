@@ -35,6 +35,7 @@ name: PROP HUNTER NBA Actual Owner Originals Integration QA
       - 'prop_hunter_owner_clean_lottery.py'
       - 'test_prop_hunter_owner_all_leg_form_windows.py'
       - 'test_prop_hunter_nba_owner_bridge.py'
+      - 'test_prop_hunter_owner_missing_media.py'
       - 'test_prop_hunter_owner_date_integrity.py'
       - 'test_prop_hunter_owner_ladder_settlement_rows.py'
       - 'prop_hunter_owner_leg_status.py'
@@ -77,7 +78,15 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install isolated bitmap compositing dependencies
-        run: python -m pip install --quiet pillow requests numpy cairosvg
+        run: python -m pip install --quiet pillow requests numpy cairosvg pytest
+      - name: Verify owner-approved missing-media release on actual NBA originals
+        env:
+          TELEGRAM_BOT_TOKEN: ""
+          TELEGRAM_CHAT_ID: ""
+          SUPABASE_URL: ""
+        run: |
+          python -m py_compile prop_hunter_nba_premium_adapter.py prop_hunter_nba_owner_bridge.py prop_hunter_master_cards.py test_prop_hunter_owner_missing_media.py
+          python -m pytest -q test_prop_hunter_owner_missing_media.py
       - name: Compile source and run strict approved-owner adapter regression
         env:
           PH_MASTER_CARDS: '0'  # legacy-renderer regression; master cards have their own tests
@@ -155,6 +164,7 @@ jobs:
               assert "PH_NBA_OWNER_ORIGINALS: '1'" in text, wf
               assert "PH_NBA_PREMIUM_V2_REQUIRE: '1'" in text, wf
               assert "PH_OWNER_PIXEL_QA: '1'" in text, wf
+              assert "PH_MEDIA_OPTIONAL: '1'" in text, wf
               assert 'python test_prop_hunter_nba_owner_bridge.py' in text, wf
           for family in ('single','ladder','builder','lottery'):
               path=Path('card_templates/approved')/(family+'.png')
