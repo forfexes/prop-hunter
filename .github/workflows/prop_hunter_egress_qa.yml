@@ -27,6 +27,8 @@ on:
       - 'prop_hunter_coverage_watchdog.py'
       - 'test_prop_hunter_coverage_keyset.py'
       - 'prop_hunter_market_discovery.py'
+      - 'prop_hunter_market_audit_keys.py'
+      - 'test_prop_hunter_special_market_audit.py'
       - '.github/workflows/prophunter_results.yml'
       - '.github/workflows/prop_hunter_maintenance.yml'
       - '.github/workflows/prop_hunter_feature_rebuild.yml'
@@ -114,7 +116,7 @@ jobs:
         run: |
           python -m py_compile prop_hunter_shared_utils.py prop_hunter_dual_supabase_test.py prop_hunter_coverage_watchdog.py prop_hunter_market_discovery.py
           python prop_hunter_dual_supabase_test.py
-          python -m unittest -v test_prop_hunter_coverage_keyset
+          python -m unittest -v test_prop_hunter_coverage_keyset test_prop_hunter_special_market_audit
           python test_prop_hunter_results_egress.py
           python -m unittest -v test_prop_hunter_archived_formula_null
           python prop_hunter_decisive_leg_test.py
