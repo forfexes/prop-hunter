@@ -12,8 +12,8 @@ import prop_hunter_master_cards as master
 
 
 def portrait():
-    image=Image.new("RGBA",(120,160))
-    ImageDraw.Draw(image).ellipse((18,9,102,149),fill=(70,120,220,255))
+    image=Image.new("RGBA",(240,340))
+    ImageDraw.Draw(image).ellipse((30,20,210,320),fill=(70,120,220,255))
     return image
 
 
