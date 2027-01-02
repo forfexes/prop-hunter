@@ -635374,8 +635374,8 @@
           "bookmaker": "draftkings",
           "source": "the_odds_api"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2027-01-01T16:08:25.126056+00:00",
@@ -635420,7 +635420,10 @@
           "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
           "nba_usage_l15": 22.92,
           "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced"
-        }
+        },
+        "actual_value": 8,
+        "settled_at": "2027-01-02T07:29:13.415114+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2027-01-01",
@@ -635643,7 +635646,11 @@
               "quote_observed_at": "2027-01-01T16:01:12.788629+00:00"
             },
             "event_id": "783970825",
-            "commence_time": "2027-01-01 22:00:00+00:00"
+            "commence_time": "2027-01-01 22:00:00+00:00",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T16:08:25.770046+00:00",
+            "result": "loss",
+            "actual_value": 24
           },
           {
             "player": "Devin Vassell",
@@ -635705,7 +635712,11 @@
               "quote_observed_at": "2027-01-01T16:01:12.788629+00:00"
             },
             "event_id": "783970825",
-            "commence_time": "2027-01-01 22:00:00+00:00"
+            "commence_time": "2027-01-01 22:00:00+00:00",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T16:08:25.770046+00:00",
+            "result": "win",
+            "actual_value": 19
           }
         ],
         "odds": 3.3473,
@@ -635730,7 +635741,7 @@
         "commence_time": "2027-01-01 22:00:00+00:00",
         "event_id": null,
         "probability": null,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2027-01-01T16:08:25.770046+00:00",
         "calculated_display_quote": 3.3473,
         "profit": null,
@@ -635746,7 +635757,154 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
         "same_player_multistat": false,
-        "date": "2027-01-01"
+        "date": "2027-01-01",
+        "settlement_decisive_leg": {
+          "player": "Victor Wembanyama",
+          "market": "Points Over 29.5",
+          "actual_value": 24,
+          "result_id": "e520941d1785b394ff26c096b1d5228c",
+          "official_game_id": "401910235",
+          "fixture": [
+            "2027-01-01",
+            "783970825"
+          ],
+          "side": "over",
+          "line": 29.5
+        },
+        "settlement_legs": [
+          {
+            "player": "Victor Wembanyama",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 29.5",
+            "direction": "over",
+            "point": 29.5,
+            "odds": 1.79,
+            "probability": 0.7526,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ Washington Wizards",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2027-01-01",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-31",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 29.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 29.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 5,
+                  "avg": 36.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 9,
+                  "avg": 37.2
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 33.5333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Spectrum Center|Charlotte",
+              "nba_usage_l5": 35.44,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 37.28,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 38.7,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783970825-washington-wizards-san-antonio-spurs",
+              "quote_observed_at": "2027-01-01T16:01:12.788629+00:00"
+            },
+            "event_id": "783970825",
+            "commence_time": "2027-01-01 22:00:00+00:00",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T16:08:25.770046+00:00",
+            "result": "loss",
+            "actual_value": 24
+          },
+          {
+            "player": "Devin Vassell",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 11.5",
+            "direction": "over",
+            "point": 11.5,
+            "odds": 1.87,
+            "probability": 0.6797,
+            "bookmaker": "22bet",
+            "game": "San Antonio Spurs @ Washington Wizards",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2027-01-01",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-31",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 11.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 11.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 14.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 13.5
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 12.9333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Spectrum Center|Charlotte",
+              "nba_usage_l5": 17.2,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 16.38,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 15.3133,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783970825-washington-wizards-san-antonio-spurs",
+              "quote_observed_at": "2027-01-01T16:01:12.788629+00:00"
+            },
+            "event_id": "783970825",
+            "commence_time": "2027-01-01 22:00:00+00:00",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T16:08:25.770046+00:00",
+            "result": "win",
+            "actual_value": 19
+          }
+        ]
       },
       {
         "type": "betbuilder",
@@ -635820,7 +635978,11 @@
               "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
             },
             "event_id": "783967800",
-            "commence_time": "2027-01-02 00:30:00+00:00"
+            "commence_time": "2027-01-02 00:30:00+00:00",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.237316+00:00",
+            "result": "win",
+            "actual_value": 20
           },
           {
             "player": "Kevin Huerter",
@@ -635882,7 +636044,11 @@
               "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
             },
             "event_id": "783967800",
-            "commence_time": "2027-01-02 00:30:00+00:00"
+            "commence_time": "2027-01-02 00:30:00+00:00",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.237316+00:00",
+            "result": "win",
+            "actual_value": 14
           },
           {
             "player": "Daniss Jenkins",
@@ -635944,7 +636110,11 @@
               "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
             },
             "event_id": "783967800",
-            "commence_time": "2027-01-02 00:30:00+00:00"
+            "commence_time": "2027-01-02 00:30:00+00:00",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.237316+00:00",
+            "result": "win",
+            "actual_value": 25
           }
         ],
         "odds": 5.3508,
@@ -635969,7 +636139,7 @@
         "commence_time": "2027-01-02 00:30:00+00:00",
         "event_id": null,
         "probability": null,
-        "result": "pending",
+        "result": "win",
         "created_at": "2027-01-01T22:32:23.237316+00:00",
         "calculated_display_quote": 5.3508,
         "profit": null,
@@ -635985,7 +636155,207 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
         "same_player_multistat": false,
-        "date": "2027-01-01"
+        "date": "2027-01-01",
+        "settlement_legs": [
+          {
+            "player": "Desmond Bane",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 18.5",
+            "direction": "over",
+            "point": 18.5,
+            "odds": 1.79,
+            "probability": 0.6745,
+            "bookmaker": "22bet",
+            "game": "Orlando Magic @ Detroit Pistons",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2027-01-02",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-19",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 18.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 18.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 20.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 19.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 19.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Gainbridge Fieldhouse|Indianapolis",
+              "nba_usage_l5": 24.3,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 22.45,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 22.4867,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783967800-detroit-pistons-orlando-magic",
+              "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
+            },
+            "event_id": "783967800",
+            "commence_time": "2027-01-02 00:30:00+00:00",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.237316+00:00",
+            "result": "win",
+            "actual_value": 20
+          },
+          {
+            "player": "Kevin Huerter",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 8.5",
+            "direction": "over",
+            "point": 8.5,
+            "odds": 1.67,
+            "probability": 0.7123,
+            "bookmaker": "22bet",
+            "game": "Orlando Magic @ Detroit Pistons",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2027-01-02",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-26",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 8.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 8.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 10.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 9.1
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 10.8
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Gainbridge Fieldhouse|Indianapolis",
+              "nba_usage_l5": 16.94,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 17.4,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 17.78,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783967800-detroit-pistons-orlando-magic",
+              "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
+            },
+            "event_id": "783967800",
+            "commence_time": "2027-01-02 00:30:00+00:00",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.237316+00:00",
+            "result": "win",
+            "actual_value": 14
+          },
+          {
+            "player": "Daniss Jenkins",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 13.5",
+            "direction": "over",
+            "point": 13.5,
+            "odds": 1.79,
+            "probability": 0.6621,
+            "bookmaker": "22bet",
+            "game": "Orlando Magic @ Detroit Pistons",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2027-01-02",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 13.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 13.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 15.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 14.9
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 17.2
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Gainbridge Fieldhouse|Indianapolis",
+              "nba_usage_l5": 18.32,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 20.12,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 20.3333,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783967800-detroit-pistons-orlando-magic",
+              "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
+            },
+            "event_id": "783967800",
+            "commence_time": "2027-01-02 00:30:00+00:00",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.237316+00:00",
+            "result": "win",
+            "actual_value": 25
+          }
+        ]
       },
       {
         "type": "betbuilder",
@@ -636058,7 +636428,11 @@
               "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
             },
             "event_id": "783967800",
-            "commence_time": "2027-01-02 00:30:00+00:00"
+            "commence_time": "2027-01-02 00:30:00+00:00",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.604344+00:00",
+            "result": "win",
+            "actual_value": 20
           },
           {
             "player": "Kevin Huerter",
@@ -636120,7 +636494,11 @@
               "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
             },
             "event_id": "783967800",
-            "commence_time": "2027-01-02 00:30:00+00:00"
+            "commence_time": "2027-01-02 00:30:00+00:00",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.604344+00:00",
+            "result": "win",
+            "actual_value": 14
           }
         ],
         "odds": 2.9893,
@@ -636145,7 +636523,7 @@
         "commence_time": "2027-01-02 00:30:00+00:00",
         "event_id": null,
         "probability": null,
-        "result": "pending",
+        "result": "win",
         "created_at": "2027-01-01T22:32:23.604344+00:00",
         "calculated_display_quote": 2.9893,
         "profit": null,
@@ -636161,7 +636539,141 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
         "same_player_multistat": false,
-        "date": "2027-01-01"
+        "date": "2027-01-01",
+        "settlement_legs": [
+          {
+            "player": "Desmond Bane",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 18.5",
+            "direction": "over",
+            "point": 18.5,
+            "odds": 1.79,
+            "probability": 0.6745,
+            "bookmaker": "22bet",
+            "game": "Orlando Magic @ Detroit Pistons",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2027-01-02",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-19",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 18.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 18.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 20.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 19.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 19.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Gainbridge Fieldhouse|Indianapolis",
+              "nba_usage_l5": 24.3,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 22.45,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 22.4867,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783967800-detroit-pistons-orlando-magic",
+              "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
+            },
+            "event_id": "783967800",
+            "commence_time": "2027-01-02 00:30:00+00:00",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.604344+00:00",
+            "result": "win",
+            "actual_value": 20
+          },
+          {
+            "player": "Kevin Huerter",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 8.5",
+            "direction": "over",
+            "point": 8.5,
+            "odds": 1.67,
+            "probability": 0.7123,
+            "bookmaker": "22bet",
+            "game": "Orlando Magic @ Detroit Pistons",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2027-01-02",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-26",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 8.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 8.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 10.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 9.1
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 10.8
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Gainbridge Fieldhouse|Indianapolis",
+              "nba_usage_l5": 16.94,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 17.4,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 17.78,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783967800-detroit-pistons-orlando-magic",
+              "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
+            },
+            "event_id": "783967800",
+            "commence_time": "2027-01-02 00:30:00+00:00",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.604344+00:00",
+            "result": "win",
+            "actual_value": 14
+          }
+        ]
       },
       {
         "type": "betbuilder",
@@ -636238,7 +636750,11 @@
             },
             "event_id": "783967800",
             "commence_time": "2027-01-02 00:30:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.963763+00:00",
+            "result": "win",
+            "actual_value": 20
           },
           {
             "player": "Kevin Huerter",
@@ -636301,7 +636817,11 @@
             },
             "event_id": "783967800",
             "commence_time": "2027-01-02 00:30:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.963763+00:00",
+            "result": "win",
+            "actual_value": 14
           },
           {
             "player": "Daniss Jenkins",
@@ -636364,7 +636884,11 @@
             },
             "event_id": "783967800",
             "commence_time": "2027-01-02 00:30:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.963763+00:00",
+            "result": "win",
+            "actual_value": 25
           },
           {
             "player": "Ausar Thompson",
@@ -636427,7 +636951,11 @@
             },
             "event_id": "783967800",
             "commence_time": "2027-01-02 00:30:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.963763+00:00",
+            "result": "win",
+            "actual_value": 14
           },
           {
             "player": "Tristan da Silva",
@@ -636490,7 +637018,11 @@
             },
             "event_id": "783967800",
             "commence_time": "2027-01-02 00:30:00+00:00",
-            "market_family": "points"
+            "market_family": "points",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.963763+00:00",
+            "result": "loss",
+            "actual_value": 7
           }
         ],
         "odds": 15.9953,
@@ -636518,7 +637050,7 @@
         "commence_time": "2027-01-02 00:30:00+00:00",
         "event_id": null,
         "probability": null,
-        "result": "pending",
+        "result": "loss",
         "created_at": "2027-01-01T22:32:23.963763+00:00",
         "calculated_display_quote": 15.9953,
         "profit": null,
@@ -636534,7 +637066,357 @@
         "acca_odds_estimated_from_legs": false,
         "combo_scope": "same_game",
         "same_player_multistat": false,
-        "date": "2027-01-01"
+        "date": "2027-01-01",
+        "settlement_decisive_leg": {
+          "player": "Tristan da Silva",
+          "market": "Points Over 12.5",
+          "actual_value": 7,
+          "result_id": "d411d5ccea6acd056436b74914dac0ae",
+          "official_game_id": "401910236",
+          "fixture": [
+            "2027-01-01",
+            "783967800"
+          ],
+          "side": "over",
+          "line": 12.5
+        },
+        "settlement_legs": [
+          {
+            "player": "Desmond Bane",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 18.5",
+            "direction": "over",
+            "point": 18.5,
+            "odds": 1.79,
+            "probability": 0.6745,
+            "bookmaker": "22bet",
+            "game": "Orlando Magic @ Detroit Pistons",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2027-01-02",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-19",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 18.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 18.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 20.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 19.4
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 19.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Gainbridge Fieldhouse|Indianapolis",
+              "nba_usage_l5": 24.3,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 22.45,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 22.4867,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783967800-detroit-pistons-orlando-magic",
+              "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
+            },
+            "event_id": "783967800",
+            "commence_time": "2027-01-02 00:30:00+00:00",
+            "market_family": "points",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.963763+00:00",
+            "result": "win",
+            "actual_value": 20
+          },
+          {
+            "player": "Kevin Huerter",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 8.5",
+            "direction": "over",
+            "point": 8.5,
+            "odds": 1.67,
+            "probability": 0.7123,
+            "bookmaker": "22bet",
+            "game": "Orlando Magic @ Detroit Pistons",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2027-01-02",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-26",
+              "gamelog_l15_hits": 11,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 8.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 8.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 10.4
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 9.1
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 11,
+                  "avg": 10.8
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Gainbridge Fieldhouse|Indianapolis",
+              "nba_usage_l5": 16.94,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 17.4,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 17.78,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783967800-detroit-pistons-orlando-magic",
+              "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
+            },
+            "event_id": "783967800",
+            "commence_time": "2027-01-02 00:30:00+00:00",
+            "market_family": "points",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.963763+00:00",
+            "result": "win",
+            "actual_value": 14
+          },
+          {
+            "player": "Daniss Jenkins",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 13.5",
+            "direction": "over",
+            "point": 13.5,
+            "odds": 1.79,
+            "probability": 0.6621,
+            "bookmaker": "22bet",
+            "game": "Orlando Magic @ Detroit Pistons",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2027-01-02",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-10",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 13.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 13.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 15.8
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 6,
+                  "avg": 14.9
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 17.2
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 7
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Gainbridge Fieldhouse|Indianapolis",
+              "nba_usage_l5": 18.32,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 20.12,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 20.3333,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783967800-detroit-pistons-orlando-magic",
+              "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
+            },
+            "event_id": "783967800",
+            "commence_time": "2027-01-02 00:30:00+00:00",
+            "market_family": "points",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.963763+00:00",
+            "result": "win",
+            "actual_value": 25
+          },
+          {
+            "player": "Ausar Thompson",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 10.5",
+            "direction": "over",
+            "point": 10.5,
+            "odds": 1.67,
+            "probability": 0.6941,
+            "bookmaker": "22bet",
+            "game": "Orlando Magic @ Detroit Pistons",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2027-01-02",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-16",
+              "gamelog_l15_hits": 10,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 10.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 10.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 12.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 8,
+                  "avg": 12.3
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 10,
+                  "avg": 12.0667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Gainbridge Fieldhouse|Indianapolis",
+              "nba_usage_l5": 16.92,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 18.57,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 17.94,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783967800-detroit-pistons-orlando-magic",
+              "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
+            },
+            "event_id": "783967800",
+            "commence_time": "2027-01-02 00:30:00+00:00",
+            "market_family": "points",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.963763+00:00",
+            "result": "win",
+            "actual_value": 14
+          },
+          {
+            "player": "Tristan da Silva",
+            "team": "",
+            "sport": "NBA",
+            "market": "Points Over 12.5",
+            "direction": "over",
+            "point": 12.5,
+            "odds": 1.79,
+            "probability": 0.616,
+            "bookmaker": "22bet",
+            "game": "Orlando Magic @ Detroit Pistons",
+            "features": {
+              "form_window_policy": "current_season",
+              "form_reference_date": "2027-01-02",
+              "form_season_start": "2026-10-20",
+              "form_last_game_date": "2026-12-21",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 12.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 12.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 4,
+                  "avg": 14.0
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 7,
+                  "avg": 14.1
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 13.7333
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15,
+              "venue": "Gainbridge Fieldhouse|Indianapolis",
+              "nba_usage_l5": 18.94,
+              "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l10": 19.06,
+              "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
+              "nba_usage_l15": 17.3933,
+              "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced",
+              "odds_observed": true,
+              "price_type": "bookmaker",
+              "bookmaker": "22bet",
+              "source": "22bet_linefeed",
+              "bet_url": "https://22bet.com/en/line/basketball/13589-nba/783967800-detroit-pistons-orlando-magic",
+              "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
+            },
+            "event_id": "783967800",
+            "commence_time": "2027-01-02 00:30:00+00:00",
+            "market_family": "points",
+            "date": "2027-01-01",
+            "created_at": "2027-01-01T22:32:23.963763+00:00",
+            "result": "loss",
+            "actual_value": 7
+          }
+        ]
       }
     ],
     "cards": [
@@ -636628,9 +637510,9 @@
             "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced"
           },
           "leg_details": null,
-          "result": "pending",
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 8,
+          "profit": -1.0,
           "stake": 1.0,
           "commence_time": "2027-01-01T22:10:00Z",
           "game_date": null,
@@ -636652,11 +637534,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3485",
-          "upload_sha256": "3b030ad27af386e3940a777e7dbd3a8eb17d981850ac59062c6b33cdcbcb2dc7"
+          "upload_sha256": "c67f3a1b506f2e3ae1dd9e1aefd59c3e5bbd5ede0ec57f6463006a89e38bbc19"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 01.01.2027\n\n🏀 Trae Young\n🏟 San Antonio Spurs @ Washington Wizards\n\n• assists Over 8.5 @2.43 → 1.0u\n📈 Prob 69% · Edge +27.4% · Confidence 88/100\n💡 O/U217.6 | DATA+: Basket Line vorhanden | Form L5 5/5 · L15 avg 9.9, 66% über Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
-        "settlement_updated_at": "2027-01-01T23:18:13.410585+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 01.01.2027\n\n🏀 Trae Young\n🏟 San Antonio Spurs @ Washington Wizards\n\n   ❌ • assists Over 8.5 @2.43 → 1.0u · Ergebnis 8 · -1.00u\n📈 Prob 69% · Edge +27.4% · Confidence 88/100\n💡 O/U217.6 | DATA+: Basket Line vorhanden | Form L5 5/5 · L15 avg 9.9, 66% über Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2027-01-02T07:29:46.923157+00:00"
       },
       {
         "created_at": "2027-01-01T16:08:26.560201+00:00",
@@ -636756,7 +637638,11 @@
                 "quote_observed_at": "2027-01-01T16:01:12.788629+00:00"
               },
               "event_id": "783970825",
-              "commence_time": "2027-01-01 22:00:00+00:00"
+              "commence_time": "2027-01-01 22:00:00+00:00",
+              "date": "2027-01-01",
+              "created_at": "2027-01-01T16:08:25.770046+00:00",
+              "result": "loss",
+              "actual_value": 24
             },
             {
               "player": "Devin Vassell",
@@ -636818,16 +637704,20 @@
                 "quote_observed_at": "2027-01-01T16:01:12.788629+00:00"
               },
               "event_id": "783970825",
-              "commence_time": "2027-01-01 22:00:00+00:00"
+              "commence_time": "2027-01-01 22:00:00+00:00",
+              "date": "2027-01-01",
+              "created_at": "2027-01-01T16:08:25.770046+00:00",
+              "result": "win",
+              "actual_value": 19
             }
           ],
-          "result": null,
+          "result": "loss",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
           "commence_time": "2027-01-01 22:00:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2027-01-01",
           "team": "",
           "combo_scope": null,
           "probability": 0.5026,
@@ -636835,9 +637725,31 @@
           "confidence_score": null,
           "model_confidence": null,
           "picks": [],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "settlement_decisive_leg": {
+            "player": "Victor Wembanyama",
+            "market": "Points Over 29.5",
+            "actual_value": 24,
+            "result_id": "e520941d1785b394ff26c096b1d5228c",
+            "official_game_id": "401910235",
+            "fixture": [
+              "2027-01-01",
+              "783970825"
+            ],
+            "side": "over",
+            "line": 29.5
+          }
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3486",
+          "upload_sha256": "f2f15915a70d5a1c78ac2d7e3acccb5b586907d2e0ec3c9d3c89924519488122"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — BUILDER — 01.01.2027\n\n🏟 San Antonio Spurs @ Washington Wizards\n❌ 2-Leg SAFE · Berechnete Gesamtquote @3.35 · +0.00u\n  ├ Victor Wembanyama Points Over 29.5 @1.79\n  └ Devin Vassell Points Over 11.5 @1.87\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n🏁 Auswertung: 0✅ 1❌ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2027-01-02T07:29:52.291558+00:00"
       },
       {
         "created_at": "2027-01-01T22:32:24.319531+00:00",
@@ -636973,11 +637885,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3487",
-          "upload_sha256": "c1314c111c86b04642ed0ee21498b15664d09e59e72701261882d806181004f1"
+          "upload_sha256": "eb0bffac2a1280f4000cd1d800cfc07513d743d5e3a43c5defc79715c6dd62b8"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 01.01.2027\n\n🏀 Keaton Wagler\n🏟 Los Angeles Clippers @ Toronto Raptors\n\n• points Under 15.5 @1.91 → 1.0u\n📈 Prob 70% · Edge +17.6% · Confidence 88/100\n💡 src:22bet | DATA+: Basket Line vorhanden | Form L5 4/5 · L15 avg 9.9, 93% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2027-01-01T23:18:19.402278+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 01.01.2027\n\n🏀 Keaton Wagler\n🏟 Los Angeles Clippers @ Toronto Raptors\n\n• points Under 15.5 @1.91 → 1.0u\n📈 Prob 70% · Edge +17.6% · Confidence 88/100\n💡 src:22bet | DATA+: Basket Line vorhanden | Form L5 4/5 · L15 avg 9.9, 93% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2027-01-02T07:30:12.970095+00:00"
       },
       {
         "created_at": "2027-01-01T22:32:24.319556+00:00",
@@ -637113,11 +638025,11 @@
           "method": "image",
           "chat_id": "-1003861013124",
           "message_id": "3488",
-          "upload_sha256": "1919eadbea1865c7bfd07c6eb77bfb3b2dfb09d87883674600e21036b199e23e"
+          "upload_sha256": "c11d88eb67c2fb4f66ae8d93b72bf390e8572d66d50c7cce5ac26506f7a2d103"
         },
         "image_settlement_version": 1,
-        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 01.01.2027\n\n🏀 Collin Murray-Boyles\n🏟 Los Angeles Clippers @ Toronto Raptors\n\n• points Under 15.5 @1.73 → 1.0u\n📈 Prob 69% · Edge +11.0% · Confidence 80/100\n💡 src:22bet | DATA+: Basket Line vorhanden | Form L5 3/5 · L15 avg 8.9, 86% unter Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
-        "settlement_updated_at": "2027-01-01T23:18:25.484037+00:00"
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 01.01.2027\n\n🏀 Collin Murray-Boyles\n🏟 Los Angeles Clippers @ Toronto Raptors\n\n• points Under 15.5 @1.73 → 1.0u\n📈 Prob 69% · Edge +11.0% · Confidence 80/100\n💡 src:22bet | DATA+: Basket Line vorhanden | Form L5 3/5 · L15 avg 8.9, 86% unter Linie\n\n🏁 Auswertung: 0✅ 0❌ 1⏳ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2027-01-02T07:30:18.197476+00:00"
       },
       {
         "created_at": "2027-01-01T22:32:24.319561+00:00",
@@ -637217,7 +638129,11 @@
                 "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
               },
               "event_id": "783967800",
-              "commence_time": "2027-01-02 00:30:00+00:00"
+              "commence_time": "2027-01-02 00:30:00+00:00",
+              "date": "2027-01-01",
+              "created_at": "2027-01-01T22:32:23.237316+00:00",
+              "result": "win",
+              "actual_value": 20
             },
             {
               "player": "Kevin Huerter",
@@ -637279,7 +638195,11 @@
                 "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
               },
               "event_id": "783967800",
-              "commence_time": "2027-01-02 00:30:00+00:00"
+              "commence_time": "2027-01-02 00:30:00+00:00",
+              "date": "2027-01-01",
+              "created_at": "2027-01-01T22:32:23.237316+00:00",
+              "result": "win",
+              "actual_value": 14
             },
             {
               "player": "Daniss Jenkins",
@@ -637341,16 +638261,20 @@
                 "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
               },
               "event_id": "783967800",
-              "commence_time": "2027-01-02 00:30:00+00:00"
+              "commence_time": "2027-01-02 00:30:00+00:00",
+              "date": "2027-01-01",
+              "created_at": "2027-01-01T22:32:23.237316+00:00",
+              "result": "win",
+              "actual_value": 25
             }
           ],
-          "result": null,
+          "result": "win",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
           "commence_time": "2027-01-02 00:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2027-01-01",
           "team": "",
           "combo_scope": null,
           "probability": 0.3126,
@@ -637360,7 +638284,16 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3489",
+          "upload_sha256": "7471ca63bfb686404becf314cb0d63e1ce79ea1e71ea6269d932f31274a3645f"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — BUILDER — 01.01.2027\n\n🏟 Orlando Magic @ Detroit Pistons\n✅ 3-Leg VALUE · Berechnete Gesamtquote @5.35 · +0.00u\n  ├ Desmond Bane Points Over 18.5 @1.79\n  ├ Kevin Huerter Points Over 8.5 @1.67\n  └ Daniss Jenkins Points Over 13.5 @1.79\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n🏁 Auswertung: 1✅ 0❌ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2027-01-02T07:30:23.717463+00:00"
       },
       {
         "created_at": "2027-01-01T22:32:24.319565+00:00",
@@ -637460,7 +638393,11 @@
                 "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
               },
               "event_id": "783967800",
-              "commence_time": "2027-01-02 00:30:00+00:00"
+              "commence_time": "2027-01-02 00:30:00+00:00",
+              "date": "2027-01-01",
+              "created_at": "2027-01-01T22:32:23.604344+00:00",
+              "result": "win",
+              "actual_value": 20
             },
             {
               "player": "Kevin Huerter",
@@ -637522,16 +638459,20 @@
                 "quote_observed_at": "2027-01-01T22:27:59.970846+00:00"
               },
               "event_id": "783967800",
-              "commence_time": "2027-01-02 00:30:00+00:00"
+              "commence_time": "2027-01-02 00:30:00+00:00",
+              "date": "2027-01-01",
+              "created_at": "2027-01-01T22:32:23.604344+00:00",
+              "result": "win",
+              "actual_value": 14
             }
           ],
-          "result": null,
+          "result": "win",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
           "commence_time": "2027-01-02 00:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2027-01-01",
           "team": "",
           "combo_scope": null,
           "probability": 0.4721,
@@ -637541,7 +638482,16 @@
           "picks": [],
           "_owner_layered_original_v1": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3490",
+          "upload_sha256": "3d79cd58472c239de59505169853f1c9a4f52c86ef011fafb6b905e024fbbd5b"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — BUILDER — 01.01.2027\n\n🏟 Orlando Magic @ Detroit Pistons\n✅ 2-Leg SAFE · Berechnete Gesamtquote @2.99 · +0.00u\n  ├ Desmond Bane Points Over 18.5 @1.79\n  └ Kevin Huerter Points Over 8.5 @1.67\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n🏁 Auswertung: 1✅ 0❌ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2027-01-02T07:30:28.913023+00:00"
       },
       {
         "created_at": "2027-01-01T22:32:24.319570+00:00",
@@ -637645,7 +638595,11 @@
               },
               "event_id": "783967800",
               "commence_time": "2027-01-02 00:30:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2027-01-01",
+              "created_at": "2027-01-01T22:32:23.963763+00:00",
+              "result": "win",
+              "actual_value": 20
             },
             {
               "player": "Kevin Huerter",
@@ -637708,7 +638662,11 @@
               },
               "event_id": "783967800",
               "commence_time": "2027-01-02 00:30:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2027-01-01",
+              "created_at": "2027-01-01T22:32:23.963763+00:00",
+              "result": "win",
+              "actual_value": 14
             },
             {
               "player": "Daniss Jenkins",
@@ -637771,7 +638729,11 @@
               },
               "event_id": "783967800",
               "commence_time": "2027-01-02 00:30:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2027-01-01",
+              "created_at": "2027-01-01T22:32:23.963763+00:00",
+              "result": "win",
+              "actual_value": 25
             },
             {
               "player": "Ausar Thompson",
@@ -637834,7 +638796,11 @@
               },
               "event_id": "783967800",
               "commence_time": "2027-01-02 00:30:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2027-01-01",
+              "created_at": "2027-01-01T22:32:23.963763+00:00",
+              "result": "win",
+              "actual_value": 14
             },
             {
               "player": "Tristan da Silva",
@@ -637897,16 +638863,20 @@
               },
               "event_id": "783967800",
               "commence_time": "2027-01-02 00:30:00+00:00",
-              "market_family": "points"
+              "market_family": "points",
+              "date": "2027-01-01",
+              "created_at": "2027-01-01T22:32:23.963763+00:00",
+              "result": "loss",
+              "actual_value": 7
             }
           ],
-          "result": null,
+          "result": "loss",
           "actual_value": null,
           "profit": null,
           "stake": 0.0,
           "commence_time": "2027-01-02 00:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2027-01-01",
           "team": "",
           "combo_scope": null,
           "probability": 0.1162,
@@ -637914,9 +638884,31 @@
           "confidence_score": null,
           "model_confidence": null,
           "picks": [],
-          "_owner_layered_original_v1": true
+          "_owner_layered_original_v1": true,
+          "settlement_decisive_leg": {
+            "player": "Tristan da Silva",
+            "market": "Points Over 12.5",
+            "actual_value": 7,
+            "result_id": "d411d5ccea6acd056436b74914dac0ae",
+            "official_game_id": "401910236",
+            "fixture": [
+              "2027-01-01",
+              "783967800"
+            ],
+            "side": "over",
+            "line": 12.5
+          }
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3491",
+          "upload_sha256": "cc298e5f211bcd49bc7b9f78e2e586a2a4fed983eacdd72b474101c7938c4c5b"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — BUILDER — 01.01.2027\n\n🏟 Orlando Magic @ Detroit Pistons\n❌ 5-Leg AGGRESSIVE SGP · Berechnete Gesamtquote @16.00 · +0.00u\n  ├ Desmond Bane Points Over 18.5 @1.79\n  ├ Kevin Huerter Points Over 8.5 @1.67\n  ├ Daniss Jenkins Points Over 13.5 @1.79\n  ├ Ausar Thompson Points Over 10.5 @1.67\n  └ Tristan da Silva Points Over 12.5 @1.79\nEinzelquoten multipliziert · keine Buchmacherquote\nNur Richtwert: Spielauswahlen können zusammenhängen.\n\n🏁 Auswertung: 0✅ 1❌ · +0.00u\n@prophunter",
+        "settlement_updated_at": "2027-01-02T07:30:34.210964+00:00"
       }
     ]
   },
@@ -637949,8 +638941,8 @@
           "bookmaker": "22bet",
           "source": "22bet_linefeed"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "loss",
+        "profit": -1.0,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2027-01-02T01:57:03.203396+00:00",
@@ -637995,7 +638987,10 @@
           "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
           "nba_usage_l15": 24.92,
           "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced"
-        }
+        },
+        "actual_value": 33,
+        "settled_at": "2027-01-02T07:29:13.413715+00:00",
+        "settlement_source": "prop_hunter_results"
       },
       {
         "date": "2027-01-02",
@@ -638023,8 +639018,8 @@
           "bookmaker": "22bet",
           "source": "22bet_linefeed"
         },
-        "result": "pending",
-        "profit": null,
+        "result": "win",
+        "profit": 0.73,
         "closing_odds": null,
         "clv_pct": null,
         "created_at": "2027-01-02T01:57:03.782309+00:00",
@@ -638069,7 +639064,10 @@
           "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced",
           "nba_usage_l15": 13.3467,
           "nba_usage_l15_source": "billmill_nba_playergamelogs_advanced"
-        }
+        },
+        "actual_value": 0,
+        "settled_at": "2027-01-02T07:29:13.413452+00:00",
+        "settlement_source": "prop_hunter_results"
       }
     ],
     "kombis": [],
@@ -638184,13 +639182,13 @@
             "venue": "Delta Center|Salt Lake City"
           },
           "leg_details": null,
-          "result": null,
-          "actual_value": null,
-          "profit": null,
+          "result": "loss",
+          "actual_value": 33,
+          "profit": -1.0,
           "stake": 1.0,
-          "commence_time": null,
+          "commence_time": "2027-01-02T02:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2027-01-02",
           "team": "",
           "combo_scope": null,
           "probability": 0.6928,
@@ -638203,7 +639201,16 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3492",
+          "upload_sha256": "b7757b32bd432312c85aa397665880be5f4fa773a08c8e3e72dffc3689935240"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 02.01.2027\n\n🏀 Paul George\n🏟 Boston Celtics @ Utah Jazz\n\n   ❌ • points Under 22.5 @1.73 → 1.0u · Ergebnis 33 · -1.00u\n📈 Prob 69% · Edge +11.5% · Confidence 81/100\n💡 src:22bet | DATA+: Basket Line vorhanden | Form L5 5/5 · L15 avg 16.9, 86% unter Linie\n\n🏁 Auswertung: 0✅ 1❌ · -1.00u\n@prophunter",
+        "settlement_updated_at": "2027-01-02T07:29:33.857540+00:00"
       },
       {
         "created_at": "2027-01-02T01:57:04.473957+00:00",
@@ -638315,13 +639322,13 @@
             "venue": "Delta Center|Salt Lake City"
           },
           "leg_details": null,
-          "result": null,
-          "actual_value": null,
-          "profit": null,
+          "result": "win",
+          "actual_value": 0,
+          "profit": 0.73,
           "stake": 1.0,
-          "commence_time": null,
+          "commence_time": "2027-01-02T02:30:00+00:00",
           "game_date": null,
-          "date": null,
+          "date": "2027-01-02",
           "team": "",
           "combo_scope": null,
           "probability": 0.6743,
@@ -638334,7 +639341,16 @@
           "_owner_single_master_20261122": true,
           "_owner_single_centered_20261125": true
         },
-        "card_design_version": 5
+        "card_design_version": 5,
+        "settlement_transport_receipt_v1": {
+          "method": "image",
+          "chat_id": "-1003861013124",
+          "message_id": "3493",
+          "upload_sha256": "d47742e2160fc15e4126e36db94b3bb2c72a4f5c6028e2e6c29f81229e1bc3dd"
+        },
+        "image_settlement_version": 1,
+        "settlement_text": "🎯 PROP HUNTER PRO TIP — SINGLE — 02.01.2027\n\n🏀 Sam Hauser\n🏟 Boston Celtics @ Utah Jazz\n\n   ✅ • points Under 9.5 @1.73 → 1.0u · Ergebnis 0 · +0.73u\n📈 Prob 67% · Edge +9.6% · Confidence 78/100\n💡 src:22bet | DATA+: Basket Line vorhanden | Form L5 5/5 · L15 avg 7.4, 80% unter Linie\n\n🏁 Auswertung: 1✅ 0❌ · +0.73u\n@prophunter",
+        "settlement_updated_at": "2027-01-02T07:29:39.081165+00:00"
       }
     ]
   }
