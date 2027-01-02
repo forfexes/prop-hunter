@@ -82,6 +82,37 @@ class MatchupGapTests(unittest.TestCase):
         self.assertNotIn("NOT_LOGGED", repr(log.info.call_args_list))
         self.assertNotIn("PRIVATE ERROR TEXT", repr(log.info.call_args_list))
 
+    def test_observed_roster_team_can_rate_without_player_team_field(self):
+        p = pick()
+        p.features["roster_team"] = "Atlanta Hawks"
+        rating = Mock(return_value=dict(favourability=0.75, label="Measured", rank=3, of=30))
+        result, log, warm, calls, combined = run([p], rating=rating)
+        self.assertIs(result[0], p)
+        self.assertEqual(gap_report(log), {"total": 1, "rated": 1, "rejected": {}})
+        calls.assert_called_once_with("NBA", "Boston Celtics", "points", "over")
+        warm.assert_called_once_with("NBA")
+        self.assertEqual(p.features["matchup_rank"], 3)
+
+    def test_multiple_source_claims_need_exact_consensus(self):
+        good = pick("Atlanta Hawks")
+        good.features["roster_team"] = "Atlanta Hawks"
+        bad = pick("Atlanta Hawks")
+        bad.features["roster_team"] = "Boston Celtics"
+        no_fixture = pick()
+        no_fixture.features.update(roster_team="Atlanta Hawks", actual_team="Atlanta Hawks")
+        no_fixture.away = ""
+        unmatched = pick()
+        unmatched.features["roster_team"] = "Unmatched Club"
+        rating = Mock(return_value=dict(favourability=0.7, label="Rated"))
+        props, log, warm, calls, combined = run([good,bad,no_fixture,unmatched],
+                                                 rating=rating)
+        self.assertEqual(gap_report(log), {
+            "total": 4, "rated": 1, "rejected": {
+                "team_mismatch": 2, "missing_fixture_side": 1}})
+        calls.assert_called_once_with("NBA", "Boston Celtics", "points", "over")
+        self.assertNotIn("matchup_adj", bad.features)
+        self.assertNotIn("matchup_adj", unmatched.features)
+
     def test_native_no_team_in_snapshot_shape_not_guessed(self):
         p = pick(market="unmapped")
         p.features.update({"source_event_id": "native-event", "home_team": p.home,
