@@ -95,3 +95,31 @@ class KickoffGuardTest(TestCase):
         self.assertIs(out[0],pick)
         self.assertEqual(pick.commence_time,WRONG)
         self.assertTrue(pick.features.get("verified_fixture_kickoff_conflict"))
+
+
+    def test_premerge_gate_keeps_exact_offer_and_never_retimes_conflict(self):
+        from prop_hunter_fixture_time_guard import without_known_nba_conflicts
+        bad = SimpleNamespace(sport="NBA", odds=2.45, commence_time=WRONG, features={})
+        exact = SimpleNamespace(sport="NBA", odds=1.90, commence_time=OFFICIAL, features={})
+        unknown = SimpleNamespace(sport="NBA", odds=1.70, commence_time=None, features={})
+        other = SimpleNamespace(sport="NHL", features={"verified_fixture_kickoff_conflict": True})
+        mark_official_conflict(bad, OFFICIAL)
+        kept, rejected=without_known_nba_conflicts([bad, exact, unknown, other])
+        self.assertEqual(kept, [exact, unknown, other])
+        self.assertIs(kept[0], exact)
+        self.assertEqual(rejected, 1)
+        self.assertEqual((bad.odds, bad.commence_time), (2.45, WRONG))
+
+    def test_source_gate_precedes_snapshot_merge_and_model(self):
+        tree=ast.parse(CORE.read_text(encoding="utf-8"))
+        funcs={node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
+        def positions(fn, callee):
+            return sorted(n.lineno for n in ast.walk(funcs[fn])
+                          if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+                          and n.func.id == callee)
+        # The last snapshot read is the additive merge; the earlier branch
+        # is the standalone snapshot fallback and is covered before analyse.
+        self.assertLess(positions("gather", "without_known_nba_conflicts")[0],
+                        positions("gather", "fetch_snapshot_props")[-1])
+        self.assertLess(positions("run", "without_known_nba_conflicts")[0],
+                        positions("run", "analyse")[0])

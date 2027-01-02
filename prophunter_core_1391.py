@@ -4731,6 +4731,12 @@ def gather(sport_filter=None):
             all_props=_late_enrich(all_props)
             log.info("ACTIVE (Snapshots): props: %d",len(all_props))
             return all_props
+    # Independently confirmed wrong NBA kickoff must not occupy the existing
+    # same-player/market/book key and displace a valid stored observation.
+    from prop_hunter_fixture_time_guard import without_known_nba_conflicts
+    all_props, nba_conflicts = without_known_nba_conflicts(all_props)
+    if nba_conflicts:
+        log.info("NBA direct fixture conflict gate before snapshot merge: excluded %d", nba_conflicts)
     # ADDITIV: Supabase-Snapshots (DraftKings echte HR-Odds, Underdog, Sleeper) IMMER dazumischen.
     # Nicht nur als Notfall-Fallback — sonst fehlen an Odds-API-Tagen die HR-Props mit echten Quoten.
     try:
@@ -6155,6 +6161,11 @@ def run(dry_run=False,sport_filter=None):
     log.info("PROP HUNTER %s (dry=%s sport=%s)", PH_RUNTIME_VERSION, dry_run, sport_filter or "all")
     _MLB_PREGAME_OBSERVATIONS.clear()
     props=gather(sport_filter)
+    # Also cover snapshot/fallback sources marked during late enrichment.
+    from prop_hunter_fixture_time_guard import without_known_nba_conflicts
+    props, nba_conflicts = without_known_nba_conflicts(props)
+    if nba_conflicts:
+        log.info("NBA final source fixture conflict gate before model: excluded %d", nba_conflicts)
     if not props:
         log.error("CARD EMPTY at DATA COLLECTION: gather returned zero observed props")
         if not dry_run and os.getenv("PH_FAIL_ON_EMPTY_CARD", "1") == "1":
