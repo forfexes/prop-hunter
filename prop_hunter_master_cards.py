@@ -346,8 +346,18 @@ def _teams(im, teams, y, size, show_names=True):
         raise ValueError("Exactly two verified teams required")
     d = ImageDraw.Draw(im, "RGBA")
     (hn, hl), (an, al) = teams
-    _crest(im, hl, (270, y), size)
-    _crest(im, al, (810, y), size)
+    # An absent source logo leaves the authentic stadium visible. Never
+    # paste a substitute crest or allow a malformed provided emblem.
+    if hl is not None and al is not None:
+        _crest(im, hl, (270, y), size)
+        _crest(im, al, (810, y), size)
+    elif os.getenv("PH_MEDIA_OPTIONAL", "0").strip() == "1":
+        if hl is not None:
+            _crest(im, hl, (270, y), size)
+        if al is not None:
+            _crest(im, al, (810, y), size)
+    else:
+        raise ValueError("Authentic team crest required")
     d = ImageDraw.Draw(im, "RGBA")
     _text(d, (540, y), "VS", 160, 76, GOLD)
     if show_names:
@@ -411,7 +421,10 @@ def render_single(title, subtitle, teams, row, footer="", settlement="OFFEN"):
     _teams(im, teams, 374, 165)
     _when(im, subtitle, 515)
     name, label, odds = str(_need(row, "name")), str(_need(row, "label")), _odds(row.get("odds"))
-    _cutout(im, row.get("photo"), (30, 610, 485, 1050))
+    if row.get("photo") is not None:
+        _cutout(im, row["photo"], (30, 610, 485, 1050))
+    elif os.getenv("PH_MEDIA_OPTIONAL", "0").strip() != "1":
+        raise ValueError("Authentic player photo required")
     # Reserve separate columns for every sport; leave room for the name plate glow.
     _plate(im, (520, 674, 1050, 772), GOLD)
     d = ImageDraw.Draw(im)
@@ -479,7 +492,10 @@ def render_ladder(title, subtitle, teams, rows, footer="", settlement="OFFEN"):
     _when(im, subtitle, 510)
     # Full-height portrait beside every rung, with a separate name strip.
     # Start below the date panel and keep the original proportional fit.
-    _cutout(im, rows[0].get("photo"), (10, 585, 520, 1210))
+    if rows[0].get("photo") is not None:
+        _cutout(im, rows[0]["photo"], (10, 585, 520, 1210))
+    elif os.getenv("PH_MEDIA_OPTIONAL", "0").strip() != "1":
+        raise ValueError("Authentic ladder player photo required")
     _panel(im, (25, 1218, 505, 1276), CYAN, 18)
     _text(ImageDraw.Draw(im), (265, 1247), str(rows[0]["name"]), 430, 34)
     n = len(rows)
