@@ -23,7 +23,12 @@ from prop_hunter_shared_utils import (
 )
 
 BASE = "https://lscluster.hockeytech.com/feed/index.php"
-API_KEY = os.getenv("PH_AHL_HOCKEYTECH_KEY", "ccb91f29d6744675").strip()
+def _authorized() -> bool:
+    # A publicly visible client key is not a data-use license. Require explicit
+    # owner-confirmed data rights and a separately provisioned provider key.
+    return (os.getenv("PH_AHL_DATA_RIGHTS_VERIFIED", "").strip() == "1"
+            and bool(os.getenv("PH_AHL_HOCKEYTECH_KEY", "").strip()))
+
 CLIENT = "ahl"
 LEAGUE_ID = "4"
 SITE_ID = "3"
@@ -57,8 +62,11 @@ def _clean_jsonp(text: str) -> Any:
 
 
 def _get(params: Dict[str, Any]) -> Any:
+    if not _authorized():
+        log("AHL HockeyTech blocked: data rights or configured provider key missing")
+        return None
     payload = dict(params)
-    payload.setdefault("key", API_KEY)
+    payload["key"] = os.environ["PH_AHL_HOCKEYTECH_KEY"].strip()
     payload.setdefault("client_code", CLIENT)
     payload.setdefault("league_id", LEAGUE_ID)
     try:
@@ -74,7 +82,7 @@ def _get(params: Dict[str, Any]) -> Any:
         r.raise_for_status()
         return _clean_jsonp(r.text)
     except Exception as exc:
-        log(f"AHL HockeyTech request failed view={payload.get('view')}: {type(exc).__name__}: {exc}")
+        log(f"AHL HockeyTech request failed view={payload.get('view')}: {type(exc).__name__}")
         return None
 
 
@@ -465,6 +473,9 @@ def _profile_response_category(profile: Any, parsed_rows: List[Dict[str, Any]]) 
 
 
 def main() -> None:
+    if not _authorized():
+        log("AHL backfill blocked: data rights or configured provider key missing")
+        return
     # Raise on lookup errors before contacting the provider; keep existing paging.
     existing = existing_player_ids()
     seasons = resolve_regular_seasons()
