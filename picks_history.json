@@ -639550,6 +639550,78 @@
           },
           "gamelog_n": 15
         }
+      },
+      {
+        "date": "2027-01-02",
+        "player": "Anthony Davis",
+        "team": "",
+        "market": "rebounds Over 10.5",
+        "sport": "NBA",
+        "odds": 2.03,
+        "stake": 1.0,
+        "direction": "over",
+        "probability": 0.6833,
+        "dedup_key": "anthony davis|rebounds over 10.5|10.5|over",
+        "point": 10.5,
+        "line": 10.5,
+        "game": "Brooklyn Nets @ Golden State Warriors",
+        "game_id": "9ccc2fa4f4cd5aa99a38b73643b55eea",
+        "event_id": "9ccc2fa4f4cd5aa99a38b73643b55eea",
+        "commence_time": "2027-01-03T01:40:00+00:00",
+        "bookmaker": "draftkings",
+        "source": "the_odds_api",
+        "raw": {
+          "game": "Brooklyn Nets @ Golden State Warriors",
+          "commence_time": "2027-01-03T01:40:00+00:00",
+          "source_event_id": "9ccc2fa4f4cd5aa99a38b73643b55eea",
+          "bookmaker": "draftkings",
+          "source": "the_odds_api"
+        },
+        "result": "pending",
+        "profit": null,
+        "closing_odds": null,
+        "clv_pct": null,
+        "created_at": "2027-01-02T21:09:08.885615+00:00",
+        "features": {
+          "venue": "Chase Center|San Francisco",
+          "form_window_policy": "current_season",
+          "form_reference_date": "2027-01-03",
+          "form_season_start": "2026-10-20",
+          "form_last_game_date": "2026-12-16",
+          "gamelog_l15_hits": 10,
+          "gamelog_l15_n": 15,
+          "gamelog_l15_line": 10.5,
+          "gamelog_l15_direction": "over",
+          "recent_form": {
+            "version": 1,
+            "line": 10.5,
+            "direction": "over",
+            "l5": {
+              "n": 5,
+              "hits": 4,
+              "avg": 14.6
+            },
+            "l10": {
+              "n": 10,
+              "hits": 7,
+              "avg": 12.2
+            },
+            "l15": {
+              "n": 15,
+              "hits": 10,
+              "avg": 11.7333
+            },
+            "previous": {
+              "n": 10,
+              "hits": 6
+            }
+          },
+          "gamelog_n": 15,
+          "nba_usage_l5": 24.54,
+          "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+          "nba_usage_l10": 24.2,
+          "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced"
+        }
       }
     ],
     "kombis": [
@@ -640309,6 +640381,411 @@
         "combo_scope": null,
         "same_player_multistat": false,
         "date": "2027-01-02"
+      },
+      {
+        "type": "ladder",
+        "category": "ladder",
+        "player": "Chris Rodriguez Jr.",
+        "market": "Rushing Yards Ladder",
+        "sport": "NFL",
+        "legs": [],
+        "leg_details": [
+          {
+            "player": "Chris Rodriguez Jr.",
+            "sport": "NFL",
+            "market": "20+ Rushing Yards",
+            "source_market": "rushing_yards",
+            "direction": "over",
+            "point": 19.5,
+            "odds": 4.11,
+            "probability": 0.3733,
+            "edge_pct": 53.4,
+            "gamelog_l15_hits": 8,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "draftkings",
+            "game": "Washington Commanders @ Jacksonville Jaguars",
+            "bet_url": null,
+            "features": {
+              "venue": "EverBank Stadium|Jacksonville",
+              "form_window_policy": "current_season",
+              "form_reference_date": "2027-01-02",
+              "form_season_start": "2026-07-01",
+              "form_last_game_date": "2026-12-27",
+              "gamelog_l15_hits": 8,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 19.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 19.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 20.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 4,
+                  "avg": 22.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 8,
+                  "avg": 26.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15
+            },
+            "commence_time": "2027-01-02 21:31:00+00:00",
+            "stake": 1.0
+          },
+          {
+            "player": "Chris Rodriguez Jr.",
+            "sport": "NFL",
+            "market": "25+ Rushing Yards",
+            "source_market": "rushing_yards",
+            "direction": "over",
+            "point": 24.5,
+            "odds": 5.39,
+            "probability": 0.3132,
+            "edge_pct": 68.8,
+            "gamelog_l15_hits": 7,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "draftkings",
+            "game": "Washington Commanders @ Jacksonville Jaguars",
+            "bet_url": null,
+            "features": {
+              "venue": "EverBank Stadium|Jacksonville",
+              "form_window_policy": "current_season",
+              "form_reference_date": "2027-01-02",
+              "form_season_start": "2026-07-01",
+              "form_last_game_date": "2026-12-27",
+              "gamelog_l15_hits": 7,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 24.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 24.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 2,
+                  "avg": 20.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 4,
+                  "avg": 22.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 7,
+                  "avg": 26.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15
+            },
+            "commence_time": "2027-01-02 21:31:00+00:00",
+            "stake": 1.0
+          },
+          {
+            "player": "Chris Rodriguez Jr.",
+            "sport": "NFL",
+            "market": "30+ Rushing Yards",
+            "source_market": "rushing_yards",
+            "direction": "over",
+            "point": 29.5,
+            "odds": 7.1,
+            "probability": 0.2557,
+            "edge_pct": 81.5,
+            "gamelog_l15_hits": 6,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "draftkings",
+            "game": "Washington Commanders @ Jacksonville Jaguars",
+            "bet_url": null,
+            "features": {
+              "venue": "EverBank Stadium|Jacksonville",
+              "form_window_policy": "current_season",
+              "form_reference_date": "2027-01-02",
+              "form_season_start": "2026-07-01",
+              "form_last_game_date": "2026-12-27",
+              "gamelog_l15_hits": 6,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 29.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 29.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 1,
+                  "avg": 20.2
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 3,
+                  "avg": 22.6
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 6,
+                  "avg": 26.6
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 5
+                }
+              },
+              "gamelog_n": 15
+            },
+            "commence_time": "2027-01-02 21:31:00+00:00",
+            "stake": 1.0
+          }
+        ],
+        "odds": 4.11,
+        "stake": 3.0,
+        "features": {
+          "odds_observed": true,
+          "price_type": "bookmaker",
+          "bookmaker": "draftkings",
+          "ladder_rungs": 3
+        },
+        "game": "Washington Commanders @ Jacksonville Jaguars",
+        "commence_time": null,
+        "event_id": null,
+        "probability": 0.3733,
+        "result": "pending",
+        "created_at": "2027-01-02T21:09:09.699312+00:00",
+        "ladder_legs": [
+          {
+            "market": "20+ Rushing Yards",
+            "odds": 4.11,
+            "stake": 1.0,
+            "point": 19.5,
+            "direction": "over",
+            "probability": 0.3733,
+            "edge_pct": 53.4,
+            "bookmaker": "draftkings"
+          },
+          {
+            "market": "25+ Rushing Yards",
+            "odds": 5.39,
+            "stake": 1.0,
+            "point": 24.5,
+            "direction": "over",
+            "probability": 0.3132,
+            "edge_pct": 68.8,
+            "bookmaker": "draftkings"
+          },
+          {
+            "market": "30+ Rushing Yards",
+            "odds": 7.1,
+            "stake": 1.0,
+            "point": 29.5,
+            "direction": "over",
+            "probability": 0.2557,
+            "edge_pct": 81.5,
+            "bookmaker": "draftkings"
+          }
+        ],
+        "direction": "over",
+        "point": 19.5,
+        "dedup_key": "8e92b0b4980f9923a36061a938204f33142a495b",
+        "combo_id": "1fbce1a28439a6d1",
+        "edge_pct": 53.4,
+        "ev": 0.5342,
+        "analysis": "3 echte +EV Alt-Linien bei draftkings; jede Stufe separat geprueft.",
+        "bookmaker": "draftkings",
+        "source": null,
+        "builder_profile": null,
+        "builder_odds_estimated_from_legs": false,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": null,
+        "same_player_multistat": false
+      },
+      {
+        "type": "ladder",
+        "category": "ladder",
+        "player": "Jauan Jennings",
+        "market": "Receptions Ladder",
+        "sport": "NFL",
+        "legs": [],
+        "leg_details": [
+          {
+            "player": "Jauan Jennings",
+            "sport": "NFL",
+            "market": "2+ Receptions",
+            "source_market": "receptions",
+            "direction": "over",
+            "point": 1.5,
+            "odds": 3.72,
+            "probability": 0.4359,
+            "edge_pct": 62.2,
+            "gamelog_l15_hits": 9,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "draftkings",
+            "game": "Washington Commanders @ Jacksonville Jaguars",
+            "bet_url": null,
+            "features": {
+              "venue": "EverBank Stadium|Jacksonville",
+              "form_window_policy": "current_season",
+              "form_reference_date": "2027-01-02",
+              "form_season_start": "2026-07-01",
+              "form_last_game_date": "2026-11-29",
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 1.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 1.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 3,
+                  "avg": 1.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 4,
+                  "avg": 1.3
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 9,
+                  "avg": 2.0667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 6
+                }
+              },
+              "gamelog_n": 15
+            },
+            "commence_time": "2027-01-02 21:31:00+00:00",
+            "stake": 1.0
+          },
+          {
+            "player": "Jauan Jennings",
+            "sport": "NFL",
+            "market": "3+ Receptions",
+            "source_market": "receptions",
+            "direction": "over",
+            "point": 2.5,
+            "odds": 8.1,
+            "probability": 0.2008,
+            "edge_pct": 62.6,
+            "gamelog_l15_hits": 5,
+            "gamelog_l15_n": 15,
+            "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+            "bookmaker": "draftkings",
+            "game": "Washington Commanders @ Jacksonville Jaguars",
+            "bet_url": null,
+            "features": {
+              "venue": "EverBank Stadium|Jacksonville",
+              "form_window_policy": "current_season",
+              "form_reference_date": "2027-01-02",
+              "form_season_start": "2026-07-01",
+              "form_last_game_date": "2026-11-29",
+              "gamelog_l15_hits": 5,
+              "gamelog_l15_n": 15,
+              "gamelog_l15_line": 2.5,
+              "gamelog_l15_direction": "over",
+              "recent_form": {
+                "version": 1,
+                "line": 2.5,
+                "direction": "over",
+                "l5": {
+                  "n": 5,
+                  "hits": 1,
+                  "avg": 1.6
+                },
+                "l10": {
+                  "n": 10,
+                  "hits": 1,
+                  "avg": 1.3
+                },
+                "l15": {
+                  "n": 15,
+                  "hits": 5,
+                  "avg": 2.0667
+                },
+                "previous": {
+                  "n": 10,
+                  "hits": 4
+                }
+              },
+              "gamelog_n": 15
+            },
+            "commence_time": "2027-01-02 21:31:00+00:00",
+            "stake": 1.0
+          }
+        ],
+        "odds": 3.72,
+        "stake": 2.0,
+        "features": {
+          "odds_observed": true,
+          "price_type": "bookmaker",
+          "bookmaker": "draftkings",
+          "ladder_rungs": 2
+        },
+        "game": "Washington Commanders @ Jacksonville Jaguars",
+        "commence_time": null,
+        "event_id": null,
+        "probability": 0.4359,
+        "result": "pending",
+        "created_at": "2027-01-02T21:09:10.409096+00:00",
+        "ladder_legs": [
+          {
+            "market": "2+ Receptions",
+            "odds": 3.72,
+            "stake": 1.0,
+            "point": 1.5,
+            "direction": "over",
+            "probability": 0.4359,
+            "edge_pct": 62.2,
+            "bookmaker": "draftkings"
+          },
+          {
+            "market": "3+ Receptions",
+            "odds": 8.1,
+            "stake": 1.0,
+            "point": 2.5,
+            "direction": "over",
+            "probability": 0.2008,
+            "edge_pct": 62.6,
+            "bookmaker": "draftkings"
+          }
+        ],
+        "direction": "over",
+        "point": 1.5,
+        "dedup_key": "57194c56a77560c7af7550b44f772740d2562d09",
+        "combo_id": "d29432fde894ed8b",
+        "edge_pct": 62.2,
+        "ev": 0.6216,
+        "analysis": "2 echte +EV Alt-Linien bei draftkings; jede Stufe separat geprueft.",
+        "bookmaker": "draftkings",
+        "source": null,
+        "builder_profile": null,
+        "builder_odds_estimated_from_legs": false,
+        "acca_odds_estimated_from_legs": false,
+        "combo_scope": null,
+        "same_player_multistat": false
       }
     ],
     "cards": [
@@ -642268,6 +642745,536 @@
         "image_settlement_version": 1,
         "settlement_text": "🪜 PROP HUNTER PRO TIP — LADDER — 02.01.2027\n\n🏒 Mattias Ekholm\n🏟 Edmonton Oilers @ Detroit Red Wings\n\n• 2+ Shots On Goal @2.05 → 1.0u\n  📈 Prob konservativ 57% · EV konservativ +16.7% · L15 11/15\n• 3+ Shots On Goal @4.25 → 1.0u\n  📈 Prob konservativ 44% · EV konservativ +85.3% · L15 9/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
         "settlement_updated_at": "2027-01-02T17:01:47.568997+00:00"
+      },
+      {
+        "created_at": "2027-01-02T21:09:11.132754+00:00",
+        "message_id": 3505,
+        "chat_id": "-1003861013124",
+        "text": "🎯 PROP HUNTER PRO TIP — SINGLE — 02.01.2027\n\n🏀 Anthony Davis\n🏟 Brooklyn Nets @ Golden State Warriors\n\n• rebounds Over 10.5 @2.03 → 1.0u\n📈 Prob 68% · Edge +19.1% · Confidence 88/100\n💡 O/U227.5 | DATA+: Basket Line vorhanden | Form L5 4/5 · L15 avg 11.7, 66% über Linie\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "pick_keys": [
+          "anthony davis|rebounds over 10.5|10.5|over"
+        ],
+        "combo_ids": [],
+        "card_kind": "single",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "single",
+          "player": "Anthony Davis",
+          "market": "rebounds Over 10.5",
+          "direction": "over",
+          "point": 10.5,
+          "odds": 2.03,
+          "game": "Brooklyn Nets @ Golden State Warriors",
+          "source_sport": "NBA",
+          "sport": "NBA",
+          "features": {
+            "odds_observed": true,
+            "price_type": "bookmaker",
+            "bookmaker": "draftkings",
+            "source": "the_odds_api",
+            "source_event_id": "9ccc2fa4f4cd5aa99a38b73643b55eea",
+            "commence_time": "2027-01-03T01:40:00Z",
+            "home_team": "Golden State Warriors",
+            "away_team": "Brooklyn Nets",
+            "market_observed_at": "2027-01-02T21:06:46+00:00",
+            "venue": "Chase Center|San Francisco",
+            "data_plus_score": 0.3,
+            "data_plus_reasons": [
+              "Basket Line vorhanden"
+            ],
+            "form_window_policy": "current_season",
+            "form_reference_date": "2027-01-03",
+            "form_season_start": "2026-10-20",
+            "form_games_available": 15,
+            "form_first_game_date": "2026-10-28",
+            "form_last_game_date": "2026-12-16",
+            "form_current_games": 15,
+            "form_prev_season_games": 0,
+            "gamelog_l15_hits": 10,
+            "gamelog_l15_n": 15,
+            "gamelog_l15_empirical_rate": 0.666667,
+            "gamelog_l15_line": 10.5,
+            "gamelog_l15_direction": "over",
+            "recent_form": {
+              "version": 1,
+              "line": 10.5,
+              "direction": "over",
+              "l5": {
+                "n": 5,
+                "hits": 4,
+                "avg": 14.6
+              },
+              "l10": {
+                "n": 10,
+                "hits": 7,
+                "avg": 12.2
+              },
+              "l15": {
+                "n": 15,
+                "hits": 10,
+                "avg": 11.7333
+              },
+              "previous": {
+                "n": 10,
+                "hits": 6
+              }
+            },
+            "monte_carlo_prob": 0.7143,
+            "monte_carlo_n": 15,
+            "fair_prob": 0.6833,
+            "gamelog_model_rate": 0.683338,
+            "gamelog_l15_rate": 0.667,
+            "gamelog_l10_n": 10,
+            "gamelog_l10_hits": 7,
+            "gamelog_l10_rate": 0.7,
+            "gamelog_n": 15,
+            "nba_usage_l5": 24.54,
+            "nba_usage_l5_source": "billmill_nba_playergamelogs_advanced",
+            "nba_usage_l10": 24.2,
+            "nba_usage_l10_source": "billmill_nba_playergamelogs_advanced"
+          },
+          "leg_details": null,
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 1.0,
+          "commence_time": "2027-01-03T01:40:00+00:00",
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.6833,
+          "edge_pct": 19.07,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [],
+          "_nba_usage_single_v1": false,
+          "_owner_layered_original_v1": true,
+          "_owner_single_master_20261122": true,
+          "_owner_single_centered_20261125": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2027-01-02T21:09:11.132775+00:00",
+        "message_id": 3506,
+        "chat_id": "-1003861013124",
+        "text": "🪜 PROP HUNTER PRO TIP — LADDER — 02.01.2027\n\n🏈 Chris Rodriguez Jr.\n🏟 Washington Commanders @ Jacksonville Jaguars\n\n• 20+ Rushing Yards @4.11 → 1.0u\n  📈 Prob konservativ 37% · EV konservativ +53.4% · L15 8/15\n• 25+ Rushing Yards @5.39 → 1.0u\n  📈 Prob konservativ 31% · EV konservativ +68.8% · L15 7/15\n• 30+ Rushing Yards @7.10 → 1.0u\n  📈 Prob konservativ 26% · EV konservativ +81.5% · L15 6/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "1fbce1a28439a6d1"
+        ],
+        "card_kind": "ladder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "ladder",
+          "player": "Chris Rodriguez Jr.",
+          "market": "Rushing Yards Ladder",
+          "direction": "over",
+          "point": 19.5,
+          "odds": 4.11,
+          "game": "Washington Commanders @ Jacksonville Jaguars",
+          "source_sport": null,
+          "sport": "NFL",
+          "features": {
+            "odds_observed": true,
+            "price_type": "bookmaker",
+            "bookmaker": "draftkings",
+            "ladder_rungs": 3
+          },
+          "leg_details": [
+            {
+              "player": "Chris Rodriguez Jr.",
+              "sport": "NFL",
+              "market": "20+ Rushing Yards",
+              "source_market": "rushing_yards",
+              "direction": "over",
+              "point": 19.5,
+              "odds": 4.11,
+              "probability": 0.3733,
+              "edge_pct": 53.4,
+              "gamelog_l15_hits": 8,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "draftkings",
+              "game": "Washington Commanders @ Jacksonville Jaguars",
+              "bet_url": null,
+              "features": {
+                "venue": "EverBank Stadium|Jacksonville",
+                "form_window_policy": "current_season",
+                "form_reference_date": "2027-01-02",
+                "form_season_start": "2026-07-01",
+                "form_last_game_date": "2026-12-27",
+                "gamelog_l15_hits": 8,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 19.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 19.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 2,
+                    "avg": 20.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 4,
+                    "avg": 22.6
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 8,
+                    "avg": 26.6
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 6
+                  }
+                },
+                "gamelog_n": 15
+              },
+              "commence_time": "2027-01-02 21:31:00+00:00",
+              "stake": 1.0
+            },
+            {
+              "player": "Chris Rodriguez Jr.",
+              "sport": "NFL",
+              "market": "25+ Rushing Yards",
+              "source_market": "rushing_yards",
+              "direction": "over",
+              "point": 24.5,
+              "odds": 5.39,
+              "probability": 0.3132,
+              "edge_pct": 68.8,
+              "gamelog_l15_hits": 7,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "draftkings",
+              "game": "Washington Commanders @ Jacksonville Jaguars",
+              "bet_url": null,
+              "features": {
+                "venue": "EverBank Stadium|Jacksonville",
+                "form_window_policy": "current_season",
+                "form_reference_date": "2027-01-02",
+                "form_season_start": "2026-07-01",
+                "form_last_game_date": "2026-12-27",
+                "gamelog_l15_hits": 7,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 24.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 24.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 2,
+                    "avg": 20.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 4,
+                    "avg": 22.6
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 7,
+                    "avg": 26.6
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 5
+                  }
+                },
+                "gamelog_n": 15
+              },
+              "commence_time": "2027-01-02 21:31:00+00:00",
+              "stake": 1.0
+            },
+            {
+              "player": "Chris Rodriguez Jr.",
+              "sport": "NFL",
+              "market": "30+ Rushing Yards",
+              "source_market": "rushing_yards",
+              "direction": "over",
+              "point": 29.5,
+              "odds": 7.1,
+              "probability": 0.2557,
+              "edge_pct": 81.5,
+              "gamelog_l15_hits": 6,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "draftkings",
+              "game": "Washington Commanders @ Jacksonville Jaguars",
+              "bet_url": null,
+              "features": {
+                "venue": "EverBank Stadium|Jacksonville",
+                "form_window_policy": "current_season",
+                "form_reference_date": "2027-01-02",
+                "form_season_start": "2026-07-01",
+                "form_last_game_date": "2026-12-27",
+                "gamelog_l15_hits": 6,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 29.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 29.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 1,
+                    "avg": 20.2
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 3,
+                    "avg": 22.6
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 6,
+                    "avg": 26.6
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 5
+                  }
+                },
+                "gamelog_n": 15
+              },
+              "commence_time": "2027-01-02 21:31:00+00:00",
+              "stake": 1.0
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 3.0,
+          "commence_time": null,
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.3733,
+          "edge_pct": 53.4,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [
+            {
+              "market": "20+ Rushing Yards",
+              "odds": 4.11,
+              "stake": 1.0,
+              "point": 19.5,
+              "direction": "over",
+              "probability": 0.3733,
+              "edge_pct": 53.4,
+              "bookmaker": "draftkings"
+            },
+            {
+              "market": "25+ Rushing Yards",
+              "odds": 5.39,
+              "stake": 1.0,
+              "point": 24.5,
+              "direction": "over",
+              "probability": 0.3132,
+              "edge_pct": 68.8,
+              "bookmaker": "draftkings"
+            },
+            {
+              "market": "30+ Rushing Yards",
+              "odds": 7.1,
+              "stake": 1.0,
+              "point": 29.5,
+              "direction": "over",
+              "probability": 0.2557,
+              "edge_pct": 81.5,
+              "bookmaker": "draftkings"
+            }
+          ],
+          "_verified_nfl_nhl_master_photo_v1": true
+        },
+        "card_design_version": 5
+      },
+      {
+        "created_at": "2027-01-02T21:09:11.132784+00:00",
+        "message_id": 3507,
+        "chat_id": "-1003861013124",
+        "text": "🪜 PROP HUNTER PRO TIP — LADDER — 02.01.2027\n\n🏈 Jauan Jennings\n🏟 Washington Commanders @ Jacksonville Jaguars\n\n• 2+ Receptions @3.72 → 1.0u\n  📈 Prob konservativ 44% · EV konservativ +62.2% · L15 9/15\n• 3+ Receptions @8.10 → 1.0u\n  📈 Prob konservativ 20% · EV konservativ +62.6% · L15 5/15\n\n\n🏁 Auswertung: ⏳ offen\n@prophunter",
+        "pick_keys": [],
+        "combo_ids": [
+          "d29432fde894ed8b"
+        ],
+        "card_kind": "ladder",
+        "media_type": "photo",
+        "image_pick": {
+          "type": "ladder",
+          "player": "Jauan Jennings",
+          "market": "Receptions Ladder",
+          "direction": "over",
+          "point": 1.5,
+          "odds": 3.72,
+          "game": "Washington Commanders @ Jacksonville Jaguars",
+          "source_sport": null,
+          "sport": "NFL",
+          "features": {
+            "odds_observed": true,
+            "price_type": "bookmaker",
+            "bookmaker": "draftkings",
+            "ladder_rungs": 2
+          },
+          "leg_details": [
+            {
+              "player": "Jauan Jennings",
+              "sport": "NFL",
+              "market": "2+ Receptions",
+              "source_market": "receptions",
+              "direction": "over",
+              "point": 1.5,
+              "odds": 3.72,
+              "probability": 0.4359,
+              "edge_pct": 62.2,
+              "gamelog_l15_hits": 9,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "draftkings",
+              "game": "Washington Commanders @ Jacksonville Jaguars",
+              "bet_url": null,
+              "features": {
+                "venue": "EverBank Stadium|Jacksonville",
+                "form_window_policy": "current_season",
+                "form_reference_date": "2027-01-02",
+                "form_season_start": "2026-07-01",
+                "form_last_game_date": "2026-11-29",
+                "gamelog_l15_hits": 9,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 1.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 1.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 3,
+                    "avg": 1.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 4,
+                    "avg": 1.3
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 9,
+                    "avg": 2.0667
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 6
+                  }
+                },
+                "gamelog_n": 15
+              },
+              "commence_time": "2027-01-02 21:31:00+00:00",
+              "stake": 1.0
+            },
+            {
+              "player": "Jauan Jennings",
+              "sport": "NFL",
+              "market": "3+ Receptions",
+              "source_market": "receptions",
+              "direction": "over",
+              "point": 2.5,
+              "odds": 8.1,
+              "probability": 0.2008,
+              "edge_pct": 62.6,
+              "gamelog_l15_hits": 5,
+              "gamelog_l15_n": 15,
+              "probability_method": "min(model,one_sided_90pct_wilson_l15)",
+              "bookmaker": "draftkings",
+              "game": "Washington Commanders @ Jacksonville Jaguars",
+              "bet_url": null,
+              "features": {
+                "venue": "EverBank Stadium|Jacksonville",
+                "form_window_policy": "current_season",
+                "form_reference_date": "2027-01-02",
+                "form_season_start": "2026-07-01",
+                "form_last_game_date": "2026-11-29",
+                "gamelog_l15_hits": 5,
+                "gamelog_l15_n": 15,
+                "gamelog_l15_line": 2.5,
+                "gamelog_l15_direction": "over",
+                "recent_form": {
+                  "version": 1,
+                  "line": 2.5,
+                  "direction": "over",
+                  "l5": {
+                    "n": 5,
+                    "hits": 1,
+                    "avg": 1.6
+                  },
+                  "l10": {
+                    "n": 10,
+                    "hits": 1,
+                    "avg": 1.3
+                  },
+                  "l15": {
+                    "n": 15,
+                    "hits": 5,
+                    "avg": 2.0667
+                  },
+                  "previous": {
+                    "n": 10,
+                    "hits": 4
+                  }
+                },
+                "gamelog_n": 15
+              },
+              "commence_time": "2027-01-02 21:31:00+00:00",
+              "stake": 1.0
+            }
+          ],
+          "result": null,
+          "actual_value": null,
+          "profit": null,
+          "stake": 2.0,
+          "commence_time": null,
+          "game_date": null,
+          "date": null,
+          "team": "",
+          "combo_scope": null,
+          "probability": 0.4359,
+          "edge_pct": 62.2,
+          "confidence_score": null,
+          "model_confidence": null,
+          "picks": [
+            {
+              "market": "2+ Receptions",
+              "odds": 3.72,
+              "stake": 1.0,
+              "point": 1.5,
+              "direction": "over",
+              "probability": 0.4359,
+              "edge_pct": 62.2,
+              "bookmaker": "draftkings"
+            },
+            {
+              "market": "3+ Receptions",
+              "odds": 8.1,
+              "stake": 1.0,
+              "point": 2.5,
+              "direction": "over",
+              "probability": 0.2008,
+              "edge_pct": 62.6,
+              "bookmaker": "draftkings"
+            }
+          ],
+          "_verified_nfl_nhl_master_photo_v1": true
+        },
+        "card_design_version": 5
       }
     ]
   }
