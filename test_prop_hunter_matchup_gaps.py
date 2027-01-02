@@ -90,7 +90,7 @@ class MatchupGapTests(unittest.TestCase):
         self.assertIs(result[0], p)
         self.assertEqual(gap_report(log), {"total": 1, "rated": 1, "rejected": {}})
         calls.assert_called_once_with("NBA", "Boston Celtics", "points", "over")
-        warm.assert_called_once_with("NBA")
+        self.assertEqual([c.args for c in warm.call_args_list], [("NBA",), ("NBA",)])
         self.assertEqual(p.features["matchup_rank"], 3)
 
     def test_multiple_source_claims_need_exact_consensus(self):
