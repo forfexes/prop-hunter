@@ -1,10 +1,10 @@
 {
-  "updated_at": "2027-01-02T13:22:21.708802+00:00",
+  "updated_at": "2027-01-02T17:02:30.968252+00:00",
   "window_hours": 36,
-  "scan_until": "2027-01-02T13:22:20.062403+00:00",
+  "scan_until": "2027-01-02T17:02:29.151154+00:00",
   "scan_capped": false,
   "scan_scope": "best_effort_keyset",
-  "rows_scanned": 372,
+  "rows_scanned": 369,
   "page_size": 1000,
   "page_cap_check": "limit1_probe_after_short_page",
   "sports": {
@@ -29,12 +29,12 @@
       }
     },
     "NBA": {
-      "rows": 130,
+      "rows": 153,
       "sources": [
         "22bet_linefeed"
       ],
       "market_count": 1,
-      "latest": "2027-01-02T09:26:43.815772+00:00",
+      "latest": "2027-01-02T14:45:25.629337+00:00",
       "missing_core": [
         "rebounds",
         "assists",
@@ -85,7 +85,7 @@
         "megapari_linefeed"
       ],
       "market_count": 2,
-      "latest": "2027-01-02T09:29:45.200242+00:00",
+      "latest": "2027-01-02T14:48:39.851221+00:00",
       "missing_core": [
         "receiving",
         "rushing",
@@ -114,14 +114,14 @@
       }
     },
     "NHL": {
-      "rows": 174,
+      "rows": 148,
       "sources": [
         "22bet_linefeed",
         "betandyou_linefeed",
         "megapari_linefeed"
       ],
       "market_count": 1,
-      "latest": "2027-01-02T09:29:05.925785+00:00",
+      "latest": "2027-01-02T14:48:39.881181+00:00",
       "missing_core": [
         "goals",
         "points",
