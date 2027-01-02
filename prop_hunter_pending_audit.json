@@ -1,11 +1,82 @@
 {
-  "generated_at": "2027-01-02T07:30:59.634379+00:00",
-  "unresolved": 18,
+  "generated_at": "2027-01-02T13:22:10.664993+00:00",
+  "unresolved": 28,
   "counts": {
+    "awaiting_game_completion": 10,
     "no_unique_official_game": 15,
     "awaiting_combo_legs": 3
   },
   "picks": [
+    {
+      "pick_id": "334a12ce01c31b36956f59e9a65bb5af",
+      "source": "prop_hunter_picks",
+      "date": "2027-01-02",
+      "league": "NBA",
+      "player": "James Harden + Grant Williams",
+      "market": "2-Leg SAFE",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "66b7eb6ce2b730ee64a37e6a41d0d849",
+      "source": "prop_hunter_picks",
+      "date": "2027-01-02",
+      "league": "NBA",
+      "player": "James Harden + Grant Williams + Peyton Watson",
+      "market": "3-Leg VALUE",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "a4d333b5ab2293a34f37f55371fd8da8",
+      "source": "prop_hunter_picks",
+      "date": "2027-01-02",
+      "league": "NHL",
+      "player": "Leon Draisaitl",
+      "market": "points Over 1.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "2a94c9e6cd0cc742f743c364397539ab",
+      "source": "prop_hunter_picks",
+      "date": "2027-01-02",
+      "league": "NHL",
+      "player": "Vasily Podkolzin",
+      "market": "shots_on_goal Over 2.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "adc9606761e1cb77d08d7865cb151853",
+      "source": "prop_hunter_picks",
+      "date": "2027-01-02",
+      "league": "NFL",
+      "player": "Jayden Daniels",
+      "market": "passing_yards Under 205.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "2b8cb4e83cb415eb428c9300a97f5563",
+      "source": "prop_hunter_picks",
+      "date": "2027-01-02",
+      "league": "NFL",
+      "player": "Justin Herbert",
+      "market": "passing_yards Under 218.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "31e14b7e1703b4ccdb53347f0c79eb0c",
+      "source": "prop_hunter_picks",
+      "date": "2027-01-02",
+      "league": "NHL",
+      "player": "Mattias Ekholm",
+      "market": "shots_on_goal Over 1.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
     {
       "pick_id": "7d4497e63a33f91a5c5b4845cb2f0d22",
       "source": "prop_hunter_picks",
@@ -509,13 +580,43 @@
           "2027-01-01"
         ]
       }
+    },
+    {
+      "pick_id": "9d5e0a3a74d93ff49ed240599acb28e1",
+      "source": "history_leg",
+      "date": "2027-01-02",
+      "league": "NBA",
+      "player": "James Harden",
+      "market": "Points Over 18.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "f22dcd0178dbff0ef29cbf26c4e3d6f3",
+      "source": "history_leg",
+      "date": "2027-01-02",
+      "league": "NBA",
+      "player": "Grant Williams",
+      "market": "Points Over 7.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
+    },
+    {
+      "pick_id": "ac80c60a39b9170c25ddd627169cb880",
+      "source": "history_leg",
+      "date": "2027-01-02",
+      "league": "NBA",
+      "player": "Peyton Watson",
+      "market": "Points Over 10.5",
+      "reason": "awaiting_game_completion",
+      "evidence": null
     }
   ],
   "history_pending_counts": {
-    "kombis": 7,
-    "picks": 3
+    "kombis": 9,
+    "picks": 8
   },
-  "history_pending_total": 10,
+  "history_pending_total": 17,
   "history_pending": [
     {
       "group": "kombis",
@@ -586,6 +687,114 @@
       "player": "Collin Murray-Boyles",
       "market": "points Under 15.5",
       "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2027-01-02",
+      "player": "Mattias Ekholm",
+      "market": "shots_on_goal Over 1.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2027-01-02",
+      "player": "Justin Herbert",
+      "market": "passing_yards Under 218.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2027-01-02",
+      "player": "Jayden Daniels",
+      "market": "passing_yards Under 205.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2027-01-02",
+      "player": "Vasily Podkolzin",
+      "market": "shots_on_goal Over 2.5",
+      "id": null
+    },
+    {
+      "group": "picks",
+      "date": "2027-01-02",
+      "player": "Leon Draisaitl",
+      "market": "points Over 1.5",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2027-01-02",
+      "player": "James Harden + Grant Williams + Peyton Watson",
+      "market": "3-Leg VALUE",
+      "id": null
+    },
+    {
+      "group": "kombis",
+      "date": "2027-01-02",
+      "player": "James Harden + Grant Williams",
+      "market": "2-Leg SAFE",
+      "id": null
     }
-  ]
+  ],
+  "original_card_audit": {
+    "scope": "retained original-card history; labels and transport only, no independent result or Telegram readback",
+    "card_records": 2621,
+    "counts": {
+      "invalidated_ticket_review": 239,
+      "terminal_history_without_exact_transport_ack": 2038,
+      "unknown_ticket_state": 7,
+      "unsafe_or_unavailable_original": 265,
+      "history_pending_card": 14,
+      "terminal_history_with_post_result_transport_ack": 39,
+      "terminal_history_ack_age_unknown": 19
+    },
+    "by_card_kind": {
+      "main": {
+        "invalidated_ticket_review": 4
+      },
+      "ladders": {
+        "terminal_history_without_exact_transport_ack": 3
+      },
+      "single": {
+        "terminal_history_without_exact_transport_ack": 1575,
+        "unknown_ticket_state": 7,
+        "invalidated_ticket_review": 4,
+        "unsafe_or_unavailable_original": 214,
+        "terminal_history_with_post_result_transport_ack": 39,
+        "history_pending_card": 8
+      },
+      "ladder": {
+        "terminal_history_without_exact_transport_ack": 392,
+        "invalidated_ticket_review": 3,
+        "unsafe_or_unavailable_original": 42,
+        "history_pending_card": 4,
+        "terminal_history_ack_age_unknown": 6
+      },
+      "betbuilder": {
+        "invalidated_ticket_review": 184,
+        "terminal_history_without_exact_transport_ack": 22,
+        "unsafe_or_unavailable_original": 1,
+        "terminal_history_ack_age_unknown": 11,
+        "history_pending_card": 2
+      },
+      "big": {
+        "invalidated_ticket_review": 42,
+        "terminal_history_without_exact_transport_ack": 20,
+        "unsafe_or_unavailable_original": 8
+      },
+      "kombi2": {
+        "terminal_history_without_exact_transport_ack": 24,
+        "invalidated_ticket_review": 2,
+        "terminal_history_ack_age_unknown": 2
+      },
+      "kombi3": {
+        "terminal_history_without_exact_transport_ack": 2
+      }
+    },
+    "post_result_transport_methods": {
+      "image": 39
+    }
+  }
 }

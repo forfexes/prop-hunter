@@ -1,17 +1,27 @@
 {
-  "updated_at": "2027-01-02T07:31:27.237435+00:00",
+  "updated_at": "2027-01-02T13:22:29.112035+00:00",
   "markets": [
     {
       "market_base": "points",
       "sample": "points",
-      "observations": 2440,
+      "observations": 2366,
       "sports": {
-        "NBA": 2301,
+        "NBA": 2227,
         "NHL": 122,
         "EUROLEAGUE": 17
       },
       "status": "known",
       "auto_enable": true
+    },
+    {
+      "market_base": "shots on goal",
+      "sample": "shots_on_goal",
+      "observations": 962,
+      "sports": {
+        "NHL": 962
+      },
+      "status": "shadow",
+      "auto_enable": false
     },
     {
       "market_base": "receiving yards",
@@ -23,16 +33,6 @@
       },
       "status": "known",
       "auto_enable": true
-    },
-    {
-      "market_base": "shots on goal",
-      "sample": "shots_on_goal",
-      "observations": 902,
-      "sports": {
-        "NHL": 902
-      },
-      "status": "shadow",
-      "auto_enable": false
     },
     {
       "market_base": "pra",
@@ -47,9 +47,9 @@
     {
       "market_base": "passing yards",
       "sample": "passing_yards",
-      "observations": 656,
+      "observations": 631,
       "sports": {
-        "NFL": 640,
+        "NFL": 615,
         "NCAAF": 16
       },
       "status": "known",
@@ -169,7 +169,8 @@
         "NFL": 91
       },
       "status": "known",
-      "auto_enable": true
+      "auto_enable": false,
+      "observation_only": true
     },
     {
       "market_base": "passing attempts",
@@ -212,16 +213,6 @@
       "auto_enable": true
     },
     {
-      "market_base": "td",
-      "sample": "2_plus_td",
-      "observations": 53,
-      "sports": {
-        "NFL": 53
-      },
-      "status": "shadow",
-      "auto_enable": false
-    },
-    {
       "market_base": "passing touchdowns",
       "sample": "passing_touchdowns",
       "observations": 52,
@@ -253,6 +244,17 @@
       "auto_enable": false
     },
     {
+      "market_base": "2 plus td",
+      "sample": "2_plus_td",
+      "observations": 45,
+      "sports": {
+        "NFL": 45
+      },
+      "status": "known",
+      "auto_enable": false,
+      "observation_only": true
+    },
+    {
       "market_base": "interceptions",
       "sample": "interceptions",
       "observations": 36,
@@ -269,8 +271,9 @@
       "sports": {
         "NBA": 26
       },
-      "status": "shadow",
-      "auto_enable": false
+      "status": "known",
+      "auto_enable": false,
+      "observation_only": true
     },
     {
       "market_base": "touchdown passes by the player including overtime",
@@ -301,6 +304,17 @@
       },
       "status": "shadow",
       "auto_enable": false
+    },
+    {
+      "market_base": "3 plus td",
+      "sample": "3_plus_td",
+      "observations": 8,
+      "sports": {
+        "NFL": 8
+      },
+      "status": "known",
+      "auto_enable": false,
+      "observation_only": true
     },
     {
       "market_base": "total touchdown passes thrown by the player including overtime",
@@ -440,8 +454,9 @@
       "sports": {
         "NBA": 2
       },
-      "status": "shadow",
-      "auto_enable": false
+      "status": "known",
+      "auto_enable": false,
+      "observation_only": true
     },
     {
       "market_base": "daniel jones rushing yds",
@@ -514,5 +529,5 @@
       "auto_enable": true
     }
   ],
-  "shadow_count": 15
+  "shadow_count": 12
 }

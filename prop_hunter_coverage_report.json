@@ -1,10 +1,10 @@
 {
-  "updated_at": "2027-01-02T07:31:16.777016+00:00",
+  "updated_at": "2027-01-02T13:22:21.708802+00:00",
   "window_hours": 36,
-  "scan_until": "2027-01-02T07:31:14.877926+00:00",
+  "scan_until": "2027-01-02T13:22:20.062403+00:00",
   "scan_capped": false,
   "scan_scope": "best_effort_keyset",
-  "rows_scanned": 418,
+  "rows_scanned": 372,
   "page_size": 1000,
   "page_cap_check": "limit1_probe_after_short_page",
   "sports": {
@@ -19,20 +19,39 @@
         "total bases",
         "rbi",
         "pitcher strikeouts"
-      ]
+      ],
+      "special_market_snapshots": {
+        "home_runs": {
+          "rows": 0,
+          "sources": [],
+          "status": "not_observed"
+        }
+      }
     },
     "NBA": {
-      "rows": 152,
+      "rows": 130,
       "sources": [
         "22bet_linefeed"
       ],
       "market_count": 1,
-      "latest": "2027-01-02T01:54:30.424242+00:00",
+      "latest": "2027-01-02T09:26:43.815772+00:00",
       "missing_core": [
         "rebounds",
         "assists",
         "threes"
-      ]
+      ],
+      "special_market_snapshots": {
+        "double_double": {
+          "rows": 0,
+          "sources": [],
+          "status": "not_observed"
+        },
+        "triple_double": {
+          "rows": 0,
+          "sources": [],
+          "status": "not_observed"
+        }
+      }
     },
     "WNBA": {
       "rows": 0,
@@ -44,39 +63,72 @@
         "rebounds",
         "assists",
         "threes"
-      ]
+      ],
+      "special_market_snapshots": {
+        "double_double": {
+          "rows": 0,
+          "sources": [],
+          "status": "not_observed"
+        },
+        "triple_double": {
+          "rows": 0,
+          "sources": [],
+          "status": "not_observed"
+        }
+      }
     },
     "NFL": {
-      "rows": 74,
+      "rows": 68,
       "sources": [
         "22bet_linefeed",
         "betandyou_linefeed",
         "megapari_linefeed"
       ],
       "market_count": 2,
-      "latest": "2027-01-02T01:55:02.820567+00:00",
+      "latest": "2027-01-02T09:29:45.200242+00:00",
       "missing_core": [
-        "touchdown",
         "receiving",
         "rushing",
         "receptions"
-      ]
+      ],
+      "special_market_snapshots": {
+        "anytime_td": {
+          "rows": 7,
+          "sources": [
+            "22bet_linefeed",
+            "betandyou_linefeed",
+            "megapari_linefeed"
+          ],
+          "status": "observed"
+        },
+        "2_plus_td": {
+          "rows": 0,
+          "sources": [],
+          "status": "not_observed"
+        },
+        "3_plus_td": {
+          "rows": 0,
+          "sources": [],
+          "status": "not_observed"
+        }
+      }
     },
     "NHL": {
-      "rows": 192,
+      "rows": 174,
       "sources": [
         "22bet_linefeed",
         "betandyou_linefeed",
         "megapari_linefeed"
       ],
       "market_count": 1,
-      "latest": "2027-01-01T22:29:23.008011+00:00",
+      "latest": "2027-01-02T09:29:05.925785+00:00",
       "missing_core": [
         "goals",
         "points",
         "assists",
         "saves"
-      ]
+      ],
+      "special_market_snapshots": {}
     }
   },
   "issues": [
@@ -136,7 +188,6 @@
       "severity": "low",
       "issue": "market_gaps",
       "markets": [
-        "touchdown",
         "receiving",
         "rushing",
         "receptions"
