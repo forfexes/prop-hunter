@@ -29,7 +29,7 @@ jobs:
         run: python -m pip install 'pydantic>=2,<3' 'Pillow>=10' 'requests>=2.31'
       - name: Regression for measured L15 evidence and existing builder direction gate
         run: |
-          python -m unittest -v test_prop_hunter_binary_offer_gate test_formula_persist_receipt test_prop_hunter_formula_restoration_plan
+          python -m unittest -v test_prop_hunter_binary_offer_gate test_formula_persist_receipt test_prop_hunter_formula_restoration_plan test_prop_hunter_ddtd_oddsapi_direction test_prop_hunter_snapshot_binary_direction
           python -c "from prop_hunter_expansion_test import test_builders_are_temporarily_over_only, test_every_builder_engine_is_over_only; test_builders_are_temporarily_over_only(); test_every_builder_engine_is_over_only()"
       - name: Syntax, final gate, actual model and ledger
         run: |
