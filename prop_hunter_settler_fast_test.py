@@ -241,14 +241,17 @@ with TemporaryDirectory() as tmp:
         assert 'merge-conflict marker' in inspect_workflow(fixture,'fixture'),marker
 print('WORKFLOW CONFLICT MARKER TEST PASSED')
 
-# Auto-void safety invariants: settle-ready picks and age-only combos stay pending.
+# The pending audit must never infer a bookmaker void from stale or missing data.
+# The old optional writer was removed, so verify the stronger read-only invariant
+# in the actual main function, not the presence of the removed grace-period sets.
+import ast
 audit_source = Path('prop_hunter_pending_audit.py').read_text(encoding='utf-8')
-terminal_block = audit_source.split('    TERMINAL = {', 1)[1].split('    }', 1)[0]
-soft_block = audit_source.split('    TERMINAL_SOFT = {', 1)[1].split('    }', 1)[0]
-assert "'ready_to_settle'" not in terminal_block + soft_block
-assert "'no_unique_official_game'" not in terminal_block
-assert "'no_unique_official_game'" in soft_block
-combo_block = audit_source.split('    # ─── AUTO-VOID fuer HISTORY-KOMBIS/LADDERS', 1)[1].split('    report = {', 1)[0]
-assert "PH_ALLOW_UNVERIFIED_COMBO_VOID', '0'" in combo_block
-assert "if d['reason'] == 'no_unique_official_game':\n                continue" in audit_source
-print('AUTO-VOID SAFETY GUARDS PASSED')
+audit_tree = ast.parse(audit_source)
+audit_main = next(n for n in audit_tree.body if isinstance(n, ast.FunctionDef) and n.name == 'main')
+audit_calls = [n for n in ast.walk(audit_main) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)]
+assert not any(n.func.id == 'persist_settlements' for n in audit_calls)
+audit_writes = [n for n in audit_calls if n.func.id == 'safe_json_write']
+assert len(audit_writes) == 1 and isinstance(audit_writes[0].args[0], ast.Constant)
+assert audit_writes[0].args[0].value == 'prop_hunter_pending_audit.json'
+assert 'PH_AUTO_VOID_STALE' in audit_source and 'PH_ALLOW_UNVERIFIED_COMBO_VOID' in audit_source
+print('AUTO-VOID SAFETY GUARDS PASSED: read-only audit')
